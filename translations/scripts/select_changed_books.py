@@ -8,7 +8,7 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 SUFFIX = {".tex", ".cls", ".sty", ".bib", ".bst", ".png", ".jpg", ".jpeg", ".svg", ".py", ".sh"}
-SHARED = {"scripts/select_changed_books.py", ".github/workflows/build-pdf.yml", ".github/workflows/physics-translation-build.yml"}
+SHARED = {"scripts/select_changed_books.py", ".github/workflows/physics-translation-build.yml"}
 
 def main():
     names = sorted(p.name for p in (ROOT / "books").iterdir()

@@ -24,7 +24,7 @@
 - books/<book-id>/quality-check.md：独立质量与PDF验收状态。
 - books/catalog.json 和 CATALOG.md：统一中文、英文、作者、学科、进度和可用链接。
 - scripts/：跨书的书目一致性、TeX入口及增量构建检查。
-- .github/workflows/：书目CI及按书 XeLaTeX 编译。
+- [仓库根工作流](../.github/workflows/)：书目 CI 与按书 XeLaTeX 编译；旧书目及整书构建配置保留于[迁移审计目录](../docs/migration-audit/workflows/)，不再作为执行入口。
 - docs/：公共维护规范。各书原有详细勘误资料仍在对应书目录。
 
 ## 本地构建
