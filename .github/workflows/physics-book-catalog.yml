@@ -1,0 +1,31 @@
+name: Check physics book catalog
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'translations/books/**'
+      - 'translations/CATALOG.md'
+      - 'translations/scripts/update_book_catalog.py'
+      - 'translations/scripts/verify_book_entrypoints.py'
+      - '.github/workflows/physics-book-catalog.yml'
+  pull_request:
+    paths:
+      - 'translations/books/**'
+      - 'translations/CATALOG.md'
+      - 'translations/scripts/update_book_catalog.py'
+      - 'translations/scripts/verify_book_entrypoints.py'
+      - '.github/workflows/physics-book-catalog.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  catalog:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: translations
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 scripts/update_book_catalog.py --check
+          python3 scripts/verify_book_entrypoints.py
