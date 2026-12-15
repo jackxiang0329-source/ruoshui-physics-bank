@@ -40,3 +40,7 @@ python3 scripts/build.py --check
 正式准入遵循[高难准入](docs/policies/high_difficulty_policy.md)和[六轮质检](docs/policies/qa_protocol.md)。自动校验不等于逐题学术终审；外部候选不能直接组卷。三校教材最近一次构建在 `czu-ch13.tex` 第 308 行遇到数学模式错误，不能将现存 PDF 标为最新。张三慧三册研究稿见 [Draft PR #45](https://github.com/jackxiang0329-source/ruoshui-physics-bank/pull/45)。
 
 [命名规范](docs/policies/repository_naming.md) · [历史记录](docs/history/compaction_history.md) · [构建状态](https://github.com/jackxiang0329-source/ruoshui-physics-bank/actions)
+
+## 公共排版依赖
+
+[根 vendor/](vendor/) 是固定版本 ElegantBook 与弱水排版模板的唯一维护源。旧 `translations/vendor` 为指向 `../vendor` 的 Git 相对符号链接，不再保存副本；原文件均可由整理前提交 `fa84cefdc1bfacea38b45ffe1cb74a782753b7ee` 恢复。Linux/macOS 正常检出；Windows 需启用支持符号链接的 Git 检出（例如开发者模式及 `core.symlinks=true`），否则请直接使用根 `vendor/`。下载单独子目录时也需同时获取根依赖。未完成全书复编前不视为排版验收。
