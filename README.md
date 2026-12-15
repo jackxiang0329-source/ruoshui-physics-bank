@@ -4,11 +4,7 @@
 
 高难综合题、教材习题研究性详解与 LaTeX 排版。正式题库、教材研究稿、未审核候选分别管理。
 
-## 资源导航
-
-[物理图书翻译](translations/) · [双语书目](translations/CATALOG.md) · [翻译维护规范](translations/docs/translation-workflow.md)
-
-## 题库与教材
+## 题库、教材与译著
 
 | 内容 | 入口 |
 |---|---|
@@ -17,6 +13,7 @@
 | Irodov《普通物理学习题》（1,878 题） | [源码](textbooks/irodov/) · [PDF](textbooks/irodov/main.pdf) |
 | 赵近芳、王登龙教材与学习指导 | [源码](textbooks/zhao_wang/) · [PDF](textbooks/zhao_wang/main.pdf) |
 | 三校大学物理（1,598 个题号，学术复核未完成） | [源码](textbooks/three_college/) · [现存 PDF（非最新版）](textbooks/three_college/main.pdf) |
+| 物理图书译著 | [正式译著入口](translations/) · [双语书目](translations/CATALOG.md) · [翻译维护规范](translations/docs/translation-workflow.md) |
 | 外部候选（未准入） | [来源及分类](external_sources/) |
 
 正式题库六个权威文件：[力学](bank/mechanics.json)、[电磁学](bank/electromagnetism.json)、[热学](bank/thermodynamics.json)、[振动与波动](bank/waves.json)、[光学](bank/optics.json)、[近代物理](bank/modern_physics.json)。原题号及校验值保持不变。
