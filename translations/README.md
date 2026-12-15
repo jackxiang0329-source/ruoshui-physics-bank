@@ -3,7 +3,7 @@
 **主要入口** · [双语书目](CATALOG.md) · [图书项目](books/README.md) · [翻译流程](docs/translation-workflow.md) · [全部仓库索引](https://github.com/jackxiang0329-source/ruoshui-math-competition-library/blob/main/delivery-packs/MATH_REPOSITORIES.md)
 
 
-> 正式整合入口：[综合学术文库 · 物理译著](https://github.com/jackxiang0329-source/ruoshui-physics-bank/tree/main/translations)。后续研发统一在本仓库 translations/ 下开展。
+> 正式整合入口：[统一物理资源库 · 物理译著](https://github.com/jackxiang0329-source/ruoshui-physics-bank/tree/main/translations)。后续研发统一在本仓库 translations/ 下开展。
 
 📚 **[中英双语图书目录](CATALOG.md)** · [机器可读书目](books/catalog.json)
 
@@ -33,7 +33,9 @@
 
     latexmk -pdfxe -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 
-从仓库根目录检查索引：
+从仓库根目录进入 `translations/` 后检查索引：
+
+    cd translations
 
     python3 scripts/update_book_catalog.py --check
     python3 scripts/verify_book_entrypoints.py
