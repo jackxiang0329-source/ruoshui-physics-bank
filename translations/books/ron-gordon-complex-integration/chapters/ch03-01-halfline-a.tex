@@ -1,0 +1,291 @@
+% 原书 PDF 65--71，第三章正文 pp.49--55；第 3.1 节起，公式 (3.1)--(3.36)。
+\chapter{定积分求值 II：各种积分类型的应用}
+
+\noindent\textbf{摘要}\quad 上一章指出，极点和支点并不是必须截然分开处理的两类奇性；它们对围道积分的贡献反而具有互补性。留数定理之所以是一条捷径，是因为通向极点的绕行路径上的积分相互抵消；支点的情形则不同。由此出发，我们可以处理某些初等复分析教材回避的情况，例如极点与支点重合。本章应用这一观点，计算一些熟悉的积分，以及一些乍看完全不适合用复积分求解的积分，并进一步展示对级数求和的应用。
+
+\section{定义在非负半轴上的被积函数}
+
+我们经常需要计算形如
+\[
+\int_0^\infty f(x)\,\dd x
+\]
+的积分，其中 $f:[0,\infty)\to\mathbb R$ 在定义域上可积。通常 $f$ 不是偶函数，不能直接延拓为全实轴上的偶函数；因此上一章图 2.2、2.3 一类围道未必适用。本节将采用一种称为\emph{钥匙孔围道}（keyhole contour）的闭合曲线：沿正实轴上侧从 $\varepsilon$ 走到 $R$，沿大圆逆时针转一周，再沿正实轴下侧返回，最后用小圆绕开原点。图形将在这一节反复使用。
+\input{figures/ch03-keyhole.tex}
+
+\subsection*{神秘的对称性}
+
+先计算一个并不特别困难、但结果颇耐人寻味的积分：
+\begin{equation}
+ I(\alpha,\beta)=\int_0^\infty
+ \frac{x^\alpha}{x^2+2x\cos(\pi\beta)+1}\,\dd x .
+ \tag{3.1}\label{eq:3.1}
+\end{equation}
+为了在 $0$ 与无穷远处都收敛，须取 $-1<\alpha<1$；
+还限制 $-1<\beta<1$，以保证实轴分母严格为正。
+下文由两个\emph{简单极点}使用式~\eqref{eq:3.7}—\eqref{eq:3.8} 时，
+须先假定 $\beta\ne0$；由式~\eqref{eq:3.9} 消去
+$1-\e^{2\pi i\alpha}$ 时还要先假定 $\alpha\ne0$。
+两个零参数的结论应另由连续性取得。选择复被积函数
+\[
+ F(z)=\frac{z^\alpha}{z^2+2z\cos(\pi\beta)+1}
+\]
+并在钥匙孔围道 $C$ 上积分。
+严格地说，应在\emph{删去正实轴的割开区域}内选 $0<\arg z<2\pi$，
+而上下切口沿线分别取 $\arg z\to0^+$ 与 $\arg z\to2\pi^-$ 的边界值。
+不能在包含整个正实轴的圆盘上把这一对数分支当作连续解析函数。
+沿四段路径取切口极限后分别有
+\begin{equation}
+ \int_{\gamma_1}F(z)\,\dd z
+ =\int_{\varepsilon}^{R}
+ \frac{x^\alpha}{x^2+2x\cos(\pi\beta)+1}\,\dd x .
+ \tag{3.2}\label{eq:3.2}
+\end{equation}
+\begin{equation}
+ \int_{\gamma_2}F(z)\,\dd z
+ =iR\int_0^{2\pi}
+ \frac{R^\alpha\e^{i\alpha\theta}\e^{i\theta}}
+ {R^2\e^{2i\theta}+2R\e^{i\theta}\cos(\pi\beta)+1}\,\dd\theta .
+ \tag{3.3}\label{eq:3.3}
+\end{equation}
+\begin{equation}
+ \int_{\gamma_3}F(z)\,\dd z
+ =\int_R^\varepsilon
+ \frac{x^\alpha\e^{2\pi i\alpha}}{x^2+2x\cos(\pi\beta)+1}\,\dd x .
+ \tag{3.4}\label{eq:3.4}
+\end{equation}
+\begin{equation}
+ \int_{\gamma_4}F(z)\,\dd z
+ =i\varepsilon\int_{2\pi}^{0}
+ \frac{\varepsilon^\alpha\e^{i\alpha\phi}\e^{i\phi}}
+ {\varepsilon^2\e^{2i\phi}+2\varepsilon\e^{i\phi}\cos(\pi\beta)+1}\,\dd\phi .
+ \tag{3.5}\label{eq:3.5}
+\end{equation}
+本来还可以绕开以后将找到的两个极点，不过留数定理已允许我们省去这一步。要强调的是，上述积分在整个围道中都使用同一个辐角范围；支割线若改取负实轴，推导就必须随之改变。
+
+由于 $\alpha>-1$，小圆 $\gamma_4$ 在 $\varepsilon\to0$ 时贡献消失；又由于 $\alpha<1$，大圆 $\gamma_2$ 的贡献在 $R\to\infty$ 时按 $R^{\alpha-1}$ 衰减。因此，对由内外半径 $\varepsilon,R$ 确定的钥匙孔围道
+$C_{R,\varepsilon}$，先令 $R\to\infty$，再令 $\varepsilon\to0^+$，
+其极限由余下两段给出
+\begin{equation}
+ \lim_{\varepsilon\to0^+}\lim_{R\to\infty}
+ \oint_{C_{R,\varepsilon}}F(z)\,\dd z
+ =(1-\e^{2\pi i\alpha})I(\alpha,\beta).
+ \tag{3.6}\label{eq:3.6}
+\end{equation}
+分母可以分解为
+\[
+ z^2+2z\cos(\pi\beta)+1
+ =(z+\e^{i\pi\beta})(z+\e^{-i\pi\beta}).
+\]
+于是两个极点处的留数分别为
+\begin{equation}
+ \operatorname{Res}_{z=-\e^{i\pi\beta}}F(z)
+ =\frac{\e^{i\pi\alpha}\e^{i\pi\alpha\beta}}
+ {-2i\sin(\pi\beta)} ,
+ \tag{3.7}\label{eq:3.7}
+\end{equation}
+\begin{equation}
+ \operatorname{Res}_{z=-\e^{-i\pi\beta}}F(z)
+ =\frac{\e^{i\pi\alpha}\e^{-i\pi\alpha\beta}}
+ {2i\sin(\pi\beta)} .
+ \tag{3.8}\label{eq:3.8}
+\end{equation}
+其中的 $\e^{i\pi\alpha}$ 源于所选辐角分支：负号写成 $\e^{i\pi}$。由留数定理，
+\begin{equation}
+ (1-\e^{2\pi i\alpha})I(\alpha,\beta)
+ =-2\pi i\,\frac{\e^{i\pi\alpha}\sin(\pi\alpha\beta)}
+ {\sin(\pi\beta)} .
+ \tag{3.9}\label{eq:3.9}
+\end{equation}
+整理后得到
+\begin{equation}
+ \boxed{I(\alpha,\beta)
+ =\frac{\pi\sin(\pi\alpha\beta)}
+ {\sin(\pi\alpha)\sin(\pi\beta)}} .
+ \tag{3.10}\label{eq:3.10}
+\end{equation}
+这一结果在 $\alpha,\beta$ 之间具有令人惊喜的对称性：因此
+\begin{equation}
+ \int_0^\infty\frac{x^\alpha}
+ {x^2+2x\cos(\pi\beta)+1}\,\dd x
+ =
+ \int_0^\infty\frac{x^\beta}
+ {x^2+2x\cos(\pi\alpha)+1}\,\dd x .
+ \tag{3.11}\label{eq:3.11}
+\end{equation}
+当 $\alpha$ 或 $\beta$ 为零时，式~\eqref{eq:3.10}
+应按可去奇点的连续极限理解，并可具体写成
+\[
+ I(0,\beta)=\frac{\pi\beta}{\sin(\pi\beta)},\qquad
+ I(\alpha,0)=\frac{\pi\alpha}{\sin(\pi\alpha)},\qquad I(0,0)=1.
+\]
+前两式在各自参数为零时仍以连续延拓解释。
+其中 $\beta=0$ 时原分母等于 $(z+1)^2$，
+留数推导中的\emph{两个简单极点合并为一个二阶极点}，
+所以绝不能在式~\eqref{eq:3.7}—\eqref{eq:3.8}
+直接令 $\beta=0$。
+你能否不计算积分、仅凭式~\eqref{eq:3.11} 左端的形式发现这种对称性？其来源并不显然。
+
+\subsection*{对数，对数，还是对数}
+
+再考虑一个从外表看既没有支点、也没有上述对称性的积分：
+\[
+ \int_0^\infty\frac{\dd x}{1+x^3}.
+\]
+学过复分析的读者可能见过接下来的技巧。被积函数本身是亚纯的；直接在钥匙孔围道上积分，正实轴两侧的值相同，不能得到所需结果。因此，我们特意在复被积函数里引入 $\log z$。支割线两侧的对数相差 $2\pi i$，正好会产生所需的非零贡献。考虑
+\begin{equation}
+ \oint_C\frac{\log z}{1+z^3}\,\dd z .
+ \tag{3.12}\label{eq:3.12}
+\end{equation}
+四段积分分别为
+\begin{equation}
+ \int_{\gamma_1}\frac{\log z}{1+z^3}\,\dd z
+ =\int_\varepsilon^R\frac{\log x}{1+x^3}\,\dd x ,
+ \tag{3.13}\label{eq:3.13}
+\end{equation}
+\begin{equation}
+ \int_{\gamma_2}\frac{\log z}{1+z^3}\,\dd z
+ =iR\int_0^{2\pi}
+ \frac{\e^{i\theta}\log(R\e^{i\theta})}{1+R^3\e^{3i\theta}}
+ \,\dd\theta ,
+ \tag{3.14}\label{eq:3.14}
+\end{equation}
+\begin{equation}
+ \int_{\gamma_3}\frac{\log z}{1+z^3}\,\dd z
+ =\int_R^\varepsilon
+ \frac{\log x+2\pi i}{1+x^3}\,\dd x ,
+ \tag{3.15}\label{eq:3.15}
+\end{equation}
+\begin{equation}
+ \int_{\gamma_4}\frac{\log z}{1+z^3}\,\dd z
+ =i\varepsilon\int_{2\pi}^0
+ \frac{\e^{i\phi}\log(\varepsilon\e^{i\phi})}
+ {1+\varepsilon^3\e^{3i\phi}}\,\dd\phi .
+ \tag{3.16}\label{eq:3.16}
+\end{equation}
+令 $R\to\infty$、$\varepsilon\to0$ 后，大、小圆上的贡献消失，从而
+\begin{equation}
+ \lim_{\varepsilon\to0^+}\lim_{R\to\infty}
+ \oint_{C_{R,\varepsilon}}\frac{\log z}{1+z^3}\,\dd z
+ =-2\pi i\int_0^\infty\frac{\dd x}{1+x^3}.
+ \tag{3.17}\label{eq:3.17}
+\end{equation}
+在 $\arg z\in[0,2\pi)$ 的分支下，极点为
+$z_1=\e^{i\pi/3}$、$z_2=\e^{i\pi}$、$z_3=\e^{5i\pi/3}$。
+极点辐角不可任意加减 $2\pi$，因为这样会改变对数的值。逐一计算留数：
+\begin{equation}
+ \operatorname{Res}_{z=\e^{i\pi/3}}
+ \frac{\log z}{1+z^3}
+ =\frac{i\pi/3}{3\e^{2i\pi/3}},
+ \tag{3.18}\label{eq:3.18}
+\end{equation}
+\begin{equation}
+ \frac{i\pi/3}{3\e^{2i\pi/3}}
+ =\frac{\pi}{9}\e^{-i\pi/6},
+ \tag{3.19}\label{eq:3.19}
+\end{equation}
+\begin{equation}
+ \operatorname{Res}_{z=\e^{i\pi}}
+ \frac{\log z}{1+z^3}
+ =\frac{i\pi}{3\e^{2i\pi}},
+ \tag{3.20}\label{eq:3.20}
+\end{equation}
+\begin{equation}
+ \frac{i\pi}{3\e^{2i\pi}}
+ =\frac{i\pi}{3},
+ \tag{3.21}\label{eq:3.21}
+\end{equation}
+\begin{equation}
+ \operatorname{Res}_{z=\e^{5i\pi/3}}
+ \frac{\log z}{1+z^3}
+ =\frac{5i\pi/3}{3\e^{10i\pi/3}},
+ \tag{3.22}\label{eq:3.22}
+\end{equation}
+\begin{equation}
+ \frac{5i\pi/3}{3\e^{10i\pi/3}}
+ =-\frac{5\pi}{9}\e^{i\pi/6}.
+ \tag{3.23}\label{eq:3.23}
+\end{equation}
+把各留数相加，再与式~\eqref{eq:3.17} 比较，得到
+\begin{equation}
+ \boxed{\displaystyle\int_0^\infty\frac{\dd x}{1+x^3}
+ =\frac{2\sqrt3\,\pi}{9}} .
+ \tag{3.24}\label{eq:3.24}
+\end{equation}
+这是一项标准结果，但应当真正理解引入多值对数函数的技巧；后面还会大量使用这种做法。
+
+\subsection*{通用多项式}
+
+继续讨论可以利用现成的留数资料轻松计算的一类积分。首先是
+\begin{equation}
+ \int_0^\infty\frac{\log x}{1+x^3}\,\dd x .
+ \tag{3.25}\label{eq:3.25}
+\end{equation}
+为此，在同一钥匙孔围道上引入平方对数：
+\begin{equation}
+ \oint_C\frac{\log^2 z}{1+z^3}\,\dd z .
+ \tag{3.26}\label{eq:3.26}
+\end{equation}
+极点没有变化。记 $R_k=\operatorname{Res}_{z=z_k}(1/(1+z^3))$，则上一题的结果可以写成
+\begin{equation}
+ \int_0^\infty\frac{\dd x}{1+x^3}
+ =-\sum_{k=1}^{3}R_k\log z_k .
+ \tag{3.27}\label{eq:3.27}
+\end{equation}
+其中
+\begin{equation}
+ R_k=\operatorname{Res}_{z=z_k}\frac1{1+z^3}.
+ \tag{3.28}\label{eq:3.28}
+\end{equation}
+具体地，$R_1=\frac13\e^{-2i\pi/3}$、$R_2=\frac13$、
+$R_3=\frac13\e^{-4i\pi/3}$，相应的对数为
+$\log z_1=i\pi/3$、$\log z_2=i\pi$、$\log z_3=5i\pi/3$。于是
+\begin{equation}
+ \oint_C\frac{\log^2z}{1+z^3}\,\dd z
+ =\int_0^\infty
+ \frac{\log^2x-(\log x+2\pi i)^2}{1+x^3}\,\dd x
+ =2\pi i\sum_{k=1}^{3}R_k\log^2z_k .
+ \tag{3.29}\label{eq:3.29}
+\end{equation}
+这等价于
+\begin{equation}
+ -4\pi i\int_0^\infty\frac{\log x}{1+x^3}\,\dd x
+ +4\pi^2\int_0^\infty\frac{\dd x}{1+x^3}
+ =2\pi i\sum_{k=1}^{3}R_k\log^2z_k .
+ \tag{3.30}\label{eq:3.30}
+\end{equation}
+又因为
+\begin{equation}
+ -2\pi i\int_0^\infty\frac{\dd x}{1+x^3}
+ =2\pi i\sum_{k=1}^{3}R_k\log z_k ,
+ \tag{3.31}\label{eq:3.31}
+\end{equation}
+所以合并两式便有
+\begin{equation}
+ \int_0^\infty\frac{\log x}{1+x^3}\,\dd x
+ =-\frac12\sum_{k=1}^{3}R_k\log z_k
+ \bigl(\log z_k-2\pi i\bigr).
+ \tag{3.32}\label{eq:3.32}
+\end{equation}
+代入前面计算的各极点与留数，得到 $-2\pi^2/27$。这种计算不依赖于有理函数的具体形式，从而启发了对通用公式的研究。对于具有简单极点 $z_k$ 的亚纯函数 $f$，本书给出
+\begin{equation}
+ \int_0^\infty f(x)\log^m x\,\dd x
+ =-\frac1{m+1}\sum_{k=1}^{M}
+ R_k\log z_k\,\mathcal P_m(\log z_k),
+ \qquad R_k=\operatorname{Res}_{z=z_k}f(z).
+ \tag{3.33}\label{eq:3.33}
+\end{equation}
+\noindent{\footnotesize\textbf{第三轮严格性说明：}这一形式并非对任意只有简单极点的亚纯函数都无条件成立。须另外保证实轴积分收敛、正实轴支割线上无极点、钥匙孔的大/小圆贡献在所取极限中消失，并且围道内留数求和合法。例如 $f(z)=1/(1+z)$ 虽只有一个简单极点，但 $\int_0^\infty f(x)\,\dd x$ 发散，不能套用式~\eqref{eq:3.33}。\par}
+当极点重复时，右边会涉及更多导数，因此不再有相同的通用多项式形式。通用多项式可以由递推关系逐次求得；前三个是
+\begin{equation}
+ \mathcal P_0(\ell)=1.
+ \tag{3.34}\label{eq:3.34}
+\end{equation}
+\begin{equation}
+ \mathcal P_1(\ell)=\ell-2\pi i.
+ \tag{3.35}\label{eq:3.35}
+\end{equation}
+\begin{equation}
+ \mathcal P_2(\ell)=\ell^2-3\pi i\ell-2\pi^2.
+ \tag{3.36}\label{eq:3.36}
+\end{equation}
+更多通用多项式的推导与应用留作习题。

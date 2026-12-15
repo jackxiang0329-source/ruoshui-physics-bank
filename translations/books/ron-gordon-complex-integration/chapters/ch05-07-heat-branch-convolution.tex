@@ -1,0 +1,254 @@
+% Source PDF pp.196–200, equations (5.167)–(5.190).
+% Branch-cut Bromwich inversion and heat kernel, with original numbering.
+
+选取 $x=\sqrt\kappa\,y$，定义 $v(y,t)=u(\sqrt\kappa\,y,t)$，令端点温度恒为 $\alpha_0$。由 $A(s)=\alpha_0/s$，式~\eqref{eq:5.166} 化为
+\begin{equation}
+v(y,t)=\frac{\alpha_0}{2\pi i}
+\int_{\tau_0-i\infty}^{\tau_0+i\infty}
+\frac{e^{-y\sqrt s}e^{st}}s\,\dd s.
+\tag{5.167}\label{eq:5.167}
+\end{equation}
+相应的围道积分为
+\begin{equation}
+\frac{\alpha_0}{2\pi i}\oint_C\frac{e^{-y\sqrt z}e^{zt}}z\,\dd z.
+\tag{5.168}\label{eq:5.168}
+\end{equation}
+根式在 $z=0$ 有支点，必须沿负实轴选择支割线，并绕过原点。图~\ref{fig:gordon-ch5-bromwich-branch} 给出了带有支点的布罗姆维奇围道。
+\input{figures/ch05-bromwich-branch.tex}
+按原书的六段路径分解，竖直线 $\gamma_1$ 为
+\begin{equation}
+\int_{\gamma_1}\frac{e^{-y\sqrt z}e^{zt}}z\,\dd z
+=\int_{\tau_0-i\sqrt{R^2-\tau_0^2}}^{\tau_0+i\sqrt{R^2-\tau_0^2}}
+\frac{e^{-y\sqrt s}e^{st}}s\,\dd s;
+\tag{5.169}\label{eq:5.169}
+\end{equation}
+大圆的上部为
+\begin{equation}
+\int_{\gamma_2}\frac{e^{-y\sqrt z}e^{zt}}z\,\dd z
+=i\int_{\pi/2-\arcsin(\tau_0/R)}^{\pi-\arcsin(\varepsilon_A/R)}
+e^{-y\sqrt R\,e^{i\theta/2}}e^{tRe^{i\theta}}\,\dd\theta;
+\tag{5.170}\label{eq:5.170}
+\end{equation}
+沿负实轴上侧的路径为
+\begin{equation}
+\int_{\gamma_3}\frac{e^{-y\sqrt z}e^{zt}}z\,\dd z
+=\int_{\sqrt{R^2-\varepsilon_A^2}}^{\sqrt{\varepsilon_R^2-\varepsilon_A^2}}
+\frac{e^{-iy\sqrt u}e^{-tu}}u\,\dd u;
+\tag{5.171}\label{eq:5.171}
+\end{equation}
+绕原点的小圆为
+\begin{equation}
+\int_{\gamma_4}\frac{e^{-y\sqrt z}e^{zt}}z\,\dd z
+=i\int_{\pi-\arcsin(\varepsilon_A/\varepsilon_R)}^{-\pi+\arcsin(\varepsilon_A/\varepsilon_R)}
+e^{-y\sqrt{\varepsilon_R}e^{i\phi/2}}
+e^{t\varepsilon_Re^{i\phi}}\,\dd\phi;
+\tag{5.172}\label{eq:5.172}
+\end{equation}
+负实轴下侧为
+\begin{equation}
+\int_{\gamma_5}\frac{e^{-y\sqrt z}e^{zt}}z\,\dd z
+=\int_{\sqrt{\varepsilon_R^2-\varepsilon_A^2}}^{\sqrt{R^2-\varepsilon_A^2}}
+\frac{e^{iy\sqrt u}e^{-tu}}u\,\dd u;
+\tag{5.173}\label{eq:5.173}
+\end{equation}
+大圆下部则为
+\begin{equation}
+\int_{\gamma_6}\frac{e^{-y\sqrt z}e^{zt}}z\,\dd z
+=i\int_{\pi+\arcsin(\varepsilon_A/R)}^{3\pi/2+\arcsin(\tau_0/R)}
+e^{+y\sqrt R\,e^{i\theta/2}}e^{tRe^{i\theta}}\,\dd\theta.
+\tag{5.174}\label{eq:5.174}
+\end{equation}
+\noindent{\footnotesize\textbf{原印平方根下侧相位纠错：}
+在下半圆取 $\theta\in(\pi,2\pi)$ 时，
+主支 $\arg z\in(-\pi,\pi)$ 意味着
+$\arg z=\theta-2\pi$，因而
+$\sqrt{Re^{i\theta}}=-\sqrt R\,e^{i\theta/2}$。
+因此 $e^{-y\sqrt z}$ 在此为
+$e^{+y\sqrt R\,e^{i\theta/2}}$，
+而非原印的负号；这也与负实轴下侧
+(5.173) 的 $e^{+iy\sqrt u}$ 相符。\par}
+这里 $\varepsilon_R$ 是小圆半径，$\varepsilon_A$ 是支割线两侧与实轴的距离。
+取 $R\to\infty$、$\varepsilon_R\to0$、
+$\varepsilon_A/\varepsilon_R\to0$。
+对 $y\ge0$、$t>0$、$\tau_0>0$，
+上、下大圆主支平方根都有
+$\operatorname{Re}\sqrt z\ge0$，
+故 $|e^{-y\sqrt z}|\le1$。
+令 $\delta_R=\arcsin(\tau_0/R)$。
+注意原书的弧均有一段位于 $\operatorname{Re}z>0$，
+角宽 $\delta_R=O(R^{-1})$，
+上面 $e^{tR\cos\theta}\le e^{t\tau_0}$；
+不能在有限 $R$ 的估计中删掉。
+对完整上圆弧，
+\begin{equation}
+\begin{aligned}
+\left|\int_{\gamma_2}\frac{e^{-y\sqrt z}e^{zt}}z\,\dd z\right|
+&\le
+\int_{\pi/2-\delta_R}^{\pi-\arcsin(\varepsilon_A/R)}
+e^{tR\cos\theta}\,\dd\theta\\
+&\le e^{t\tau_0}\delta_R
++\int_{\pi/2}^{\pi}e^{tR\cos\theta}\,\dd\theta\\
+&\le e^{t\tau_0}\delta_R+\frac{\pi}{2tR}
+\longrightarrow0 .
+\end{aligned}
+\tag{5.175}\label{eq:5.175}
+\end{equation}
+对完整下圆弧，
+$\cos(\theta/2)\le0$ 保证
+$|e^{+y\sqrt R\,e^{i\theta/2}}|\le1$，
+所以
+\begin{equation}
+\begin{aligned}
+\left|\int_{\gamma_6}\frac{e^{-y\sqrt z}e^{zt}}z\,\dd z\right|
+&\le
+\int_{\pi+\arcsin(\varepsilon_A/R)}^{3\pi/2+\delta_R}
+e^{tR\cos\theta}\,\dd\theta\\
+&\le \int_\pi^{3\pi/2}e^{tR\cos\theta}\,\dd\theta
++e^{t\tau_0}\delta_R\\
+&\le\frac{\pi}{2tR}+e^{t\tau_0}\delta_R
+\longrightarrow0 .
+\end{aligned}
+\tag{5.176}\label{eq:5.176}
+\end{equation}
+\noindent{\footnotesize\textbf{完整围道估计勘误：}
+原 PDF 第197页 (5.174) 把下侧平方根相位写错；
+(5.175)、(5.176) 又省略了原弧靠近竖线的两段短弧。
+改后的正面上界对完整有限围道成立，并保持所需的零极限。\par}
+$\gamma_1$ 恢复反演积分：
+\begin{equation}
+\lim_{R\to\infty}\int_{\gamma_1}\frac{e^{-y\sqrt z}e^{zt}}z\,\dd z
+=\int_{\tau_0-i\infty}^{\tau_0+i\infty}
+\frac{e^{-y\sqrt s}e^{st}}s\,\dd s.
+\tag{5.177}\label{eq:5.177}
+\end{equation}
+小圆绕原点一周、方向为顺时针，故
+\begin{equation}
+\lim_{\varepsilon_R\to0}\int_{\gamma_4}
+\frac{e^{-y\sqrt z}e^{zt}}z\,\dd z
+=i\int_\pi^{-\pi}\dd\phi=-2\pi i.
+\tag{5.178}\label{eq:5.178}
+\end{equation}
+支割线两侧的贡献为
+\begin{equation}
+\begin{aligned}
+\int_{\gamma_3+\gamma_5}\frac{e^{-y\sqrt z}e^{zt}}z\,\dd z
+&=\int_\infty^0\frac{e^{-iy\sqrt u-t u}}u\,\dd u
++\int_0^\infty\frac{e^{iy\sqrt u-tu}}u\,\dd u\\
+&=2i\int_0^\infty\frac{\sin(y\sqrt u)}u e^{-tu}\,\dd u\\
+&=4i\int_0^\infty\frac{\sin(yv)}v e^{-tv^2}\,\dd v
+=2i\int_{-\infty}^{\infty}\frac{\sin(yv)}v e^{-tv^2}\,\dd v.
+\end{aligned}
+\tag{5.179}\label{eq:5.179}
+\end{equation}
+最后一个实积分可利用傅里叶变换或参数微分法求出：
+\begin{equation}
+\int_{-\infty}^\infty\frac{\sin(yv)}v e^{-tv^2}\,\dd v
+=\sqrt{\frac\pi t}\int_0^y e^{-k^2/(4t)}\,\dd k
+=\pi\operatorname{erf}\!\left(\frac{y}{2\sqrt t}\right).
+\tag{5.180}\label{eq:5.180}
+\end{equation}
+把围道各段相加，由柯西定理得到
+\begin{equation}
+v(y,t)=\frac{\alpha_0}{2\pi i}
+\int_{\tau_0-i\infty}^{\tau_0+i\infty}
+\frac{e^{-y\sqrt s}e^{st}}s\,\dd s
+=\alpha_0\left[1-\operatorname{erf}\!\left(\frac{y}{2\sqrt t}\right)\right];
+\tag{5.181}\label{eq:5.181}
+\end{equation}
+换回原空间坐标：
+\begin{equation}
+\boxed{\displaystyle
+u(x,t)=\alpha_0\operatorname{erfc}
+\!\left(\frac{x}{2\sqrt{\kappa t}}\right).}
+\tag{5.182}\label{eq:5.182}
+\end{equation}
+图~\ref{fig:gordon-ch5-heat-curves} 绘出 $\kappa=\alpha_0=1$ 时不同时间的温度曲线。
+\input{figures/ch05-heat-curves.tex}
+
+若边界温度不是常数，则
+\begin{equation}
+v(y,t)=\frac1{2\pi i}\int_{\tau_0-i\infty}^{\tau_0+i\infty}
+A(s)e^{-y\sqrt s}e^{st}\,\dd s.
+\tag{5.183}\label{eq:5.183}
+\end{equation}
+根据卷积定理，需先求
+\begin{equation}
+\beta_y(t)=\frac1{2\pi i}\int_{\tau_0-i\infty}^{\tau_0+i\infty}
+e^{-y\sqrt s}e^{st}\,\dd s.
+\tag{5.184}\label{eq:5.184}
+\end{equation}
+利用对含 $1/s$ 的反演积分关于 $t$ 求导，得到
+\begin{equation}
+\beta_y(t)=\frac{\partial}{\partial t}
+\left[1-\operatorname{erf}\!\left(\frac{y}{2\sqrt t}\right)\right]
+=\frac{y}{2\sqrt\pi}\,t^{-3/2}e^{-y^2/(4t)}.
+\tag{5.185}\label{eq:5.185}
+\end{equation}
+因此对于任意适当的端点温度函数 $\alpha(t)$，
+\begin{equation}
+\boxed{\displaystyle
+u(x,t)=\frac{x}{2\sqrt{\pi\kappa}}
+\int_0^t(t-t')^{-3/2}
+e^{-x^2/[4\kappa(t-t')]}\alpha(t')\,\dd t'.}
+\tag{5.186}\label{eq:5.186}
+\end{equation}
+\noindent{\footnotesize\textbf{边界值的严格解释：}
+这个公式直接适用于 $x>0,t>0$，不能把前因子中的 $x$
+直接设为 $0$ 后推出 $u(0,t)=0$。
+令
+$K_y(v)=\frac{y}{2\sqrt\pi}\,v^{-3/2}
+e^{-y^2/(4v)}$，$y=x/\sqrt\kappa>0$。
+其质量满足
+\[
+\int_0^\infty K_y(v)\,\dd v=1,
+\qquad
+\int_0^\delta K_y(v)\,\dd v
+=\operatorname{erfc}\!\left(\frac{y}{2\sqrt\delta}\right).
+\]
+当 $y\downarrow0$ 时，$K_y$ 是集中在
+$v=0$ 的单侧\emph{近似恒等核}，即趋于 $\delta_0$
+的分布。因而对连续且有适当增长控制的 $\alpha$，
+先取式~\eqref{eq:5.186} 的 $x\downarrow0$ 极限，
+才严格恢复 $u(0,t)=\alpha(t)$。
+反过来，当 $x=0$ 时 (5.185) 的普通
+$t>0$ 核处处为零，但必须另加 $t=0$ 的
+Dirac 冲激，不能将其误当作完整的零分布。\par}
+\noindent{\footnotesize\textbf{原印说明：}原书式~\eqref{eq:5.186} 的印刷前因子在文本提取中容易读为 $2\sqrt{\pi\kappa}/x$；从 (5.185) 代入 $y=x/\sqrt\kappa$ 可独立确认必须为 $x/(2\sqrt{\pi\kappa})$，本译稿按解析推导给出。\par}
+
+\subsection*{卷积插曲}
+
+由 (5.185) 可立即得到常用反演对：
+\begin{equation}
+\frac1{2\pi i}\int_{\tau_0-i\infty}^{\tau_0+i\infty}
+e^{-y\sqrt s}e^{st}\,\dd s
+=\frac{y}{2\sqrt\pi}\,t^{-3/2}e^{-y^2/(4t)}.
+\tag{5.187}\label{eq:5.187}
+\end{equation}
+令 $a,b>0$，研究
+\begin{equation}
+I(a,b)=\int_0^1[t(1-t)]^{-3/2}
+e^{-a^2/t-b^2/(1-t)}\,\dd t.
+\tag{5.188}\label{eq:5.188}
+\end{equation}
+右侧正是两个 $t^{-3/2}$ 型函数在时刻 $t=1$ 的卷积。乘积的拉普拉斯变换将指数中的参数相加：
+\begin{equation}
+\begin{aligned}
+I(a,b)
+&=\frac{\pi}{ab}\mathcal L^{-1}
+\{e^{-2(a+b)\sqrt s}\}(1)\\
+&=\frac{\pi}{ab}\,
+\frac{a+b}{\sqrt\pi}\,e^{-(a+b)^2}.
+\end{aligned}
+\tag{5.189}\label{eq:5.189}
+\end{equation}
+\noindent{\footnotesize\textbf{数学核验说明：}原印 (5.189) 直接用 $4\pi/(ab)$ 乘逆变换，实际上每个核的变换含 $\sqrt\pi/a$，两个核的乘积系数为 $\pi/(ab)$；译稿按卷积定理修正，并使用高精度数值积分抽检 $a=b=1$，正确结果与 (5.190) 一致。\par}
+于是
+\begin{equation}
+\boxed{\displaystyle
+I(a,b)=\sqrt\pi\left(\frac1{|a|}+\frac1{|b|}\right)
+e^{-(|a|+|b|)^2}},\qquad a,b\ne0.
+\tag{5.190}\label{eq:5.190}
+\end{equation}
+\noindent{\footnotesize\textbf{核验范围：}源书式~\eqref{eq:5.190} 的前因子写作 $2\sqrt\pi$。独立采用已知积分
+$\int_0^\infty t^{-3/2}e^{-a^2/t-st}\dd t=(\sqrt\pi/|a|)e^{-2|a|\sqrt s}$，
+可得本稿的 $\sqrt\pi$ 前因子；高精度数值积分在 $a=b=1$ 时与修正后闭式一致，原式的 2 倍系数不正确。\par}

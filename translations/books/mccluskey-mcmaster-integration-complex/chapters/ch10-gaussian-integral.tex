@@ -1,0 +1,144 @@
+% 原 PDF 259--261 页：§10.5 高斯积分的留数法证明。
+\section{高斯积分——复分析大显身手}
+统计学中著名的钟形曲线
+\[
+e^{-x^2}
+\]
+虽然没有初等函数形式的原函数，但反常积分
+\[
+\int_{-\infty}^{\infty}e^{-x^2}\,dx
+\]
+却收敛于一个明确的数。本章最后以留数方法计算它。关于这一主题的更多讨论，可参见 D.~Desbrow 在 \emph{American Mathematical Monthly} 105(8)（1998 年 10 月，第 726--731 页）的文章，以及 R.~Remmert 的经典教材 \emph{Theory of Complex Functions}。
+
+首先遇到的问题是：自然的复函数 $e^{-z^2}$ 在整个复平面正则，没有留数供我们使用。然而可以巧妙地构造一个具有极点的函数，使其沿特定直线的积分与目标高斯积分联系起来。下面的选择看似突然，最终却会显现出它们的作用。
+
+\noindent\textbf{定义}\quad 取 $\pi i$ 的平方根中虚部为正的那个数 $a$：
+\[
+a^2=\pi i,\qquad a=(1+i)\sqrt{\frac{\pi}{2}}.
+\]
+
+\noindent\textbf{定义}\quad 定义复函数
+\[
+g(z)=\frac{e^{-z^2}}{1+e^{-2az}}.
+\]
+$g$ 的简单极点是 $e^{-2az}=-1$ 的解，即
+\[
+z=\left(n-\frac12\right)a,\qquad n\in\Z.
+\]
+这些极点在复平面中沿着过原点、方向为 $a$ 的直线排列。
+\begin{center}
+\begin{tikzpicture}[scale=.76]
+\draw[->](-.5,0)--(4.4,0)node[right]{$\Re z$};
+\draw[->](0,-3.8)--(0,4.5)node[above]{$\Im z$};
+\draw[dashed](-2.8,-2.8)--(3.3,3.3);
+\foreach \n in {-3,-2,-1,0,1,2,3,4}{
+  \fill ({.8*(\n-.5)},{.8*(\n-.5)})circle(.055);
+}
+\node[right]at(1.2,1.2){$\frac32 a$};
+\node[right]at(.4,.4){$\frac12 a$};
+\node[left]at(-.4,-.4){$-\frac12 a$};
+\node[right]at(2.8,3.1){$\frac72 a$};
+\end{tikzpicture}
+\end{center}
+
+\subsection{引理}
+除 $g$ 的极点以外，对任意 $z$ 都有
+\[
+g(z)-g(z+a)=e^{-z^2}.
+\]
+\noindent\textbf{证明}\quad 由 $a^2=\pi i$ 得 $e^{-a^2}=-1$、$e^{-2a^2}=1$，所以
+\[
+g(z+a)=
+\frac{e^{-z^2-2az-a^2}}{1+e^{-2az-2a^2}}
+=-\frac{e^{-z^2}e^{-2az}}{1+e^{-2az}},
+\]
+两式相减即得。
+
+\noindent\textbf{定义}\quad 令 $Q$ 为顶点依次为
+\[
+-r,\quad s,\quad s+a,\quad-r+a
+\]
+的逆时针平行四边形围道，其中 $r,s$ 是很大的正实数，稍后让它们各自趋于无穷大。
+\begin{center}
+\begin{tikzpicture}[scale=.72]
+\draw[->](-4.6,0)--(4.8,0)node[right]{$\Re z$};
+\draw[->](0,-1)--(0,2.8)node[above]{$\Im z$};
+\draw[blue!70!black,very thick,->](-3.8,0)--(.1,0);
+\draw[blue!70!black,very thick](.1,0)--(3.6,0)--(4.4,1.7)--(-3,1.7)--(-3.8,0);
+\fill(.4,.85)circle(.07)node[right]{$a/2$};
+\node[below]at(-3.8,0){$-r$};\node[below]at(3.6,0){$s$};
+\node[above]at(-3,1.7){$-r+a$};\node[above]at(4.4,1.7){$s+a$};
+\node at(1.8,1.2){$Q$};
+\end{tikzpicture}
+\end{center}
+在 $Q$ 内，$g$ 唯一的极点是 $a/2$。用简单极点的 $f/g'$ 公式（见 9.3.4）可算得
+\[
+\operatorname{Res}\left(g,\frac a2\right)
+=\frac{e^{-a^2/4}}{2a}=-\frac{i}{2\sqrt\pi}.
+\]
+考察从 $s$ 到 $s+a$ 的斜边，其长度为 $|a|$。对该线段上的 $z$，
+\[
+\Re z\ge s,\quad \Im z\le\Im a,\quad
+|e^{-z^2}|=e^{-(\Re z)^2+(\Im z)^2}
+\le e^{-s^2+(\Im a)^2}.
+\]
+当 $s$ 充分大时，$|e^{-2az}|\le1/2$，故
+\[
+|1+e^{-2az}|\ge1-|e^{-2az}|\ge\frac12,
+\]
+从而沿该斜边的积分模不超过
+\[
+2|a|e^{-s^2+(\Im a)^2}\longrightarrow0.
+\]
+原书将左斜边 $[-r+a,-r]$ 的估计称为“同理”。但此处
+$|e^{-2az}|$ 不再趋于零，因而不能直接套用右侧的分母估计。
+以下补出\emph{译者严格估计}。利用 $e^{a^2}=-1$，先将 $g$ 改写为
+\[
+g(z)=\frac{e^{-z^2+2az}}{1+e^{2az}}
+=-\frac{e^{-(z-a)^2}}{1+e^{2az}}.
+\]
+记 $b=\sqrt{\pi/2}>0$，则 $a=b(1+i)$。左斜边上的点可写为
+$z=-r+ta$，$0\le t\le1$；此时
+\[
+\Re(az)=-br+t\,\Re(a^2)=-br,\qquad
+\Re(z-a)=-r+(t-1)b\le-r,\quad
+|\Im(z-a)|\le b.
+\]
+所以，当 $r$ 足够大而使 $e^{-2br}\le1/2$ 时，
+\[
+\begin{aligned}
+|1+e^{2az}|&\ge1-e^{-2br}\ge\tfrac12,\\
+|e^{-(z-a)^2}|&\le e^{-r^2+b^2},\\
+\left|\int_{[-r+a,-r]}g(z)\,dz\right|
+&\le2|a|e^{-r^2+b^2}\longrightarrow0.
+\end{aligned}
+\]
+这才分别保证两条斜边各自趋于零；此项补充不修改原著的
+高斯积分结论或残数值。
+
+下边的积分就是 $\int_{-r}^s g(x)\,dx$。上边从右向左，可取
+\[
+\gamma(t)=-t+a,\qquad -s\le t\le r,\qquad \gamma'(t)=-1,
+\]
+经代换 $x=-t$，上边积分为
+\[
+-\int_{-r}^s g(x+a)\,dx.
+\]
+留数定理给出
+\[
+\int_Q g(z)\,dz
+=2\pi i\left(-\frac{i}{2\sqrt\pi}\right)=\sqrt\pi.
+\]
+把四条边相加，记两条斜边积分为 $R_s,L_r$，便有
+\[
+\sqrt\pi
+=\int_{-r}^s(g(x)-g(x+a))\,dx+R_s+L_r.
+\]
+根据引理 10.5.1，
+\[
+\sqrt\pi=\int_{-r}^s e^{-x^2}\,dx+R_s+L_r.
+\]
+最后令 $r,s$ \emph{独立地}趋于无穷大，两斜边贡献都趋于零，所以得到的是通常意义的反常积分，而非柯西主值：
+\[
+\boxed{\int_{-\infty}^{\infty}e^{-x^2}\,dx=\sqrt\pi.}
+\]

@@ -1,0 +1,15 @@
+% Original Fig. 5.5: piecewise convolution of pulses, T=1.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=1.13,>=Stealth]
+\draw[gray!70,->] (-.3,0)--(3.55,0) node[right] {$t$};
+\draw[gray!70,->] (0,-.2)--(0,1.95) node[above] {$f*g$};
+\draw[very thick,domain=0:1,samples=35] plot (\x,{.5*\x*\x});
+\draw[very thick,domain=1:2,samples=35] plot (\x,{\x-.5});
+\draw[very thick,domain=2:3,samples=35] plot (\x,{1.5+\x-.5*\x*\x});
+\draw[very thick] (-.25,0)--(0,0) (3,0)--(3.3,0);
+\foreach \t in {1,2,3}{\draw[gray] (\t,-.07)--(\t,.07); \node[below] at (\t,-.08) {$\t$};}
+\node[left] at (0,1.5) {$1.5$};
+\node at (2.5,1.55) {$T=1$};
+\end{tikzpicture}
+\caption{式 (5.48) 对应的分段卷积函数（$T=1$）。}
+\label{fig:gordon-ch5-convolution}\end{figure}

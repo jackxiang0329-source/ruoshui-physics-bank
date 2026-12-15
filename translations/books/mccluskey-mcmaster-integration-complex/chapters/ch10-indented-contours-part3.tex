@@ -1,0 +1,176 @@
+% 原 PDF 254--258 页：§10.4 变体四、变体五与例 10.4.9--10.4.10。
+\subsection*{变体四：给方框咬一个缺口}
+如果矩形围道的某条边上存在某种困难，不妨像例 10.4.6 那样，在困难处绕道而行。
+
+\subsection{例题}
+设 $a\in\R$ 且 $0<a<1$。利用柯西主值（如有必要）研究
+\[
+g(x)=\frac{\cos(ax)}{e^x-e^{-x}},\qquad
+h(x)=\frac{\sin(ax)}{e^x-e^{-x}}
+\]
+在 $[0,\infty)$ 和 $(-\infty,\infty)$ 上的积分。
+
+\noindent\textbf{预备思考}\quad 把两函数组合成
+\[
+\frac{\cos(ax)+i\sin(ax)}{e^x-e^{-x}}
+=\frac{e^{iax}}{e^x-e^{-x}},
+\]
+自然想到复函数
+\[
+f(z)=\frac{e^{iaz}}{e^z-e^{-z}}
+=\frac{e^{(1+ia)z}}{e^{2z}-1}.
+\]
+它类似于例 10.4.8 的函数，似乎适合采用左右两边无限远离原点的长方形。但本题与例 10.4.8 有实质区别：$f$ 在实轴上的 $0$ 处无定义，所以积分是反常积分，并且需要考虑主值。由于
+\[
+e^z-e^{-z}=e^{-z}(e^{2z}-1)
+\]
+在 $z=k\pi i$（$k\in\Z$）处为零，故须同时绕开可能落在围道上的多个奇点。\footnote{若将 $f$ 写成 $e^{(1+ia)z}/(e^{2z}-1)$，与例 10.4.8 的形式更加接近。}
+
+\noindent\textbf{解}\quad 考虑高度为 $\pi$ 的矩形，其下边为 $[-S,R]$，上边为 $[-S+\pi i,R+\pi i]$，但在 $0$ 与 $\pi i$ 处各挖去半径 $\varepsilon$ 的小半圆凹口，所得简单闭围道记为 $\Gamma$。取 $0<\varepsilon<1$、$R,S>1$。
+\begin{center}
+\begin{tikzpicture}[x=.82cm,y=.82cm,>=stealth]
+% 原PDF第255页：两处实轴边界奇点0,πi分别向围道内部凹入，红矩形及右边上行箭头。
+\draw[gray!55,thin](-4.15,-.81) rectangle (4.48,3.81);
+\draw[->,gray!75](-3.96,0)--(4.27,0);
+\draw[->,gray!75](0,-.60)--(0,3.60);
+\draw[red!78!black,very thick](-3.5,0)--(-.38,0)
+ arc[start angle=180,end angle=0,radius=.38]
+ --(3.6,0)--(3.6,3.05)--(.38,3.05)
+ arc[start angle=0,end angle=-180,radius=.38]
+ --(-3.5,3.05)--cycle;
+\draw[red!78!black,->,thick](3.6,1.07)--(3.6,1.77);
+\fill (0,0)circle(1.4pt)node[below left,font=\scriptsize]{$0$};
+\fill (0,3.05)circle(1.4pt);
+\node[above right,font=\scriptsize]at(.09,3.21){$\pi i$};
+\node[below,font=\scriptsize]at(-3.5,0){$-S$};
+\node[below,font=\scriptsize]at(3.6,0){$R$};
+\node[above left,font=\scriptsize]at(-3.5,3.05){$-S+\pi i$};
+\node[above right,font=\scriptsize]at(3.6,3.05){$R+\pi i$};
+\node[red!78!black,font=\scriptsize]at(4.01,1.49){$\Gamma$};
+\end{tikzpicture}
+\end{center}
+由于 $\Gamma$ 的内部和边界都没有 $f$ 的奇点，柯西定理给出 $\int_\Gamma f=0$。记
+\[
+I(R,S,\varepsilon)=
+\int_{-S}^{-\varepsilon}f(x)\,dx+
+\int_{\varepsilon}^{R}f(x)\,dx.
+\]
+对实数 $x\ne0$，有
+\[
+f(x+\pi i)=-e^{-\pi a}f(x),
+\]
+故上边从右向左的积分（不包括小半圆凹口）等于 $e^{-\pi a}I(R,S,\varepsilon)$。
+右侧竖边 $\gamma(t)=R+it$，$0\le t\le\pi$，给出
+\[
+I_{\mathrm{right}}(R)
+=i\int_0^\pi\frac{e^{iaR-at}}{e^{R+it}-e^{-R-it}}\,dt,
+\qquad
+|I_{\mathrm{right}}(R)|\le\frac{\pi}{e^R-e^{-R}}\to0.
+\]
+左侧竖边也可直接严格估计。取 $z=-S+it$，
+$0\le t\le\pi$，由于 $0<a<1$，
+\[
+|e^{iaz}|=e^{-at}\le1,\qquad
+|e^z-e^{-z}|\ge e^S-e^{-S}.
+\]
+因此
+\[
+\left|I_{\mathrm{left}}(S)\right|
+\le\frac{\pi}{e^S-e^{-S}}\longrightarrow0.
+\]
+上面的右、左竖边估计均在围道半径 $\varepsilon$
+保持固定时成立；只有在它们消失之后，才需讨论
+$\varepsilon\downarrow0$ 的对称主值极限。
+
+在 $z=0$ 附近，
+\[
+e^z-e^{-z}=2z+\frac{2z^3}{3!}+\cdots,
+\]
+故 $f$ 在 $0$ 有简单极点。由
+\[
+\operatorname{Res}(f,0)=\frac12,\qquad
+\operatorname{Res}(f,\pi i)=-\frac12e^{-\pi a},
+\]
+并由命题 10.4.5，两个\emph{顺时针}小半圆凹口的积分在 $\varepsilon\to0$ 时趋于
+\[
+-\pi i\left(\frac12-\frac12e^{-\pi a}\right).
+\]
+因此在三个极限的相应意义下，
+\[
+0=(1+e^{-\pi a})I(R,S,\varepsilon)
++I_{\mathrm{right}}(R)+I_{\mathrm{left}}(S)
+-\frac{\pi i}{2}(1-e^{-\pi a}).
+\]
+先让 $R,S$ 独立趋于无穷大，再令 $\varepsilon\downarrow0$，得到
+\[
+\operatorname{CPV}\int_{-\infty}^\infty
+\frac{\cos(ax)}{e^x-e^{-x}}\,dx=0,
+\quad
+\operatorname{CPV}\int_{-\infty}^\infty
+\frac{\sin(ax)}{e^x-e^{-x}}\,dx
+=\frac{\pi}{2}\frac{1-e^{-\pi a}}{1+e^{-\pi a}}.
+\]
+第一式也可由被积函数为奇函数直接看出，但不能据此推出从 $0$ 到 $\infty$ 的积分存在。第二式的被积函数为偶函数，且在 $x=0$ 处的极限为 $a/2$，因而通常意义下收敛，并且
+\[
+\boxed{\int_{-\infty}^0\frac{\sin(ax)}{e^x-e^{-x}}\,dx
+=\int_0^\infty\frac{\sin(ax)}{e^x-e^{-x}}\,dx
+=\frac{\pi}{4}\frac{1-e^{-\pi a}}{1+e^{-\pi a}}.}
+\]
+\noindent\textbf{后记}\quad 当 $x$ 接近 $0$ 时，$\cos(ax)\approx1$，而 $e^x-e^{-x}\approx2x$。由于 $\int_\varepsilon^1(2x)^{-1}\,dx\to\infty$，所以
+\[
+\int_0^\infty\frac{\cos(ax)}{e^x-e^{-x}}\,dx
+\]
+发散；上面的第一个等式只能理解为柯西主值。\footnote{先让左右竖边独立远离原点时，积分是通常收敛；只有随后令凹口半径趋于零才引入主值。}
+
+\subsection*{变体五：说一声“茄子”}
+由从原点发出的两条夹角为 $60^\circ$ 的射线及以原点为圆心的圆弧围成的扇形，虽然形状古怪，却有时十分适合积分。
+
+\subsection{例题}
+考察
+\[
+f(z)=\frac{z}{1+z^6}
+\]
+沿图示逆时针围道 $\Gamma$ 的积分，并求反常积分
+\[
+\int_0^\infty\frac{x}{1+x^6}\,dx.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\draw[->](-.2,0)--(4.6,0)node[right]{$\Re z$};
+\draw[->](0,-.2)--(0,3.7)node[above]{$\Im z$};
+\draw[blue!70!black,very thick,->](0,0)--(4,0);
+\draw[blue!70!black,very thick](4,0)arc(0:60:4)--(0,0);
+\fill (1.25,.72)circle(.055)node[right]{$e^{\pi i/6}$};
+\node[below]at(4,0){$R$};\node at(3.5,2.6){$\Gamma$};
+\node at(2.1,3.6){$Re^{\pi i/3}$};
+\end{tikzpicture}
+\end{center}
+\noindent\textbf{解}\quad $f$ 除 $-1$ 的六次方根外均正则，且其中只有 $e^{\pi i/6}$ 位于 $\Gamma$ 内。因此
+\[
+2\pi i\operatorname{Res}(f,e^{\pi i/6})
+=\int_{[0,R]}f+\int_{\mathrm{arc}}f+\int_{\mathrm{slant}}f.
+\]
+当 $R\to\infty$ 时，圆弧上的积分趋于零。记
+\[
+I(R)=\int_0^R\frac{x}{1+x^6}\,dx.
+\]
+斜边若由 $\gamma(t)=te^{\pi i/3}$（$0\le t\le R$）参数化，则方向与 $\Gamma$ 相反，故
+\[
+\int_{\mathrm{slant}}f
+=-\int_0^R\frac{te^{\pi i/3}}{1+(te^{\pi i/3})^6}
+e^{\pi i/3}\,dt
+=-e^{2\pi i/3}I(R).
+\]
+从而
+\[
+(1-e^{2\pi i/3})\lim_{R\to\infty}I(R)
+=2\pi i\left.\frac{z}{6z^5}\right|_{z=e^{\pi i/6}}
+=\frac{\pi i}{3e^{2\pi i/3}},
+\]
+最终得到
+\[
+\boxed{\int_0^\infty\frac{x}{1+x^6}\,dx
+=\frac{\pi i}{3e^{2\pi i/3}(1-e^{2\pi i/3})}
+=\frac{\pi\sqrt3}{9}.}
+\]
+这也可与例 10.2.4 中对同一积分的讨论比较：当时使用的复方法尚未成功给出其值。

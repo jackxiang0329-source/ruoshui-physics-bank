@@ -1,0 +1,240 @@
+% 原 PDF 74--81，原书 pp.58--65；第 3.2 节，公式 (3.52)--(3.76)。
+\section{沿单位圆积分}
+
+我们常常需要计算一个周期内的三角函数积分，例如
+\begin{equation}
+ \begin{split}
+ &\int_{\phi_0}^{\phi_0+2\pi}\rho(\cos x,\sin x)\,\dd x\\
+ &\quad=-i\oint_{|z|=1}\frac1z\,
+ \rho\!\left(\frac{z+z^{-1}}2,\frac{z-z^{-1}}{2i}\right)\dd z,
+ \end{split}
+ \tag{3.52}\label{eq:3.52}
+\end{equation}
+其中 $\rho$ 是有理函数；等式用于通常积分时，还须保证 $\rho(\cos\theta,\sin\theta)$ 沿积分路径无未处理的奇点，且积分确实存在。此类积分通常出现在复分析入门课程中。我们将先回顾一个熟悉的例子，然后把上一节的技巧应用到更广泛的情况。尤其值得注意的是，$\phi_0$ 并非只能取零；在多值函数出现时，它对应支割线的方向。
+
+\subsection*{回顾与预览}
+
+先利用留数定理求解
+\begin{equation}
+ \begin{split}
+ \int_0^\pi\frac{\dd\theta}
+ {a^2\cos^2\theta+b^2\sin^2\theta}
+ &=\int_0^{2\pi}
+ \frac{\dd\theta}{(a^2+b^2)-(a^2-b^2)\cos\theta}\\
+ &=2i\oint_{|z|=1}
+ \frac{\dd z}
+ {(a^2-b^2)z^2-2(a^2+b^2)z+(a^2-b^2)}.
+ \end{split}
+ \tag{3.53}\label{eq:3.53}
+\end{equation}
+当 $a^2\ne b^2$ 且 $ab\ne0$ 时，代换后的有理函数具有两个不同的极点 $z_1=(a+b)/(a-b)$ 和 $z_2=(a-b)/(a+b)$。若 $a^2=b^2$，则 $q=0$，式~\eqref{eq:3.53} 的二次分母退化为一次式，不能照搬这两个极点位置公式；此时原积分直接是 $\pi/a^2$，与 (3.55) 一致。
+若 $a,b>0$，则 $|z_1|>1$ 位于单位圆外，$|z_2|<1$ 位于圆内。圆内留数为
+\[
+ \operatorname{Res}_{z=z_2}
+ \frac{2i}{(a^2-b^2)z^2-2(a^2+b^2)z+(a^2-b^2)}
+ =-\frac{i}{ab}.
+\]
+因此
+\begin{equation}
+ \int_0^\pi\frac{\dd\theta}
+ {a^2\cos^2\theta+b^2\sin^2\theta}
+ =\frac{\pi}{ab}.
+ \tag{3.54}\label{eq:3.54}
+\end{equation}
+这在 $ab>0$ 时成立。如果 $ab<0$，右侧就成了负数，显然不可能等于严格为正的积分。或许我们可以直接加绝对值，不过更可靠的做法是重新检查哪一个极点位于圆内。
+
+例如取 $a>0$、$b<0$，则
+\[
+ z_1=\frac{a-|b|}{a+|b|},\qquad
+ z_2=\frac{a+|b|}{a-|b|}.
+\]
+只要 $|a|\ne|b|$，就有 $|z_1|<1<|z_2|$，
+故 $z_1$ 位于圆内、$z_2$ 位于圆外，圆内极点的留数为 $i/(ab)$。
+\emph{原书第 75 页的两个符号判断需更正：}
+原印称 $z_1<0$、$z_2>0$，这依赖于 $a<|b|$ 或 $a>|b|$
+而不能在全部 $a>0,b<0$ 下同时成立。
+例如 $a=3,b=-1$ 时 $z_1=1/2>0$、$z_2=2>0$；
+$a=1,b=-3$ 时 $z_1=-1/2<0$、$z_2=-2<0$。
+原书把圆外极点说成“留数为零”也不严格：
+\emph{它在该极点的留数并非零，只是不计入单位圆内部的留数和}。
+这些文字错误均不影响最后正确的式~\eqref{eq:3.55}。由此可得
+\begin{equation}
+ \boxed{\displaystyle
+ \int_0^\pi\frac{\dd\theta}
+ {a^2\cos^2\theta+b^2\sin^2\theta}
+ =\frac{\pi}{|ab|}},\qquad ab\ne0.
+ \tag{3.55}\label{eq:3.55}
+\end{equation}
+以后应当能更快看出这种参数符号的影响，但始终应保持审慎，而不是看到一个漂亮公式便立刻相信它。
+
+\subsection*{有趣的部分从这里开始}
+
+下面将进入一些通常不被视为复积分适用对象的积分。我们要检验这样一种假设：使用复积分方法可以求解的积分是否真的只有入门教材里介绍的有限几种？事实上，稍加耐心就能大幅扩展其范围，而且往往还能产生新的认识。考虑
+\begin{equation}
+ \int_0^\pi
+ \frac{\theta\,\dd\theta}{a^2\cos^2\theta+b^2\sin^2\theta}
+ =\frac12\int_0^{2\pi}
+ \frac{\theta\,\dd\theta}{p-q\cos\theta},
+ \quad p=a^2+b^2,\quad q=a^2-b^2 .
+ \tag{3.56}\label{eq:3.56}
+\end{equation}
+这是多项式乘以三角有理函数的最简单例子。分子中的 $\theta$ 看似会妨碍使用 $z=\e^{i\theta}$；事实上，它只会把 $\log z$ 引入被积函数。我们考虑
+\begin{equation}
+ -\frac{i}{2}\oint_C\frac{-i\log z}{z[p-q(z+z^{-1})/2]}\,\dd z
+ =\oint_C\frac{\log z}{qz^2-2pz+q}\,\dd z.
+ \tag{3.57}\label{eq:3.57}
+\end{equation}
+围道 $C$ 是什么？名义上仍是单位圆，但 $\log z$ 在原点有支点。由于积分角度在 $[0,2\pi]$，应取正实轴作支割线。于是围道实际上是外半径为 $1$ 的钥匙孔围道，而不是单纯的单位圆。\input{figures/ch03-unit-positive.tex}
+
+还有一个细节：分母的零点位于
+\begin{equation}
+ z_\pm=\frac{p}{q}\pm
+ \sqrt{\frac{p^2}{q^2}-1}.
+ \tag{3.58}\label{eq:3.58}
+\end{equation}
+在 $p>|q|>0$、并适当地选择根的标记时，两个极点是正实数，一个位于单位圆内，另一个位于圆外。为避免符号随 $q$ 变号而混乱，以下先取 $q>0$，并令 $0<z_-<1<z_+$。也就是说，单位圆内恰好有一个极点位于支割线上！我们必须像处理任何极点那样，另外在它周围设置绕行的小圆。这样便得到图 3.2 所示的定制围道。
+
+这一过程值得回顾：传统题目往往直接选用半圆、钥匙孔、单位圆等现成围道；这里则是由具体被积函数的奇性反过来设计围道。用这种方式能够处理的积分类型，远远超出入门课程的例题。
+
+从外圆弧的 $\theta=0$ 处开始，按逆时针方向拆开围道，得到八段。下列公式中的 $\varepsilon$ 是绕行半径：
+\begin{equation}
+ \int_{\gamma_1}\frac{\log z}{qz^2-2pz+q}\,\dd z
+ =\frac12\int_0^{2\pi}\frac{\theta\,\dd\theta}{p-q\cos\theta}.
+ \tag{3.59}\label{eq:3.59}
+\end{equation}
+\begin{equation}
+ \int_{\gamma_2}\frac{\log z}{qz^2-2pz+q}\,\dd z
+ =\int_1^{z_-+\varepsilon}
+ \frac{\log x+2\pi i}{qx^2-2px+q}\,\dd x .
+ \tag{3.60}\label{eq:3.60}
+\end{equation}
+\begin{equation}
+ \int_{\gamma_3}\frac{\log z}{qz^2-2pz+q}\,\dd z
+ =i\varepsilon\int_{2\pi}^{\pi}
+ \frac{\e^{i\phi}\log(z_-\e^{2\pi i}+\varepsilon\e^{i\phi})}
+ {q(z_-+\varepsilon\e^{i\phi})^2-2p(z_-+\varepsilon\e^{i\phi})+q}
+ \,\dd\phi .
+ \tag{3.61}\label{eq:3.61}
+\end{equation}
+\begin{equation}
+ \int_{\gamma_4}\frac{\log z}{qz^2-2pz+q}\,\dd z
+ =\int_{z_--\varepsilon}^{\varepsilon}
+ \frac{\log x+2\pi i}{qx^2-2px+q}\,\dd x .
+ \tag{3.62}\label{eq:3.62}
+\end{equation}
+\begin{equation}
+ \int_{\gamma_5}\frac{\log z}{qz^2-2pz+q}\,\dd z
+ =i\varepsilon\int_{2\pi}^{0}
+ \frac{\e^{i\phi}(\log\varepsilon+2\pi i)}
+ {q\varepsilon^2\e^{2i\phi}-2p\varepsilon\e^{i\phi}+q}
+ \,\dd\phi .
+ \tag{3.63}\label{eq:3.63}
+\end{equation}
+\begin{equation}
+ \int_{\gamma_6}\frac{\log z}{qz^2-2pz+q}\,\dd z
+ =\int_{\varepsilon}^{z_--\varepsilon}
+ \frac{\log x}{qx^2-2px+q}\,\dd x .
+ \tag{3.64}\label{eq:3.64}
+\end{equation}
+\begin{equation}
+ \int_{\gamma_7}\frac{\log z}{qz^2-2pz+q}\,\dd z
+ =i\varepsilon\int_{\pi}^{0}
+ \frac{\e^{i\phi}\log(z_-+\varepsilon\e^{i\phi})}
+ {q(z_-+\varepsilon\e^{i\phi})^2-2p(z_-+\varepsilon\e^{i\phi})+q}
+ \,\dd\phi .
+ \tag{3.65}\label{eq:3.65}
+\end{equation}
+\begin{equation}
+ \int_{\gamma_8}\frac{\log z}{qz^2-2pz+q}\,\dd z
+ =\int_{z_-+\varepsilon}^{1}
+ \frac{\log x}{qx^2-2px+q}\,\dd x .
+ \tag{3.66}\label{eq:3.66}
+\end{equation}
+必须记住：在支割线上方取 $\arg z=0$，下方取 $\arg z=2\pi$；该相位约定对绕开极点的两段小圆弧同样有效。式~\eqref{eq:3.61} 中令人费解的 $z_-\e^{2\pi i}$ 正是为了强调这一点。
+
+在进一步合并各段之前，先给出柯西主值的定义。
+
+\noindent\textbf{定义 1（柯西主值）}\quad
+若 $f$ 在积分区间 $(x_0,x_1)$ 内有简单极点 $x_2$，则
+\begin{equation}
+ \operatorname{PV}\int_{x_0}^{x_1}f(x)\,\dd x
+ =\lim_{\varepsilon\to0^+}
+ \left(\int_{x_0}^{x_2-\varepsilon}f(x)\,\dd x
+ +\int_{x_2+\varepsilon}^{x_1}f(x)\,\dd x\right).
+ \tag{3.67}\label{eq:3.67}
+\end{equation}
+主值积分允许具有发散趋势的两部分以对称方式相消，本书后面还将多次使用它。
+
+现在合并支割线两侧的四段直线积分。在 $\varepsilon\to0$ 时，$\log x$ 部分正负相消，而上下侧的 $2\pi i$ 差别留下
+\begin{equation}
+ \int_{\gamma_2+\gamma_4+\gamma_6+\gamma_8}
+ \frac{\log z}{qz^2-2pz+q}\,\dd z
+ =-2\pi i\operatorname{PV}
+ \int_0^1\frac{\dd x}{qx^2-2px+q}.
+ \tag{3.68}\label{eq:3.68}
+\end{equation}
+至于极点附近的两个小圆弧，分别取极限。下侧的 $\gamma_3$ 给出
+\begin{equation}
+ \int_{\gamma_3}\frac{\log z}{qz^2-2pz+q}\,\dd z
+ \longrightarrow
+ \frac{i\pi(\log z_-+2\pi i)}{2(p-qz_-)} .
+ \tag{3.69}\label{eq:3.69}
+\end{equation}
+上侧的 $\gamma_7$ 给出
+\begin{equation}
+ \int_{\gamma_7}\frac{\log z}{qz^2-2pz+q}\,\dd z
+ \longrightarrow
+ \frac{i\pi\log z_-}{2(p-qz_-)} .
+ \tag{3.70}\label{eq:3.70}
+\end{equation}
+% (3.69)--(3.70) source printed coefficients are retained. Detailed contour orientation requires rechecking.
+为计算 (3.68) 的主值，先分解部分分式：
+\begin{equation}
+ \operatorname{PV}\int_0^1\frac{\dd x}{qx^2-2px+q}
+ =\frac1{q(z_+-z_-)}
+ \operatorname{PV}\int_0^1
+ \left(\frac1{x-z_+}-\frac1{x-z_-}\right)\dd x .
+ \tag{3.71}\label{eq:3.71}
+\end{equation}
+第一个极点位于区间之外，因而
+\begin{equation}
+ \int_0^1\frac{\dd x}{x-z_+}
+ =\log\frac{z_+-1}{z_+}.
+ \tag{3.72}\label{eq:3.72}
+\end{equation}
+第二个极点位于积分区间内；按主值定义处理，再利用 $z_+z_-=1$，可把结果化为
+\begin{equation}
+ \operatorname{PV}\int_0^1\frac{\dd x}{qx^2-2px+q}
+ =\frac{\log z_-}{q(z_+-z_-)}.
+ \tag{3.73}\label{eq:3.73}
+\end{equation}
+\noindent{\footnotesize\textbf{校勘说明：}原印式~\eqref{eq:3.73} 右端仅写 $\log z_-$；由它前面的 (3.71) 和 (3.72) 实际推得右端应带因子 $1/[q(z_+-z_-)]$，且 (3.74) 中也保留了这一因子。此处对源文不一致之处作出明示。\par}
+
+把直线段、小圆弧及外侧圆周段相加，围道积分成为
+\begin{equation}
+ \begin{split}
+ \oint_C\frac{\log z}{qz^2-2pz+q}\,\dd z
+ =&\frac12\int_0^{2\pi}\frac{\theta}{p-q\cos\theta}\,\dd\theta\\
+ &-\frac{2\pi i\log z_-}{q(z_+-z_-)}
+ +\frac{i\pi\log z_-}{p-qz_-}
+ -\frac{\pi^2}{p-qz_-}.
+ \end{split}
+ \tag{3.74}\label{eq:3.74}
+\end{equation}
+利用柯西定理和恒等式
+$q(z_+-z_-)=2\sqrt{p^2-q^2}$、
+$p-qz_-=\sqrt{p^2-q^2}$，含 $\log z_-$ 的项相消，得到
+\begin{equation}
+ \int_0^{2\pi}\frac{\theta\,\dd\theta}{p-q\cos\theta}
+ =\frac{2\pi^2}{\sqrt{p^2-q^2}} .
+ \tag{3.75}\label{eq:3.75}
+\end{equation}
+因此
+\begin{equation}
+ \boxed{\displaystyle
+ \int_0^\pi
+ \frac{\theta\,\dd\theta}{a^2\cos^2\theta+b^2\sin^2\theta}
+ =\frac{\pi^2}{2|ab|}},\qquad ab\ne0.
+ \tag{3.76}\label{eq:3.76}
+\end{equation}
+这一次不仅把原来的积分求出，还展示了如何通过分支点、支割线上的极点和定制围道，把复积分方法推广到含多项式因子的三角积分。我们还可以做得更复杂，接下来就要遇到一位新朋友。

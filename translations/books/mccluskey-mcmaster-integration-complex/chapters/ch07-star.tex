@@ -1,0 +1,230 @@
+% 原 PDF 158--163 页：7.4.1--7.4.3，中文初译；图为TikZ初绘。
+\section{星形区域情形}
+并非所有围道都是三角形，因此需要远比 7.3.1 更一般的结论。回顾 6.5.2：若开集 $G$ 中存在一点 $a$，使得对每个 $z\in G$，整条线段 $[a,z]$ 都包含于 $G$，就称 $G$ 为\emph{星形区域}，$a$ 为\emph{星心}。
+\begin{center}
+\begin{tikzpicture}[scale=.68,>=stealth]
+% 原PDF158：平滑、非凸星形区域，保留星心至z的整条线段。
+\draw[gray!50,thin](-2.1,-2.1) rectangle (5.35,5.55);
+\fill[blue!7,domain=0:360,samples=170]
+ plot ({1.6+(2.85+.4*cos(5*\x))*cos(\x)},
+       {1.7+(2.85+.4*cos(5*\x))*sin(\x)}) --cycle;
+\draw[blue!70!black,densely dotted,thick,domain=0:360,samples=170]
+ plot ({1.6+(2.85+.4*cos(5*\x))*cos(\x)},
+       {1.7+(2.85+.4*cos(5*\x))*sin(\x)}) --cycle;
+\fill(1.6,1.7)circle(2pt)node[below left]{$a$};
+\fill(3.6,2.3)circle(2pt)node[right]{$z$};
+\draw[green!55!black,thick](1.6,1.7)--(3.6,2.3)
+ node[midway,above,font=\scriptsize]{$[a,z]$};
+\end{tikzpicture}
+\end{center}
+还应回忆实微积分基本定理证明的关键步骤：给定有界闭区间 $[a,b]$ 上的连续函数 $f$，构造一个函数 $F$，使 $F'=f$ 在 $(a,b)$ 上成立，然后证明 $f$ 的积分等于 $F(b)-F(a)$。现在将这一思路移入复平面（作必要调整），看看能得到什么。主要变化有两点：其一，用星形区域代替实区间；其二，起初就假设正则性，而不只是连续性。
+
+\subsection{引理}
+设 $f$ 在星形区域 $G$ 上正则，则存在另一函数 $F$，它也在 $G$ 上正则，且对所有 $z\in G$ 都有 $F'(z)=f(z)$。
+
+\noindent\textbf{证明}\quad 取 $G$ 的星心 $a$。因为 $[a,z]\subset G$，可定义
+\[
+ F(z)=\int_{[a,z]}f(w)\,dw,
+\]
+其中 $[a,z]$ 视为从 $a$ 走向 $z$ 的有向线段。任取 $z_0\in G$。$G$ 开，所以存在 $\delta>0$，使开圆盘 $B(z_0,\delta)$ 完全包含于 $G$。若 $0<|h|<\delta$，首先由圆盘的凸性可知短线段 $[z_0,z_0+h]\subset B(z_0,\delta)\subset G$。对这条短线段上任一点 $w$，再由 $a$ 是 $G$ 的星心，整个 $[a,w]$ 都位于 $G$；而这些线段的并恰好填满顶点为 $a,z_0,z_0+h$ 的三角形（及其边界）。因此该完整三角形确实包含于 $G$。若三个顶点不共线，便可以严格应用 7.3.1，沿三角形的积分为零；若三个顶点共线（特别是 $z_0=a$ 的退化情形），三条有向线段构成沿同一直线的往返路径，由反向积分变号和拼接公式 6.6.9—6.6.10，其积分仍为零。\footnote{译者校勘：原书将三个顶点构成的曲线一概称为三角形并直接套用 7.3.1。若 $z_0=a$ 或三点共线，三角形退化，须另由线段往返抵消说明。这不会改变原函数构造或后续结论。}
+\begin{center}
+\begin{tikzpicture}[scale=.55,>=stealth]
+% 原PDF159：星形区域内的三角形和绕z0的完整局部圆盘。
+\draw[gray!50,thin](-6.30,-4.45)rectangle(6.40,7.75);
+\fill[blue!6,domain=0:360,samples=170]
+ plot ({(5.4+.45*cos(5*\x))*cos(\x)},
+       {1.65+(5.4+.45*cos(5*\x))*sin(\x)})--cycle;
+\draw[blue!70!black,densely dotted,thick,domain=0:360,samples=170]
+ plot ({(5.4+.45*cos(5*\x))*cos(\x)},
+       {1.65+(5.4+.45*cos(5*\x))*sin(\x)})--cycle;
+\coordinate (a) at (0,1.65);
+\coordinate (z) at (3,-.2);
+\coordinate (zh) at (3.6,.4);
+\draw[red!65!black,densely dotted,thick](z)circle(1);
+\fill[green!10](a)--(z)--(zh)--cycle;
+\draw[green!50!black,thick,->](a)--(z);
+\draw[green!50!black,thick,->](z)--(zh);
+\draw[green!50!black,thick,->](zh)--(a);
+\fill(a)circle(2pt)node[above left]{$a$};
+\fill(z)circle(2pt)node[below left,font=\scriptsize]{$z_0$};
+\fill(zh)circle(2pt)node[above right,font=\scriptsize]{$z_0+h$};
+\node[red!70!black,font=\scriptsize]at(3,-1.5){$B(z_0,\delta)$};
+\node[blue!70!black]at(-3.0,5.4){$G$};
+\end{tikzpicture}
+\end{center}
+注意两条长边方向相反，且反向积分改变符号（6.6.9），所以
+\[
+\begin{aligned}
+0&=\int_{[a,z_0]}f+\int_{[z_0,z_0+h]}f+\int_{[z_0+h,a]}f\\
+ &=\int_{[a,z_0]}f+\int_{[z_0,z_0+h]}f-\int_{[a,z_0+h]}f\\
+ &=F(z_0)+\int_{[z_0,z_0+h]}f(w)\,dw-F(z_0+h).
+\end{aligned}
+\]
+因此
+\[
+ \frac{F(z_0+h)-F(z_0)}{h}
+ =\frac1h\int_{[z_0,z_0+h]}f(w)\,dw.
+\]
+我们期望其极限为 $f(z_0)$。相减得
+\[
+\begin{aligned}
+\frac{F(z_0+h)-F(z_0)}h-f(z_0)
+&=\frac1h\int_{[z_0,z_0+h]}f(w)\,dw-f(z_0)\\
+&=\frac1h\int_{[z_0,z_0+h]}f(w)\,dw
+ -\frac1h\int_{[z_0,z_0+h]}f(z_0)\,dw\\
+&=\frac1h\int_{[z_0,z_0+h]}\bigl(f(w)-f(z_0)\bigr)\,dw.
+\end{aligned}
+\]
+中间一步初看可能使读者困惑：$dw$ 只是提示积分变量沿线段移动；$z_0$ 暂时固定，所以 $f(z_0)$ 是常数，而常数 $K$ 沿该线段积分恰好是 $Kh$。这就解释了上述变形，也使后续估计成为可能。由 6.6.16，
+\[
+\begin{aligned}
+\left|\frac{F(z_0+h)-F(z_0)}h-f(z_0)\right|
+&\le\frac{\max_{w\in[z_0,z_0+h]}|f(w)-f(z_0)|\cdot|h|}{|h|}\\
+&=\max_{w\in[z_0,z_0+h]}|f(w)-f(z_0)|
+ \longrightarrow0\quad(h\to0).
+\end{aligned}
+\]
+最后一步只用到 $f$ 在 $z_0$ 处连续；连续性还保证上述紧线段上的最大值确实存在。故
+\[
+ F'(z_0)=\lim_{h\to0}\frac{F(z_0+h)-F(z_0)}h=f(z_0).
+\]
+由于 $z_0$ 任意，证毕。
+
+\subsection{柯西定理——星形区域情形}
+若 $f$ 在星形区域 $G$ 上正则，而 $\gamma$ 是 $G$ 中任意闭围道，则
+\[
+ \boxed{\int_\gamma f(z)\,dz=0.}
+\]
+\noindent\textbf{证明}\quad 由 7.4.1，$f$ 是某个正则函数的导函数。直接应用 7.2.1 即得结论。
+
+\subsection{例题}
+\begin{enumerate}
+\item 证明：若 $f$ 在开圆盘 $D(a,r)$ 上正则，$\gamma$ 是盘内任意闭围道，则 $\int_\gamma f(z)\,dz=0$。
+\item 回忆\emph{割裂平面}指 $\C$ 去掉非正实轴后的集合 $\C\setminus(-\infty,0]$，仿佛有人用一把锋利的剪刀沿实轴 $(-\infty,0]$ 将复平面剪开。
+
+\begin{center}
+\begin{tikzpicture}[x=.82cm,y=.82cm,>=stealth]
+% 原PDF161：去掉非正实半轴的割裂平面，零点与左半直线表示被删集合。
+\draw[gray!50,thin](-3.82,-1.22)rectangle(3.83,1.42);
+\draw[->,gray!70](-3.58,0)--(3.60,0);
+\draw[->,gray!70](0,-1.03)--(0,1.20);
+\draw[very thick,red!80!black](-3.53,0)--(0,0);
+\fill[red!80!black](0,0)circle(2.1pt)node[above right]{$0$};
+\node[font=\scriptsize,red!80!black,above]at(-1.70,0){删去 $(-\infty,0]$};
+\end{tikzpicture}
+\end{center}
+若 $f$ 在割裂平面上正则，$\gamma$ 是其中任意闭围道，证明 $\int_\gamma f(z)\,dz=0$。
+\item 设 $\gamma$ 是原书图示的逆时针多边形围道，$0$ 位于围道外部，但其凹陷形状使人不易找到既包含整个围道又避开 $0$ 的单个星形区域。证明
+\[
+ \int_\gamma\frac{1}{z}\,dz=0.
+\]
+\end{enumerate}
+\noindent\textbf{解}\quad
+\begin{enumerate}
+\item 开圆盘本身就是星形区域，直接应用 7.4.2。
+\item 虽然 $\C\setminus(-\infty,0]$ 通常看起来不像星形集合，但它确实是星形区域：从 $1$ 到割裂平面内任一点的线段都仍在其中，故 $1$ 是星心。由 7.4.2 得结论。
+\item 这里 $1/z$ 在 $0$ 处无定义，且没有一个既包含原图围道又避开 $0$ 的星形区域。但稍作几何分割便能化为适用星形区域的若干部分。按原书图示，添加辅助线，把 $\gamma$ 拆成逆时针的三个闭围道 $\gamma_1,\gamma_2,\gamma_3$。各辅助线被沿相反方向各走一次，其积分相互抵消，故
+\[
+ \int_{\gamma_1}\frac{dz}{z}
+ +\int_{\gamma_2}\frac{dz}{z}
+ +\int_{\gamma_3}\frac{dz}{z}
+ =\int_\gamma\frac{dz}{z}.
+\]
+可以为每个 $\gamma_j$ 找到一个包含其轨迹而避开 $0$ 的星形区域，例如原书图中的矩形或 L 形区域。对每个 $\gamma_j$ 应用 7.4.2，三个积分均为零，故原积分也为零。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=.56]
+% 原PDF第161页第3例：按原图网格逐折线重绘（0位于围道外部）。
+\begin{scope}[shift={(0,0)}]
+\draw[gray!35,step=1](-4,-4) grid (4,4);
+\draw[->,gray](-4,0)--(4.3,0);\draw[->,gray](-1,-4)--(-1,4.3);
+\fill[red](-1,0) circle(2.2pt) node[above]{$0$};
+\draw[blue,very thick](-3,3)--(3,3)--(3,0)--(2,0)--(2,2)--(-2,2)--(-2,-2)--(0,-2)--(0,1)--(1,1)--(1,-3)--(-3,-3)--cycle;
+\draw[->,blue!75!black,semithick] (3,.5)--(3,1.4);
+\node at (0,-4.6){原围道 $\gamma$};
+\end{scope}
+\begin{scope}[shift={(10,0)}]
+\draw[gray!35,step=1](-4,-4) grid (4,4);
+\draw[->,gray](-4,0)--(4.3,0);\draw[->,gray](-1,-4)--(-1,4.3);
+\fill[red](-1,0) circle(2.2pt) node[above]{$0$};
+\draw[blue,very thick](1,3)--(3,3)--(3,0)--(2,0)--(2,2)--(1,2);
+\draw[->,blue!75!black,semithick] (3,.5)--(3,1.4);
+\draw[red,very thick](1,2)--(1,3);
+\node at (0,-4.6){$\gamma_1$};
+\end{scope}
+\begin{scope}[shift={(0,-11)}]
+\draw[gray!35,step=1](-4,-4) grid (4,4);
+\draw[->,gray](-4,0)--(4.3,0);\draw[->,gray](-1,-4)--(-1,4.3);
+\fill[red](-1,0) circle(2.2pt) node[above]{$0$};
+\draw[blue,very thick](-3,-1)--(-3,3)--(1,3);
+\draw[->,blue!75!black,semithick] (.5,3)--(-.3,3);
+\draw[red,very thick](1,3)--(1,2);
+\draw[blue,very thick](1,2)--(-2,2)--(-2,-1);
+\draw[red,very thick](-2,-1)--(-3,-1);
+\node at (0,-4.6){$\gamma_2$};
+\end{scope}
+\begin{scope}[shift={(10,-11)}]
+\draw[gray!35,step=1](-4,-4) grid (4,4);
+\draw[->,gray](-4,0)--(4.3,0);\draw[->,gray](-1,-4)--(-1,4.3);
+\fill[red](-1,0) circle(2.2pt) node[above]{$0$};
+\draw[red,very thick](-3,-1)--(-2,-1);
+\draw[blue,very thick](-2,-1)--(-2,-2)--(0,-2)--(0,1)--(1,1)--(1,-3)--(-3,-3)--(-3,-1);
+\draw[->,blue!75!black,semithick] (1,-1.6)--(1,-.8);
+\node at (0,-4.6){$\gamma_3$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\par\smallskip
+\noindent\emph{行进方向：}新增蓝色小箭头明确指出四个闭围道按逆时针取向；红色辅助线在相邻围道上以相反方向重复，故这些线上的围道积分相互抵消。
+
+\noindent\emph{图示校勘：}本组各图均以红点 $0$ 为实际坐标原点；因此灰色纵轴调整为经过红点（图中局部绘图坐标为 $(-1,0)$）。原版示意图的红点与灰色纵轴略有错位，若机械地把灰轴交点当作复数 $0$，某条描绘中的路径将经过奇点，使 $1/z$ 的围道积分失去定义。本版保持原来各路径和红色拼接线的相对位置，只对齐坐标框架与奇点位置。这个改变不影响原书分割围道的数学论证。
+
+原图的下一步是在三条分割围道的附近分别选取星形区域。
+下图以绿色表示这些区域：每一个都包含对应闭围道的全部轨迹，
+但均避开 $0$。因此可以分别使用 7.4.2。
+
+\begin{center}
+\begin{tikzpicture}[scale=.54]
+% 可编辑区域图，对照原书 PDF 第163页的绿色三幅星形区域。
+% 绿色区域是满足原书论证条件的几何示意；对照原书像素级视觉验收另记录于质量文件。
+\begin{scope}[shift={(0,0)}]
+  \draw[gray!25,step=1](-4,-4) grid (4,4);
+  \draw[->,gray](-4,0)--(4.3,0); \draw[->,gray](-1,-4)--(-1,4.3);
+  \fill[green!48] (.55,-.5) rectangle (3.45,3.45);
+  \draw[blue,very thick] (1,3)--(3,3)--(3,0)--(2,0)--(2,2)--(1,2);
+  \draw[->,blue!75!black,semithick] (3,.5)--(3,1.4);
+  \draw[red,very thick] (1,2)--(1,3);
+  \fill[red](-1,0) circle (2.2pt) node[above]{$0$};
+  \node at (0,-4.6){包含 $\gamma_1$ 的星形区域};
+\end{scope}
+\begin{scope}[shift={(10,0)}]
+  \draw[gray!25,step=1](-4,-4) grid (4,4);
+  \draw[->,gray](-4,0)--(4.3,0); \draw[->,gray](-1,-4)--(-1,4.3);
+  % 两个有开矩形交的矩形的并；从交区可见到区域内全部点。
+  \fill[green!48] (-3.5,-1.45) rectangle (-1.6,3.5);
+  \fill[green!48] (-3.5,1.55) rectangle (1.45,3.5);
+  \draw[blue,very thick](-3,-1)--(-3,3)--(1,3);
+\draw[->,blue!75!black,semithick] (.5,3)--(-.3,3);
+  \draw[red,very thick](1,3)--(1,2);
+  \draw[blue,very thick](1,2)--(-2,2)--(-2,-1);
+  \draw[red,very thick](-2,-1)--(-3,-1);
+  \fill[red](-1,0) circle (2.2pt) node[above]{$0$};
+  \node at (0,-4.6){包含 $\gamma_2$ 的星形区域};
+\end{scope}
+\begin{scope}[shift={(0,-11)}]
+  \draw[gray!25,step=1](-4,-4) grid (4,4);
+  \draw[->,gray](-4,0)--(4.3,0); \draw[->,gray](-1,-4)--(-1,4.3);
+  % 以 (0,-2.5) 为星心的放大多边形，避开 0 且包住曲线。
+  \fill[green!48](-3.6,-.5)--(-2.5,-.5)--(-.8,-1.75)
+    --(-.35,-1.75)--(-.35,1.7)--(1.2,1.7)
+    --(1.2,-3.1)--(-3.6,-3.1)--cycle;
+  \draw[red,very thick](-3,-1)--(-2,-1);
+  \draw[blue,very thick](-2,-1)--(-2,-2)--(0,-2)--(0,1)
+    --(1,1)--(1,-3)--(-3,-3)--(-3,-1);
+  \draw[->,blue!75!black,semithick] (1,-1.6)--(1,-.8);
+  \fill[red](-1,0) circle (2.2pt) node[above]{$0$};
+  \node at (0,-4.6){包含 $\gamma_3$ 的星形区域};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+

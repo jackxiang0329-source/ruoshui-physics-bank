@@ -1,0 +1,246 @@
+% 对照原 PDF 65--70 页（印刷页 52--57），第 3.4 节。
+\section{实函数的微分}
+直线的斜率（例如过点 $(a,b)$ 与 $(c,d)$ 的直线）是
+\[
+ \frac{b-d}{a-c}\qquad(a\ne c).
+\]
+原则上，我们也可以先找到函数 $f$ 的图像在典型点 $(p,f(p))$ 处的切线，再计算这条直线的斜率，从而得到曲线在该点的斜率。然而实际操作中，这种做法不可避免地充满误差，而且非常耗时。微积分提供的熟悉替代方案，是先求函数 $f$ 的\emph{导数}（或\emph{导函数}）$f'$，再在 $x=p$ 处求值。读者大概已经掌握了若干近乎机械化的求导算法，本节将快速复习其中一些，以及少量相关结论。
+
+\subsection{定义}
+设 $f:A\to B$ 是实函数，$p$ 是 $A$ 的一个\emph{内点}（即存在一个完全包含于 $A$ 的开区间，以 $p$ 为中心）。若极限
+\[
+ \lim_{x\to p}\frac{f(x)-f(p)}{x-p}
+\]
+存在，或者等价地，若极限
+\[
+ \lim_{h\to0}\frac{f(p+h)-f(p)}h
+\]
+存在，就称 $f$ 在 $p$ 处\emph{可导}。这个极限称为 $f$ 在 $p$ 处的\emph{导数}，通常记为 $f'(p)$，有时记为 $\frac{df}{dx}(p)$。直观地，它是 $f$ 的图像在 $(p,f(p))$ 处的斜率，也是该点切线的斜率；可以用越来越短的割线来逼近它。
+
+\begin{center}
+\begin{tikzpicture}[x=.86cm,y=.65cm,>=stealth]
+\draw[gray!45] (-.45,-.45) rectangle (6.7,5.55);
+\draw[->] (0,0)--(6.35,0) node[right] {$x$};
+\draw[->] (0,-.2)--(0,5.25) node[above] {$f(x)$};
+\draw[thick] plot[domain=.5:5.4,samples=100]
+  (\x,{.65+.2*(\x-.6)^2});
+\coordinate (P) at (2.4,1.298);
+\coordinate (Qone) at (3.9,2.828);
+\coordinate (Qtwo) at (3.5,2.332);
+\coordinate (Qthree) at (3.15,1.9505);
+\coordinate (Qfour) at (2.85,1.6625);
+\coordinate (Qfive) at (2.65,1.4905);
+% A family of secants converging to the tangent at P.
+\draw[densely dashed] (P)--(Qone) (P)--(Qtwo) (P)--(Qthree) (P)--(Qfour) (P)--(Qfive);
+\draw[thick] (.8,.146)--(5.4,3.458);
+\draw[densely dotted] (2.4,0)--(P) (3.9,0)--(Qone)
+ (3.5,0)--(Qtwo) (3.15,0)--(Qthree)
+ (2.85,0)--(Qfour) (2.65,0)--(Qfive);
+\foreach \t in {2.65,2.85,3.15,3.5,3.9}
+  \draw[->,thin] (\t,.28)--(\t,.06);
+\fill (P) circle (2pt);
+\fill (Qone) circle (1.7pt);
+\node[left,font=\small] at (P) {$(p,f(p))$};
+\node[above,font=\small] at (3.15,3.18) {$(p+h,f(p+h))$};
+\draw[->] (3.55,3.08)--(3.86,2.86);
+\node[below] at (2.4,0) {$p$};
+\node[below] at (3.9,0) {$p+h$};
+\node[above,font=\small] at (5.45,3.95) {典型割线};
+\draw[->] (5.25,3.75)--(4.05,2.95);
+\node[right,font=\small] at (5.25,1.75) {切线};
+\draw[->] (5.02,1.88)--(4.25,2.59);
+\end{tikzpicture}
+\end{center}
+
+如果（如通常所见）$f'(p)$ 在 $A$ 的许多点乃至全部点存在，那么 $f'$ 本身就成为一个函数，通常称为 $f$ 的\emph{导函数}。无论采用何种方法，求导数的过程称为\emph{微分}或\emph{求导}。
+
+\subsection{说明}
+容易看出，可导函数必连续。因为若沿用上述记号，
+\[
+ \frac{f(x)-f(p)}{x-p}\longrightarrow L
+ \qquad(x\to p),
+\]
+那么
+\[
+ f(x)=\frac{f(x)-f(p)}{x-p}(x-p)+f(p)
+ \longrightarrow L\cdot0+f(p)=f(p)
+ \qquad(x\to p).
+\]
+
+反过来却不成立。例如，简单函数 $f(x)=|x|$ 在各处都连续，
+\begin{center}
+\begin{tikzpicture}[x=.8cm,y=.6cm,>=stealth]
+\draw[gray!45] (-3.35,-.55) rectangle (3.35,3.65);
+\draw[->] (-3.1,0)--(3.1,0);
+\draw[->] (0,-.25)--(0,3.35);
+\draw[thick] (-2.7,2.7)--(0,0)--(2.7,2.7);
+\draw[dashed] (-3.0,3.0)--(-2.7,2.7) (2.7,2.7)--(3.0,3.0);
+\end{tikzpicture}
+\end{center}
+但在 $0$ 处不可导，因为此时
+\[
+ \frac{f(x)-f(0)}{x-0}=
+ \begin{cases}-1,&x<0,\\ 1,&x>0,\end{cases}
+\]
+当 $x\to0$ 时显然没有极限。
+\begin{center}
+\begin{tikzpicture}[x=.75cm,y=.55cm,>=stealth]
+\draw[gray!45] (-3.0,-.82) rectangle (8.0,3.05);
+\begin{scope}
+\draw[->] (-.3,0)--(3.3,0);
+\draw[->] (0,-.2)--(0,2.7);
+\draw[thick] (-2.7,2.7)--(0,0);
+\draw[dashed] (-1.2,0)--(-1.2,1.2);
+\draw[->] (-1.2,1.2)--(-.15,1.2);
+\node[right,font=\small] at (-.12,1.2) {$f(x)$};
+\node[below] at (-1.2,0) {$x$};
+\node[below] at (-1.35,-.47) {$x<0$};
+\end{scope}
+\begin{scope}[xshift=4.5cm]
+\draw[->] (-.3,0)--(3.3,0);
+\draw[->] (0,-.2)--(0,2.7);
+\draw[thick] (0,0)--(2.7,2.7);
+\draw[dashed] (1.2,0)--(1.2,1.2);
+\draw[->] (1.2,1.2)--(.15,1.2);
+\node[left,font=\small] at (-.12,1.2) {$f(x)$};
+\node[below] at (1.2,0) {$x$};
+\node[below] at (1.35,-.47) {$x>0$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+概括地说，连续函数的图像若有尖角或尖点，则在这些位置不可导。
+
+回忆一些标准导数。
+
+\subsection{命题}
+一些基本函数的导数以及必要的适用条件列于表 3.1。
+
+\begin{table}[htbp]
+\centering
+\caption{标准导数}
+\begin{tabular}{@{}lll@{}}
+\toprule
+$f(x)$ & $f'(x)$ & 条件\\
+\midrule
+$x^a$ & $ax^{a-1}$ & $a\in\R$；通常需 $x>0$\\
+\addlinespace[2pt]
+$\sin x$ & $\cos x$ & \\
+\addlinespace[2pt]
+$\cos x$ & $-\sin x$ & \\
+\addlinespace[2pt]
+$\tan x$ & $\sec^2 x$ & $x\notin\left\{\dfrac{(2n+1)\pi}{2}:n\in\Z\right\}$\\
+\addlinespace[2pt]
+$e^x$ & $e^x$ & \\
+\addlinespace[2pt]
+$\log x$ & $1/x$ & $x>0$\\
+\addlinespace[2pt]
+$\arcsin x$ & $1/\sqrt{1-x^2}$ & $-1<x<1$\\
+\addlinespace[2pt]
+$\arctan x$ & $1/(1+x^2)$ & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{命题}
+下面回顾函数组合求导的一些基本规则。在每一种情形中，都假定等号右侧所需的导数在相应点或集合上存在：
+\begin{enumerate}
+\item $(f(x)+g(x))'=f'(x)+g'(x)$。
+\item 若 $C$ 为常数，则 $(Cf(x))'=Cf'(x)$。
+\item $(f(x)g(x))'=f(x)g'(x)+g(x)f'(x)$。
+\item 在 $g(x)\ne0$ 的点，
+\[
+ \left(\frac{f(x)}{g(x)}\right)'
+ =\frac{g(x)f'(x)-f(x)g'(x)}{(g(x))^2}.
+\]
+\item 若 $f$ 在 $x$ 处可导、$g$ 在 $f(x)$ 处可导，且复合函数 $g\circ f$ 有定义，则
+\[
+ (g(f(x)))'=g'(f(x))f'(x).
+\]
+\end{enumerate}
+第 3、4、5 条分别称为\emph{乘积法则}、\emph{商法则}和\emph{链式法则}。链式法则也经常用较传统的记号写成
+\[
+ \frac{dy}{dx}=\frac{dy}{du}\frac{du}{dx}.
+\]
+这种写法确实更容易记忆，甚至显得不言自明；但事实上，在这五条规则中，链式法则最难给出完整而全面的证明。
+
+导数有一个重要的“中值”性质：当连续函数在某个区间内处处可导时，必存在一点，使导数等于整个区间上的平均变化率。
+
+\subsection{第一中值定理}
+若 $a<b$，且 $f:[a,b]\to\R$ 在闭区间 $[a,b]$ 上连续、在开区间 $(a,b)$ 上可导，那么至少存在一个 $c\in(a,b)$，使得
+\[
+ f'(c)=\frac{f(b)-f(a)}{b-a}.
+\]
+\begin{center}
+\begin{tikzpicture}[x=.72cm,y=.58cm,>=stealth]
+\draw[gray!45] (-.45,-.5) rectangle (10.15,5.05);
+\draw[->] (0,0)--(5.8,0) node[right] {$x$};
+\draw[->] (.4,-.2)--(.4,4.7) node[above] {$y$};
+% A representative smooth curve y=t^3+t, with t=(x-3)/2.3.
+% Its secant from t=-1 to t=1 has slope 2; at t=1/sqrt(3),
+% the tangent slope is also exactly 2.
+\draw[thick] plot[domain=.7:5.3,samples=100]
+  (\x,{2.55+0.78*(pow((\x-3)/2.3,3)+(\x-3)/2.3)});
+\coordinate (P) at (.7,.99);
+\coordinate (Q) at (5.3,4.11);
+\coordinate (C) at (4.328,3.150);
+\draw[thin] (P)--(Q);
+\draw[thick] (3.0,2.24978)--(5.6,4.01326);
+\draw[densely dotted] (.7,0)--(P) (4.328,0)--(C) (5.3,0)--(Q);
+\fill (P) circle (2pt);
+\fill (Q) circle (2pt);
+\fill (C) circle (2pt);
+\node[left] at (P) {$P$};
+\node[above] at (Q) {$Q$};
+\node[below] at (.7,0) {$a$};
+\node[below] at (4.328,0) {$c$};
+\node[below] at (5.3,0) {$b$};
+\node[anchor=west,font=\footnotesize] at (6.15,4.40) {$P=(a,f(a))$};
+\node[anchor=west,font=\footnotesize] at (6.15,3.80) {$Q=(b,f(b))$};
+\node[anchor=west,font=\footnotesize] at (6.15,2.95) {$PQ$ 的斜率为};
+\node[anchor=west,font=\footnotesize] at (6.15,1.75)
+  {$\dfrac{f(b)-f(a)}{b-a}$};
+\node[anchor=west,font=\footnotesize] at (6.15,.65)
+  {$=f'(c)$，其中 $c\in(a,b)$};
+\node[font=\small] at (3.0,-.35) {第一中值定理};
+\end{tikzpicture}
+\end{center}
+
+对 3.4.1 作一个虽小却重要的扩展：有时需要谈论函数在\emph{闭区间} $[a,b]$ 上（包括端点）可导。如果 $f:[a,b]\to\R$ 的定义域恰好就是这个区间，那么在 $x<a$ 或 $x>b$ 时 $f(x)$ 没有意义。虽然 3.4.1 对内点的导数定义仍然适用，但考察 $f'(a)$ 与 $f'(b)$ 时只能采用单侧极限。于是有：
+
+\subsection{定义}
+若 $a<b$ 且 $f:[a,b]\to\R$，则在相应单侧极限存在时定义
+\[
+ f'(a)=\lim_{\substack{x\to a\\x>a}}\frac{f(x)-f(a)}{x-a}
+ =\lim_{\substack{h\to0\\h>0}}\frac{f(a+h)-f(a)}h,
+\]
+以及
+\[
+ f'(b)=\lim_{\substack{x\to b\\x<b}}\frac{f(x)-f(b)}{x-b}
+ =\lim_{\substack{h\to0\\h<0}}\frac{f(b+h)-f(b)}h.
+\]
+如果导数在 $[a,b]$ 的每一点都存在，包括以上述意义理解的端点 $a,b$，就称 $f$ 在 $[a,b]$ 上可导。
+
+\subsection{说明}
+闭区间上的可导性同样蕴含该区间上的连续性，理由与前面相近。不过，函数完全可能在 $[a,b]$ 和相邻区间 $[b,c]$ 上分别可导，却在并区间 $[a,c]$ 上不可导。例如，令 $f:[0,2]\to\R$ 为
+\[
+ f(x)=\begin{cases}x,&0\le x\le1,\\2x-1,&1\le x\le2.\end{cases}
+\]
+\begin{center}
+\begin{tikzpicture}[x=1.2cm,y=.8cm,>=stealth]
+\draw[gray!45] (-.45,-.5) rectangle (2.55,3.55);
+\draw[->] (-.3,0)--(2.4,0);
+\draw[->] (0,-.3)--(0,3.35);
+\draw[very thick,red!75!black] (0,0)--(1,1);
+\draw[very thick,blue!70!black] (1,1)--(2,3);
+\fill (1,1) circle (2pt);
+\node[above right] at (1,1) {$(1,1)$};
+\end{tikzpicture}
+\end{center}
+两条公式在 $x=1$ 处相符，所以很容易检验：$f$ 在 $[0,1]$ 上可导且 $f'\equiv1$，在 $[1,2]$ 上可导且 $f'\equiv2$。但是在 $[0,2]$ 的内点 $1$ 处，
+\[
+ \lim_{x\to1}\frac{f(x)-f(1)}{x-1}
+\]
+不存在，所以不能求得 $f'(1)$。从图像上看，原因是 $(1,1)$ 处存在一个（相当）尖锐的角。
+
+\subsection{说明}
+若 $f$ 在区间的每一点都有导数，则 $f'$ 本身是定义在该区间上的函数，我们可以进一步问它是否可导。如果可导，则 $f'$ 的导数称为 $f$ 的\emph{二阶导数}，通常写作 $f''$。若 $f''$ 又可导，其导数称为\emph{三阶导数}，记为 $f'''$，依此类推。不过，当阶数达到三阶及以上时，连续撇号的记法很难看清，因此更常使用简洁的记号。需要时，我们将用 $f^{(3)},f^{(4)},f^{(5)}$ 等表示更高阶导数。

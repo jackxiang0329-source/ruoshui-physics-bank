@@ -1,0 +1,135 @@
+% 译者独立编写的补充题解；非 McCluskey--McMaster 原著正文。
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,amsthm,mathtools,geometry,enumitem,hyperref}
+\geometry{margin=23mm}
+\hypersetup{colorlinks=true,linkcolor=blue}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\PV}{\operatorname{CPV}}
+\title{第10章章末习题1--9：独立补充题解}
+\author{若水数学资料整理·译者补充（非原著答案）}
+\date{2026年11月1日}
+\begin{document}
+\maketitle
+\noindent\textbf{版本说明：}题号及数学表达式已与原著PDF第262--263页逐一对位。本文件提供独立推导，不属于原著所附解答；所有复积分均取通常逆时针正向。含振荡因子的积分在标明时按普通反常积分理解。
+
+\section*{第1题：绝对收敛性}
+设有理函数$f=p/q$满足$\deg q-\deg p\ge2$，而$q$在实轴上无零点。因$f$在每个实闭区间上连续，且存在$R,C>0$使得
+\[
+ |f(x)|\le\frac{C}{x^2}\qquad(|x|\ge R),
+\]
+故两端半轴的积分均\emph{绝对收敛}。双侧反常积分按两个独立的单侧极限定义，亦绝对收敛。
+对所有实数$a,b,k$，有
+\[
+ |(a\cos kx+b\sin kx)f(x)|\le(|a|+|b|)|f(x)|,
+\]
+故题列另三个积分也都绝对收敛。不需要诉诸柯西主值。
+
+\section*{第2题：$\int_0^{2\pi}\frac{d\theta}{17+8\cos\theta}$}
+取$z=e^{\ii\theta}$。利用$\cos\theta=(z+z^{-1})/2$及$d\theta=dz/(\ii z)$，得
+\[
+ I=\frac1\ii\oint_{|z|=1}\frac{dz}{4z^2+17z+4}
+ =\frac1\ii\oint_{|z|=1}\frac{dz}{(4z+1)(z+4)}.
+\]
+单位圆内唯一极点为$z=-1/4$，相应留数为$1/15$。由留数定理，
+\[\boxed{I=\frac{2\pi}{15}.}\]
+
+\section*{第3题：$\int_0^{\pi/2}\frac{d\theta}{13-5\sin\theta}$}
+令$t=\tan(\theta/2)$，则$0\le t\le1$、$\sin\theta=2t/(1+t^2)$及$d\theta=2dt/(1+t^2)$。于是
+\[
+ I=2\int_0^1\frac{dt}{13t^2-10t+13}
+ =\frac16\left[\arctan\frac{26t-10}{24}\right]_0^1.
+\]
+又$\arctan(2/3)+\arctan(5/12)=\arctan(3/2)$（两角之和在$(0,\pi/2)$），所以
+\[\boxed{I=\frac16\arctan\frac32.}\]
+
+\section*{第4题：$\int_0^{2\pi}\frac{d\theta}{7+3\cos\theta-2\sin\theta}$}
+仍取$z=e^{\ii\theta}$。此时
+\[
+ I=\frac1\ii\oint_{|z|=1}
+ \frac{dz}{(\frac32+\ii)z^2+7z+(\frac32-\ii)}.
+\]
+分母的判别式为$7^2-4(\frac32+\ii)(\frac32-\ii)=36$；单位圆内的根是
+\[
+ z_0=\frac{-7+6}{3+2\ii}=-\frac1{3+2\ii},\qquad |z_0|=\frac1{\sqrt{13}}<1.
+\]
+分母在$z_0$处的导数为$6$，故留数为$1/6$。于是
+\[\boxed{I=\frac\pi3.}\]
+
+\section*{第5题：实轴有理函数积分}
+利用
+\[
+ x^4+10x^2+9=(x^2+1)(x^2+9),\qquad
+ \frac{x^2+2}{(x^2+1)(x^2+9)}
+ =\frac1{8(x^2+1)}+\frac7{8(x^2+9)}.
+\]
+原被积函数中的$-x/[(x^2+1)(x^2+9)]$为奇函数，并在实轴上绝对可积，故该部分积分为零。使用$\int_{-\infty}^{\infty}dx/(x^2+c^2)=\pi/c$，
+\[
+ \boxed{\int_{-\infty}^{\infty}\frac{x^2-x+2}{x^4+10x^2+9}\,dx
+ =\frac\pi8+\frac{7\pi}{24}=\frac{5\pi}{12}.}
+\]
+
+\section*{第6题：$\int_0^\infty\frac{x^2+5}{x^4+81}\,dx$}
+把$x=3t$代入。利用经典积分
+\[
+ J=\int_0^\infty\frac{dt}{1+t^4}=\frac\pi{2\sqrt2},\qquad
+ \int_0^\infty\frac{t^2\,dt}{1+t^4}=J,
+\]
+其中第二式可由$t\mapsto1/t$得出，而第一式可在第一象限四分之一圆弧上对$1/(1+z^4)$用留数定理验证。故
+\[
+ I=\int_0^\infty\frac{t^2/3+5/27}{1+t^4}\,dt
+ =\left(\frac13+\frac5{27}\right)J
+ =\boxed{\frac{7\pi}{27\sqrt2}}.
+\]
+
+\section*{第7题：$\int_\R\frac{\cos x}{x^4+4}\,dx$}
+该积分实际上绝对收敛，主值与通常反常积分一致。对
+\[
+ F(z)=\frac{e^{\ii z}}{z^4+4}
+\]
+沿上半圆闭合；$\Im z\ge0$时$|e^{\ii z}|\le1$，大圆弧积分趋零。上半平面极点为$1+\ii$与$-1+\ii$，各为单极点，留数为$e^{\ii z}/(4z^3)$。因此
+\[
+ \int_{-\infty}^\infty\frac{e^{\ii x}}{x^4+4}\,dx
+ =2\pi\ii\left(\frac{e^{\ii(1+\ii)}}{4(1+\ii)^3}
+ +\frac{e^{\ii(-1+\ii)}}{4(-1+\ii)^3}\right).
+\]
+其虚部由奇性为零，化简实部即得
+\[\boxed{I=\frac\pi{4e}(\cos1+\sin1).}\]
+
+\section*{第8题：$\int_0^\infty\frac{\cos x\,dx}{(x^2+1)(x^2+2)(x^2+3)}$}
+分解为
+\[
+ \frac1{(x^2+1)(x^2+2)(x^2+3)}
+ =\frac1{2(x^2+1)}-\frac1{x^2+2}+\frac1{2(x^2+3)}.
+\]
+由上半平面围道积分或第7章柯西留数定理，$c>0$时
+\[
+ \int_0^\infty\frac{\cos x}{x^2+c^2}\,dx=\frac\pi{2c}e^{-c}.
+\]
+故原积分（亦绝对收敛）等于
+\[
+ \boxed{\frac\pi2\left(\frac{e^{-1}}2-\frac{e^{-\sqrt2}}{\sqrt2}
+ +\frac{e^{-\sqrt3}}{2\sqrt3}\right).}
+\]
+
+\section*{第9题：$\int_\R\frac{\cos(nx)}{(x^2+a^2)^2}\,dx$}
+设$n\in\mathbb N$、$a>0$。对$n\ge0$，由上半平面留数公式得到
+\[
+ H(a,n)=\int_{-\infty}^\infty\frac{\cos(nx)}{x^2+a^2}\,dx
+ =\frac\pi a e^{-an}.
+\]
+在任意固定$a>0$附近，被积函数对$a$的导数由可积函数控制，因此可在积分号下求导：
+\[
+ \frac{\partial H}{\partial a}
+ =-2a\int_{-\infty}^\infty\frac{\cos(nx)}{(x^2+a^2)^2}\,dx
+ =-\pi e^{-an}\left(\frac n a+\frac1{a^2}\right).
+\]
+于是
+\[
+ \boxed{I=\frac{\pi}{2a^3}(1+an)e^{-an}.}
+\]
+若$\mathbb N$包含$0$，这一公式对$n=0$仍成立。全部积分均绝对收敛。
+
+\par\bigskip\noindent\textbf{审校状态：}第1--9题已按原PDF原题核对公式与上下限；第2--6题有独立高精度实积分抽检，第7--9题有解析推导和数值合理性检查。题号10--18的完整题解不在本文件范围内，不能据此宣称第10章全部习题已完成解析。
+\end{document}

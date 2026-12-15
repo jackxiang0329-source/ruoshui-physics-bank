@@ -1,0 +1,366 @@
+% 第 2 章第 2.2 节；对照原 PDF 第 33--41 页及第 42 页开头
+% 原书印刷页 20--29；包含 2.2.1--2.2.9、两项不等式的证明和几何图。
+\section{在复平面中定位}
+当我们把复数看成坐标平面中的点时，就把这个平面称为\emph{复平面}；它的水平轴不再叫作 $x$ 轴，而称为\emph{实轴}；垂直轴则很遗憾地常被称为\emph{虚轴}（当然，这条轴本身绝没有任何虚幻之处）。
+
+\subsection{定义}
+对每个复数 $z=a+bi$（$a,b$ 为实数），称：
+\begin{enumerate}
+\item $a$ 为 $z$ 的\emph{实部}，简记为 $\operatorname{Re}(z)$；
+\item $b$ 为 $z$ 的\emph{虚部}，简记为 $\operatorname{Im}(z)$；
+\item $a-bi$ 为 $z$ 的\emph{共轭复数}，简记为 $\overline z$；
+\item $\sqrt{a^2+b^2}$ 为 $z$ 的\emph{模}，简记为 $|z|$。
+\end{enumerate}
+需要强调，$\operatorname{Im}(z)$ 也一点不“虚”：它只是一个实数。不要犯常见的错误，以为 $a+bi$ 的虚部是 $bi$！
+
+在复平面中，这些概念都有直接而明显的几何解释：实数 $\operatorname{Re}(z)$ 和 $\operatorname{Im}(z)$ 分别是点 $z$ 的横坐标与纵坐标；$\overline z$ 是 $z$ 关于实轴的对称点；$|z|$（也是实数）则是原点到 $z$ 的距离。
+\begin{center}
+\begin{tikzpicture}[scale=.85,>=stealth]
+\draw[gray!45] (-1.95,-2.85) rectangle (5.45,3.55);
+\draw[->] (-.5,0)--(5,0);
+\node[above right] at (3.7,0) {$\operatorname{Re}(z)$};
+\draw[->] (0,-2.6)--(0,3.1);
+\node[left] at (0,2) {$\operatorname{Im}(z)$};
+\coordinate (Z) at (3.7,2);
+\coordinate (C) at (3.7,-2);
+\draw[gray!70] (0,2)--(Z);
+\draw[blue!75!black,thick] (0,0)--(Z) node[midway,above left] {$|z|$};
+\draw[gray!80,thick] (Z)--(C);
+\fill (Z) circle (1.6pt) (C) circle (1.6pt);
+\node[above right] at (Z) {$z$};
+\node[below right] at (C) {$\overline z$};
+\end{tikzpicture}
+\end{center}
+
+在坐标平面（复平面）中确定一个点（数）的位置，还可以说明它离原点多远、朝什么方向：也就是给出它的\emph{极坐标}，如下图中的 $r$ 与 $\theta$。
+\begin{center}
+\begin{tikzpicture}[scale=.85,>=stealth]
+\draw[gray!45] (-2.2,-.9) rectangle (6.9,3.95);
+\draw[->] (-.4,0)--(5.2,0);
+\node[above right] at (4,0) {$\operatorname{Re}(z)=x$};
+\draw[->] (0,-.4)--(0,3.3);
+\node[left] at (0,2.6) {$\operatorname{Im}(z)=y$};
+\coordinate (Z) at (4,2.6);
+\draw[gray!65] (0,2.6)--(Z) (Z)--(4,0);
+\draw[blue!75!black,thick] (0,0)--(Z) node[midway,above left] {$r$};
+\draw (1,0) arc[start angle=0,end angle=33,radius=1];
+\node at (1.35,.28) {$\theta$};
+\fill (Z) circle (1.7pt);
+\node[above right] at (Z) {$z=x+yi$};
+\end{tikzpicture}
+\end{center}
+
+显然，$r$ 就是前面定义的模 $|z|$；而 $\theta$ 称为 $z$ 的\emph{辐角}，记作 $\arg z$。仅凭上图还不能消除有关角度 $\theta$ 的全部歧义：我们必须从水平轴的正方向开始量角，规定逆时针方向为正，顺时针方向为负。剩下的歧义是：相差 $2\pi$ 弧度（或 $360^\circ$）整数倍的角会对应完全相同的点。大多数情况下这并不重要；如有必要，可约定只采用满足
+\[
+-\pi<\theta\leqslant\pi
+\]
+的角。这样选出的 $\theta$ 叫作\emph{辐角的主值}。（有些教材用 $\operatorname{Arg}z$ 表示这个主值。）
+
+无论是否把辐角限制为主值，复数的直角坐标与极坐标之间都存在下列关系；从图中应当能够直接看出。
+
+\subsection{命题}
+若 $r,\theta$ 是非零复数\footnote{排除 $0$，主要是为了避免在 $r=0$ 的唯一情形下写出 $x/r$ 或 $y/r$；而且当 $z=0$ 时，辐角本来就没有定义。} $z=x+yi$ 的极坐标，则
+\begin{itemize}
+\item $x=r\cos\theta$；
+\item $y=r\sin\theta$；
+\item $r=|z|=\sqrt{x^2+y^2}$；
+\item $\theta$ 是一个余弦为 $x/r$、正弦为 $y/r$ 的角。
+\end{itemize}
+第四条比我们所希望的复杂一些。人们很容易想到用反三角函数，但必须记住：$\arcsin$ 的值域只有 $[-\pi/2,\pi/2]$，$\arccos$ 的值域只有 $[0,\pi]$；而 $\theta$ 至少应当允许取遍 $(-\pi,\pi]$。为了说明不加思索地依赖反三角函数会有什么危险，试问 $-3-3i$ 的辐角是多少？此时
+\[
+r=\sqrt{(-3)^2+(-3)^2}=3\sqrt2.
+\]
+若套用 $\arcsin(y/r)$，得到
+\[
+\arcsin\left(-\frac1{\sqrt2}\right)=-\frac\pi4,
+\]
+显然不对：简单画图就知道，$-3-3i$ 的辐角应是 $-3\pi/4$（若喜欢用正角，也可取 $5\pi/4$）。
+\begin{center}
+\begin{tikzpicture}[scale=.8,>=stealth]
+\draw[->] (-4.2,0)--(2.3,0);
+\draw[->] (0,-4.1)--(0,2);
+\draw[thick] (0,0)--(-3,-3);
+\fill (-3,-3) circle (1.8pt);
+\node[below left] at (-3,-3) {$z=-3-3i$};
+\draw[->] (1.1,0) arc[start angle=0,end angle=-135,radius=1.1];
+\node at (-.1,-1.5) {$\theta=-\frac{3\pi}{4}$};
+\end{tikzpicture}
+\end{center}
+同样，若套用 $\arccos(x/r)$，则得到
+\[
+\theta=\arccos\left(-\frac1{\sqrt2}\right)=\frac{3\pi}{4},
+\]
+也一样错误。由此可见，我们必须找出一个\emph{正弦和余弦同时满足要求}的角。更快的办法是，先计算
+\[
+\arccos\frac{|x|}{r},\qquad
+\arcsin\frac{|y|}{r},\qquad
+\text{或者 }\arctan\frac{|y|}{|x|}
+\]
+中的任意一个（使用最后一种写法时需先有 $x\ne0$；若 $x=0$ 且 $z\ne0$，参考角就是 $\pi/2$），以求得\emph{参考角}（即射线 $Oz$ 与水平轴的正、负方向所成的不超过 $90^\circ$ 的角），再检查 $x,y$ 的符号，判断 $z$ 所在象限；如果某一坐标为零，则直接按所在坐标轴的正、负方向确定辐角。这样就能避免将坐标轴上的点误归入某个象限。
+
+下面列出关于任意复数 $w,z$ 的共轭与模的若干等式，它们都容易验证。
+
+\subsection{命题}
+\begin{align*}
+z+\overline z&=2\operatorname{Re}(z),&
+z-\overline z&=2i\operatorname{Im}(z),\\
+\overline{w+z}&=\overline w+\overline z,&
+\overline{wz}&=\overline w\,\overline z,\\
+\overline{\left(\frac wz\right)}&=\frac{\overline w}{\overline z}
+\quad(z\ne0),&
+\overline{\overline z}&=z,\\
+|wz|&=|w|\,|z|,&
+\left|\frac wz\right|&=\frac{|w|}{|z|}
+\quad(z\ne0),\\
+|\overline z|&=|z|,&
+z\overline z&=|z|^2,\\
+\frac wz&=\frac{w\overline z}{|z|^2}
+\quad(z\ne0).&&
+\end{align*}
+最后一个等式说明怎样轻松地用一个复数除以另一个复数：将分子、分母同时乘以分母的共轭，便可“化简”分式。这样做的好处在于，新分母是纯粹的实数，“除以复数”的困难就消失了！例如，如何计算 $(3-8i)/(2+5i)$？方法如下：
+\begin{align*}
+\frac{3-8i}{2+5i}
+&=\frac{(3-8i)(2-5i)}{(2+5i)(2-5i)}\\
+&=\frac{6-40-16i-15i}{4+10i-10i+25}\\
+&=\frac{-34-31i}{29}
+=-\frac{34}{29}-\frac{31}{29}i.
+\end{align*}
+接下来的两个结论非常重要，也远不如上面的恒等式显然，因此我们给出详细的验证。
+
+\subsection{引理：三角不等式}
+对任意复数 $w,z$，都有
+\[
+|w+z|\leqslant|w|+|z|.
+\]
+
+\noindent\textbf{证明}\quad
+我们结合第 2.2.3 小节的若干结论，并用到两个简单观察：
+\begin{enumerate}
+\item 一个复数的实部不可能大于它的模；
+\item $\overline{z\overline w}=\overline z\,w=w\overline z$。
+\end{enumerate}
+于是
+\begin{align*}
+|w+z|^2
+&=(w+z)\overline{(w+z)}\\
+&=(w+z)(\overline w+\overline z)\\
+&=w\overline w+z\overline w+w\overline z+z\overline z\\
+&=|w|^2+z\overline w+\overline{z\overline w}+|z|^2\\
+&=|w|^2+2\operatorname{Re}(z\overline w)+|z|^2\\
+&\leqslant |w|^2+2|z\overline w|+|z|^2\\
+&=|w|^2+2|z||w|+|z|^2\\
+&=(|w|+|z|)^2.
+\end{align*}
+最后两边开平方即可；模总是非负的，因此不会出现正负号的歧义。\hfill$\square$
+
+\subsection{引理：反三角不等式（亦称逆三角不等式）}
+对任意复数 $w,z$，都有
+\[
+|w-z|\geqslant\bigl||w|-|z|\bigr|.
+\]
+
+\noindent\textbf{证明}\quad
+将三角不等式用于 $(w-z)+z=w$，得到
+\[
+|w|=|(w-z)+z|\leqslant|w-z|+|z|,
+\]
+因而
+\[
+|w|-|z|\leqslant|w-z|.
+\]
+交换 $w,z$ 并重复上述推理，得到
+\[
+|z|-|w|\leqslant|z-w|.
+\]
+而这两个不等式的右端相等，因为
+\[
+|z-w|=|(-1)(w-z)|=|-1|\,|w-z|=|w-z|.
+\]
+又因为 $|w|-|z|$ 是实数，它的绝对值必为 $|w|-|z|$ 或
+$-(|w|-|z|)=|z|-|w|$。上述不等式说明，无论是哪一种情况，它都不超过 $|w-z|$。\hfill$\square$
+
+为了从几何角度理解这两个不等式，我们需要回到复平面上的距离概念。
+
+\subsection{引理}
+两个复数 $w,z$ 之间的距离为 $|w-z|$。
+
+\noindent\textbf{证明}\quad
+设 $w=u+vi$，$z=x+yi$，如下图所示。
+\begin{center}
+\begin{tikzpicture}[scale=.9,>=stealth]
+\draw[gray!45] (-1,-.9) rectangle (7,4.85);
+\draw[->] (-.2,0)--(5.8,0);
+\draw[->] (0,-.2)--(0,4.4);
+\coordinate (W) at (2,3.5);
+\coordinate (Z) at (4.7,1.3);
+\draw[gray!70,dashed] (0,3.5)--(W) (0,1.3)--(Z);
+\draw[gray!70,dashed] (W)--(2,0) (Z)--(4.7,0);
+\draw[blue!75!black,thick] (W)--(2,1.3)--(Z)--cycle;
+\fill (W) circle (1.6pt) (Z) circle (1.6pt);
+\node[above right] at (W) {$w=u+vi$};
+\node[above right] at (Z) {$z=x+yi$};
+\node[below right] at (2,0) {$u$};
+\node[below right] at (4.7,0) {$x$};
+\node[left] at (0,3.5) {$v$};
+\node[left] at (0,1.3) {$y$};
+\end{tikzpicture}
+\end{center}
+所求距离就是图中蓝色直角三角形斜边的长度。水平直角边的长度为 $\pm(u-x)$（取哪一个符号取决于 $z$ 在 $w$ 的右边还是左边），竖直直角边的长度为 $\pm(v-y)$。由勾股定理，两点距离为
+\[
+\sqrt{(u-x)^2+(v-y)^2}.
+\]
+由于
+\[
+w-z=(u+vi)-(x+yi)=(u-x)+(v-y)i,
+\]
+上述表达式正好就是 $|w-z|$ 的定义。\hfill$\square$
+
+\subsection{注释}
+\begin{enumerate}
+\item 现在可以从几何角度理解三角不等式所说的内容，甚至理解它的名称从何而来。考虑顶点为 $0,z,w+z$ 的三角形 $OBC$：
+\begin{center}
+\begin{tikzpicture}[scale=.9,>=stealth]
+\coordinate (O) at (0,0);
+\coordinate (B) at (3.3,.8);
+\coordinate (C) at (4.7,3.2);
+\draw[blue!70!black,thick] (O)--(B)--(C)--cycle;
+\fill (O) circle (1.5pt) (B) circle (1.5pt) (C) circle (1.5pt);
+\node[below left] at (O) {$O=0$};
+\node[below] at (B) {$B=z$};
+\node[above right] at (C) {$C=w+z$};
+\node[right] at (3.95,2.05) {$w$};
+\end{tikzpicture}
+\end{center}
+根据第 2.2.6 小节，边 $OB,BC,CO$ 的长度分别是
+\[
+|z|,\qquad |(w+z)-z|=|w|,\qquad |w+z|.
+\]
+第 2.2.4 小节说的正是：$OC$ 不可能长于 $OB$ 与 $BC$ 长度之和；换言之，就是三角形一边的长度不可能超过另外两边长度之和这一初等几何事实。
+
+\item 反三角不等式的几何解释稍微不那么直接，但可由下图说明。
+\begin{center}
+\begin{tikzpicture}[scale=.72,>=stealth]
+\coordinate (O) at (0,0);
+\coordinate (W) at (-1.4,4.7);
+\coordinate (Z) at (2.0,3.0);
+\pgfmathsetmacro{\outerradius}{sqrt(24.05)}
+\pgfmathsetmacro{\innerradius}{sqrt(13)}
+\draw[gray!45] (-5.85,-5.75) rectangle (6.1,5.9);
+\draw[gray!70] (O) circle (\outerradius);
+\draw[gray!70] (O) circle (\innerradius);
+\draw[blue!75!black,very thick] (W)--(Z);
+\draw[->] (-5.2,0)--(5.5,0);
+\draw[->] (0,-5.2)--(0,5.4);
+\draw[red!75!black,very thick] (\innerradius,0)--(\outerradius,0);
+\fill (W) circle (2pt) (Z) circle (2pt);
+\node[above left] at (W) {$w$};
+\node[above right] at (Z) {$z$};
+\node[below] at (\innerradius,0) {$B$};
+\node[below] at (\outerradius,0) {$A$};
+\end{tikzpicture}
+\end{center}
+这里 $w,z$ 是两个任意选取的复数，连接它们的蓝色线段长度为 $|w-z|$。我们还画出以原点 $(0,0)$ 为圆心、分别经过它们的两个圆，半径因此为 $|w|$ 和 $|z|$。两个圆与实轴正半轴的交点 $A,B$ 分别表示实数 $|w|,|z|$；如果 $w$ 离原点更远，则红色线段 $AB$ 的长度为 $|w|-|z|$，否则为 $|z|-|w|$。因此无论哪种情况，其长度都是 $\bigl||w|-|z|\bigr|$。第 2.2.5 小节断言蓝线段不可能短于红线段，这不过是如下几何事实：对于两个同心圆，从其中一个圆上一点到另一个圆上任意一点的最短距离，等于两圆半径之差的绝对值。
+
+\item 回看第 2.1.5 小节的第一幅图：以原点、两个给定复数以及它们的和为顶点的四边形，其每对对边都等长（也可说斜率相同），所以是平行四边形。对于复平面中任意 $w,z$，同样的构型很容易验证：$w+z$ 可以看作以 $0w$ 与 $0z$ 为相邻边的平行四边形的第四个顶点。
+\begin{center}
+\begin{tikzpicture}[scale=.85,>=stealth]
+\coordinate (O) at (0,0);
+\coordinate (W) at (2.9,-.25);
+\coordinate (Z) at (-3.25,2.7);
+\coordinate (S) at (-.35,2.45);
+\draw[gray!45] (-3.9,-.95) rectangle (3.65,3.45);
+\draw[->,gray!70] (-3.45,0)--(3.4,0);
+\draw[->,gray!70] (0,-.65)--(0,3.15);
+\draw[blue!75!black,thick] (O)--(W) (O)--(Z);
+\draw[blue!75!black,dashed] (O)--(S);
+\draw[red!75!black,dashed] (Z)--(S)--(W);
+\fill (O) circle (1.5pt) (W) circle (1.5pt) (Z) circle (1.5pt) (S) circle (1.5pt);
+\node[below left] at (O) {$0$};
+\node[below right] at (W) {$w$};
+\node[above left] at (Z) {$z$};
+\node[above right] at (S) {$w+z$};
+\end{tikzpicture}
+\end{center}
+许多熟悉二维向量相加的读者，应当对这种图像并不陌生。
+
+\item 本节最后，我们用距离来解释复数乘法的几何意义。对复数 $w,z$ 考虑下图，其中蓝色三角形的顶点为 $0,1,w$，红色三角形的顶点为 $0,z,wz$。
+\begin{center}
+\begin{tikzpicture}[scale=.82,>=stealth]
+\coordinate (O) at (0,0);
+\coordinate (E) at (1.5,0);
+\coordinate (W) at (1.8,.6);
+\coordinate (Z) at (2.5,3.7);
+\coordinate (P) at (1.52,5.44);
+\draw[gray!45] (-.95,-.85) rectangle (4.55,6.05);
+\draw[->] (-.3,0)--(4.1,0);
+\draw[->] (0,-.3)--(0,5.75);
+\draw[blue!75!black,thick] (O)--(E)--(W)--cycle;
+\draw[red!75!black,thick] (O)--(Z)--(P)--cycle;
+\fill (O) circle (1.5pt) (E) circle (1.5pt) (W) circle (1.5pt) (Z) circle (1.5pt) (P) circle (1.5pt);
+\node[below left] at (O) {$0$};
+\node[below] at (E) {$1$};
+\node[right] at (W) {$w$};
+\node[right] at (Z) {$z$};
+\node[above right] at (P) {$wz$};
+\end{tikzpicture}
+\end{center}
+根据第 2.2.6 小节，蓝色三角形的三边长为
+\[
+1,\qquad |w-1|,\qquad |w|,
+\]
+而红色三角形的三边长为
+\[
+|z|,\quad |wz-z|=|(w-1)z|=|w-1||z|,\quad |wz|=|w||z|.
+\]
+因此第二个三角形是第一个按比例 $|z|$ 放大（或缩小）得到的图形。两个三角形相似，对应顶点的角相等。继续采用“逆时针为正、顺时针为负”的约定，红色三角形中从射线 $Oz$ 转到 $O(wz)$ 的角是\footnote{译者注：辐角公式要求 $z\ne0$、$w\ne0$。若 $w$ 为实数，则图中的“蓝色三角形”可能退化为共线三点，不能直接凭非退化三角形的角对应关系论证；此时角度相加的结论仍可由乘以正、负实数的几何意义直接得到（或取极限），并须将辐角理解为模 $2\pi$ 的等式。}
+\[
+\arg(wz)-\arg z,
+\]
+而蓝色三角形中的对应角是 $\arg w$。
+\begin{center}
+\begin{tikzpicture}[scale=.82,>=stealth]
+% 与前一幅相似三角形图使用相同的复数 z,wz；坐标未任意改动。
+\draw[gray!45] (-.85,-.8) rectangle (5.0,6.45);
+\draw[->] (-.3,0)--(4.4,0);
+\draw[->] (0,-.3)--(0,6.0);
+\coordinate (O) at (0,0);
+\coordinate (Z) at (2.5,3.7);
+\coordinate (P) at (1.52,5.44);
+\draw[red!75!black,thick] (O)--(Z) (O)--(P) (Z)--(P);
+\fill (Z) circle (1.6pt) (P) circle (1.6pt);
+\node[right] at (Z) {$z$};
+\node[above right] at (P) {$wz$};
+\draw[green!45!black,->] (1.15,0) arc[start angle=0,end angle=55.954,radius=1.15];
+\node at (1.43,.65) {$\arg z$};
+\draw[green!45!black,->] (2.05,0) arc[start angle=0,end angle=74.389,radius=2.05];
+\node at (2.23,1.52) {$\arg(wz)$};
+\end{tikzpicture}
+\end{center}
+因此
+\[
+\arg(wz)=\arg w+\arg z
+\]
+（辐角等式按相差 $2\pi$ 的整数倍理解），并且我们已知道 $|wz|=|w||z|$。
+\end{enumerate}
+
+\subsection{总结}
+使用极坐标进行复数乘法时，应当
+\begin{itemize}
+\item \textbf{将模相乘}，但
+\item \textbf{将辐角相加}。
+\end{itemize}
+
+\subsection{警示}
+实数与复数的基本算术、代数规则唯一不同之处，是\emph{大小次序}。对任意两个实数 $x,y$，必有 $x>y$、$x<y$ 或 $x=y$。这种性质在很多情形下非常有用：例如，要证明两个实数相等，只需证明谁也不大于另一个即可。对于复数却不能这样做，因为我们无法在 $\C$ 上定义一种与其算术结构合理相容的大小次序。
+
+为了说明问题，姑且假设 $\C$ 上存在一种表现“合理”的大小次序。考虑 $i$ 是大于 $0$（正数）还是小于 $0$（负数）。无论怎样选，$i\cdot i$ 都是正数乘正数，或负数乘负数，因此结果必为正数；这就意味着 $-1$ 是正数。如果这还不足以令人警觉，再注意
+\[
+1=(-1)(-1)
+\]
+是正数乘正数，所以 $1$ 也是正数；于是
+\[
+0=1+(-1)
+\]
+是两个正数之和，竟然也成了正数。到这里，矛盾已经足够深刻，说明 $i$ 既不能被归为大于 $0$，也不能被归为小于 $0$ 的复数。
+
+% 原PDF第42页中部起的§2.3已由 ch02-series-de-moivre.tex 接续。

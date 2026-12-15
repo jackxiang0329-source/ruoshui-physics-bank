@@ -1,0 +1,208 @@
+% 原 PDF 192--198 页，第9章导言、§9.1.1--9.1.4；中文初译。
+\chapter{留数}
+\section{洛朗定理}
+泰勒定理告诉我们：若 $f$ 在以 $a$ 为圆心的圆盘 $D$ 上正则，则可表示为 $z-a$ 的幂级数。那么，若 $f$ 恰在 $a$ 处不正则，而在圆盘其他地方都正则，又能说些什么？这并非无理的提问：许多在其他方面表现良好的函数，恰恰在少数麻烦的点处不可导，甚至无定义。例如，理解 $\sin z/z$ 在零点附近的行为，或理解 $1/(z^2+1)$ 在 $i$、$-i$ 附近（但不包括这两点）的行为，都很有用。
+
+解决这类问题的关键工具是\emph{洛朗定理}。粗略说来，仍可用 $z-a$ 的“幂级数”表示这些函数，但除了泰勒级数中的非负整数次幂，还必须容许负整数次幂。定理和证明与泰勒定理相当平行；当然，此时不能指望用 $f$ 在 $a$ 的 $n$ 阶导数求第 $n$ 个系数，因为 $f$ 可能连在 $a$ 处都没有定义。
+
+\subsection{洛朗定理}
+设函数 $f$ 在圆盘 $D=D(a,L)$ 内除圆心 $a$ 外处处正则。\footnote{如果 $f$ 恰好也在 $a$ 正则，结论仍成立，只是此时直接使用泰勒定理更方便。}则对穿孔圆盘 $D\setminus\{a\}$ 中每个 $z$，可写为“双向幂级数”
+\[
+\boxed{f(z)=\sum_{n=-\infty}^{\infty}a_n(z-a)^n,}
+\]
+其中每个整数 $n\in\Z$ 的洛朗系数为
+\[
+\boxed{a_n=\frac1{2\pi i}\int_K\frac{f(w)}{(w-a)^{n+1}}\,dw,}
+\]
+$K$ 为任意以 $a$ 为圆心、半径小于 $L$ 的逆时针圆周。
+
+\noindent\textbf{证明}\quad 取穿孔圆盘中的典型点 $z$，选取以 $a$ 为圆心、半径均小于 $L$ 的两个圆 $C_+,C_-$，使 $z$ 在外圆 $C_+$ 内而在内圆 $C_-$ 外。
+\begin{center}
+\begin{tikzpicture}[x=.88cm,y=.88cm,>=stealth]
+% 原PDF第193页初图：两黑实线同心圆、红色虚线D、从90°和10°向外的两条蓝色径向割线。
+\draw[gray!50,thin](-3.04,-3.04)rectangle(3.04,3.04);
+\draw[red!70!black,densely dashed,thin](0,0)circle(2.74);
+\draw[thick](0,0)circle(2.20);
+\draw[thick](0,0)circle(1.36);
+\draw[blue!75!black,thick](90:1.36)--(90:2.20);
+\draw[blue!75!black,thick](10:1.36)--(10:2.20);
+\fill[red!75!black](0,0)circle(1.8pt)node[below left]{$a$};
+\fill(1.10,1.27)circle(1.7pt)node[above]{$z$};
+\node[red!70!black,font=\scriptsize]at(2.58,2.00){$D$};
+\node[font=\scriptsize]at(2.28,.82){$C_+$};
+\node[font=\scriptsize]at(.84,-.81){$C_-$};
+\end{tikzpicture}
+\end{center}
+用两条避开 $z$ 的线段连接内外圆。考察由 $C_+$、$C_-$ 围成的环域，把含 $z$ 的那块区域的边界记为 $\Gamma_2$，另一块的边界记为 $\Gamma_1$。两个边界都取各自区域的\emph{正向边界}：外侧圆弧逆时针、内侧圆弧顺时针；两条公共辅助径向边在相邻围道中走向相反，其积分因而互相抵消。\footnote{译者几何说明：在带孔区域上，“正向边界”不能误读为每一段圆弧都逆时针。具体应保持所围区域始终位于行进方向左侧，因此内圆弧取顺时针方向；这也解释了下文外圆积分减去内圆积分的负号。}
+
+\begin{center}
+\begin{tikzpicture}[scale=.7]
+% Γ1: large connected annular piece, its outer boundary CCW and inner boundary CW.
+\draw[blue!70!black,very thick]
+ (30:2) arc[start angle=30,end angle=330,radius=2]
+ --(-30:.8) arc[start angle=-30,end angle=-330,radius=.8] --cycle;
+\fill(0,0)circle(1.5pt)node[below left]{$a$};
+\fill(1.35,0)circle(1.8pt)node[above]{$z$};
+\draw[red!75!black,->,thick] (166:2) arc(166:184:2);
+\draw[red!75!black,->,thick] (194:.8) arc(194:166:.8);
+\draw[red!75!black,->,thick] (30:1.15)--(30:1.60);
+\draw[red!75!black,->,thick] (-30:1.65)--(-30:1.12);
+\node at (-1.35,0){$\Gamma_1$};
+\end{tikzpicture}\qquad
+\begin{tikzpicture}[scale=.7]
+% Γ2: small complementary wedge containing z; arrows confirm positive winding.
+\draw[gray!45] (0,0) circle (2);
+\draw[gray!45] (0,0) circle (.8);
+\draw[blue!70!black,very thick]
+ (-30:2) arc[start angle=-30,end angle=30,radius=2]
+ --(30:.8) arc[start angle=30,end angle=-30,radius=.8] --cycle;
+\fill(0,0)circle(1.5pt)node[below left]{$a$};
+\fill(1.35,0)circle(1.8pt)node[above]{$z$};
+\draw[red!75!black,->,thick] (-18:2)arc(-18:5:2);
+\draw[red!75!black,->,thick] (16:.8)arc(16:-8:.8);
+\draw[red!75!black,->,thick] (-30:.93)--(-30:1.40);
+\draw[red!75!black,->,thick] (30:1.63)--(30:1.16);
+\node at (1.5,-1.2){$\Gamma_2$};
+\end{tikzpicture}
+
+{\small 按原书第180页的分割几何重绘：$\Gamma_1$ 是避开 $z$ 的大块边界，$\Gamma_2$ 是包含 $z$ 的小扇形边界；红箭头标出各自的正向行进，公共辅助边方向相反。}
+\end{center}
+
+
+函数 $f(w)/(w-z)$ 在 $\Gamma_1$ 及其内部正则，但在 $\Gamma_2$ 内的 $w=z$ 处不正则。分别应用柯西定理和柯西积分公式，得到
+\[
+\int_{\Gamma_1}\frac{f(w)}{w-z}\,dw=0,\qquad
+\int_{\Gamma_2}\frac{f(w)}{w-z}\,dw=2\pi i f(z).
+\]
+\footnote{译者原书勘误：原著PDF第194页（印刷181页）在此处两条积分式中把积分变量写成 $f(w)/(w-z)$，但微分却误排为 $dz$。沿 $\Gamma_1,\Gamma_2$ 积分时运行的变量是 $w$，所以这里均应为 $dw$。事实上原书紧接着合并两条圆周积分的公式也正确写作 $dw$。本稿保留正确微分，并注明原印区别。}
+相加时，辅助线上的积分抵消，内圆按顺时针方向走过，因而
+\[
+2\pi if(z)=\int_{C_+}\frac{f(w)}{w-z}\,dw-
+\int_{C_-}\frac{f(w)}{w-z}\,dw=:I_1-I_2.
+\]
+第一项与泰勒定理的证明完全一样：
+\[
+I_1=\sum_{n=0}^{\infty}
+\left(\int_{C_+}\frac{f(w)}{(w-a)^{n+1}}\,dw\right)(z-a)^n.
+\]
+第二项采用相同方法，\footnote{原书将完整细节指向 11.3.16；这里也用到 8.2.1 的几何级数引理。}但必须交换 $z$ 和 $w$ 的位置：当 $w$ 沿内圆 $C_-$ 运动时，$w$ 比 $z$ 更接近 $a$。因此
+\[
+-I_2=\sum_{m=-\infty}^{-1}
+\left(\int_{C_-}\frac{f(w)}{(w-a)^{m+1}}\,dw\right)(z-a)^m.
+\]
+把两部分相加，统一求和指标，并除以 $2\pi i$，便得
+\[
+f(z)=\sum_{n=-\infty}^{\infty}a_n(z-a)^n.
+\]
+最后，系数积分究竟取 $C_+$、$C_-$ 还是其他以 $a$ 为圆心的圆，并无影响；参见 7.6.5。\hfill$\square$
+
+\subsection{说明}
+\begin{enumerate}
+\item “双向幂级数”的准确含义是：在穿孔圆盘中，每个 $z$ 都使
+\[
+\sum_{n=0}^{\infty}a_n(z-a)^n
+\quad\text{和}\quad
+\sum_{n=1}^{\infty}a_{-n}(z-a)^{-n}
+\]
+分别收敛，两者的和等于 $f(z)$。
+\item 与泰勒展开一样，洛朗展开具有\emph{唯一性}。若
+\[
+f(z)=\sum_{n=-\infty}^{\infty}a_n(z-a)^n
+=\sum_{n=-\infty}^{\infty}b_n(z-a)^n,
+\]
+则每个整数 $n$ 都有 $a_n=b_n$。证明比泰勒情形稍难，因为无法直接用 $a$ 处的 $n$ 阶导数，而需要再次交换求和与积分次序。细节可参看 11.3.14。
+\item 实际应用中，经常可以用更直接的方法找到洛朗展开。例如
+\[
+\frac{1-\cos z}{z^5}
+=\frac{1}{2!z^3}-\frac{1}{4!z}
++\frac z{6!}-\frac{z^3}{8!}+\cdots.
+\]
+这来自 $\cos z$ 的泰勒级数，先取相反数，再加 $1$，最后除以 $z^5$。由唯一性，它就是该函数在 $0$ 处的洛朗展开。
+\item 洛朗展开宜分为两部分：
+\[
+f(z)=\underbrace{\sum_{n=-\infty}^{-1}a_n(z-a)^n}_{\text{主要部分}}
++\underbrace{\sum_{n=0}^{\infty}a_n(z-a)^n}_{\text{正则部分}}.
+\]
+第二部分称为\emph{正则部分}，也可非正式地叫作泰勒部分；第一部分由负幂构成，称为\emph{主要部分}（也可以戏称“危险部分”）。函数在 $a$ 附近的行为主要由这一部分决定。上例的主要部分是 $1/(2z^3)-1/(24z)$。
+\item 洛朗展开中 $1/(z-a)$ 的系数称为函数在 $a$ 的\emph{留数}。上例的留数为 $-1/24$。后面将对此详加讨论。
+\end{enumerate}
+
+\subsection{例题}
+求下列函数在指定点的洛朗展开，并指出主要部分和留数：
+\begin{enumerate}
+\item $e^z$ 在 $0$；
+\item $e^{1/z}$ 在 $0$；
+\item $(z-\sin z)/z^3$ 在 $0$；
+\item $(z-\sin z)/z^4$ 在 $0$；
+\item $(z-\sin z)/z^5$ 在 $0$；
+\item $(z-\sin z)/z^6$ 在 $0$；
+\item $1/(z^2+1)$ 在 $i$；
+\item $\csc^2 z$ 在 $0$。
+\end{enumerate}
+\noindent\textbf{解答}
+\begin{enumerate}
+\item $e^z$ 在整个复平面正则，所以洛朗级数就是熟悉的泰勒级数
+\[
+e^z=1+z+\frac{z^2}{2!}+\frac{z^3}{3!}+\cdots;
+\]
+主要部分为空，留数为 $0$。
+\item $e^{1/z}$ 在 $\C\setminus\{0\}$ 上正则。\footnote{译者原书校勘：英文原著 PDF 第196页（印刷183页）在此处写成“regular on $\R\setminus\{0\}$”，将复平面误写为实数集。关于复变量的正则性和该点的洛朗展开，所需区域实际为 $\C\setminus\{0\}$；本稿使用正确集合。}将上式中的 $z$ 换成 $1/z$：
+\[
+e^{1/z}=1+\frac1z+\frac1{2!z^2}+\frac1{3!z^3}+\cdots.
+\]
+除常数项 $1$ 外，所有项构成主要部分；留数为 $1$。
+\item 由 $\sin z=z-z^3/3!+z^5/5!-z^7/7!+\cdots$，
+\[
+\frac{z-\sin z}{z^3}=\frac1{3!}-\frac{z^2}{5!}+\frac{z^4}{7!}-\cdots.
+\]
+主要部分不存在，留数为 $0$。
+\item 同样有
+\[
+\frac{z-\sin z}{z^4}=\frac1{3!z}-\frac z{5!}+\frac{z^3}{7!}-\cdots.
+\]
+主要部分为 $1/(3!z)$，留数 $1/6$。
+\item
+\[
+\frac{z-\sin z}{z^5}=\frac1{3!z^2}-\frac1{5!}+\frac{z^2}{7!}-\cdots.
+\]
+主要部分为 $1/(3!z^2)$，但留数仍为 $0$。
+\item
+\[
+\frac{z-\sin z}{z^6}=\frac1{3!z^3}-\frac1{5!z}+\frac z{7!}-\cdots.
+\]
+主要部分为 $1/(3!z^3)-1/(5!z)$，留数为 $-1/120$。
+\item 令 $w=z-i$，则 $z=w+i$，并在 $|w/(2i)|<1$ 时利用几何级数：
+\[
+\begin{aligned}
+\frac1{z^2+1}
+&=\frac1{w(w+2i)}
+=\frac1{2iw}\left(1+\frac w{2i}\right)^{-1}\\
+&=\frac1{2iw}\left(1-\frac w{2i}+\frac{w^2}{(2i)^2}-\cdots\right)\\
+&=-\frac{i}{2(z-i)}+\frac14+\frac i8(z-i)-\frac1{16}(z-i)^2+\cdots.
+\end{aligned}
+\]
+主要部分为 $-i/[2(z-i)]$，留数为 $-i/2$。
+\item 利用 $\sin^2 z=(1-\cos2z)/2$，
+\[
+\csc^2z=\frac2{1-\cos2z}
+=\frac1{z^2-z^4/3+\cdots}
+=\frac1{z^2}\left(1-\frac{z^2}{3}+\cdots\right)^{-1}.
+\]
+在 $z$ 足够接近零时，括号中与 $1$ 相减的量模小于 $1$，可用几何级数，得
+\[
+\csc^2z=\frac1{z^2}+\frac13+O(z^2).
+\]
+主要部分为 $1/z^2$，留数为 $0$。稍后 9.3.2 将介绍较简便的留数算法。
+\end{enumerate}
+
+以上例题表明，洛朗级数的主要部分可能含无穷多项、有限多个非零项，也可能一项都没有。为区分这三种情况，需要引入标准术语。
+
+\subsection{定义：奇点的分类}
+设 $f$ 在穿孔邻域 $D\setminus\{a\}=\{z\in\C:0<|z-a|<r\}$ 上正则，但在 $a$ 未定义，则称 $a$ 为 $f$ 的\emph{奇点}。更具体地：
+\begin{enumerate}
+\item 若 $a$ 处洛朗展开的主要部分没有任何非零项，称 $a$ 为\emph{可去奇点}；
+\item 若主要部分恰有有限个非零项，称 $a$ 为\emph{极点}；
+\item 若主要部分有无穷多个非零项，称 $a$ 为\emph{孤立本性奇点}；
+\item 在第 2 种情形，若主要部分中出现的 $1/(z-a)$ 的最高幂次为 $n$，则称 $a$ 为 $n$ 阶极点；
+\item 一阶、二阶、三阶极点也分别称为\emph{单极点、二阶极点、三阶极点}，有时也用四阶、五阶极点等称谓。
+\end{enumerate}

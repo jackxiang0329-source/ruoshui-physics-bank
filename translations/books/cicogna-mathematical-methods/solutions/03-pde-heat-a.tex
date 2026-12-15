@@ -1,0 +1,120 @@
+\section*{习题 3.102—3.105：热方程及漂移扩散}
+\Sol{3.102}
+（1）空间傅里叶变换后
+$\partial_t\widehat u(k,t)=-k^2\widehat u(k,t)$，故
+\[
+\boxed{\widehat u(k,t)=C(k)e^{-k^2t}}.
+\]
+（2）由初值 $\widehat u(k,0)=\widehat f(k)$ 得
+$\widehat u=e^{-k^2t}\widehat f$。
+对高斯函数作逆变换，得到
+\[
+\boxed{G(x,t)=\frac1{\sqrt{4\pi t}}e^{-x^2/(4t)}},
+\quad
+\boxed{u(x,t)=\int_\R G(x-s,t)f(s)\,ds}
+\quad(t>0).
+\]
+（3）对施瓦茨测试函数 $\varphi$，令 $x=2\sqrt t\,z$，
+$\int G(x,t)\varphi(x)dx
+=\pi^{-1/2}\int e^{-z^2}\varphi(2\sqrt t\,z)dz\to\varphi(0)$。
+所以 $\boxed{G(\cdot,t)\to\delta}$ 于 $\mathcal S'$，正是热半群恢复初值的必要条件。
+（4）$T_1f=e^{-1}f$ 等价于
+$(e^{-k^2}-e^{-1})\widehat f=0$。
+在 $L^2$ 中频域支撑于零测集合 $\{\pm1\}$ 的函数只能为零；
+在 $\mathcal S'$ 中零点是简单零点，存在
+$\widehat f=A\delta(k-1)+B\delta(k+1)$，
+即
+$\boxed{f(x)=C e^{ix}+D e^{-ix}}$。
+这些广义特征波不属于 $L^2(\R)$。
+
+\Sol{3.103}
+（1）由热方程频域表示，
+\[
+\boxed{\widehat{T_tf}(k)=e^{-tk^2}\widehat f(k)},
+\qquad
+\boxed{\|T_t\|_{L^2\to L^2}=1}\quad(t>0).
+\]
+严格地，普朗歇雷尔等式表明
+$\|T_t\|=\operatorname*{ess\,sup}_{k\in\R}e^{-tk^2}$。
+由于该乘子连续，且对任意 $\varepsilon>0$，
+集合 $\{k:e^{-tk^2}>1-\varepsilon\}$ 均有正测度，
+故其本性上确界等于 $1$。
+反向下界也可取支撑于足够小的 $|k|<\delta$
+区间内的归一化傅里叶输入构造极值列，
+不能仅凭 $k=0$ 单点等于 $1$（零测度）而断定
+本性上确界。
+另外 $T_t$ 为自伴收缩算子，
+$T_sT_t=T_{s+t}$。
+（2）若 $t\to\infty$，对几乎所有 $k$，
+$e^{-tk^2}\to0$（零点 $k=0$ 对 $L^2$ 无贡献）。
+控制收敛给出 $\boxed{\|T_tf\|_2\to0}$，
+故强、弱算子趋零；但 $\|T_t\|=1$ 对全部 $t>0$，不按算子范数趋零。
+（3）$t\downarrow0$，乘子逐点趋 $1$ 且模不超过 $1$，
+所以 $\boxed{\|T_tf-f\|_2\to0}$，也弱收敛至 $I$。
+对任意 $t>0$，
+$\|T_t-I\|=\operatorname*{ess\,sup}_{k}|e^{-tk^2}-1|=1$，
+所以不按算子范数收敛。
+
+\Sol{3.104}
+（1）$\widehat{\sin x/x}(k)=\pi\mathbf1_{(-1,1)}(k)$，故
+\[
+\widehat u(k,t)=\pi e^{-k^2t}\mathbf1_{(-1,1)}(k).
+\]
+（a）它属于 $L^2$，由普朗歇雷尔 $u(\cdot,t)\in L^2$。
+（b）频谱紧支且属于 $L^1$，故 $u\in C_0$；但在
+$k=\pm1$ 处频谱有非零跳跃，作两次分部积分得
+$u(x,t)=e^{-t}\sin x/x+O(x^{-2})$（$|x|\to\infty$），
+因此通常仅有 $1/|x|$ 衰减，\emph{不是}快速衰减。
+（c）上述振荡尾的绝对积分发散，故
+$\boxed{u(\cdot,t)\notin L^1(\R)}$。
+（2）对 $t>0$、任意非负整数 $m,n$，
+\[
+\partial_x^m\partial_t^n u
+=\mathcal F^{-1}\!\left[(-ik)^m(-k^2)^n e^{-tk^2}\widehat f\right].
+\]
+固定 $t>0$ 后带权高斯乘子属于 $L^\infty$ 且乘
+$\widehat f\in L^2$ 后属于 $L^1\cap L^2$，
+故各阶导数连续有界并属于 $L^2$。
+若初值是有限个狄拉克及其导数的线性组合，解为相应热核导数的线性组合，依然在任意 $t>0$ 光滑并属于 $L^2$。
+（3）用 $u=G_t*f$ 或多项式计算，
+\[
+\boxed{f=1\Rightarrow u=1,\quad
+f=x\Rightarrow u=x,\quad
+f=x^2\Rightarrow u=x^2+2t}.
+\]
+这是高斯的质量、均值 $0$、方差 $2t$ 所给；与分布傅里叶导数法一致。
+
+\Sol{3.105}
+（1）频域满足
+$\partial_t\widehat u=(-k^2+iak)\widehat u$。
+故
+\[
+\boxed{\widehat G_a(k,t)=e^{-tk^2+iakt}},\quad
+\boxed{G_a(x,t)=\frac1{\sqrt{4\pi t}}
+e^{-(x-at)^2/(4t)}}.
+\]
+即 $u_a(x,t)=u_0(x-at,t)$：漂移速度为正 $a$。
+（2）$f\in L^2$ 时，
+\[
+\|u_a(\cdot,1)-u_0(\cdot,1)\|_2^2
+=\frac1{2\pi}\int_\R e^{-2k^2}|e^{iak}-1|^2
+|\widehat f(k)|^2\,dk\to0
+\]
+由控制收敛；还可用
+$|e^{iak}-1|\le a|k|$ 及
+$\|k e^{-k^2}\|_\infty<\infty$ 给出
+$O(a)\|f\|_2$ 界。
+（3）$f=\delta''$ 不在 $L^2$，但 $t=1$ 时
+$u_a=G_1''(\cdot-a)$、$u_0=G_1''$。
+因 $G_1''\in H^1\subset L^2$，平移强连续性甚至给出
+$\boxed{\|u_a-u_0\|_2\le a\|G_1'''\|_2\to0}$。
+所以本问结论在这个特例中仍成立，不能因初值不是 $L^2$ 就断言失败。
+（4）当 $f=\operatorname{sgn}x$，
+$u_0(x,1)=\operatorname{erf}(x/2)$（此处为\emph{通常归一化}误差函数），在两端趋于 $\pm1$，故不属于 $L^2$；$u_a$ 同理。
+但 $u_a(x,1)=u_0(x-a,1)$，且
+$u_0'(x,1)=2G_1(x)\in L^2$。于是
+\[
+\boxed{\|u_a-u_0\|_2
+\le a\|u_0'\|_2=2a\|G_1\|_2\to0}.
+\]
+此性质不能从两个函数本身的 $L^2$ 性直接推出。

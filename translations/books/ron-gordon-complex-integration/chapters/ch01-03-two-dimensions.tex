@@ -1,0 +1,184 @@
+% 原 PDF 第 30--35 页；原书第 13--18 页。式 (1.66)--(1.86)，图 1.1、1.2。
+\section{二维情形}
+
+我们经常会遇到如下形式的二重求和：
+\begin{equation}
+S=\sum_{k=1}^{m}\sum_{\ell=1}^{n}a_{k\ell}.
+\tag{1.66}\label{eq:1.66}
+\end{equation}
+对这样的有限和，可以交换两重求和的顺序，即
+\begin{equation}
+S=\sum_{\ell=1}^{n}\sum_{k=1}^{m}a_{k\ell}.
+\tag{1.67}\label{eq:1.67}
+\end{equation}
+如果两个上限中有一个或两个为无穷大，只要满足适当的收敛条件，仍然可以交换求和顺序。交换求和顺序是计算级数的一种有趣而有力的技巧。即使一个求和范围依赖另一个指标，也同样可以使用这一思路。我们在下面的例子中计算
+\begin{equation}
+S=\sum_{k=1}^{\infty}\frac{H_k}{(k+1)^2}.
+\tag{1.68}\label{eq:1.68}
+\end{equation}
+依据调和数 $H_k$ 的定义，可以把它写成二重和：
+\begin{equation}
+S=\sum_{k=1}^{\infty}\frac{1}{(k+1)^2}
+\sum_{\ell=1}^{k}\frac1\ell .
+\tag{1.69}\label{eq:1.69}
+\end{equation}
+如何交换两重求和的顺序，并非一眼就能看出来。解决办法是考察和式所遍历的格点，见图~\ref{fig:gordon-lattice}。在上面的二重和中，对每个 $k$，求和沿水平方向取点；交换顺序时，则对每个 $\ell$ 沿竖直方向取点。由此可知，该二重和等于
+\input{figures/lattice.tex}
+\begin{equation}
+\begin{split}
+S
+&=\sum_{\ell=1}^{\infty}\frac1\ell
+\sum_{k=\ell}^{\infty}\frac1{(k+1)^2}\\
+&=\sum_{\ell=1}^{\infty}\frac1\ell
+\sum_{k=\ell+1}^{\infty}\frac1{k^2}.
+\end{split}
+\tag{1.70}\label{eq:1.70}
+\end{equation}
+
+实际上，内层级数还可以表示为积分：
+\begin{equation}
+\sum_{k=\ell+1}^{\infty}\frac1{k^2}
+=\int_0^{\infty}\frac{u\e^{-\ell u}}{\e^u-1}\,\dd u.
+\tag{1.71}\label{eq:1.71}
+\end{equation}
+这一恒等式留给读者自行推导。于是
+\begin{equation}
+S=\sum_{\ell=1}^{\infty}\frac1\ell
+\int_0^{\infty}\frac{u\e^{-\ell u}}{\e^u-1}\,\dd u.
+\tag{1.72}\label{eq:1.72}
+\end{equation}
+这里的求和—积分交换需要的是可核验的定理，而不只是两种运算的线性性：
+对 $u>0$ 及 $\ell\ge1$，式~\eqref{eq:1.72} 的被积项非负，
+因此可以直接使用\emph{托内利定理}（Tonelli theorem）交换无穷求和与积分。
+并且 $H_k\le1+\log k$（$k\ge1$），故原级数
+$\sum_{k\ge1}H_k/(k+1)^2$ 确实有限。这就同时保证交换后的积分收敛。
+原书以「两算子都是线性的」解释交换，缺少必需的收敛论证。
+由此得到
+\begin{equation}
+\begin{split}
+S
+&=\int_0^{\infty}\frac{u}{\e^u-1}
+\sum_{\ell=1}^{\infty}\frac{\e^{-\ell u}}{\ell}\,\dd u\\
+&=-\int_0^{\infty}u\e^{-u}
+\frac{\log(1-\e^{-u})}{1-\e^{-u}}\,\dd u.
+\end{split}
+\tag{1.73}\label{eq:1.73}
+\end{equation}
+令 $x=\e^{-u}$，首先得到
+\[
+S=\int_0^1\frac{\log x\,\log(1-x)}{1-x}\,\dd x.
+\]
+然后再作对称代换 $x\mapsto1-x$，才可化为
+\begin{equation}
+S=\int_0^1\frac{\log x\log(1-x)}{x}\,\dd x.
+\tag{1.74}\label{eq:1.74}
+\end{equation}
+\noindent{\footnotesize\textbf{校勘说明：}原书式~\eqref{eq:1.74} 前写作 $x=-\log u$，但由式~\eqref{eq:1.73} 推导式~\eqref{eq:1.74} 的正确替换应为 $x=\e^{-u}$；已在译文中明示更正。\par}
+
+这正是以后各章学习复积分时将会遇到的一类积分。不过，使用本章稍后回顾的熟悉方法，也能计算它。这里先让我们一窥后续内容：将 $\log(1-x)$ 按泰勒级数展开，再次交换求和与积分的次序，便得到
+\begin{equation}
+S=-\sum_{m=1}^{\infty}\frac1m
+\int_0^1x^{m-1}\log x\,\dd x.
+\tag{1.75}\label{eq:1.75}
+\end{equation}
+读者可以通过分部积分证明
+\begin{equation}
+S=\sum_{m=1}^{\infty}\frac1{m^3},
+\tag{1.76}\label{eq:1.76}
+\end{equation}
+也就是
+\begin{equation}
+\sum_{k=1}^{\infty}\frac{H_k}{(k+1)^2}=\zeta(3),
+\tag{1.77}\label{eq:1.77}
+\end{equation}
+其中 $\zeta$ 是黎曼 ζ 函数。
+
+在非矩形区域上进行二重积分时，也会遇到类似问题。考察
+\begin{equation}
+I=\int_0^1\!\dd x\int_{x^2}^{1}
+\frac{x^3}{\sqrt{1-y^6}}\,\dd y.
+\tag{1.78}\label{eq:1.78}
+\end{equation}
+交换积分次序。只要画出积分区域，就能看出原积分等于
+\begin{equation}
+I=\int_0^1\frac{\dd y}{\sqrt{1-y^6}}
+\int_0^{\sqrt{y}}x^3\,\dd x,
+\tag{1.79}\label{eq:1.79}
+\end{equation}
+也就是
+\begin{equation}
+I=\frac14\int_0^1\frac{y^2}{\sqrt{1-y^6}}\,\dd y.
+\tag{1.80}\label{eq:1.80}
+\end{equation}
+令 $u=y^3$，便有
+\begin{equation}
+I=\frac1{12}\int_0^1\frac{\dd u}{\sqrt{1-u^2}}
+=\frac{\pi}{24}.
+\tag{1.81}\label{eq:1.81}
+\end{equation}
+
+尽管这个例子不算很难，却能说明完全依赖 Maple、Mathematica 等计算机代数系统（CAS）可能带来的问题。例如，某个版本的 Maple 曾返回下式：
+\begin{equation}
+I=-\frac1{12}
+\frac{2\,{}_3F_2\!\left(\frac16,\frac12,\frac12;\frac76,\frac32;1\right)
+\Gamma\!\left(\frac56\right)\Gamma\!\left(\frac23\right)-\pi^{3/2}}
+{\Gamma\!\left(\frac56\right)\Gamma\!\left(\frac23\right)}.
+\tag{1.82}\label{eq:1.82}
+\end{equation}
+值得注意的是，该版本 Maple 给出的答案\emph{并没有错}！只是它的形式如此复杂，以至于人们会觉得几乎无从理解或进一步研究这个结果，那实在可惜。
+
+二维还有一个重要概念：平面上的曲线积分。考虑定义在平面区域 $D$ 内及其边界上的二维向量函数
+\[
+\boldsymbol F(x,y)=\bigl(P(x,y),Q(x,y)\bigr).
+\]
+如果 $P$ 和 $Q$ 在 $D$ 内具有所需的连续偏导数，就可以利用格林定理，把区域上的二重积分与边界曲线上的积分联系起来。
+
+\medskip
+\noindent\textbf{定理 1.2（格林定理）}\quad
+设 $D\subset\mathbb R^2$ 为有界平面区域，其边界
+$C=\partial D$ 是分段 $C^1$ 的简单闭曲线；
+$P,Q$ 在包含闭包 $\overline D$ 的某个开邻域内具有连续一阶偏导数。
+令边界 $C$ 按使区域始终位于行进方向左侧的正向（这里为逆时针）定向，则
+\begin{equation}
+\iint_D\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)
+\,\dd x\,\dd y
+=\oint_C(P\,\dd x+Q\,\dd y).
+\tag{1.83}\label{eq:1.83}
+\end{equation}
+格林定理的一项直接用途，是求由闭合曲线 $C$ 围成的平面区域面积：
+\begin{equation}
+\iint_D\,\dd x\,\dd y
+=\frac12\oint_C(x\,\dd y-y\,\dd x).
+\tag{1.84}\label{eq:1.84}
+\end{equation}
+有了它，即使是形状复杂的区域，例如任意多边形，计算面积也很方便。
+
+来看一道应用题：一只山羊用绳子拴在圆形草地边缘的木桩上，绳长为 $L$，草地半径为 $R$。它能吃到的草占整个草地的百分之几？
+
+图~\ref{fig:gordon-goat} 给出了这一情形。山羊能够吃到草的区域 $D$，由两段较粗的圆弧围成。从草地圆心看，该区域对应的圆心角为 $2\theta_0$；从拴绳的木桩看，对应角度为 $2\phi_0$。草地边界圆弧 $C_R$ 的参数方程为
+\[
+x=R\cos\theta,\qquad y=R\sin\theta;
+\]
+绳长对应的圆弧 $C_L$ 则为
+\[
+x=R+L\cos\phi,\qquad y=L\sin\phi.
+\]
+\input{figures/goat.tex}
+代入式~\eqref{eq:1.84}，可得
+\begin{equation}
+\iint_D\,\dd x\,\dd y
+=R^2\theta_0+L^2\phi_0-RL\sin\phi_0.
+\tag{1.85}\label{eq:1.85}
+\end{equation}
+只要确定 $\theta_0$ 和 $\phi_0$，所需积分其实十分简单。把上述面积除以 $\pi R^2$，并令 $\beta=L/R$，得到山羊能够吃到的草地面积比例：
+\begin{equation}
+\begin{split}
+\frac{1}{\pi R^2}\iint_D\,\dd x\,\dd y
+={}&\frac1\pi\arccos\left(1-\frac{\beta^2}{2}\right)
++\frac{\beta^2}{\pi}\arccos\frac{\beta}{2}\\
+&-\frac{\beta}{\pi}\sqrt{1-\frac{\beta^2}{4}},
+\qquad 0\le\beta\le2 .
+\end{split}
+\tag{1.86}\label{eq:1.86}
+\end{equation}
+例如，若山羊能够吃到的草恰好占整片草地的一半，则 $\beta\approx1.15873$，也就是说，绳长约比草地半径长 $15.9\%$。

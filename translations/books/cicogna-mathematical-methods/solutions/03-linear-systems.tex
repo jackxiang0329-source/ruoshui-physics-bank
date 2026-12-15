@@ -1,0 +1,344 @@
+\section*{习题 3.90—3.94：一般线性系统的解答}
+\Sol{3.90}
+若 $G\in L^1$（或已合理定义频域乘子），
+$\mathcal F[e^{-i\omega_0t}]=2\pi\delta(\omega-\omega_0)$。
+所以
+\[
+\widehat b=2\pi\widehat G(\omega_0)\delta_{\omega_0},
+\quad
+\boxed{b(t)=\widehat G(\omega_0)e^{-i\omega_0t}}.
+\]
+写 $\widehat G(\omega_0)=A e^{i\phi}$，则 $A\ge0$ 是放大倍数、$\phi$ 是相位移。若 $\widehat G(\omega_0)=0$，输出为零。
+对两个频率 $\omega_1\ne\omega_2$，
+\[
+\boxed{b(t)=\widehat G(\omega_1)e^{-i\omega_1t}
++\widehat G(\omega_2)e^{-i\omega_2t}},
+\]
+分别受各自幅度与相位因子影响。以上并未要求单色输入属于 $L^2$；它在 $\mathcal S'$ 中理解。
+
+\Sol{3.91}
+（1）在频域将主值乘以在实轴光滑的
+$(\omega-i)^{-2}$，部分分式为
+\[
+\frac1{(\omega-1)(\omega-i)^2}
+=\frac{i/2}{\omega-1}
+-\frac{i/2}{\omega-i}
+-\frac{1+i}{2(\omega-i)^2}.
+\]
+本书正号变换下有
+\[
+\mathcal F^{-1}\left[\operatorname{PV}\frac1{\omega-1}\right]
+=-\frac i2e^{-it}\operatorname{sgn}t,\quad
+\mathcal F^{-1}\frac1{\omega-i}=i\theta(-t)e^t,\quad
+\mathcal F^{-1}\frac1{(\omega-i)^2}=t\theta(-t)e^t.
+\]
+故所求为
+\[
+\boxed{\frac14e^{-it}\operatorname{sgn}t
++\frac12\theta(-t)e^t-\frac{1+i}{2}t\theta(-t)e^t}.
+\]
+主值所取的实轴半留数与部分分式公式一致。
+（2）$G_1=i\theta(-t)e^t$；高阶极点按频域求导，
+\[
+G_n(t)=\frac{i(-i)^{n-1}}{(n-1)!}
+t^{n-1}\theta(-t)e^t.
+\]
+故 $\boxed{G_n\ \text{为实值}\iff n\ \text{为偶数}}$。
+（3）$\widehat{\sin t}
+=i\pi[\delta(\omega-1)-\delta(\omega+1)]$。
+代入乘子 $(\omega-i)^{-2}$，得到
+$\boxed{b(t)=-\frac12\cos t}$，为实值。
+（4）对 $a(t)=\sin|t|$，利用时域 $G_2(t)=t\theta(-t)e^t$，
+\[
+b(t)=\int_t^\infty(t-s)e^{t-s}\sin|s|\,ds
+=\boxed{\begin{cases}
+\tfrac12\cos t+(t-1)e^t,&t<0,\\
+-\tfrac12\cos t,&t\ge0.
+\end{cases}}
+\]
+两侧 $b,b'$ 在零点连续，均为实值，并直接满足
+$(D-1)^2b=-a$；这与频域乘子完全一致。
+
+\Sol{3.92}
+（1）$\widehat b=-i\omega\widehat a=\widehat{\dot a}$，
+因此 $\boxed{b=\dot a}$，当 $a=\theta$ 时
+$\boxed{b_0=\delta}$。
+（2）注意
+$(1-i\varepsilon\omega)^{-2}$
+是 $k_\varepsilon(t)=\theta(t)t\varepsilon^{-2}e^{-t/\varepsilon}$
+的傅里叶变换。故
+$G_\varepsilon=Dk_\varepsilon$，
+对于 $a=\theta$，
+\[
+\boxed{b_\varepsilon(t)=
+\theta(t)\frac t{\varepsilon^2}e^{-t/\varepsilon}}.
+\]
+因为 $\int b_\varepsilon=1$，且缩放后对任意施瓦茨测试函数
+$\langle b_\varepsilon,\varphi\rangle
+=\int_0^\infty u e^{-u}\varphi(\varepsilon u)\,du
+\to\varphi(0)$，故
+$\boxed{b_\varepsilon\to\delta}$ 于 $\mathcal S'$。
+也有 $G_\varepsilon\to\delta'$；
+虽然 $\widehat G_\varepsilon\in L^2$ 对每个 $\varepsilon>0$，并不在该范数中趋于无界函数 $-i\omega$。
+
+\Sol{3.93}
+写 $\widehat G_0=1-2(1+\omega^2)^{-1}+(1+\omega^2)^{-2}$，
+于是
+$G_0=\delta+\frac{|t|-3}{4}e^{-|t|}$，
+$G_\tau(t)=G_0(t-\tau)$。
+对输入 $a=1+\theta$，因 $\widehat G_0(0)=0$，常数部分输出为零。
+积分得
+\[
+\boxed{b_\tau(t)=B(t-\tau)},\qquad
+B(z)=\begin{cases}
+-\frac{z+2}{4}e^z,&z<0,\\
+\frac{2-z}{4}e^{-z},&z>0.
+\end{cases}
+\]
+因此 $b_\tau\in L^1\cap L^2$，在 $t=\tau$ 跳跃 $1$，不连续（所以不可在此点微分），其余区域光滑、指数衰减。
+当 $\tau\to+\infty$，对固定 $t$ 有 $b_\tau(t)\to0$，
+并于 $\mathcal S'$ 和 $L^2$ 弱拓扑趋零；但
+$\|b_\tau\|_2=\|B\|_2>0$，所以不在 $L^2$ 范数下趋零。
+
+\Sol{3.94}
+（1）$\widehat G_T=(e^{i\omega T}-1)/(i\omega)$，
+而
+$\widehat a=i\sqrt\pi\,\omega e^{-\omega^2/4}/2$。
+因而
+\[
+\widehat b_T=\frac{\sqrt\pi}{2}
+(e^{i\omega T}-1)e^{-\omega^2/4},
+\quad
+\boxed{b_T(t)=\tfrac12(e^{-(t-T)^2}-e^{-t^2})}.
+\]
+（2）平移的第一个高斯在 $\mathcal S'$ 中趋零，
+故 $\boxed{b_T\to-\tfrac12e^{-t^2}}$ 于 $\mathcal S'$，
+并在 $L^2$ 弱拓扑趋该极限；但其 $L^2$ 范数不趋零，所以
+\emph{不强收敛}到该极限。
+（3）若 $G=\theta$，则
+$\boxed{b(t)=\int_{-\infty}^t s e^{-s^2}ds
+=-\tfrac12e^{-t^2}}$，与分布极限相同。
+
+\Sol{3.95}
+$\widehat G_c=\mathbf1_{(-c,c)}$，故
+$\widehat b_c=\mathbf1_{(-c,c)}\widehat a$。
+（1）取任何非零 $a\in L^2$，使 $\widehat a$ 支撑在
+$\{|\omega|>c\}$，就有 $b_c=0$。
+（2）对任意 $a\in L^2$，
+$\|b_c\|_2\le\|a\|_2$；
+有限频带使 $\widehat b_c\in L^1$，并且对所有 $m\ge0$，
+$\omega^m\widehat b_c\in L^1$，故
+$b_c\in C^\infty$，连同各阶导数有界并在无穷远趋零。
+但一般\emph{不能}断言 $b_c\in L^1$，例如令
+$\widehat a=\mathbf1_{(-c/2,c/2)}$，则
+$b_c=\sin(ct/2)/(\pi t)$，绝对积分发散。
+（3）由于 $\mathbf1_{(-c,c)}\to1$，由普朗歇雷尔
+$\boxed{b_c\to a\text{ 于 }L^2}$，
+同时 $G_c\to\delta$ 于 $\mathcal S'$。
+但 $\|I-T_c\|=1$，故滤波器并不以算子范数收敛到恒等算子。
+
+\Sol{3.96}
+$\widehat G_T(\omega)=2\sin(T\omega)/\omega$。
+（1）它的零点为离散非零集合
+$\omega=k\pi/T$（$k\ne0$），零测度，因此 $L^2$ 核为 $\{0\}$；
+若允许缓增分布输入，则可取
+$\widehat a=\delta(\omega-k\pi/T)$（$k\ne0$）作为非零解。
+（2）$b_T(t)=\int_{t-T}^{t+T}a(s)ds$。
+Young 不等式给出
+$\|b_T\|_2\le2T\|a\|_2$；柯西—施瓦茨不等式 给出
+$\|b_T\|_\infty\le\sqrt{2T}\|a\|_2$。
+又 $\widehat G_T,\widehat a\in L^2$，故
+$\widehat b_T\in L^1$，所以 $b_T\in C_0(\R)$。
+在弱导数意义下
+$b_T'(t)=a(t+T)-a(t-T)\in L^2$，
+因此 $b_T\in H^1$，但一般不属于 $C^1$；
+也不能保证 $b_T\in L^1$，取
+$a(t)\sim(1+|t|)^{-p}$、$1/2<p\le1$ 的非负尾即可。
+（3）$G_T\to1$ 于 $\mathcal S'$，而
+$\boxed{\widehat G_T\to2\pi\delta}$ 于 $\mathcal S'$。
+（4）若 $a\in L^1\cap L^2$，
+$b_T(t)=\int_{t-T}^{t+T}a(s)ds\to A:=\int_\R a(s)ds$
+对每个固定 $t$ 成立，且 $|b_T|\le\|a\|_1$；
+所以 $b_T\to A$ 于 $\mathcal S'$。
+频域
+$\widehat b_T=\widehat a\,2\sin(T\omega)/\omega
+\to2\pi\widehat a(0)\delta$。
+若 $A\ne0$，极限常数不属于 $L^2$，自然不存在 $L^2$ 范数收敛；不能把分布收敛误说成强收敛。
+
+\Sol{3.97}
+写 $K(t)=\theta(t)e^{-t}$，则
+$\widehat K=(1-i\omega)^{-1}$，
+因此形式频域传递函数是
+\[
+\boxed{\widehat G_\alpha(\omega)=
+\frac{1-i\omega}{1+\alpha-i\omega}
+=1-\frac{\alpha}{1+\alpha-i\omega}}.
+\]
+（1）$\alpha=1$ 时唯一缓增基本解为
+$\boxed{G_1=\delta-\theta(t)e^{-2t}}$。
+$\alpha=-1$ 时频域零点在 $\omega=0$，
+得到所有缓增解
+$\boxed{G_{-1}=\delta+\theta(t)+C}$；
+其导数方程为 $b'=a'+a$。
+$\alpha=-2$ 时唯一缓增解是
+$\boxed{G_{-2}=\delta-2\theta(-t)e^t}$；
+它在全体普通分布解中不是唯一。
+（2）对 $\alpha=-2,a=0$，微分原方程（先检验因果积分收敛）得
+$b'-b=0$，故 $\boxed{b_0(t)=Ce^t}$，
+指数 $\beta=1$。
+（3）全部不限制增长的基本解为
+$\boxed{G=\delta-2\theta(-t)e^t+Ce^t}$。
+选 $C=2$ 就得到
+$\boxed{G_{\rm causal}=\delta+2\theta(t)e^t}$，
+它是因果的，但在正无穷远指数增长，非缓增分布。
+上述非缓增公式需作用于使原卷积积分存在的输入；
+仅由频域乘法不能声称其可作用于任意 $\mathcal S'$ 输入。
+
+\Sol{3.98}
+（1）令 $G'=\delta-\delta_1$，一个取零前史的格林函数为
+$\boxed{G=\theta(t)-\theta(t-1)=\mathbf1_{(0,1)}(t)}$。
+其最一般分布解为 $G+C$（常数齐次项），且频域
+$-i\omega\widehat G=1-e^{i\omega}$。
+（2）相应的零齐次常数输出
+$b=\int_{t-1}^t a(s)ds$；
+当 $a=t e^{-t^2}$ 时
+$\boxed{b=(e^{-(t-1)^2}-e^{-t^2})/2}$；
+当 $a=\theta(t)$ 时
+$\boxed{b=t_+-(t-1)_+}$。
+可在每式后加常数作为微分方程一般解。
+（3）若右端改为 $a(t)+a(t-1)$，
+$G'=\delta+\delta_1$，可选
+$\boxed{G=\theta(t)+\theta(t-1)+C}$。
+对于上述两个输入分别有
+\[
+\boxed{b=-\tfrac12(e^{-t^2}+e^{-(t-1)^2})+C},\qquad
+\boxed{b=t_++(t-1)_++C}.
+\]
+这里 $t_+=t\theta(t)$。对不衰减输入，常数格林函数的卷积未必单独存在，
+故“任意 $C$”应理解为微分方程积分常数，而非无条件的全空间卷积。
+
+\Sol{3.99}
+（1）频域中
+\[
+-\omega^2\widehat G=2-e^{i\omega}-e^{-i\omega}
+=2(1-\cos\omega).
+\]
+因此
+$\widehat G=-2(1-\cos\omega)/\omega^2$，
+它在 $\omega=0$ 有可去奇点，且属于 $L^2$。
+取逆变换得到
+\[
+\boxed{G_0(t)=-(1-|t|)_+},\qquad
+\boxed{G(t)=G_0(t)+At+B}.
+\]
+因为 $G_0''=2\delta_0-\delta_{-1}-\delta_1$，直接检验正确。
+其中 $G_0$ 是唯一 $L^2$ 格林函数；任意 $At+B$ 为齐次自由度。
+（2）$a=\delta'$ 时，因
+$G_0*\delta'=G_0'$，
+\[
+\boxed{b_0(t)=
+\begin{cases}-1,&-1<t<0,\\1,&0<t<1,\\0,&|t|>1,\end{cases}}
+\]
+再加任意 $At+B$。
+$a(t)=t$ 时，因 $\int G_0=-1$ 且 $\int sG_0(s)ds=0$，
+$b_0=-t$，故通解为
+$\boxed{b(t)=-t+At+B}$。
+$a(t)=\theta(t)e^{-t}$ 时，
+\[
+\boxed{b_0(t)=
+\begin{cases}
+0,&t\le-1,\\
+-t-e^{-(t+1)},&-1<t<0,\\
+t-2+(2-e^{-1})e^{-t},&0\le t<1,\\
+-(e+e^{-1}-2)e^{-t},&t\ge1.
+\end{cases}}
+\]
+它来自 $G_0*a$ 的有限区间积分，分段的 $b_0,b_0'$ 连续，
+二阶导数的跳跃恰生成右端；一般解加 $At+B$。
+注意对于非 $L^1$ 输入 $a=t$，$G_0$ 紧支集使卷积仍可定义。
+
+\Sol{3.100}
+（1a）在二变量核为 $\delta(t+t')$ 时，
+$\boxed{b(t)=a(-t)}$，即时间反射，而不是普通卷积的平移不变作用。
+（1b）令 $s=-t'$，则
+\[
+b(t)=\int_\R G(t-s)a(-s)ds
+=(G*a^{(-)})(t),\qquad a^{(-)}(s)=a(-s).
+\]
+因 $\widehat{a^{(-)}}(\omega)=\widehat a(-\omega)$，
+频域中 $\widehat b=\widehat G(\omega)\widehat a(-\omega)$。
+对 $G=\theta e^{-t}$，
+$a=\theta e^{-\alpha t}$（$\alpha>0$），直接计算
+\[
+\boxed{b(t)=\frac1{1+\alpha}
+\begin{cases}
+e^{\alpha t},&t<0,\\ e^{-t},&t\ge0.
+\end{cases}}
+\]
+等价的频域乘子为
+$[(1-i\omega)(\alpha+i\omega)]^{-1}$。
+（2）逐点乘法系统的积分核为
+$\boxed{G(t,t')=M(t)\delta(t-t')}$，因
+$\int G(t,t')a(t')dt'=M(t)a(t)$。
+与卷积核 $G(t-t')$ 的区别在于该系统通常不是时间平移不变的。
+
+\Sol{3.101}
+（1）使用
+$\mathcal F^{-1}[\operatorname{PV}(1/\omega)](t)
+=-\frac i2\operatorname{sgn}t$。
+由于原条件左侧是
+$-\operatorname{PV}(1/\omega)*g$，逆变换为
+$+i\pi\operatorname{sgn}t\,f(t)$，右侧逆变换为 $i\pi f(t)$。
+所以
+$(\operatorname{sgn}t-1)f(t)=0$，得到
+$\boxed{\operatorname{supp}f\subseteq[0,\infty)}$。
+（2）令 $\sigma,\eta\in\{\pm1\}$，
+\[
+I_{\sigma,\eta}(\omega)
+=\operatorname{PV}\int_\R
+\frac{e^{i\sigma y}}{(y+\eta i)(y-\omega)}dy.
+\]
+若 $\sigma=1$，上半平面闭合；若 $\sigma=-1$，下半平面闭合（取顺时针方向）。
+半留数与非实极点的留数给出统一表达式
+\[
+\boxed{I_{\sigma,\eta}(\omega)
+=\sigma i\pi\frac{e^{i\sigma\omega}}{\omega+\eta i}
++2\sigma i\pi\mathbf1_{\{\sigma=-\eta\}}
+\frac{e^{\sigma\eta}}{-\eta i-\omega}}.
+\]
+特别是仅当 $\sigma=\eta$ 时，只有第一项，
+恰满足（1）的 $I=\pi i g$ 需 $\sigma=\eta=+1$；
+若 $\sigma=\eta=-1$，结果是 $-\pi i g$。
+（3）利用
+\[
+\mathcal F^{-1}\frac1{\omega+i}=-i\theta(t)e^{-t},
+\qquad
+\mathcal F^{-1}\frac1{\omega-i}=i\theta(-t)e^t,
+\]
+乘 $e^{i\sigma\omega}$ 表示平移 $t\mapsto t-\sigma$，故
+\[
+\boxed{\begin{array}{ll}
+e^{iy}/(y+i):& -i\theta(t-1)e^{-(t-1)},\\
+e^{-iy}/(y+i):& -i\theta(t+1)e^{-(t+1)},\\
+e^{iy}/(y-i):& i\theta(1-t)e^{t-1},\\
+e^{-iy}/(y-i):& i\theta(-t-1)e^{t+1}.
+\end{array}}
+\]
+四者中只有第一项支撑于 $t\ge0$，满足原 Kramers--Kronig
+因果关系。其余三项不满足指定的正号。
+（4）写 $g=G_1+iG_2$，将
+$\operatorname{PV}\int g(y)/(y-\omega)dy=i\pi g(\omega)$
+取实部与虚部，得到
+\[
+\operatorname{PV}\int_\R\frac{G_1(y)}{y-\omega}dy=-\pi G_2(\omega),
+\quad
+\operatorname{PV}\int_\R\frac{G_2(y)}{y-\omega}dy=\pi G_1(\omega).
+\]
+若 $G_1=(1+\omega^2)^{-1}$，取
+$\boxed{G_2(\omega)=\omega/(1+\omega^2)}$，
+故
+$\boxed{g(\omega)=1/(1-i\omega),\quad
+G(t)=\theta(t)e^{-t}}$。
+这是 $L^2$ 的因果系统，实虚部受希尔伯特变换约束；
+适当无零点与解析条件下振幅和相位也由色散关系关联，
+并非任意可独立指定。

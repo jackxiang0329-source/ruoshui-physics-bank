@@ -1,0 +1,334 @@
+\section*{第四章 4.13—4.19：李代数与生成元独立校核}
+\Sol{4.13}
+（1）任意 $U\in SU(n)$ 是酉矩阵，能在正交基中对角化成
+$U=V\operatorname{diag}(e^{i\theta_1},\ldots,e^{i\theta_n})V^\dagger$。
+因为 $\det U=1$，可适当给角度加 $2\pi$ 的整数倍，
+使 $\sum_j\theta_j=0$。取
+$A=V\operatorname{diag}(i\theta_j)V^\dagger$，
+则 $\boxed{A^\dagger=-A,\ \operatorname{tr}A=0,\ e^A=U}$。
+实线性空间 $\mathfrak{su}(n)$ 中对角元的纯虚部分给
+$n-1$ 个自由度，非对角复数对给 $n(n-1)$ 个实自由度，
+故 $\boxed{\dim_\R\mathfrak{su}(n)=n^2-1}$。
+$[A,B]^\dagger=-[A,B]$ 且 $\operatorname{tr}[A,B]=0$。
+移去迹为零条件便有
+$\boxed{\dim U(n)=n^2}$。
+（2）实正交矩阵连通单位分支 $SO(n)$ 可以分块成
+二维旋转与单位块，各旋转块为实反对称块的指数，
+故 $SO(n)=\exp\mathfrak{so}(n)$（逐个元素可取某对数）。
+反对称矩阵迹零，所以 $\det(e^A)=e^{\operatorname{tr}A}=1$；
+自然不可能产生 $\det=-1$ 的正交矩阵。
+独立分量在严格上三角部分，故
+$\boxed{\dim SO(n)=n(n-1)/2}$。
+例如
+$J_1=E_{32}-E_{23},\
+J_2=E_{13}-E_{31},\
+J_3=E_{21}-E_{12}$
+构成 $\mathfrak{so}(3)$ 基。
+
+\Sol{4.14}
+（1）$e^{aA_1}e^{bA_1}=e^{(a+b)A_1}$，
+因此是一参数阿贝尔子群。
+两个不同生成元 $A_1,A_2$ 若不交换，指数群一般不交换；
+例如 $[J_1,J_2]=J_3\ne0$，小参数时群交换子的最低阶
+为 $ab[J_1,J_2]$。
+（2）指数级数
+$e^{\sum a_i A_i}=I+\sum a_iA_i+O(\|\mathbf a\|^2)$，
+故 $\boxed{(\partial_{a_i}M)_{\mathbf a=0}=A_i}$。
+这说明生成元是单位元处的切向量。
+
+\Sol{4.15}
+（1）旋转矩阵 $R(\phi)$ 的导数在零点为
+$\boxed{J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}}$，
+且 $e^{\phi J}=\cos\phi\,I+\sin\phi\,J$。
+（2）源书推动的参数为快度 $\alpha$，
+$\boxed{K=\begin{pmatrix}0&-1\\-1&0\end{pmatrix}}$，
+$e^{\alpha K}=\cosh\alpha I+\sinh\alpha K$。
+（3）按原题给出的四个矩阵次序，
+\[
+\boxed{\begin{array}{ll}
+e^{aJ}=\begin{pmatrix}\cos a&-\sin a\\\sin a&\cos a\end{pmatrix},
+&
+e^{a\operatorname{diag}(i,-i)}=\operatorname{diag}(e^{ia},e^{-ia}),\\[2mm]
+e^{aK}=\begin{pmatrix}\cosh a&-\sinh a\\-\sinh a&\cosh a\end{pmatrix},
+&
+e^{a\operatorname{diag}(1,-1)}=\operatorname{diag}(e^a,e^{-a}).
+\end{array}}
+\]
+关键是前两类平方为 $-I$，后两类平方为 $+I$。
+
+\Sol{4.16}
+所有单参数矩阵群都是
+$\{e^{aA}:a\in\R\}$，按原题顺序：
+（i）$A=1$：正数乘法伸缩 $e^a$，无周期。
+（ii）$A=i$：单位圆 $e^{ia}$，周期 $2\pi$。
+（iii）$A=\operatorname{diag}(1,2)$：
+各方向按 $e^a,e^{2a}$ 各向异性正伸缩。
+（iv）$A=i\operatorname{diag}(1,2)$：
+在二维复坐标相位同时绕转，第二频率为第一的两倍，
+共同周期 $2\pi$。
+（v）$A=i\operatorname{diag}(1,\sqrt2)$：
+频率比无理；轨道在二维环面中稠密但不是周期群，
+其闭包是二维环面 $U(1)^2$。
+（vi）$A=I+J$：$e^{aA}=e^aR(a)$，
+为对数螺旋式的旋转加整体伸缩。
+（vii）$A=\operatorname{diag}(J,1)$（前三维）：
+平面旋转与第三轴上的 $e^a$ 放大同步，不周期。
+（viii）任意方阵 $A$：若尔当—谢瓦莱分解
+$A=S+N$，$[S,N]=0$ 时
+$e^{aA}=e^{aS}\sum_{j\ge0}(aN)^j/j!$。
+实特征值产生伸缩、纯虚值产生旋转，非平凡幂零若尔当块产生剪切；
+它们的一参数轨道由同一参数耦合，未必闭合。
+
+\Sol{4.17}
+组合法则为
+$\boxed{(O,\mathbf b)(O',\mathbf b')
+=(OO',\mathbf b+O\mathbf b')}$。
+映射到
+$\rho(O,\mathbf b)=\begin{psmallmatrix}O&\mathbf b\\0&1\end{psmallmatrix}$
+后矩阵乘法正复现该组合法则；
+若 $\rho(O,\mathbf b)=I_4$，则 $O=I_3,\mathbf b=0$，
+故该表示忠实。
+单位元连通分支的六个生成元可取
+\[
+\boxed{A_i=\begin{pmatrix}J_i&0\\0&0\end{pmatrix},\quad
+B_i=\begin{pmatrix}0&e_i\\0&0\end{pmatrix}}
+\]
+（$e_i$ 是三维标准列向量，$J_i$ 取 4.13 的旋转基）。
+由矩阵交换子直接得
+$\boxed{[A_i,A_j]=\varepsilon_{ijk}A_k,\
+[A_i,B_j]=\varepsilon_{ijk}B_k,\
+[B_i,B_j]=0}$。
+这些矩阵只生成 $SE(3)$ 的连通分支；全 $E(3)$ 的反射在另一分支。
+
+\Sol{4.18}
+（1）变量平移保持勒贝格测度，所以
+$\|U_af\|_2^2=\int|f(x-a)|^2dx=\|f\|_2^2$，
+且 $U_a^{-1}=U_{-a}$。
+在 $C_c^\infty$ 等稠密定义域上，
+$U_af=f-a f'+o(a)$，故
+$\boxed{A=-\partial_x}$，
+三维时为 $A_j=-\partial_{x_j}$。
+物理中自伴动量取 $P_j=-i\hbar\partial_{x_j}$，
+注意生成元与厄米量相差常数因子。
+（2）$R_\phi^{-1}(x,y)
+=(x+\phi y,\ y-\phi x)+O(\phi^2)$，
+所以
+$\boxed{A_{\rm rot}=y\partial_x-x\partial_y=-\partial_\phi}$。
+这是 $L^2(\R^2)$ 酉旋转群的反自伴生成元。
+（3）在 $(X=ct,x)$ 中令
+$L(\alpha)=\exp(\alpha K)$，
+其在函数上的拉回通常定义为 $f(L(\alpha)^{-1}(X,x))$。
+因
+$L(-\alpha)(X,x)=(X+\alpha x,x+\alpha X)+O(\alpha^2)$，
+故
+$\boxed{A_{\rm 推动}=x\partial_X+X\partial_x}$。
+若采用直接而非逆拉回约定，则整体符号反转；必须与题目 4.12
+的矩阵作用方向一致。
+
+\Sol{4.19}
+（1）由 $T_af(x)=f(e^{-a}x)$，
+$\boxed{D=-x\partial_x}$。
+变量替换 $y=e^{-a}x$ 给
+$\|T_af\|_2^2=e^a\|f\|_2^2$，
+所以 $T_a$ 不酉。
+在 $C_c^\infty$ 上分部积分得到
+$D^\dagger=x\partial_x+1$，因而
+$D^\dagger\ne-D$ 也不等于 $D$。
+（2）$S_a=e^{-a/2}T_a$，
+$\|S_af\|_2=\|f\|_2$；
+生成元为
+$\boxed{D'=-x\partial_x-\tfrac12}$。
+由分部积分
+$(D')^\dagger=-D'$ 在自然光滑核上成立，
+且连续酉一参数群的 斯通 定理保证其闭包为反自伴生成元。
+
+\section*{第四章 4.20—4.26：李代数闭包及 Heisenberg 群}
+\Sol{4.20}
+（1）对二维实李代数基 $A_1,A_2$，唯一独立交换子
+$[A_1,A_2]=aA_1+bA_2$。
+若 $a=b=0$ 为 阿贝尔；否则取非零
+$B_2=aA_1+bA_2$，再找 $B_1$ 使
+$[B_1,B_2]=B_2$，故仅两种同构类型：
+$\boxed{[B_1,B_2]=0\text{ 或 }[B_1,B_2]=B_2}$。
+（2）$D=-x\partial_x,P=-\partial_x$，
+对测试函数直接算
+$\boxed{[D,P]=P}$。
+矩阵
+$D'=E_{11},P'=E_{12}$ 也满足
+$[D',P']=P'$，两个矩阵线性独立，
+给出忠实的李代数表示。
+
+\Sol{4.21}
+以线性向量场的矩阵形式表示
+$D_1=-E_{11}$、$D_2=-E_{22}$、
+$A=E_{12}-E_{21}$。
+因
+\[
+\boxed{[D_1,A]=-(E_{12}+E_{21})\ne
+c_1D_1+c_2D_2+c_3A},
+\]
+原给的三个生成元\emph{不构成封闭三维李代数}。
+加入 $S=E_{12}+E_{21}$ 后闭包是
+\[
+\boxed{\mathfrak g=\mathfrak{gl}(2,\R)
+=\mathfrak{sl}(2,\R)\oplus\R I}.
+\]
+其一维中心 $\R I$ 是非零可解理想，因此
+$\mathfrak{gl}(2,\R)$ 并非半单；
+三维导出代数 $\mathfrak{sl}(2,\R)$ 才是半单。
+\EditorialNote{原书所称“上述代数为半单的三维代数”与实际伸缩及旋转生成元的闭合结果不符。即使改为 $\mathfrak{sl}(2,\R)$，也不同构于实紧李代数 $\mathfrak{so}(3)$（基灵形式的符号不同）。平面欧几里得代数 $\mathfrak e(2)$ 与 $(1+1)$ 维庞加莱代数 $\mathfrak{iso}(1,1)$ 均含二维交换平移理想，且二者作为实李代数也彼此不同构。}
+本题三个生成元的群闭包包含独立 $x,y$ 伸缩与旋转，
+产生非奇异行列式为正的 $GL^+(2,\R)$ 型连通群，
+不是上述任一三维群。
+
+\Sol{4.22}
+（1）取两个 推动 $K_x,K_y$ 和旋转 $J$，
+选定标准洛伦兹李代数符号约定得
+\[
+\boxed{[J,K_x]=K_y,\quad
+[J,K_y]=-K_x,\quad
+[K_x,K_y]=-J}.
+\]
+该三维实代数是
+$\mathfrak{so}(2,1)$（也局部同构于
+$\mathfrak{sl}(2,\R)$），不是
+$\mathfrak{so}(3)$。
+（2）对三个旋转 $J_i$、三个洛伦兹推动 $K_i$，
+\[
+\boxed{[J_i,J_j]=\varepsilon_{ijk}J_k,\quad
+[J_i,K_j]=\varepsilon_{ijk}K_k,\quad
+[K_i,K_j]=-\varepsilon_{ijk}J_k}.
+\]
+该六维代数为 $\mathfrak{so}(3,1)$。
+（3）再取时间平移 $P_0$ 和空间平移 $P_i$，
+所有 $[P_\mu,P_\nu]=0$，
+旋转对四维平移的作用为
+$[J_i,P_0]=0,\
+[J_i,P_j]=\varepsilon_{ijk}P_k$。
+若取符号使 $K_i$ 的向量场为
+$-(t\partial_i+x_i\partial_t)$、$P_\mu=\partial_\mu$，
+则
+\[
+\boxed{[K_i,P_0]=P_i,\quad
+[K_i,P_j]=\delta_{ij}P_0}.
+\]
+它们与六个洛伦兹交换关系一起构成十维
+$\mathfrak{iso}(3,1)=\mathfrak{so}(3,1)\ltimes\R^4$。
+改变推动或平移的整体符号会相应改变表中的符号，不影响同构类型。
+
+\Sol{4.23}
+（1）对 $D_n=x^n\partial_x$，直接计算
+\[
+\boxed{[D_m,D_n]=(n-m)D_{m+n-1}}.
+\]
+于是
+$[D_0,D_1]=D_0$，
+$[D_1,D_2]=D_2$，
+$[D_0,D_2]=2D_1$；
+故 $D_0,D_1,D_2$ 闭合为三维
+$\mathfrak{sl}(2,\R)$。
+但是\textbf{原书后半句按字面不成立}：
+选取 $D_1=x\partial_x$ 与
+$D_3=x^3\partial_x$，
+则 $[D_1,D_3]=2D_3$，
+两者生成\emph{二维}有限维李代数，
+尽管指数 $3>2$。
+更一般地，$D_1,D_n$ 对任何 $n>1$ 都闭合。
+若选择非特殊的两个高次幂，反复交换往往产生无界次数，
+但必须排除上述反例后才可给出通用性断言。
+（2）按原印正确系数设
+$A_1=(-D_0+D_2/2)/\sqrt2$、
+$A_2=D_1$、
+$A_3=(D_0+D_2/2)/\sqrt2$，则
+\[
+\boxed{[A_2,A_1]=A_3,\quad
+[A_2,A_3]=A_1,\quad
+[A_1,A_3]=-A_2}.
+\]
+这是三维非紧代数
+$\mathfrak{sl}(2,\R)\simeq\mathfrak{so}(2,1)$，
+同 4.22 的 $(2+1)$ 维洛伦兹型交换关系等价。
+因基灵形式不定，它不同构于实紧的 $\mathfrak{so}(3)$。
+
+\Sol{4.24}
+逐类检查：
+（a）$R(a)=\begin{psmallmatrix}1&a\\0&1\end{psmallmatrix}$，
+$R(a+b)=R(a)R(b)$，
+它忠实（$R(a)=I$ 仅 $a=0$）、
+可约（$e_1$ 张成不变直线）、非酉（$a\ne0$ 时不保模）。
+（b）$U_af(x)=f(x-a)$ 酉且忠实；
+$\widehat{U_af}(k)=e^{ika}\widehat f(k)$。
+任意有正测度的真可测集合 $J\subsetneqq\R$，
+频谱支撑于 $J$ 的闭子空间不变，所以可约。
+（c）$\chi_\lambda(a)=e^{i\lambda a}$ 是一维酉不可约表示。
+$\lambda=0$ 时整个群在核中，
+$\lambda\ne0$ 时核包含 $(2\pi/\lambda)\mathbb Z$，
+故都\emph{不忠实}。
+（d）$\rho_\mu(a)=e^{\mu a}$ 是一维不可约；
+$\mu\ne0$ 时忠实但非酉，$\mu=0$ 时平凡且酉但非忠实。
+因此四类均不同时具备酉、不可约和忠实三性质。
+更一般地 $\R$ 的任意连续不可约酉表示均为字符
+$e^{i\lambda a}$，其周期核阻止忠实性。
+
+\Sol{4.25}
+（1）含反射的等距群是
+$E(1)=\R\rtimes\mathbb Z_2$，
+$(a,\epsilon)(b,\eta)=(a+\epsilon b,\epsilon\eta)$，
+其中反射满足
+$S T_a S^{-1}=T_{-a}$；该群非交换。
+在 $L^2(\R)$ 中可定义
+$(U_{(a,\epsilon)}f)(x)=f(\epsilon(x-a))$，
+它是酉表示且忠实。
+若原有一维角色 $e^{i\lambda a}$ 想扩展到一维，
+反射共轭要求
+$e^{i\lambda a}=e^{-i\lambda a}$ 对所有 $a$，
+从而 $\lambda=0$；
+非零 $\lambda$ 可由双频率空间
+$\operatorname{span}\{e^{i\lambda x},e^{-i\lambda x}\}$
+得到二维表示（作为广义函数）。
+（2）三维平移群 $\R^3$ 的连续一维酉角色是
+$e^{i\mathbf k\cdot\mathbf a}$，
+在 $L^2(\R^3)$ 上的常规平移表示仍酉、忠实但可约。
+加入 $O(3)$ 后
+$E(3)=\R^3\rtimes O(3)$，
+$(O,\mathbf a)(O',\mathbf b)
+=(OO',\mathbf a+O\mathbf b)$，
+作用为 $f(\mathbf x)\mapsto
+f(O^{-1}(\mathbf x-\mathbf a))$。
+单独固定非零 $\mathbf k$ 的一维角色不能保持对全部旋转不变，
+必须扩展至其旋转轨道上的频率分量；这说明
+全欧几里得群的表示一般不同于平移群的一维角色。
+
+\Sol{4.26}
+（1）$A_1=E_{12}$、$A_2=E_{23}$、
+$A_3=E_{13}$，因为
+$E_{12}E_{23}=E_{13}$、$E_{23}E_{12}=0$，
+\[
+\boxed{[A_1,A_2]=A_3,\quad
+[A_1,A_3]=[A_2,A_3]=0}.
+\]
+各 $A_j^2=0$，因此
+$e^{tA_j}=I+tA_j$。
+群乘法在参数中为
+$(a_1,a_2,a_3)\cdot(b_1,b_2,b_3)
+=(a_1+b_1,a_2+b_2,a_3+b_3+a_1b_2)$。
+（2）对
+$U(\mathbf a)f(x)=e^{-ia_3}e^{ixa_2}f(x-a_1)$，
+其相位在连乘时额外出现
+$e^{-ia_1b_2}$，恰与上述群乘法相符；
+平移、调制和常数相位均保 $L^2$ 范数，故为酉表示。
+生成元为
+\[
+\boxed{B_1=-\partial_x,\quad
+B_2=ix,\quad B_3=-iI},
+\quad
+[B_1,B_2]=-iI=B_3,
+\]
+另两基本交换子为零。
+（3）设闭子空间 $W\subset L^2(\R)$ 在所有 $U$ 下不变，
+其正交投影 $P_W$ 由酉性也与所有平移和调制交换。
+与所有调制交换迫使 $P_W$ 是位置空间的乘子，
+与全部平移交换又迫使该乘子几乎处处为常数。
+投影的常数只能是 $0$ 或 $1$，
+故 $W=\{0\}$ 或 $L^2(\R)$，
+即 $\boxed{U\text{ 不可约}}$。

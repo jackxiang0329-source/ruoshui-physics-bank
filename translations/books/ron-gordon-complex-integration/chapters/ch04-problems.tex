@@ -1,0 +1,79 @@
+% 原 PDF 150--152 页；原书 pp.134--136；第四章全部习题 4.1--4.9。
+\section*{习题}
+\addcontentsline{toc}{section}{习题}
+
+\noindent\textbf{4.1}\quad 计算下列积分，参数 $n\in\mathbb N$ 且 $n>2$：
+\begin{enumerate}[label=(\alph*),leftmargin=2.8em]
+\item $\displaystyle\int_0^\infty\frac{\log x}{x^n-1}\,\dd x$；
+\item $\displaystyle\int_0^\infty\frac{\log^2x}{x^n-1}\,\dd x$；
+\item $\displaystyle\int_0^\infty\frac{\log^2x}{(x^n-1)^2}\,\dd x$。
+\end{enumerate}
+
+\noindent\textbf{4.2}\quad
+\begin{enumerate}[label=(\alph*),leftmargin=2.8em]
+\item 为式~\eqref{eq:4.28} 的积分找到一种\emph{减少留数个数的围道}，并得到相同答案。
+\item 对本章习题 4.1 中的三类含 $n$ 的积分，确定哪些 $n$ 值允许使用减少留数的围道（原书题号误印为 1.1）。
+\end{enumerate}
+\noindent{\footnotesize\textbf{原书题号改正依据：}
+英文原题确实印为 “the integrals in Prob. 1.1”，
+但第一章 1.1 仅有级数而没有参数 $n$；紧邻的第四章
+习题 4.1 恰有三类关于整数 $n>2$ 的积分，与
+“the integrals” 和 “for what values of $n$”
+两处限定一一对应。因此正文按内容改指习题 4.1，
+并明确保留原印 1.1 的勘误记录，而不是默默替换编号。\par}
+
+\noindent\textbf{4.3}\quad 计算：
+\begin{enumerate}[label=(\alph*),leftmargin=2.8em]
+\item $\displaystyle\int_0^\infty\frac{\log x\log(1+x)}{x^{2n}-1}\,\dd x$，其中 $n\in\mathbb N$ 且 $n>2$；
+\item $\displaystyle\int_0^\infty\frac{\log x\log(a+x)}{(x-1)(x+a)}\,\dd x$，其中 $a>0$；
+\item $\displaystyle\int_0^\infty\frac{\log x\log^2(1+x)}{x^2-1}\,\dd x$；
+\item $\displaystyle\int_0^\infty\frac{\log^2x\log(1+x)}{(x^2-1)^2}\,\dd x$。
+\end{enumerate}
+
+\noindent\textbf{4.4}\quad
+\begin{enumerate}[label=(\alph*),leftmargin=2.8em]
+\item 用复积分证明式~\eqref{eq:4.111}。
+\item 对 $m\in\mathbb N$，求
+\[
+\int_0^\infty\frac{\sin x}{\sinh x}e^{-(2m+1)x}\,\dd x.
+\]
+令 $m\to\infty$，据此猜测一个无穷和的值，再用复积分证明猜想。
+\end{enumerate}
+
+\noindent\textbf{4.5}\quad 选择适当的复被积函数及围道，计算
+\[
+\int_0^\infty
+\frac{\sin(\pi x^2)\cosh(\pi x)}{\sinh^2(\pi x)}\,\dd x.
+\]
+提示：回想本章讨论过的围道。
+
+\noindent\textbf{4.6}\quad 当 $k\in\mathbb R$、$|a|<\pi$ 时，选择恰当的复被积函数和围道，计算
+\[
+\int_{-\infty}^{\infty}\frac{\sinh(ax)}{\sinh(\pi x)}e^{ikx}\,\dd x .
+\]
+提示同上。
+
+\noindent\textbf{4.7}\quad 证明式~\eqref{eq:4.129} 推导中用到的振荡积分
+\[
+\int_0^\infty e^{-iat^2}\,\dd t
+\]
+在适当意义下收敛。提示：构造一种减少留数个数的围道进行计算。
+
+\noindent\textbf{4.8}\quad
+\begin{enumerate}[label=(\alph*),leftmargin=2.8em]
+\item 验证式~\eqref{eq:4.137} 中的解析信号是否满足条件 (4.114)。
+\item 验证式~\eqref{eq:4.137} 中信号的实部和虚部是否满足式~\eqref{eq:4.144} 所给的帕塞瓦尔等式。
+\end{enumerate}
+\noindent{\footnotesize\textbf{数学提示：}对 (4.8)(a)，若取函数 $f(z)=e^{-az^2}[1+i\,\operatorname{erfi}(\sqrt a\,z)]$，必须根据复平面中的增长方向核验整条上半圆上的衰减；实轴上 $|\omega|\to\infty$ 的衰减不能单独证明 (4.114)。\par}
+
+\noindent\textbf{4.9}\quad
+\begin{enumerate}[label=(\alph*),leftmargin=2.8em]
+\item 已知实轴上 $u(\omega)=1/(1+\omega^2)$，确定解析信号 $f(\omega)$；并验证它的实部与虚部满足帕塞瓦尔等式~\eqref{eq:4.144}。
+\item 已知 $u(\omega)=\sin\omega/\omega$，确定解析信号 $f(\omega)$。验证帕塞瓦尔等式所需的工具将在下一章给出。
+\item 已知
+\[
+u(\omega)=
+\begin{cases}1,&|\omega|\le1,\\0,&|\omega|>1,\end{cases}
+\]
+确定解析信号 $f(\omega)$，并验证其两个分量满足帕塞瓦尔等式。
+\end{enumerate}

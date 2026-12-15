@@ -1,0 +1,106 @@
+% 原 PDF 147--150 页，原书 131--134 页；公式 (4.138)--(4.144)。
+\subsection*{为什么希尔伯特变换称为「变换」}
+
+回到书中给出的希尔伯特变换对 (4.116)、(4.117)。可以把其中一个视为正变换，用实部产生虚部；把另一个视为逆变换，再由虚部恢复实部。将 (4.117) 代入 (4.116)，形式上有
+\begin{equation}
+\begin{split}
+u(\omega)
+&=\frac1\pi\operatorname{PV}\int_{-\infty}^\infty
+\frac{\dd\omega'}{\omega'-\omega}
+\left[-\frac1\pi\operatorname{PV}
+\int_{-\infty}^\infty
+\frac{u(\omega'')}{\omega''-\omega'}\,\dd\omega''\right]\\
+&=\operatorname{PV}\int_{-\infty}^\infty u(\omega'')
+\left[-\frac1{\pi^2}\operatorname{PV}
+\int_{-\infty}^\infty
+\frac{\dd\omega'}{(\omega''-\omega')(\omega'-\omega)}\right]
+\,\dd\omega'' .
+\end{split}
+\tag{4.138}\label{eq:4.138}
+\end{equation}
+式~\eqref{eq:4.138} 中两个分母按照前节更正的上半平面约定作了同步变号，乘积保持不变。原印仍按另一套核号书写，详见勘误。
+
+这一计算暗含交换两重奇异积分的顺序。作者也指出，主值积分的换序并不平凡，必须借助特殊方法理解。这里引入物理中熟悉的狄拉克 δ 函数，利用其「筛选」性质形式上写为
+\begin{equation}
+u(\omega)=\int_{-\infty}^\infty
+u(\omega'')\,\delta(\omega''-\omega)\,\dd\omega'' .
+\tag{4.139}\label{eq:4.139}
+\end{equation}
+因此必须把两个奇异核用同一正则化方案处理。
+设 $\varepsilon>0$，引入 Poisson 核
+$P_\varepsilon(x)=\varepsilon/[\pi(x^2+\varepsilon^2)]$ 及其
+共轭核 $Q_\varepsilon(x)=x/[\pi(x^2+\varepsilon^2)]$。
+由 Fourier 乘子
+$\widehat{Q_\varepsilon}(k)=-i\,\operatorname{sgn}(k)e^{-\varepsilon|k|}$
+可知
+$-Q_\varepsilon*Q_\varepsilon=P_{2\varepsilon}$；
+由此得到严格的分布型恒等式
+\begin{equation}
+\delta(\omega''-\omega)=
+\lim_{\varepsilon\downarrow0}
+\frac{2\varepsilon}
+{\pi[(\omega''-\omega)^2+4\varepsilon^2]}
+\quad\text{（分布极限）}.
+\tag{4.140}\label{eq:4.140}
+\end{equation}
+将卷积写成实际\emph{绝对收敛}的积分，
+可得到原书 (4.141) 想表达、但普通主值形式无法成立的
+精确替代式
+\begin{equation}
+\begin{aligned}
+\delta(x)
+&=\lim_{\varepsilon\downarrow0}
+\left[-\frac1{\pi^2}\int_{-\infty}^{\infty}
+\frac{t(x-t)}
+{(t^2+\varepsilon^2)[(x-t)^2+\varepsilon^2]}
+\,\dd t\right]\\
+&=\lim_{\varepsilon\downarrow0}
+\frac{2\varepsilon}{\pi(x^2+4\varepsilon^2)}.
+\end{aligned}
+\tag{4.141}\label{eq:4.141}
+\end{equation}
+上述等号须先对每个 $\varepsilon>0$ 计算卷积，
+再对 Schwartz 测试函数取极限；不能交换成两个互相独立的
+普通主值积分。原印 (4.140)--(4.141) 将其形式地写为
+$+\pi^{-2}\operatorname{PV}\int_{\mathbb R}
+[t(t-x)]^{-1}\,\dd t$，其作为固定 $x\ne0$ 的
+普通主值实际为零，不可能逐点等于 $\delta(x)$。
+
+作者原先把 $\delta(x)$ 简写为「$x\ne0$ 时为零，
+$x=0$ 时为无穷」。为避免把分布当作取无穷值的普通函数，
+以测试函数极限准确表述其含义：
+\begin{equation}
+\lim_{\varepsilon\downarrow0}\int_{-\infty}^{\infty}
+\frac{2\varepsilon}{\pi(x^2+4\varepsilon^2)}
+\,\varphi(x)\,\dd x=\varphi(0),
+\qquad\varphi\in\mathcal S(\mathbb R).
+\tag{4.142}\label{eq:4.142}
+\end{equation}
+\begin{equation}
+\int_{-\infty}^{\infty}\delta(x)\,\dd x=1.
+\tag{4.143}\label{eq:4.143}
+\end{equation}
+这里 (4.142) 是便于直观理解的\emph{形式记号}，不是真正的逐点函数定义。更准确地说，δ 是分布，对足够好的测试函数 $\varphi$ 满足
+$\langle\delta,\varphi\rangle=\varphi(0)$。
+由正则化核直接核验 (4.143) 的归一化。
+对任意 $\varepsilon>0$，
+\[
+\int_{-\infty}^{\infty}
+\frac{2\varepsilon}{\pi(x^2+4\varepsilon^2)}
+\,\dd x
+=\frac1\pi\left[
+\arctan\frac{x}{2\varepsilon}
+\right]_{-\infty}^{\infty}=1.
+\]
+这也说明为何必须先保留联合正则化。
+原印采用相互嵌套的普通主值积分来验证归一化，
+没有证明换序合法，故不作为此处的数学依据。
+
+在转入下一章之前，再考虑解析信号的能量。如果 $u(\omega)$ 代表电场振幅，则在某些条件下 $u^2$ 可与能量密度成比例。将希尔伯特变换的一个分量代入另一个分量，并采用适当函数空间中的平方可积性，可得到
+\begin{equation}
+\boxed{\displaystyle
+\int_{-\infty}^{\infty}u(\omega)^2\,\dd\omega
+=\int_{-\infty}^{\infty}v(\omega)^2\,\dd\omega}.
+\tag{4.144}\label{eq:4.144}
+\end{equation}
+这类恒等式与\emph{帕塞瓦尔等式}密切相关。严格证明可以借助傅里叶变换中的酉性与 Hilbert 变换的乘子绝对值为 $1$。本书下一章将转向更一般的积分变换，并利用它们拓展复积分方法。

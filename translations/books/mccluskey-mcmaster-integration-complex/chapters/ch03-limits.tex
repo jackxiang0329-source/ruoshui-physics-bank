@@ -1,0 +1,190 @@
+% 对照原 PDF 57--62 页（原书印刷页 44--49），第 3.1.4--3.2.8 节。
+% 中文初译；插图为可编辑 TikZ 重绘，尚需出版级逐页视觉复核。
+\subsection{说明：函数的图像}
+实函数 $f:A\to B$ 的\emph{图像}，是坐标平面上满足 $y=f(x)$ 的所有点 $(x,y)$ 组成的集合，即
+\[
+ \{(x,f(x)):x\in A\}.
+\]
+如果陪域已知，那么完整掌握函数的图像，就等于掌握了有关该函数的一切信息；反过来也是如此。从更严格的观点来看，函数就是它的图像。即使不采用这种形式化观点，函数的示意图也常常是思考问题的有用辅助工具，同时能够记录信息：它递增还是递减？是否在某处取得最大值或最小值？是否存在断点或尖角？但我们始终不能过分依赖随手绘制的图像，因为它们的精确程度往往值得怀疑。
+
+\begin{center}
+\begin{tikzpicture}[x=0.83cm,y=0.69cm,>=stealth]
+\draw[->] (-4.5,0)--(4.4,0) node[right] {$x$};
+\draw[->] (0,-1.5)--(0,5.0) node[above] {$y$};
+\draw[thick] plot[smooth] coordinates {(-4,2.6)(-3.5,2.8)(-3,2.1)(-2.4,0.2)(-2,-0.8)(-1.4,-1.15)(-.7,-.5)(-.35,.6)(-.1,.15)(0,0)};
+\draw[thick] plot[smooth] coordinates {(.12,4.8)(.24,2.9)(.4,1.7)(.9,.8)(1.7,.45)(2.8,.29)(4,.2)};
+\draw[dashed] (.12,4.8)--(.12,5.0);
+\node[font=\small,align=center] at (2.8,4.65) {上方可能无界？};
+\node[font=\small,align=left] at (2.8,2.6) {在 $y$ 轴右侧\\递减？};
+\node[font=\small] at (-1.3,1.1) {尖点？};
+\node[font=\small] at (-2.2,-1.6) {最小值？};
+\node[font=\small,below] at (1.2,-.3) {$x=0$ 处有断点？};
+\end{tikzpicture}
+\end{center}
+
+\section{实函数的极限}
+无论函数 $f$ 在某个点 $p$ 是否有定义，当 $x$ 越来越接近 $p$ 时，$f(x)$ 的值常常会越来越接近某个“极限”数 $L$。经典例子是函数
+\[
+ f(x)=\frac{\sin x}{x}
+\]
+在 $x$ 很接近 $0$ 时的表现：尽管此时 $f(0)$ 根本没有意义，但只要 $x$ 非常接近 $0$ 而又不等于 $0$，就能让 $f(x)$ 任意接近 $1$。
+
+下面的示意图帮助我们想象 $x$ 极其接近 $0$ 时的情况。请注意，直觉上“应该”位于图像上的点 $(0,1)$ 实际上缺失了\footnote{为了引起注意，示意图特意夸大了这个“缺失点”的大小；下面两幅图中“补上的点”的大小也作了同样的夸张处理。}，因为 $f(0)$ 没有定义。
+
+\begin{center}
+\begin{tikzpicture}[x=.7cm,y=1.0cm,>=stealth]
+\draw[->] (-5,0)--(5,0) node[right] {$x$};\draw[->] (0,-.45)--(0,1.7) node[above] {$y$};
+\draw[thick] plot[smooth] coordinates {(-4.8,-.2)(-4,-.19)(-3,-.05)(-2,.45)(-1,.84)(-.35,.98)(0,1)(.35,.98)(1,.84)(2,.45)(3,-.05)(4,-.19)(4.8,-.2)};
+\draw[fill=white,thick] (0,1) circle (2.5pt);
+\node[below] at (0,-.48) {$f$ 的图像};
+\end{tikzpicture}
+\end{center}
+
+必须认识到：即使我们决定给这个函数在 $0$ 处指定某个值，也丝毫不会影响这里所说的极限。举例来说，可以定义稍有不同的函数
+\[
+ f_1(x)=\begin{cases}\dfrac{\sin x}{x},&x\ne0,\\[2pt]2,&x=0,\end{cases}
+\]
+或者用另一个（也许更合理的）公式定义
+\[
+ f_2(x)=\begin{cases}\dfrac{\sin x}{x},&x\ne0,\\[2pt]1,&x=0.\end{cases}
+\]
+\begin{center}
+\begin{tikzpicture}[x=.64cm,y=.74cm,>=stealth]
+\foreach \dy/\lab/\pt in {0/{f_1}/2,-3/{f_2}/1}{
+ \begin{scope}[yshift=\dy cm]
+ \draw[->] (-5,0)--(5,0);\draw[->] (0,-.4)--(0,2.45);
+ \draw[thick] plot[smooth] coordinates {(-4.8,-.2)(-4,-.19)(-3,-.05)(-2,.45)(-1,.84)(-.35,.98)(0,1)(.35,.98)(1,.84)(2,.45)(3,-.05)(4,-.19)(4.8,-.2)};
+ \draw[fill=white,thick] (0,1) circle (2.2pt);
+ \fill (0,\pt) circle (2.3pt);
+ \node[below] at (0,-.45) {$\lab$ 的图像};
+ \end{scope}
+}
+\end{tikzpicture}
+\end{center}
+
+无论对于 $f_1$、$f_2$ 还是原来的 $f$，当 $x$ 极其接近但不等于 $0$ 时，函数值都可以任意接近极限数 $1$。$x\to p$ 时 $f(x)$ 的极限，完全不关心 $f$ 在点 $p$ 本身取什么值（甚至是否有定义），而只关心它在 $p$ 附近的表现。
+
+上面的讨论和图示显然不够精确，无法支撑严肃的数学研究。实际上，有两种不同而且非常有用的办法可以消除这种不精确性：一种借助数列极限（我们已在第 1 章概述），另一种直接衡量“当 $x$ 足够接近 $p$ 时，$f(x)$ 近似等于 $L$”这句话中的误差。先看基于数列的办法。
+
+\subsection{定义：借助数列定义函数极限}
+设 $f:A\to B$，并且 $p$ 是 $A$ 的一个\emph{聚点}，即对任意 $\delta>0$，都存在 $x\in A$ 使 $0<|x-p|<\delta$。如果对于 $A\setminus\{p\}$ 中任意满足 $x_n\to p$ 的数列 $(x_n)_{n\in\N}$，都有 $f(x_n)\to L$，那么我们说当 $x$ 趋于（或收敛于）$p$ 时，函数 $f$ 趋于（或收敛于）$\R$ 中的极限 $L$。\footnote{译者严谨性补充：原书第46页的数列定义没有在开头显式说明 $p$ 必须为定义域的聚点，但第48页说明5明确指出必须能从定义域中任意接近 $p$。若无此条件，根本不存在趋于 $p$ 的穿孔定义域数列，“对每个这样的数列”将成为空真命题，使任意 $L$ 都符合形式表述、极限失去唯一性。}此时记为
+\[
+ \lim_{x\to p}f(x)=L,
+\]
+也可以写成 $f(x)\to L$（当 $x\to p$）。
+
+\subsection{例题}
+利用数列求函数
+\[
+ f(x)=\frac{x^3-8}{x^5-32}
+\]
+当 $x\to2$ 时的极限。
+
+\noindent\textbf{解}\quad 该函数的默认定义域是 $(-\infty,2)\cup(2,\infty)$，因为除 $x=2$ 外，公式对所有实数都有意义。
+
+任取定义域中的数列 $(x_n)$，使 $x_n\to2$，则
+\[
+ f(x_n)=\frac{x_n^3-8}{x_n^5-32}.
+\]
+（草算：不能直接分别计算分子和分母的极限，因为二者都趋于 $0$，而 $0/0$ 没有意义。不过，对所有实数 $t$，
+\[
+ t^3-8=(t-2)(t^2+2t+4),\qquad
+ t^5-32=(t-2)(t^4+2t^3+4t^2+8t+16).
+\]
+因此）
+\[
+ \begin{aligned}
+ f(x_n)&=\frac{x_n^3-8}{x_n^5-32}
+ =\frac{x_n^2+2x_n+4}{x_n^4+2x_n^3+4x_n^2+8x_n+16}\\
+ &\longrightarrow\frac{4+4+4}{16+16+16+16+16}
+ =\frac3{20}\qquad(n\to\infty).
+ \end{aligned}
+\]
+如果对此不够清楚，可参看第 1.3.2 节的最后一句。因此 $x\to2$ 时 $f(x)\to3/20$。当然，还可以用其他更高效的方法求出这个极限；不过归根结底，这些方法都建立在这样的定义之上。
+
+\subsection{定义：用 $\varepsilon$--$\delta$ 语言定义函数极限}
+仍设 $f:A\to B$ 且 $p$ 是 $A$ 的聚点。如果对于每个正实数 $\varepsilon$（可以把它理解为某种应用允许的误差容限），都能找到正数 $\delta$（可以理解为为了保证实际误差小于容限，$x$ 必须与 $p$ 接近到何种程度），使得
+\[
+ \text{对每个 }x\in A,\quad
+ 0<|x-p|<\delta\quad\Longrightarrow\quad |f(x)-L|<\varepsilon,
+\]
+那么我们说 $x\to p$ 时 $f$ 趋于极限 $L\in\R$。仍记为 $\lim_{x\to p}f(x)=L$ 或 $f(x)\to L$（当 $x\to p$）。
+
+\subsection{例题}
+考虑在 $x\ne0$ 时定义的函数
+\[
+ f(x)=\sqrt[3]{x}\,\sin\frac1x.
+\]
+用 $\varepsilon$--$\delta$ 论证证明 $x\to0$ 时 $f(x)\to0$。
+
+\noindent\textbf{解}\quad 只要 $x\ne0$，
+\[
+ |f(x)-0|
+ =\left|\sqrt[3]{x}\sin\frac1x\right|
+ =\left|\sqrt[3]{x}\right|\left|\sin\frac1x\right|
+ \le\sqrt[3]{|x|}.
+\]
+任给 $\varepsilon>0$，取 $\delta=\varepsilon^3>0$。于是
+\[
+ 0<|x-0|<\delta\quad\Longrightarrow\quad
+ |f(x)-0|\le\sqrt[3]{|x|}
+ <\sqrt[3]{\varepsilon^3}=\varepsilon.
+\]
+得证。
+
+\subsection{说明}
+\begin{itemize}
+\item 3.2.3 中括号里的解释当然不是定义的严格组成部分，在更正式的教材中通常不会出现。这里加入它们，只是希望帮助读者理解定义所表达的意思：只要把 $x$ 限制在距 $p$ 足够小且明确指定的范围内（但绝不能让 $x$ 恰好等于这个特殊点 $p$，同时必须使 $x$ 留在定义域中），就能保证“$f(x)$ 是 $L$ 的一个良好近似”这句话的误差小于任何预先给定的容限。
+\item 下面几点值得强调：
+\begin{enumerate}
+\item 虽然形式看起来相当不同，定义 3.2.1 和 3.2.3 完全等价：满足一个就必然满足另一个。
+\item 因而在处理函数极限问题时，可以自由选择其中任何一个，逻辑结论都不会受到影响。
+\item 实际上，许多问题（甚至是相当多的问题）用 3.2.1 更快、更容易；但也有相当一部分问题（包括不少困难问题）用 3.2.3 更合适、更有效。因此两种定义都需要掌握。
+\item 并非所有函数在所关注的点都有极限。例如，图中这两类函数在中间的“断点”处均无极限。
+\begin{center}
+\begin{tikzpicture}[x=.64cm,y=.58cm,>=stealth]
+\begin{scope}
+\draw[gray!45] (-.70,-.65) rectangle (4.85,4.85);
+\draw[->] (-.2,0)--(4.5,0);\draw[->] (0,-.2)--(0,4.5);
+\draw[densely dotted] (2.6,0)--(2.6,3.2);
+\draw[thick] plot[smooth] coordinates {(1.2,.35)(1.8,.55)(2.3,.85)(2.6,1.1)};
+\draw[thick] plot[smooth] coordinates {(2.6,2.1)(3.1,2.75)(3.8,4.05)};
+\end{scope}
+\begin{scope}[xshift=5.2cm]
+\draw[gray!45] (-.70,-.65) rectangle (4.85,4.85);
+\draw[->] (-.2,0)--(4.5,0);\draw[->] (0,-.2)--(0,4.5);
+\draw[thick] (.25,.9)--(2.4,.9);
+\draw[densely dotted] (2.4,0)--(2.4,4.1);
+\draw[thick] plot[smooth] coordinates {(2.65,3.9)(2.8,2.6)(3,1.85)(3.4,1.35)(4.2,1.13)};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\item 要使函数 $f$ 在 $x\to p$ 时的极限有意义，$p$ 必须是定义域 $A$ 的聚点，即在每一个以 $p$ 为中心的小邻域内都有不同于 $p$ 的定义域点。否则，形式定义的量词条件会空真，不能据此判定唯一极限。例如，讨论实函数 $\log x$ 在 $x\to-3$、$\sqrt x$ 在 $x\to-4$，或 $\arcsin x$ 在 $x\to2$ 时的极限，都没有意义：在每种情况下，函数的定义域都不包含距关注点不到 $1$（甚至更远）范围内的任何点。
+\item 虽然大多数学习者掌握定义 3.2.1 与 3.2.3 都会感到（相对）困难，但从它们推导出的许多重要结果却十分自然、符合直觉。下面列出三个以后要用到的结果。
+\end{enumerate}
+\end{itemize}
+
+\subsection{定理：实函数极限的代数运算}
+设 $f,g$ 是两个函数，$K$ 是实常数，并且当 $x\to p$ 时 $f(x)\to L$、$g(x)\to M$。则
+\begin{enumerate}
+\item $f(x)+g(x)\to L+M$；
+\item $f(x)-g(x)\to L-M$；
+\item $Kf(x)\to KL$；
+\item $f(x)g(x)\to LM$；
+\item $|f(x)|\to|L|$；
+\item 若 $M\ne0$，则 $\dfrac{f(x)}{g(x)}\to\dfrac LM$。
+\end{enumerate}
+以上极限均在 $x\to p$ 时成立。
+
+\subsection{定理：不等式下的函数极限}
+设函数 $f,g$ 在 $x\to p$ 时均有极限，并且对所有充分接近但不等于 $p$ 的 $x$ 都有 $f(x)\le g(x)$。则
+\[
+ \lim_{x\to p}f(x)\le\lim_{x\to p}g(x).
+\]
+
+\subsection{定理：函数极限的夹逼原理}
+设 $f,g,h$ 是三个函数，$f(x)$ 与 $h(x)$ 在 $x\to p$ 时都趋于同一极限 $L$，并且对于所有充分接近但不等于 $p$ 的 $x$，
+\[
+ f(x)\le g(x)\le h(x).
+\]
+那么当 $x\to p$ 时也有 $g(x)\to L$。

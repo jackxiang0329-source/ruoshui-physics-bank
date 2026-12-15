@@ -1,0 +1,124 @@
+% Original PDF pp.237–240; eqs (6.63)–(6.76).
+\subsection*{将 $h$ 变换用于复积分}
+
+现在出现本书极富启发性的技巧：使用\emph{渐近展开}完成一个\emph{精确积分}的求值。考虑两个支点之间的积分
+\begin{equation}
+I=\int_0^1\frac{\log^2x}{\sqrt{x-x^2}}\,\dd x.
+\tag{6.63}\label{eq:6.63}
+\end{equation}
+这是 Beta 函数关于参数的二阶导数，但本书要展示一种新的围道途径。考虑
+\begin{equation}
+\oint_C\frac{\log^2z}{\sqrt{z(z-1)}}\,\dd z ,
+\tag{6.64}\label{eq:6.64}
+\end{equation}
+其完整狗骨形围道示于图~\ref{fig:gordon-ch6-dogbone}。原点及 $1$ 周围的小圆在半径趋零时消失，负实轴两侧与大圆的贡献则不能忽略。
+\input{figures/ch06-dogbone.tex}
+沿各段参数化，按 $\arg z\in(-\pi,\pi)$ 与根式在区间两侧的相位约定，整理得到
+\begin{equation}
+\begin{aligned}
+\oint_C\frac{\log^2z}{\sqrt{z(z-1)}}\,\dd z
+={}&-4\pi i\int_0^R\frac{\log x}{\sqrt{x(1+x)}}\,\dd x
+-2i\int_0^1\frac{\log^2x}{\sqrt{x(1-x)}}\,\dd x\\
+&+i\int_{-\pi}^\pi(\log^2R+2i\theta\log R-\theta^2)
+\left(1-\frac1{Re^{i\theta}}\right)^{-1/2}\,\dd\theta .
+\end{aligned}
+\tag{6.65}\label{eq:6.65}
+\end{equation}
+大圆积分展开到常数项，然后由柯西定理得到
+\begin{equation}
+I=\lim_{R\to\infty}
+\left[\pi\log^2R-2\pi\int_0^R\frac{\log x}{\sqrt{x(1+x)}}\,\dd x\right]
+-\frac{\pi^3}{3}.
+\tag{6.66}\label{eq:6.66}
+\end{equation}
+困难在于：我们并不知道如何方便地直接求出右侧的截断积分。可是，\emph{并不需要}它的准确有限 $R$ 表达式，只要知道 $R\to\infty$ 的足够多项渐近展开即可。
+
+置 $x=Rt^2$，得到
+\begin{equation}
+\int_0^R\frac{\log x}{\sqrt{x(1+x)}}\,\dd x
+=2\sqrt R\,\log R\int_0^1\frac{\dd t}{\sqrt{1+Rt^2}}
++4\sqrt R\int_0^1\frac{\log t}{\sqrt{1+Rt^2}}\,\dd t.
+\tag{6.67}\label{eq:6.67}
+\end{equation}
+这恰好是核 $h(\lambda t)=(1+\lambda t^2)^{-1/2}$ 的 $h$ 变换（亦可用 $\lambda=\sqrt R$ 使核写作 $(1+(\lambda t)^2)^{-1/2}$）。
+
+先定义
+\begin{equation}
+I_1(R)=\int_0^1\frac{\dd t}{\sqrt{1+Rt^2}}.
+\tag{6.68}\label{eq:6.68}
+\end{equation}
+这里 $f(t)=\Theta(t)\Theta(1-t)$，对应 $F(1-z)=1/(1-z)$。核 $h(t)=(1+t^2)^{-1/2}$ 的梅林变换为
+\begin{equation}
+H(z)=\frac{\Gamma((1-z)/2)\Gamma(z/2)}{2\sqrt\pi},
+\qquad0<\operatorname{Re}z<1.
+\tag{6.69}\label{eq:6.69}
+\end{equation}
+\noindent{\footnotesize\textbf{原书勘误：}源书正文在 (6.69) 后称其解析带是 $0<\Re z<2$，但 $h(t)\sim 1/t$（$t\to\infty$）要求 $\Re z<1$。应为 $0<\Re z<1$。此处以实际积分收敛带为准。\par}
+用 $\lambda=\sqrt R$，将初始反演线右移，首个极点 $z=1$ 的贡献为
+\begin{equation}
+-\operatorname{Res}_{z=1}\!
+\left[
+\frac{R^{-z/2}\Gamma((1-z)/2)\Gamma(z/2)}
+{2\sqrt\pi(1-z)}
+\right].
+\tag{6.70}\label{eq:6.70}
+\end{equation}
+该极点为二阶极点。计算留数得
+\begin{equation}
+I_1(R)=\frac{\log R}{2\sqrt R}
++\frac{\log2}{\sqrt R}
++O\!\left(\frac{\log R}{R^{3/2}}\right).
+\tag{6.71}\label{eq:6.71}
+\end{equation}
+实际上 $I_1(R)=\operatorname{arsinh}(\sqrt R)/\sqrt R$，可用作独立核对。
+
+第二个积分定义为
+\begin{equation}
+I_2(R)=\int_0^1\frac{\log t}{\sqrt{1+Rt^2}}\,\dd t.
+\tag{6.72}\label{eq:6.72}
+\end{equation}
+其振幅 $f(t)=\Theta(t)\Theta(1-t)\log t$ 给出
+$F(1-z)=-(1-z)^{-2}$。于是首个留数为
+\begin{equation}
+\operatorname{Res}_{z=1}\!
+\left[
+\frac{R^{-z/2}\Gamma((1-z)/2)\Gamma(z/2)}
+{2\sqrt\pi(1-z)^2}
+\right].
+\tag{6.73}\label{eq:6.73}
+\end{equation}
+需要比上个例子多展开 Gamma 函数的一阶，结果为
+\begin{equation}
+I_2(R)=-\frac{\log^2R}{8\sqrt R}
+-\frac{\log2\,\log R}{2\sqrt R}
+-\frac{\pi^2+6\log^22}{12\sqrt R}
++O\!\left(\frac{\log^2R}{R^{3/2}}\right).
+\tag{6.74}\label{eq:6.74}
+\end{equation}
+代回 (6.67)，并与 (6.66) 的大圆项合并，得到
+\begin{equation}
+\begin{aligned}
+I=\lim_{R\to\infty}\Bigg\{&
+-2\pi\left[
+2\sqrt R\log R
+\left(\frac{\log R}{2\sqrt R}
++\frac{\log2}{\sqrt R}+\cdots\right)\right.\\
+&\left.\qquad+4\sqrt R\left(
+-\frac{\log^2R}{8\sqrt R}
+-\frac{\log2\,\log R}{2\sqrt R}
+-\frac{\pi^2+6\log^22}{12\sqrt R}
++\cdots\right)\right]
++\pi\log^2R-\frac{\pi^3}{3}\Bigg\}.
+\end{aligned}
+\tag{6.75}\label{eq:6.75}
+\end{equation}
+看似发散的 $\log^2R$、$\log R$ 项全部相消，余下恰是想要的有限常数：
+\begin{equation}
+\boxed{\displaystyle
+\int_0^1\frac{\log^2x}{\sqrt{x(1-x)}}\,\dd x
+=\frac{\pi^3}{3}+4\pi\log^22.}
+\tag{6.76}\label{eq:6.76}
+\end{equation}
+这个方法不同于直接调用 Beta 函数二阶导数：它先得到一个包含复杂支割线积分的等式，再用梅林留数渐近展开抽取常数项。正因如此，渐近分析能够服务于\emph{精确}积分求值。
+
+作者把一般步骤概括如下：先选择完整的狗骨形围道、写出各段积分；合并支割线两侧；缩放支割线积分以构造 $h$ 变换；计算 $F(1-z)H(z)$；向右移动反演线并取相关极点留数；最终把支割线渐近式与大圆积分组合，所有随 $R$ 发散的项都应抵消，留下目标积分的精确值。

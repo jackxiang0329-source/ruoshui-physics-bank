@@ -1,0 +1,168 @@
+% 原 PDF 124--128 页，原书 108--112 页；公式 (4.28)--(4.48)。
+\subsection*{平方不一定乏味}
+
+接下来研究一个稍微复杂的积分：
+\begin{equation}
+I=\int_0^\infty\frac{\log^2x}{(x^2-1)^2}\,\dd x.
+\tag{4.28}\label{eq:4.28}
+\end{equation}
+被积函数恰是上一题被积函数的平方。与前例一样，$x=1$ 处的奇性可去；但如果想用复积分，就必须特别注意围绕该点的路径。所需的复围道积分为
+\begin{equation}
+\oint_C\frac{\log^3z}{(z^2-1)^2}\,\dd z.
+\tag{4.29}\label{eq:4.29}
+\end{equation}
+沿图 3.2 所示的八段路径，仍记两个绕行圆的半径为 $\varepsilon$：
+\begin{equation}
+\int_{\gamma_1}\frac{\log^3z}{(z^2-1)^2}\,\dd z
+=iR\int_0^{2\pi}
+\frac{e^{i\theta}(\log R+i\theta)^3}{(R^2e^{2i\theta}-1)^2}\,\dd\theta;
+\tag{4.30}\label{eq:4.30}
+\end{equation}
+\begin{equation}
+\int_{\gamma_2}\frac{\log^3z}{(z^2-1)^2}\,\dd z
+=-\int_{1+\varepsilon}^R\frac{(\log x+2\pi i)^3}{(x^2-1)^2}\,\dd x;
+\tag{4.31}\label{eq:4.31}
+\end{equation}
+\begin{equation}
+\int_{\gamma_3}\frac{\log^3z}{(z^2-1)^2}\,\dd z
+=i\varepsilon\int_{2\pi}^{\pi}
+\frac{e^{i\phi}[\log(1+\varepsilon e^{i\phi})+2\pi i]^3}
+{[(1+\varepsilon e^{i\phi})^2-1]^2}\,\dd\phi;
+\tag{4.32}\label{eq:4.32}
+\end{equation}
+\begin{equation}
+\int_{\gamma_4}\frac{\log^3z}{(z^2-1)^2}\,\dd z
+=-\int_\varepsilon^{1-\varepsilon}\frac{(\log x+2\pi i)^3}{(x^2-1)^2}\,\dd x;
+\tag{4.33}\label{eq:4.33}
+\end{equation}
+\begin{equation}
+\int_{\gamma_5}\frac{\log^3z}{(z^2-1)^2}\,\dd z
+=i\varepsilon\int_{2\pi}^0\frac{e^{i\phi}(\log\varepsilon+i\phi)^3}
+{(\varepsilon^2e^{2i\phi}-1)^2}\,\dd\phi;
+\tag{4.34}\label{eq:4.34}
+\end{equation}
+\begin{equation}
+\int_{\gamma_6}\frac{\log^3z}{(z^2-1)^2}\,\dd z
+=\int_\varepsilon^{1-\varepsilon}\frac{\log^3x}{(x^2-1)^2}\,\dd x;
+\tag{4.35}\label{eq:4.35}
+\end{equation}
+\begin{equation}
+\int_{\gamma_7}\frac{\log^3z}{(z^2-1)^2}\,\dd z
+=i\varepsilon\int_0^\pi
+\frac{e^{i\phi}\log^3(1+\varepsilon e^{i\phi})}
+{[(1+\varepsilon e^{i\phi})^2-1]^2}\,\dd\phi;
+\tag{4.36}\label{eq:4.36}
+\end{equation}
+\begin{equation}
+\int_{\gamma_8}\frac{\log^3z}{(z^2-1)^2}\,\dd z
+=\int_{1+\varepsilon}^{R}\frac{\log^3x}{(x^2-1)^2}\,\dd x.
+\tag{4.37}\label{eq:4.37}
+\end{equation}
+虽然一路展开较为冗长，但这些步骤揭示了一个精细的发散抵消机制。先看下侧绕过 $z=1$ 的 $\gamma_3$。把分子、分母作小圆半径展开，忽略在 $\varepsilon\to0$ 时趋零的项，得到
+\begin{equation}
+\int_{\gamma_3}\frac{\log^3z}{(z^2-1)^2}\,\dd z
+=3\pi^3i+2\pi^4-\frac{4\pi^3i}{\varepsilon}+o(1).
+\tag{4.38}\label{eq:4.38}
+\end{equation}
+这显然发散；但不能因为单段路径发散就说原积分发散，我们需要找到另一个与之抵消的项。上侧的小圆 $\gamma_7$ 则在此极限中趋于零。
+
+再合并实轴上、下两侧的四段积分：
+\begin{equation}
+\begin{split}
+\int_{\gamma_2+\gamma_4+\gamma_6+\gamma_8}
+\frac{\log^3z}{(z^2-1)^2}\,\dd z
+={}&-6\pi i\int_0^R\frac{\log^2x}{(x^2-1)^2}\,\dd x
++12\pi^2\operatorname{PV}\int_0^R\frac{\log x}{(x^2-1)^2}\,\dd x\\
+&+8\pi^3 i\left(\int_0^{1-\varepsilon}
++\int_{1+\varepsilon}^{R}\right)\frac{\dd x}{(x^2-1)^2}.
+\end{split}
+\tag{4.39}\label{eq:4.39}
+\end{equation}
+此处最后一个积分并不是普通意义下的柯西主值：分母在 $x=1$ 具有二阶极点，两个正的发散贡献不能相消。但它恰好有可能抵消 (4.38) 的 $1/\varepsilon$ 项。为此必须尽可能晚地作渐近展开。
+
+当 $\varepsilon>0$ 时，把 $x=\sin\theta$ 代入左侧区间的积分，可得
+\begin{equation}
+\begin{split}
+\int_0^{1-\varepsilon}\frac{\dd x}{(x^2-1)^2}
+&=\int_0^{\arcsin(1-\varepsilon)}\sec^3\theta\,\dd\theta\\
+&=\frac{1-\varepsilon}{2\varepsilon(2-\varepsilon)}
++\frac14\log\frac{2-\varepsilon}{\varepsilon}.
+\end{split}
+\tag{4.40}\label{eq:4.40}
+\end{equation}
+另一个区间可通过 $x\mapsto1/u$ 转化成类似的形式：
+\begin{equation}
+\int_{1+\varepsilon}^{R}\frac{\dd x}{(x^2-1)^2}
+=\frac{1+\varepsilon}{2\varepsilon(2+\varepsilon)}
+-\frac14\log\frac{2+\varepsilon}{\varepsilon}+h(1/R),
+\qquad h(t)\to0\ (t\to0).
+\tag{4.41}\label{eq:4.41}
+\end{equation}
+将两式相加，并令 $R\to\infty$，得到
+\begin{equation}
+\begin{split}
+\left(\int_0^{1-\varepsilon}+\int_{1+\varepsilon}^{\infty}\right)
+\frac{\dd x}{(x^2-1)^2}
+&=\frac{1-\varepsilon}{2\varepsilon(2-\varepsilon)}
++\frac{1+\varepsilon}{2\varepsilon(2+\varepsilon)}
++\frac14\log\frac{2-\varepsilon}{2+\varepsilon}\\
+&=\frac{1}{\varepsilon}\frac{2-\varepsilon^2}{4-\varepsilon^2}
++\frac14\log\frac{2-\varepsilon}{2+\varepsilon}.
+\end{split}
+\tag{4.42}\label{eq:4.42}
+\end{equation}
+此表达式没有常数项：除了 $1/\varepsilon$ 发散项，其余项都在 $\varepsilon\to0$ 时消失。因此
+\begin{equation}
+\begin{split}
+\int_{\gamma_2+\gamma_4+\gamma_6+\gamma_8}
+\frac{\log^3z}{(z^2-1)^2}\,\dd z
+={}&-6\pi i\int_0^\infty\frac{\log^2x}{(x^2-1)^2}\,\dd x\\
+&+12\pi^2\operatorname{PV}\int_0^\infty\frac{\log x}{(x^2-1)^2}\,\dd x
++\frac{4\pi^3i}{\varepsilon}+o(1).
+\end{split}
+\tag{4.43}\label{eq:4.43}
+\end{equation}
+果然，(4.43) 与 (4.38) 的发散项正好抵消。如果没有相消，就意味着推导中某处出现了错误。这是处理这种问题时很好的内部一致性检验。
+
+其他三条圆弧 $\gamma_1,\gamma_5,\gamma_7$ 的积分均消失，于是
+\begin{equation}
+\begin{split}
+\oint_C\frac{\log^3z}{(z^2-1)^2}\,\dd z
+={}&-6\pi i\int_0^\infty\frac{\log^2x}{(x^2-1)^2}\,\dd x\\
+&+12\pi^2\operatorname{PV}\int_0^\infty\frac{\log x}{(x^2-1)^2}\,\dd x
++2\pi^4+3\pi^3i.
+\end{split}
+\tag{4.44}\label{eq:4.44}
+\end{equation}
+还须考虑 $z=-1$ 处的二阶极点。令 $z=-1+\zeta$，则
+\begin{equation}
+\begin{split}
+\operatorname{Res}_{z=-1}
+\frac{\log^3z}{(z^2-1)^2}
+&=\operatorname{Res}_{\zeta=0}
+\frac{(i\pi+\log(1-\zeta))^3}
+{4\zeta^2(1-\zeta/2)^2}\\
+&=\frac{3\pi^2}{4}-\frac{i\pi^3}{4}.
+\end{split}
+\tag{4.45}\label{eq:4.45}
+\end{equation}
+由留数定理，(4.44) 的左边等于 $2\pi i$ 乘以此留数，因此
+\begin{equation}
+-6\pi i I+12\pi^2\operatorname{PV}\int_0^\infty
+\frac{\log x}{(x^2-1)^2}\,\dd x
++2\pi^4+3\pi^3i
+=\frac{\pi^4}{2}+\frac{3\pi^3i}{2}.
+\tag{4.46}\label{eq:4.46}
+\end{equation}
+取虚部与实部，终于得到
+\begin{equation}
+\boxed{\displaystyle
+\int_0^\infty\frac{\log^2x}{(x^2-1)^2}\,\dd x=\frac{\pi^2}{4}};
+\tag{4.47}\label{eq:4.47}
+\end{equation}
+\begin{equation}
+\boxed{\displaystyle
+\operatorname{PV}\int_0^\infty\frac{\log x}{(x^2-1)^2}\,\dd x=-\frac{\pi^2}{8}}.
+\tag{4.48}\label{eq:4.48}
+\end{equation}
+作者指出，本例可能存在更便捷的围道解法，习题将涉及这一点。但这个较长的计算具有独立价值：它展示了单段围道积分中的发散项如何与实轴附近二阶极点的发散部分精确相消。

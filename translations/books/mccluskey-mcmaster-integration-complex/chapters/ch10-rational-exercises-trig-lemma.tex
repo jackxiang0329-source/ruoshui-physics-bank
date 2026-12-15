@@ -1,0 +1,205 @@
+% 原 PDF 232页末--237页：§10.2.4--10.2.8，§10.3 导言及引理10.3.1。
+\subsection{例题}
+考察以下六个函数从 $0$ 到 $\infty$ 以及从 $-\infty$ 到 $\infty$ 的积分：
+\[
+\begin{array}{lll}
+(1)\ \dfrac1{x^6+1},&(2)\ \dfrac{x}{x^6+1},&(3)\ \dfrac{x^2}{x^6+1},\\[5pt]
+(4)\ \dfrac{x^3}{x^6+1},&(5)\ \dfrac{x^4}{x^6+1},&(6)\ \dfrac{x^5}{x^6+1}.
+\end{array}
+\]
+
+\noindent\textbf{部分实积分解法}\quad 六个函数中有两个可以用实变量方法轻易解决，根本不必借助复数。首先，对第 (6) 项，令 $u=1+x^6$，得
+\[
+\int\frac{x^5}{1+x^6}\,dx=\frac16\log(1+x^6)+C.
+\]
+因此从 $0$ 到 $K$ 的积分为 $\frac16\log(1+K^6)$，在 $K\to\infty$ 时发散；从 $-\infty$ 到 $0$ 的积分也有类似问题。
+
+对于第 (3) 项，代换 $u=x^3$ 给出
+\[
+\int\frac{x^2}{1+x^6}\,dx=\frac13\arctan(x^3)+C,
+\]
+故
+\[
+\int_0^\infty\frac{x^2}{1+x^6}\,dx=\frac\pi6.
+\]
+利用偶函数对称性，
+\[
+\int_{-\infty}^0\frac{x^2}{1+x^6}\,dx=\frac\pi6,\qquad
+\int_{-\infty}^\infty\frac{x^2}{1+x^6}\,dx=\frac\pi3.
+\]
+
+第 (2) 项可以结合换元与部分分式。利用
+\[
+1+u^3=(1+u)(1-u+u^2)
+\]
+并令 $u=x^2$，得
+\[
+\begin{aligned}
+\int\frac{x}{1+x^6}\,dx
+&=\frac12\int\frac{du}{1+u^3}\\
+&=\frac16\int\left(\frac1{1+u}+\frac{2-u}{1-u+u^2}\right)du.
+\end{aligned}
+\]
+积分结果是
+\[
+\frac16\log(1+u)-\frac1{12}\log(1-u+u^2)
++\frac{\sqrt3}{6}\arctan\frac{2u-1}{\sqrt3}+C,
+\qquad u=x^2.
+\]
+从中可得
+\[
+\int_0^\infty\frac{x}{1+x^6}\,dx=\frac{\pi\sqrt3}{9},
+\qquad
+\int_{-\infty}^\infty\frac{x}{1+x^6}\,dx=0,
+\]
+第二个等式由奇函数对称性得到。
+
+第 (4) 项也以 $u=x^2$ 开始，并使用类似的部分分式，最终得到
+\[
+\int\frac{x^3}{1+x^6}\,dx
+=-\frac16\log(1+u)+\frac1{12}\log(1-u+u^2)
++\frac{\sqrt3}{6}\arctan\frac{2u-1}{\sqrt3}+C.
+\]
+这与第 (2) 项的结果很相似，定积分甚至完全相同：
+\[
+\int_0^\infty\frac{x^3}{1+x^6}\,dx=\frac{\pi\sqrt3}{9},
+\qquad
+\int_{-\infty}^\infty\frac{x^3}{1+x^6}\,dx=0.
+\]
+
+第 (1) 和第 (5) 项在技术上似乎确实更困难。只要有足够耐心，或借助良好的计算机代数系统，可以验证
+\[
+\begin{aligned}
+\int\frac{dx}{1+x^6}
+=\frac1{12}\Bigg(
+&4\arctan x+2\arctan(\sqrt3+2x)-2\arctan(\sqrt3-2x)\\
+&+\sqrt3\log\frac{1+\sqrt3x+x^2}{1-\sqrt3x+x^2}
+\Bigg)+C,
+\end{aligned}
+\]
+以及极其相似的
+\[
+\begin{aligned}
+\int\frac{x^4\,dx}{1+x^6}
+=\frac1{12}\Bigg(
+&4\arctan x+2\arctan(\sqrt3+2x)-2\arctan(\sqrt3-2x)\\
+&+\sqrt3\log\frac{1-\sqrt3x+x^2}{1+\sqrt3x+x^2}
+\Bigg)+C.
+\end{aligned}
+\]
+但若说通常的实积分方法能够直接、简单地发现这些表达式，作者并未见过这样的捷径。这里的关键问题是：面对不同实积分，必须不断改变技术路线，选择不同代换、是否使用部分分式以及细小而复杂的代数整理。
+
+\noindent\textbf{复积分解法}\quad 沿“无穷大半圆”积分的不足在于，它不能直接求出 $[0,\infty)$ 上的积分，而对 $(-\infty,\infty)$ 也先只能得到柯西主值。其巨大的优点则是：除不满足分母次数占优条件的第 (6) 项外，其余题目都可用\emph{同一方法}，且几乎不需要复杂的代数整理。事实上，我们可以一次性求出所有 $n=0,1,2,3,4$ 的
+\[
+\operatorname{CPV}\int_{-\infty}^{\infty}\frac{x^n}{1+x^6}\,dx.
+\]
+复有理函数 $z^n/(1+z^6)$ 的分母在上半平面有三个简单零点
+\[
+r_1=e^{\pi i/6},\qquad r_2=i,\qquad r_3=e^{5\pi i/6}.
+\]
+根据 9.3.4 的 $f/g'$ 方法，每个 $r_j$ 处的留数为
+\[
+\left.\frac{z^n}{6z^5}\right|_{z=r_j}
+=\frac16r_j^{n-5}.
+\]
+引理 10.2.2 保证各情形的无穷大半圆积分均趋于零，因此
+\[
+\operatorname{CPV}\int_{-\infty}^{\infty}\frac{x^n}{1+x^6}\,dx
+=\frac{2\pi i}{6}\bigl(r_1^{n-5}+r_2^{n-5}+r_3^{n-5}\bigr).
+\]
+这只需复数四则运算；现代计算器也可轻松完成。结果为
+\[
+\begin{array}{c|ccccc}
+n&0&1&2&3&4\\ \hline
+\operatorname{CPV}\int_{-\infty}^{\infty}\frac{x^n}{1+x^6}\,dx
+&\dfrac{2\pi}{3}&0&\dfrac{\pi}{3}&0&\dfrac{2\pi}{3}
+\end{array}
+\]
+于是对偶函数 $n=0,2,4$，从 $0$ 到 $\infty$ 的积分依次为
+\[
+\frac\pi3,\qquad\frac\pi6,\qquad\frac\pi3.
+\]
+
+\subsection{习题}
+计算
+\[
+f(x)=\frac{x^2}{x^4-4x^2+16}
+\]
+从 $0$ 到 $\infty$、从 $-\infty$ 到 $0$ 和从 $-\infty$ 到 $\infty$ 的积分。\textbf{提示：}第一个答案为 $\pi/4$。
+
+\subsection{习题}
+设 $a>0$，$0\leq n\leq6$。对于
+\[
+f(x)=\frac{x^n}{x^8+a^8},
+\]
+从 $0$ 到 $\infty$ 的七个积分，你能不经繁重计算求出多少个？
+
+\subsection{习题}
+求下列三个积分：
+\[
+\int_{-\infty}^{\infty}\frac{dx}{(1+x^4)(1+x^2)},\qquad
+\int_{-\infty}^{\infty}\frac{x^2\,dx}{(1+x^4)(1+x^2)},
+\]
+\[
+\int_{-\infty}^{\infty}\frac{x^4\,dx}{(1+x^4)(1+x^2)}.
+\]
+答案依次应为
+\[
+\frac\pi2,\qquad\frac{\pi(\sqrt2-1)}2,\qquad\frac\pi2.
+\]
+说明为什么能轻易推导出同三个函数从 $0$ 到 $\infty$ 的积分。
+
+\subsection{习题}
+研究
+\[
+\int_0^\infty\frac{x^2\,dx}{(1+x^4)(a^2+x^2)}
+\]
+随正参数 $a$ 的变化。
+
+\section{加入三角函数}
+乍看之下，积分
+\[
+\int_{-\infty}^{\infty}\frac{\sin(2x)}{x^4+81}\,dx,
+\qquad
+\int_{-\infty}^{\infty}\frac{\cos(5x)}{(x^2+1)(x^2+36)}\,dx
+\]
+与 §10.2 的问题截然不同。实数的部分分式理论只适用于纯有理函数，无法直接把这些被积函数拆为简单项。若仅仅将 $x$ 改成复数 $z$，考察
+\[
+\int\frac{\sin(2z)}{z^4+81}\,dz,\qquad
+\int\frac{\cos(5z)}{(z^2+1)(z^2+36)}\,dz,
+\]
+帮助也不大：复正弦和复余弦比实变量版本复杂得多。例如实分析中常用的
+$|\sin x|\leq1$、$|\cos x|\leq1$ 对复数不成立，复正弦与复余弦均无界。
+
+但若利用欧拉公式，把正弦、余弦视为 $e^{i\theta}$ 的虚部和实部，情况就令人振奋。首先 $e^{iaz}$ 没有零点或极点，所以
+\[
+\int\frac{e^{2iz}}{z^4+81}\,dz,\qquad
+\int\frac{e^{5iz}}{(z^2+1)(z^2+36)}\,dz
+\]
+与对应有理函数具有相同的极点集合。更重要也更不明显的是，引理 10.2.2 关于无穷大半圆积分趋于零的结论仍然适用。
+
+\subsection{引理}
+设 $f(z)=p(z)/q(z)$ 是分母次数占优的有理函数，$a$ 为任意正实数，则
+\[
+\boxed{\lim_{K\to\infty}\int_{S_K}e^{iaz}f(z)\,dz=0},
+\]
+其中 $S_K$ 为上半平面半径为 $K$ 的半圆弧。
+
+\noindent\textbf{证明}\quad 将 $f$ 写成
+\[
+f(z)=\frac{a_0+a_1z+\cdots+a_nz^n}{b_0+b_1z+\cdots+b_mz^m}
+=\frac1{z^2}r(z).
+\]
+因为 $r(z)$ 在 $|z|\to\infty$ 时趋于有限极限，存在常数 $M$，使得 $|z|$ 充分大时 $|r(z)|\leq M$。额外的指数因子会怎样影响估计？令 $z=x+iy$，则
+\[
+|e^{iaz}|=|e^{iax-ay}|=|e^{iax}||e^{-ay}|=e^{-ay}.
+\]
+在上半圆弧 $S_K$ 上 $y\geq0$，又 $a>0$，故 $e^{-ay}\leq1$。于是沿用 10.2.2 的积分估计，
+\[
+\left|\int_{S_K}e^{iaz}f(z)\,dz\right|
+\leq1\cdot M\frac1{K^2}L(S_K)
+=\frac{\pi M}{K}\longrightarrow0.
+\]
+证毕。
+
+这个引理使我们可以几乎像没有三角函数“尖刺”一样计算本节开头的积分（至少是柯西主值）：三角因子只会改变留数。下面实际应用这一结论。

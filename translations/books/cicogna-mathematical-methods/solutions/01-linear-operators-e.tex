@@ -1,0 +1,132 @@
+\section*{第 1.2 节：解答，习题 1.83—1.90}
+\Sol{1.83}
+取稠密定义域
+$D(T)=\{f\in H^1(0,1):f(1)=\alpha f(0)\}$。
+（1）分部积分得到
+\[
+\langle g,Tf\rangle-\langle Tg,f\rangle
+=i\bigl(\overline{g(1)}f(1)-\overline{g(0)}f(0)\bigr)
+=i(|\alpha|^2-1)\overline{g(0)}f(0).
+\]
+因此当且仅当 $|\alpha|=1$ 时，此域上的 $T$ 对称；此时该微分算子实际上自伴。
+（2）由 $if'=\lambda f$ 得 $f(x)=Ce^{-i\lambda x}$。记 $\alpha=re^{i\theta}$（$r>0$），则边界条件给出
+\[
+\lambda_k=-\theta+2\pi k+i\log r,\qquad k\in\mathbb Z,
+\]
+（把 $k$ 改为 $-k$ 与 $\lambda=-\theta-2\pi k+i\log r$ 是同一集合）。其特征函数可写成 $r^xe^{i(\theta-2\pi k)x}$。
+这些函数是通常傅里叶指数系乘以有界且有有界逆的乘子 $r^xe^{i\theta x}$，因此构成完备系；当 $r=1$ 时标准正交归一化后互相正交，$r\ne1$ 时一般不正交。
+（3）$C_c^\infty(0,1)\subset D(T)$，所以定义域稠密。
+（4）$|\alpha|=1$ 时 $\operatorname{Im}\lambda_k=\log r=0$，谱实、特征函数正交；与（1）一致。
+
+\Sol{1.84}
+（1）周期指数 $e^{inx}$（$n\in\mathbb Z$）是特征函数，特征值为 $\lambda_n=\alpha+in$。
+（2）若 $g(x)=\sum_{n\in\mathbb Z}g_ne^{inx}$，则
+\[
+f(x)=\sum_{n\in\mathbb Z}\frac{g_n}{\alpha+in}e^{inx}.
+\]
+当 $\alpha\notin-i\mathbb Z$ 时，所有分母非零且它们的绝对值有正的下界，于是对任意 $g\in L^2$ 存在唯一周期解。若 $\alpha=-in_0$，则必须有 $g_{n_0}=0$ 才有解，此时 $f_{n_0}$ 任意，非唯一。
+（3）$\alpha=2i$ 时共振指标为 $n_0=-2$，可解当且仅当 $g_{-2}=0$；通解为
+$f=\sum_{n\ne-2}g_n/[i(n+2)]\,e^{inx}+C e^{-2ix}$。
+（4）$\norm{T^{-1}}=1/\inf_{n\in\mathbb Z}|\alpha+in|$，依次得到
+\[
+1,\qquad\frac12,\qquad1,\qquad2.
+\]
+
+\Sol{1.85}
+（1）先在 $D_0=C^\infty([0,\pi])\cap\{f:f(0)=f(\pi)=0\}$ 上定义微分算子。分部积分两次得
+\[
+\langle g,Tf\rangle-\langle Tg,f\rangle
+=\bigl[\overline g f'-\overline{g'}f\bigr]_{0}^{\pi}=0
+\quad(f,g\in D_0),
+\]
+因此它是稠密定义的对称算子。
+（2）为明确“伴随”的定义域，必须说清起始算子域。对于上述尚未闭合的 $D_0$，其希尔伯特空间伴随是
+$T^*g=g''$，定义域为 $H^2(0,\pi)\cap H_0^1(0,\pi)$；这是在索博列夫正则性意义下比 $D_0$ 大的域。若一开始就取 $D(T)=H^2\cap H_0^1$，则 $T=T^*$，是自伴算子。原书若称伴随具有“不同的边界条件”，这与此明确的狄利克雷实现并不相符，需要结合其未完全写清的起始定义域校勘，不能无条件照搬。
+（3）令 $g=\sum_{n\ge1}g_n\sin nx$，则唯一解为
+\[
+f(x)=-\sum_{n\ge1}\frac{g_n}{n^2}\sin nx.
+\]
+由于 $\sum n^4|f_n|^2=\sum|g_n|^2<\infty$，它属于 $H^2\cap H_0^1$，且 $f''=g$。齐次解在两个零边值下必为零，因此唯一。
+（4）与周期边值问题相比，这里最小特征值的模为 $1$ 且没有零特征值，故无额外可解条件。
+
+\Sol{1.86}
+（1）选取周期索博列夫空间定义域
+$D(T)=\{f\in H^2(-\pi,\pi):f(-\pi)=f(\pi),\,f'(-\pi)=f'(\pi)\}$。二次分部积分的边界项为零，$T$ 对称。
+（2）周期二阶导数在该域上自伴，因此 $T^*=T$，定义域相同。
+（3）在 $e^{inx}$ 的傅里叶展开下，$Te^{inx}=-n^2e^{inx}$。$Tf=g$ 可解当且仅当零模态 $g_0=0$，即
+$\int_{-\pi}^{\pi}g(x)\,dx=0$。这时
+\[
+f(x)=C-\sum_{n\ne0}\frac{g_n}{n^2}e^{inx},
+\]
+任意常数 $C$ 均给出解。零特征值对应常数函数，因此不唯一。
+
+\Sol{1.87}
+（1）设 $g=\sum_{n\ge1}g_n\sin nx$，则
+$(-d^2/dx^2+I)\sin nx=(n^2+1)\sin nx$，于是
+\[
+f=\sum_{n\ge1}\frac{g_n}{n^2+1}\sin nx
+\]
+给出任意 $g\in L^2$ 的唯一解。
+（2）$S$ 在正弦模态的特征值为 $(n^2+1)^{-1}$，故 $\norm S=1/2$。
+（3）$\norm{f_N-f}=\norm{S(g_N-g)}\le\frac12\norm{g_N-g}\to0$。
+（4）若 $g_N$ 是前 $N$ 项截断，则 $g-g_N$ 只含 $n>N$ 的模态，因此
+\[
+\norm{f-f_N}^2
+=\frac\pi2\sum_{n>N}\frac{|g_n|^2}{(n^2+1)^2}
+\le\frac1{(1+(N+1)^2)^2}\norm{g-g_N}^2.
+\]
+可取 $C_N=(1+(N+1)^2)^{-1}\to0$；这比仅用固定范数 $\norm S$ 的估计更强。
+
+\Sol{1.88}
+（1）$Te^{inx}=(1-n^2)e^{inx}$，特征值 $1$ 对应常数函数，重数 $1$；特征值 $0$ 对应 $n=\pm1$，重数 $2$；对 $n\ge2$，$1-n^2$ 对应 $e^{\pm inx}$，重数 $2$。
+（2）$\ker T=\operatorname{span}\{e^{ix},e^{-ix}\}$。
+（3）$Tf=g$ 可解当且仅当 $g_{1}=g_{-1}=0$，否则在共振模态无解。有解时
+\[
+f=\sum_{n\in\mathbb Z\setminus\{-1,1\}}
+\frac{g_n}{1-n^2}e^{inx}
++C_1e^{ix}+C_{-1}e^{-ix}.
+\]
+$\cos^4x$ 的频率只有 $0,\pm2,\pm4$，因此有解；$\cos^3x=(3\cos x+\cos3x)/4$ 含 $\pm1$，因此无解。
+（4）$T_\alpha$ 的特征值为 $\alpha-n^2$，所以存在有界逆当且仅当 $\alpha\notin\{n^2:n\in\mathbb Z\}$。
+（5）当 $\alpha=1+ia$ 且 $a\ne0$，与 $n=\pm1$ 模态的距离为 $|a|$，其他模态距离不小于它，故
+$\norm{T_\alpha^{-1}}=1/|a|$；当 $a=0$ 不可逆。
+
+\Sol{1.89}
+\textbf{边界条件：}本题为诺伊曼条件 $f'(0)=f'(2\pi)=0$，因此应使用余弦特征函数系，而非狄利克雷正弦特征函数系。
+（1）在 $H^2(0,2\pi)$ 的诺伊曼域上，$T=f''$ 自伴，其标准正交完备特征系为常数函数与 $\cos(nx/2)$（$n\ge1$），相应特征值为 $0$ 和 $-n^2/4$。核由常数函数生成；值域是平均值为零的闭子空间。
+（2）设
+$g=g_0+\sum_{n\ge1}g_n\cos(nx/2)$。可解当且仅当 $g_0=0$；通解为
+\[
+f(x)=C-4\sum_{n\ge1}\frac{g_n}{n^2}\cos(nx/2),
+\]
+常数 $C$ 任意，因此不唯一。
+（3）系数乘以 $n^{-2}$ 后可绝对求和，故 $f$ 连续，事实上 $f\in H^2(0,2\pi)$。求导得
+$f'(x)=2\sum_{n\ge1}(g_n/n)\sin(nx/2)$。由
+$\sum_{n\ge1}|g_n|^2=\norm g_2^2/\pi$（零模态已消失）及柯西—施瓦茨，
+\[
+\sup_{0\le x\le2\pi}|f'(x)|
+\le 2\left(\sum|g_n|^2\right)^{1/2}
+\left(\sum n^{-2}\right)^{1/2}
+=\sqrt{\frac{2\pi}{3}}\,\norm g_2.
+\]
+因此可取 $K=\sqrt{2\pi/3}$。
+
+\Sol{1.90}
+（1）若 $\varphi=\sum_{n\ge1}\varphi_n\sin nx$，则
+\[
+f=-\sum_{n\ge1}\frac{\varphi_n}{n^2}\sin nx,
+\]
+满足两个零边值且是唯一的 $H^2$ 解。由最小 $n^2$ 为 $1$，$\norm f_2\le\norm\varphi_2$，可取 $C=1$。
+（2）由于 $|\sin nx|\le1$，
+$|f(x)|\le\sum_{n\ge1}|\varphi_n|/n^2$，右侧由柯西—施瓦茨收敛。设
+\[
+G(x)=\frac2\pi\sum_{n\ge1}\frac{\sin nx}{n^2},
+\qquad
+\Phi(x)=\sum_{n\ge1}|\varphi_n|\sin nx,
+\]
+二者均在 $L^2(0,\pi)$ 中。由正弦正交性
+$\langle G,\Phi\rangle=\sum_{n\ge1}|\varphi_n|/n^2$，于是得到题目要求的上确界估计。
+（3）解算子 $S=(d^2/dx^2)^{-1}$ 作为
+$L^2(0,\pi)\to H^2(0,\pi)\cap H_0^1(0,\pi)$ 的映射有界。故
+$\norm{f_\alpha-h}_{H^2}\le C\norm{\varphi_\alpha-\psi}_{L^2}\to0$。
+特别地，既有 $L^2$ 范数收敛，也有在 $[0,\pi]$ 上函数及其一阶导数的一致收敛（由一维索博列夫嵌入定理）。

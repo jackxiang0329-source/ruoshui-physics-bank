@@ -1,0 +1,24 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[scale=.85,>=Stealth,line width=.8pt]
+ \begin{scope}[xshift=-3.8cm]
+  \draw[->] (0,0)--(3.5,0);
+  \draw (0,0)--(3.2,1.4);
+  \draw (.75,0) arc[start angle=0,end angle=23.63,radius=.75];
+  \node at (1.15,.22) {$\alpha$}; \node at (2.35,.43) {$D$};
+  \node[below] at (0,0) {$O$};\node[above] at (3.2,1.4) {$\ell$};
+  \node at (0,2.0) {(a)};
+ \end{scope}
+ \begin{scope}[xshift=3.2cm]
+  \draw[gray,->] (-1.4,0)--(1.6,0);
+  \draw[gray,->] (0,-1.45)--(0,1.5);
+  \draw (0,0) circle(1.2);
+  \draw (-.6,0) circle(.6);
+  \node at (.65,.58) {$D$};
+  \node[below right] at (0,0) {$0$};
+  \node at (0,1.85) {(b)};
+ \end{scope}
+\end{tikzpicture}
+\caption{原图 2.8 的两种区域：(a) 夹角为 $\alpha$ 的扇形；(b) 单位圆盘去除与外圆在左端内切的小圆盘（习题 2.44、2.47）。}
+\label{fig:source-2-8}
+\end{figure}

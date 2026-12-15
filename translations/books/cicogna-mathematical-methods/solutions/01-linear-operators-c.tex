@@ -1,0 +1,135 @@
+\section*{第 1.2 节：解答，习题 1.62—1.73}
+\Sol{1.62}
+以下先设 $0<a<\infty$ 且 $h\ne0$。令 $u(x)=1$，则
+$Tf=h\langle u,f\rangle$（内积取第二变量线性）。
+（1）$D(T)=L^2(-a,a)$，
+$\ker T=u^\perp=\{f:\int f=0\}$（余维 $1$），
+$\operatorname{Ran}T=\operatorname{span}\{h\}$（维数 $1$）。
+（2）$Th=(\int_{-a}^a h)h$，因此可能非零的特征值只有
+$\lambda=\int_{-a}^a h$，对应特征向量 $h$；特征值 $0$ 的特征子空间为 $u^\perp$。若 $\lambda=0$，$T$ 为非零平方零算子，全部特征值均为 $0$，而 $u^\perp$ 不是完全集。
+（3）秩一算子范数为
+\[
+\norm T=\norm h_2\norm u_2=\sqrt{2a}\,\norm h_2.
+\]
+（4）$T^*f=u\langle h,f\rangle$；其非零特征值为 $\overline\lambda$、对应特征向量 $u$，零特征子空间为 $h^\perp$。
+（5）$T^2=\lambda T$。若 $h=0$，全部结论退化为零算子：定义域为全空间，核为全空间，值域为零空间。
+当 $a=\infty$ 时，$u=1\notin L^2(\R)$，不能把同一有界秩一公式直接套用；参见下题。
+
+\Sol{1.63}
+若 $h\in L^2(\R)\setminus\{0\}$，积分的自然定义域可取
+$D(T)=L^1(\R)\cap L^2(\R)$，它稠密但不等于全空间；值域为 $\operatorname{span}\{h\}$，核为该定义域中积分为零的函数。
+若还满足 $h\in L^1$，$h$ 是特征向量，其特征值为 $\int_\R h$；若不属于 $L^1$，则不能直接令 $f=h$ 代入定义域，故这一候选特征向量不存在，但零特征值仍有稠密核。
+若 $h\notin L^2$，对于任何积分不为零的输入，形式输出 $h\int f$ 不在 $L^2$；因此该式不能定义为题目所说的非平凡 $L^2\to L^2$ 算子。若仅把定义域限制到零积分函数，所得就是定义于稠密真子空间上的零算子。
+对于非零 $h\in L^2$ 的情形，令 $z_n=g-\frac{\int g}{n}\mathbf1_{(0,n)}$（$g\in L^1\cap L^2$，且 $\int g\ne0$）。则 $z_n\to g$ 于 $L^2$，$Tz_n=0$，但 $Tg=(\int g)h\ne0$，故算子不闭。
+最后一般闭算子的核必闭；若它的核稠密，就只能是整个 $\Hil$，这时算子只能是定义在全空间的零算子。故正确结论是：\emph{非零的闭算子不可能有稠密核}；原印（4）如字面未排除零算子，则不完全成立。
+
+\Sol{1.64}
+（1）令 $w=\overline g$，则
+$\langle w,f\rangle=\int_I g(t)f(t)\,dt$，$Tf=h\langle w,f\rangle$。
+对 $h,w\ne0$，
+\[
+D(T)=L^2(I),\quad\ker T=w^\perp,\quad
+\operatorname{Ran}T=\operatorname{span}\{h\},\quad
+\norm T=\norm h_2\norm w_2=\norm h_2\norm g_2.
+\]
+非零候选特征值 $\lambda=\langle w,h\rangle=\int_Igh$，其向量为 $h$；$T^*f=w\langle h,f\rangle$，非零特征值为 $\overline\lambda$，向量为 $w$；$T^2=\lambda T$。
+（2a）对于抽象的 $Tx=v\langle w,x\rangle$，全部结论直接以 $h,w$ 换为 $v,w$。
+（2b）一个非零秩一算子满足 $T^2=T$ 当且仅当 $\langle w,v\rangle=1$；这时它是代数投影，只有进一步要求 $v$ 与 $w$ 成适当的同向比例关系才是\emph{正交投影}。例如 $w=v/\norm v^2$（在第二变量线性的约定下）。
+（2c）取 $v,w$ 非零且正交，则 $T^2=\langle w,v\rangle T=0$，而 $T\ne0$。
+
+\Sol{1.65}
+（1）$T_N$ 正是到傅里叶子空间
+$\operatorname{span}\{e^{inx}:-N\le n\le N\}$ 的正交投影，故有限秩、范数 $1$、紧。傅里叶级数的完备性给出 $T_N\to I$ 强而非范数收敛（$\norm{I-T_N}=1$）。
+（2a）$c_n=1$ 对应恒等算子 $I$，傅里叶级数在 $L^2$ 下给出 $f$ 本身。
+（2b）$c_n=in$ 时 $Cf=f'$，但其自然定义域应是周期索博列夫空间 $H^1_{\mathrm{per}}(0,2\pi)$，而不是整个 $L^2$；它是无界算子。
+（2c）$c_n=2^{-|n|}$ 时，若 $f$ 的傅里叶系数为 $(a_n)\in\ell^2$，$Cf$ 的系数为 $2^{-|n|}a_n$。对任意 $k$，
+$\sum|n|^k2^{-|n|}|a_n|<\infty$，所以所有阶导数的傅里叶级数绝对一致收敛，$Cf\in C^\infty$。更强地，级数在复带状区域 $|\operatorname{Im}z|<\log2$ 内解析。
+
+\Sol{1.66}
+用 $c_n=\cos nx/\sqrt\pi$、$s_n=\sin nx/\sqrt\pi$ 作为二维标准正交系，并把其正交补记作 $E_n^\perp$。
+（1）（2）$A_n^{(-)}$ 是到 $\operatorname{span}\{e^{inx}\}$ 的一维正交投影，特征值 $1$ 一重，$0$ 无限重。$n\ne0$ 时 $A_n^{(+)}$ 把 $e^{-inx}$ 映成 $e^{inx}$、在该方向的正交补上为零，所以平方为零、只有特征值 $0$，不是投影；$n=0$ 时 $A_0^{(+)}=A_0^{(-)}$。
+$B_n^{(-)}$ 在 $E_n=\operatorname{span}\{c_n,s_n\}$ 上满足
+$B_n^{(-)}c_n=s_n$、$B_n^{(-)}s_n=-c_n$，特征值为 $+i,-i$（各一重），在 $E_n^\perp$ 上特征值为 $0$。
+$B_n^{(+)}c_n=s_n$、$B_n^{(+)}s_n=c_n$，所以在 $c_n\pm s_n$ 上特征值为 $\pm1$，其他方向特征值为 $0$。
+$C_n^{(-)}$ 是到 $E_n$ 的二维正交投影：特征值 $1$ 二重，$0$ 无限重。
+$C_n^{(+)}c_n=c_n$、$C_n^{(+)}s_n=-s_n$，所以具有 $+1,-1$ 两个一重特征值及无限重的 $0$。
+除 $A_n^{(-)}$（及 $A_0^{(+)}$）与 $C_n^{(-)}$ 外，其余都不是投影。
+（3）每个算子只依赖越来越高频的有限个傅里叶系数，它们对固定 $f$ 均趋零，所以均强收敛于零；但其算子范数恒为 $1$，故均不按范数收敛。
+
+\Sol{1.67}
+（1）$\sin(nx)/\sqrt\pi$（$1\le n\le N$）为特征值 $1$ 的标准正交向量，其他正交方向为特征值 $0$，因此 $T_N$ 是秩 $N$ 正交投影、紧算子。
+（2）$T_N$ 强收敛到奇函数子空间的正交投影 $P_{\mathrm{odd}}$，它仍满足 $P_{\mathrm{odd}}^2=P_{\mathrm{odd}}=P_{\mathrm{odd}}^*$；但 $\norm{T_N-P_{\mathrm{odd}}}=1$，故非范数收敛。
+（3）$T_N$ 紧而 $P_{\mathrm{odd}}$ 非紧，因为后者固定无限多个标准正交奇函数。
+（4）双侧全傅里叶系的对称截断有限秩、紧，强收敛到 $I$；极限 $I$ 在无限维 $\Hil$ 中不是紧算子，也不可能有范数收敛。
+
+\Sol{1.68}
+（1）令 $p_k(x)=x^k$，则
+$T_N=\sum_{k=0}^{N}p_k\langle p_k,\cdot\rangle$。
+因此值域为次数不超过 $N$ 的多项式空间（维数 $N+1$）；核为这一空间的正交补（无限维）。它是自伴正半定的有限秩算子，但一般不是投影，因为 $p_k$ 没有标准正交化。
+（2）当 $N=2$，
+\[
+T_2 1=2+\tfrac23x^2,\quad
+T_2x=\tfrac23x,\quad
+T_2x^2=\tfrac23+\tfrac25x^2,\quad
+T_2x^3=\tfrac25x.
+\]
+所列四者中只有 $x$ 是特征函数，对应特征值 $2/3$。
+（3）$T_2x=(2/3)x$ 而非 $x$，所以 $T_2^2\ne T_2$，更一般的 $T_N$ 也不是投影。
+（4）在 $\operatorname{span}\{1,x^2\}$ 上的矩阵是
+$\begin{pmatrix}2&2/3\\2/3&2/5\end{pmatrix}$，两个特征值为
+\[
+\lambda_\pm=\frac{18\pm2\sqrt{61}}{15},
+\quad
+\text{特征函数 }5+(-6\pm\sqrt{61})x^2.
+\]
+此外 $x$ 对应 $2/3$，整个多项式空间的正交补对应零特征值（无限简并）。
+
+\Sol{1.69}
+（1）$\int_{-N}^{N}\chi_N=2N$，故 $T_N^2=2N T_N$，所以 $P_N=T_N/(2N)$ 是投影到 $\operatorname{span}\{\chi_N\}$ 的正交投影。
+（2）若 $M\ne N$，
+\[
+T_MT_N f=2\min\{M,N\}\,\chi_M\int_{-N}^{N}f,\quad
+T_NT_M f=2\min\{M,N\}\,\chi_N\int_{-M}^{M}f.
+\]
+两个算子一般\emph{不交换}，这也解释了原题要求区别 $M,N$ 的原因。
+（3）对 $N\ge1$，$T_1T_N=2\chi_1\langle\chi_N,\cdot\rangle$，$T_NT_1=2\chi_N\langle\chi_1,\cdot\rangle$。二者的非零特征值均为 $4$（一重），对应特征向量分别为 $\chi_1$、$\chi_N$；其核均无限维，对应特征值零。
+（4）可以。只需构造非零偶函数，使每一个环带 $(n-1,n)\cup(-n,-n+1)$ 上积分为零。例如在 $(-1,1)$ 上取非零偶函数 $f(x)=x^2-1/3$，其余处取零，则每个整数 $N\ge1$ 上的积分均为零，故 $T_Nf=0$。
+
+\Sol{1.70}
+（1）单位区间的特征函数 $(\chi_n)_{n\ge1}$ 是标准正交系；由贝塞尔不等式，
+$\sum_{n\ge1}|c_n|^2\le\norm f_2^2$。
+（2）$T_N$ 是到 $\operatorname{span}\{\chi_1,\ldots,\chi_N\}$ 的正交投影，其特征值为 $1$（重数 $N$）及 $0$（无限重）。
+（3）无穷级数由贝塞尔不等式在 $L^2$ 中收敛，得到处处定义的投影 $T_\infty$，$\norm{T_\infty}=1$；它固定无限个正交向量 $\chi_n$，所以不紧。
+（4）$\norm{(T_\infty-T_N)f}^2=\sum_{n>N}|c_n|^2\to0$，因此强收敛，但 $\norm{T_\infty-T_N}=1$，故不范数收敛。
+（5）$S_N=\sum_{n=1}^N n^{-1}P_{\chi_n}$，
+$\norm{S_\infty-S_N}=\sup_{n>N}1/n=1/(N+1)$，故范数收敛。其极限是有限秩算子的范数极限，因而紧。
+
+\Sol{1.71}
+（1）$e^{2ix}=\cos2x+i\sin2x$，故 $a_2=i$、其他 $a_n=0$，得到 $T(e^{2ix})=\frac i2\sin2x$。
+（2）$T(\sin nx)=n^{-1}\sin nx$（$n\ge1$）；偶函数全部属于特征值 $0$ 的特征子空间。非零特征值 $1/n$ 简单且趋零，$T$ 紧。
+（3）用 $P_n$ 表示到 $\sin nx$ 的一维正交投影，则
+$T=\sum_{n\ge1}n^{-1}P_n$，级数按算子范数收敛。
+（4）值域由满足 $\sum n^2|b_n|^2<\infty$ 的正弦展开系数组成，因此在奇函数子空间中稠密但不等于该空间。由
+$\sum |b_n|\le(\sum n^2|b_n|^2)^{1/2}(\sum n^{-2})^{1/2}$，每个值域函数有连续代表元；反命题不成立，例如
+$g(x)=\sum_{n\ge1}n^{-4/3}\sin nx$
+绝对一致收敛到连续奇函数，但其系数 $(n^{-1/3})$ 不能使 $\sum n^2|b_n|^2$ 收敛，故 $g\notin\operatorname{Ran}T$。
+
+\Sol{1.72}
+（1）设 $s_n=\sin nx/\sqrt\pi$、$c_n=\cos nx/\sqrt\pi$，则 $Ts_n=c_n/n$，并且 $T$ 在偶函数子空间上为零。因此 $\norm T=1$，在 $s_1$ 上达到。
+（2）由于 $T$ 的像均为偶函数，而偶函数全被 $T$ 送到零，$T^2=0$。因此只有特征值 $0$，其特征子空间就是偶函数子空间（无限维）；它不是全空间的完全集。
+（3）若 $f$ 的正弦系数为 $(a_n)\in\ell^2$，则
+$g=Tf=\sum (a_n/n)\cos nx$，由柯西—施瓦茨绝对一致收敛，故 $g$ 连续；其导数在 $L^2$ 意义下为
+$g'=-\sum a_n\sin nx\in L^2$，但不必连续。且
+$\norm{(d/dx)T}=1$，故此复合算子有界。
+（4）值域函数必须为偶函数且零平均，因此 $\beta=0$、$\int_{-\pi}^\pi(\alpha+|x|)\,dx=0$，即 $\alpha=-\pi/2$。反过来，$|x|-\pi/2$ 的余弦系数按 $1/n^2$ 衰减，只须乘以 $n$ 就能得到平方可和的输入正弦系数，故这组参数确有解。
+
+\Sol{1.73}
+（1）该算子为 $T_nf=u_n\langle v_n,f\rangle$，其中
+$u_n=\cos nx$、$v_n=\cos nx-1/\sqrt2$，两向量范数分别为 $\sqrt{\pi/2}$、$\sqrt\pi$，所以
+$\norm{T_n}=\pi/\sqrt2$。
+（2）值域为 $\operatorname{span}\{\cos nx\}$，核为 $v_n^\perp$。由于 $\cos nx$ 不与核正交（即 $u_n$ 不与 $v_n$ 共线），它们并不互为正交补。
+（3）$T_nu_n=\langle v_n,u_n\rangle u_n=(\pi/2)u_n$，故特征值为 $\pi/2$（一重）和 $0$（无限重）。显然 $\norm{T_n}=\pi/\sqrt2>\pi/2$，说明一般非正规算子的范数不一定等于谱半径。
+（4）若 $T_nf=0$ 对所有 $n$，则
+$\int_0^\pi \cos ny\,f(y)\,dy=(1/\sqrt2)\int_0^\pi f(y)\,dy$
+对所有 $n$ 成立。左侧余弦系数趋零，因此右侧必须为零；由完整余弦系的完备性 $f=0$。
+（5）对于任意固定 $f$，$\langle v_n,f\rangle$ 趋于 $-(1/\sqrt2)\int_0^\pi f$，因而通常不趋零，所以 $T_n$ 不强收敛到零。但 $\cos nx\rightharpoonup0$，且 $\langle v_n,f\rangle$ 有界，故 $T_n$ 弱算子收敛到零；其范数恒为 $\pi/\sqrt2$，自然也不范数收敛。

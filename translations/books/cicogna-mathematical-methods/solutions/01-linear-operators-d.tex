@@ -1,0 +1,92 @@
+\section*{第 1.2 节：解答，习题 1.74—1.82}
+\Sol{1.74}
+（1a）$\norm{Tf}_2^2=\int_0^a x^2|f(x)|^2\,dx\le a^2\norm f_2^2$，故 $\norm T\le a$。因为 $x<a$ 几乎处处，对任何非零 $f$ 实际都有严格不等式 $\norm{Tf}<a\norm f$，故不能达到算子范数。
+（1b）取 $f_\varepsilon=\mathbf1_{(a-\varepsilon,a)}$，则
+\[
+\frac{\norm{Tf_\varepsilon}^2}{\norm{f_\varepsilon}^2}
+=\frac1\varepsilon\int_{a-\varepsilon}^{a}x^2\,dx\longrightarrow a^2,
+\]
+所以 $\norm T=a$。
+（2）若 $Tf=\lambda f$，则 $(x-\lambda)f(x)=0$，支集只能位于单点集合，因测度为零，$f=0$。故无特征向量，核平凡。
+（3）乘子 $x$ 的本性值域是 $[0,a]$：若 $\sigma\notin[0,a]$，$(x-\sigma)^{-1}$ 有界，故有有界逆；若 $\sigma\in[0,a]$，在该点附近取单位归一化的短区间示性函数可使 $\norm{(T-\sigma I)f_\varepsilon}\to0$，不存在有界逆。因此 $\sigma(T)=[0,a]$，虽然点谱为空。
+
+\Sol{1.75}
+（1）最大自然定义域
+$D(T)=\{f\in L^2(\R):xf\in L^2(\R)\}$，包含 $C_c^\infty(\R)$，所以稠密，但不等于整个 $\Hil$，例如 $f(x)=(1+|x|)^{-1}$ 属于 $L^2$ 而 $xf\notin L^2$。
+（2）令 $f_n=\mathbf1_{(n,n+1)}$，则 $\norm{f_n}=1$、$\norm{Tf_n}\ge n$，故无界。
+（3）值域
+$\operatorname{Ran}T=\{g\in L^2:g/x\in L^2\}$；它包含所有支集避开 $0$ 的光滑紧支集函数，故稠密，但非全空间（例如 $g=\mathbf1_{(-1,1)}$ 不是其像）。
+（4）对乘子 $|x|^a$（$a>0$）有
+$D(T)=\{f:|x|^af\in L^2\}$，值域为 $\{g:|x|^{-a}g\in L^2\}$；二者都是稠密真子空间，算子无界且核为零。若写 $x^a$ 而 $a$ 非整数，应对负 $x$ 的幂作定义后才能谈相同性质。
+
+\Sol{1.76}
+（1）取 $f_n=\mathbf1_{(1/n,2/n)}$；则
+$\norm{f_n}^2=1/n$，而
+$\norm{Tf_n}^2=\int_{1/n}^{2/n}x^{-2}\,dx=n/2$，所以范数比值为 $n/\sqrt2\to\infty$。
+（2）最大定义域
+$D(T)=\{f\in L^2:f/x\in L^2\}$，
+值域
+$\operatorname{Ran}T=\{g\in L^2:xg\in L^2\}$，二者都稠密但均非全空间，核为零。它与乘子 $x$ 的自然最大实现互为逆算子。
+
+\Sol{1.77}
+乘法算子的一般规则是
+$D(M_\varphi)=\{f\in L^2:\varphi f\in L^2\}$，
+$\ker M_\varphi=\{f:\varphi f=0\text{ a.e.}\}$，
+$\operatorname{Ran}M_\varphi=\{g\in L^2:g/\varphi\in L^2\text{ 在 }\varphi\ne0\text{ 处},\,g=0\text{ 在零点集上}\}$。
+（a）$\varphi=(1+x^2)^{-1}$ 有界且处处非零，$D=\Hil$、$\ker=\{0\}$；值域稠密而非全空间，因为在无穷远处倒数增长。
+（b）$\varphi=(x+i)/(x-i)$ 模恒为 $1$，算子酉；$D=\operatorname{Ran}=\Hil$、核零。
+（c）$\varphi=x+|x|$ 在 $(-\infty,0)$ 为 $0$、在 $(0,\infty)$ 为 $2x$；$D=\{f:xf\mathbf1_{(0,\infty)}\in L^2\}$ 是稠密真子空间，核为 $L^2(-\infty,0)$，值域为正半轴上满足 $g/(2x)\in L^2$ 的函数，闭包是 $L^2(0,\infty)$（并不稠密于整个 $\Hil$）。
+（d）$\sin x$ 和（e）$\sin(x^4)$ 均为有界乘子，零点集离散、测度为零，因此 $D=\Hil$、核零，值域稠密；但零点附近倒数无界，值域非全空间。
+（f）$e^{-x^2}$、（g）$e^{-1/x^2}$（将原点值规定为零）均有界且除测度零点外严格非零，所以 $D=\Hil$、核零，值域在 $\Hil$ 中稠密但并非全部。前者在无穷远处趋零，后者在原点附近趋零，因而逆乘子均无界。
+
+\Sol{1.78}
+（a）乘法算子在整个 $L^2$ 上有界的充要条件是 $\varphi\in L^\infty(\R)$，且
+$\norm{M_\varphi}=\operatorname*{ess\,sup}_{x\in\R}|\varphi(x)|$。
+（b）$M_\varphi^2=M_\varphi$ 当且仅当
+$\varphi^2=\varphi$ 几乎处处，即 $\varphi(x)\in\{0,1\}$ 几乎处处。这时 $M_\varphi$ 自动自伴，正是到某可测集合的函数空间的正交投影。
+（c）一个处处定义的有界乘法算子具有有界逆当且仅当
+$\operatorname*{ess\,inf}|\varphi|=m>0$。此时逆为 $M_{1/\varphi}$，$\norm{T^{-1}}=1/m$。
+（d）酉当且仅当 $|\varphi(x)|=1$ 几乎处处，此时 $T^{-1}=T^*=M_{\overline\varphi}$。
+
+\Sol{1.79}
+（1）$0\le\varphi(x)=x^2/(1+x^2)<1$，且在无穷远趋近于 $1$；故 $\norm T=1$，但任何非零 $f$ 都有 $\norm{Tf}<\norm f$，范数不达到。
+（2）等式 $(\varphi-\lambda)f=0$ 只允许 $f$ 支撑在有限多个点上，因此无特征向量；又因为在某个正测度区间上 $|\varphi|$ 有正下界，可以取支集互不相交的单位向量使它们的像无收敛子列，所以 $T$ 不紧。
+（3）$D(T)=L^2(\R)$。$\varphi$ 几乎处处非零使值域稠密，但它不是全空间，因为例如 $g=\mathbf1_{(-1,1)}$ 满足 $g/\varphi\notin L^2$。
+（4）对每个固定 $x$ 有 $\varphi(x)^N\to0$ 且 $0\le\varphi^N\le1$，由控制收敛定理
+$\norm{T^Nf}^2=\int\varphi(x)^{2N}|f(x)|^2\,dx\to0$。
+故 $T^N$ 强（亦弱）收敛到零；但 $\norm{T^N}=1$，因此非范数收敛。
+
+\Sol{1.80}
+乘子有界且 $|\varphi|\le1$，故 $D(T)=\Hil$，$\norm T=1$，且在任一支撑于 $(0,1)$ 的非零函数上达到范数。核是 $L^2(-\infty,0)$（无限维）；特征值 $1$ 的特征子空间是 $L^2(0,1)$，其他值 $\lambda\ne0,1$ 没有正测度的水平集，因此没有相应特征向量。$T$ 非紧。
+值域由满足 $g=0$（$x<0$）且 $xg\in L^2(1,\infty)$ 的函数构成；其闭包为 $L^2(0,\infty)$，但不等于值域，因而不是闭的希尔伯特子空间。核与值域正交；正确的正交分解是
+$\Hil=\ker T\oplus\overline{\operatorname{Ran}T}$，而不是去掉闭包。
+最后 $\varphi^N(x)$ 在 $0<x<1$ 恒为 $1$，在 $x>1$ 趋于 $0$，故 $T^N$ 强收敛到投影 $P_{(0,1)}$；但 $\norm{T^N-P_{(0,1)}}=1$，不是范数收敛。
+
+\Sol{1.81}
+（1a）$T-\rho I$ 的逆为乘子 $(e^{ix}-\rho)^{-1}$。在 $(0,\pi)$ 的谱是单位圆的闭上半圆弧，因此 $\rho$ 位于此弧之外时且仅此时有有界逆。
+（1b）$\inf_{0<x<\pi}|e^{ix}+2i|^2
+=\inf(5+4\sin x)=5$，故
+$\norm{(T+2iI)^{-1}}=1/\sqrt5$。
+（1c）$T^Nf=e^{iNx}f$ 保持范数，不可能强收敛至零；但对 $f,g\in L^2(0,\pi)$，$\overline gf\in L^1$，黎曼—勒贝格引理给出
+$\langle g,T^Nf\rangle=\int\overline gf e^{iNx}\to0$，故弱算子收敛到零，非范数或强收敛。
+（2）在 $(0,2\pi)$ 中谱是整个单位圆，故 $\rho$ 不在单位圆上时有有界逆；因 $\sin x$ 最小为 $-1$，$\norm{(T+2iI)^{-1}}=1$。$T^N$ 仍仅弱算子收敛到零。
+（3）在 $\R$ 中谱仍是单位圆，有界逆条件与（2）相同、逆范数也是 $1$；$L^2$ 乘积可积，黎曼—勒贝格引理同样保证 $T^N$ 弱算子收敛到零，但无强或范数收敛。
+
+\Sol{1.82}
+（1）$T^*f=(1-\overline\alpha e^{-ix})f$。乘法算子与其伴随交换，故 $T$ 正规。
+（2）因为 $e^{ix}$ 遍历整个单位圆，
+\[
+\norm T=\operatorname*{ess\,sup}|1-\alpha e^{ix}|=1+|\alpha|.
+\]
+逆有界的充要条件是 $|\alpha|\ne1$，因为
+$\operatorname*{ess\,inf}|1-\alpha e^{ix}|=|1-|\alpha||$。
+（3）指数函数组成标准正交系，故部分和在 $L^2$ 中收敛当且仅当
+$\sum_{n\ge0}|\alpha|^{2n}<\infty$，即 $|\alpha|<1$。这时
+\[
+\sum_{n=0}^\infty\alpha^ne^{inx}=\frac1{1-\alpha e^{ix}},
+\]
+且由一致几何级数判别法在 $x$ 上一致收敛；$|\alpha|\ge1$ 时不按 $L^2$ 收敛。
+（4）$S=M_{\alpha e^{ix}}$ 满足 $\norm S=|\alpha|<1$。有限几何求和给出
+$T\sum_{n=0}^{N}S^n=I-S^{N+1}$，故
+$\norm{A_N-I}\le|\alpha|^{N+1}\to0$。
+因此诺伊曼级数 $\sum_{n\ge0}S^n$ 在算子范数下收敛到 $(I-S)^{-1}=T^{-1}$。

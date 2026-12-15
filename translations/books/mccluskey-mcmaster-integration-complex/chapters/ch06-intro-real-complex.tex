@@ -1,0 +1,180 @@
+% 原PDF第122–127页：第6章§6.1–6.2.8；依据原书逐页初译，尚未终审。
+\chapter{复平面中的路径}
+\section{引言}
+在计算实函数 $f$ 从 $a$ 到 $b$ 的定积分
+\[
+ \int_a^b f(t)\,dt
+\]
+时，$f(t)$ 在 $t<a$ 或 $t>b$ 时的表现毫无关系；只有 $t\in[a,b]$ 时的函数值才起作用。\footnote{此处假设 $a<b$。}虽然“从 $a$ 到 $b$”使人联想到变量在积分过程中移动，但它如何移动，答案如此显然——从 $a$ 出发，逐渐增大直至 $b$——以至于通常没人提出这个问题。
+
+现在试着在复积分中提出尽可能类似的问题。例如，对复函数
+\[
+ f(z)=\frac1z
+\]
+从 $z_0=2i$ 积分到 $z_1=1-\sqrt3\,i$。我们立刻遇到一个在实积分中没有默认答案的问题：$z$ 应当怎样从 $z_0$ 到达 $z_1$？是沿连接两点的直线段，还是先从 $z_0$ 到 $0$、再从 $0$ 到 $z_1$ 的折线？或者先走到 $1+2i$，再转向 $z_1$？又或者沿以 $0$ 为圆心、$2$ 为半径并经过两端点的圆弧？更根本的问题是：走法真的重要吗，积分值会不会与所选“路径”无关？
+
+\begin{center}
+\begin{tikzpicture}[x=.83cm,y=.83cm,>=stealth]
+% 英文原版PDF第123页四种路径：红直线、蓝折线穿过0、绿折线、黑色短圆弧。
+\draw[gray!50,thin] (-2.28,-2.28) rectangle (2.28,2.28);
+\draw[->,gray!70] (-2.15,0)--(2.18,0);
+\draw[->,gray!70] (0,-2.15)--(0,2.18);
+\draw[very thick,black] (90:2) arc (90:-60:2);
+\draw[red!85!black,thick] (0,2)--(1,-1.7320508);
+\draw[blue!75!black,thick] (0,2)--(0,0)--(1,-1.7320508);
+\draw[green!55!black,thick] (0,2)--(1,2)--(1,-1.7320508);
+\fill (0,2) circle (1.5pt) node[left] {$z_0$};
+\fill (1,-1.7320508) circle (1.5pt) node[below left] {$z_1$};
+\end{tikzpicture}
+\end{center}
+
+至少有一点可以立即回答：$f(z)=1/z$ 在 $z=0$ 无定义。因此第二种建议的折线经过了一个函数无定义的点，沿它积分必定有困难。至少从这个意义上说，积分结果不能完全不考虑路线。
+
+事实上，积分对路线的依赖远比这深刻。只要我们恰当地定义沿路径的复积分，就不难证明：沿上述半径为 $2$ 的圆的\emph{较短圆弧}从 $z_0$ 到 $z_1$，有
+\[
+ \int_{z_0}^{z_1}\frac{dz}{z}\approx-2.618i;
+\]
+\begin{center}
+\begin{tikzpicture}[x=.73cm,y=.73cm,>=stealth]
+% 原PDF第123页短圆弧单幅灰框图：角90°顺时针至-60°。
+\draw[gray!50,thin] (-2.30,-2.25) rectangle (2.38,2.32);
+\draw[->,gray!70] (-2.19,0)--(2.28,0);
+\draw[->,gray!70] (0,-2.12)--(0,2.22);
+\draw[very thick] (90:2) arc (90:-60:2);
+\node[above left] at (0,2) {$z_0$};
+\node[below right] at (1,-1.7320508) {$z_1$};
+\end{tikzpicture}
+\end{center}
+而沿\emph{较长圆弧}从同一点出发到达同一终点，则
+\[
+ \int_{z_0}^{z_1}\frac{dz}{z}\approx3.665i.
+\]
+\begin{center}
+\begin{tikzpicture}[x=.73cm,y=.73cm,>=stealth]
+% 原PDF第124页长圆弧单幅灰框图：角90°逆时针至300°。
+\draw[gray!50,thin] (-2.30,-2.25) rectangle (2.38,2.32);
+\draw[->,gray!70] (-2.19,0)--(2.28,0);
+\draw[->,gray!70] (0,-2.12)--(0,2.22);
+\draw[very thick] (90:2) arc (90:300:2);
+\node[above right] at (0,2) {$z_0$};
+\node[below right] at (1,-1.7320508) {$z_1$};
+\end{tikzpicture}
+\end{center}
+这些数值将在后面解释；此处的积分记号只有在指定路线后才有确定含义。
+
+这个例子以及许多同类例子表明，单说“把复函数从复平面上一点积分到另一点”并没有抓住要害：答案取决于怎样走。我们真正需要定义的是\emph{沿特定路径的积分}。为此，首先要给尚未精确定义的“路径”一个适当的数学含义。
+
+\section{从实数到复数的函数}
+路径将由定义域为某个实数集、取值却是复数的函数来描述。我们至少要求这些函数连续，通常还要求它们可导，并且能参与积分运算。因此，需要把前面针对实函数与复函数发展出的微积分概念，再推广到这种“实数到复数”的混合型函数。好消息是，这一推广完全是常规性的：定义、结果乃至证明都与前面章节所提示的一致。
+
+\subsection{定义：连续性}
+设 $A\subseteq\R$，$\gamma:A\to\C$ 是定义在 $A$ 上的复值函数。称 $\gamma$ 在 $p\in A$ 处\emph{连续}，若下列等价条件成立：
+\begin{itemize}
+\item 对 $A$ 中任意满足 $t_n\to p$（$n\to\infty$）的数列 $(t_n)$，都有 $\gamma(t_n)\to\gamma(p)$；
+\item 对每个实数 $\varepsilon>0$，存在 $\delta_\varepsilon>0$，使 $t\in A$ 且 $|t-p|<\delta_\varepsilon$ 时有 $|\gamma(t)-\gamma(p)|<\varepsilon$。
+\end{itemize}
+若 $\gamma$ 在其定义域的每一点连续，就称 $\gamma$ 为连续函数。
+
+每个这样的函数都可以拆成实部与虚部：
+\[
+ \gamma(t)=\operatorname{Re}\gamma(t)+i\operatorname{Im}\gamma(t).
+\]
+这种拆分既不会创造连续性，也不会破坏连续性。
+
+\subsection{引理}
+沿用 6.2.1 的记号，$\gamma(t)$ 连续，当且仅当 $\operatorname{Re}\gamma(t)$ 与 $\operatorname{Im}\gamma(t)$ 都连续。
+
+\subsection{定义：可导性}
+设 $\gamma:A\to\C$，其中 $A\subseteq\R$，$p$ 是 $A$ 的内点（即存在以 $p$ 为中心、包含在 $A$ 内的某个开区间）。如果极限
+\[
+ \lim_{h\to0}\frac{\gamma(p+h)-\gamma(p)}h
+ \qquad\text{或等价地}\qquad
+ \lim_{t\to p}\frac{\gamma(t)-\gamma(p)}{t-p}
+\]
+存在，就称 $\gamma$ 在 $p$ 处\emph{可导}；该极限叫作 $\gamma$ 在 $p$ 处的导数，通常记作 $\gamma'(p)$。
+
+\subsection{引理}
+沿用 6.2.3 的记号，$\gamma$ 在 $p$ 处可导，当且仅当实函数 $\operatorname{Re}\gamma(t)$ 和 $\operatorname{Im}\gamma(t)$ 都在 $t=p$ 处可导。此时
+\[
+ \gamma'(p)=\left.\frac{d}{dt}\operatorname{Re}\gamma(t)\right|_{t=p}
+ +i\left.\frac{d}{dt}\operatorname{Im}\gamma(t)\right|_{t=p}.
+\]
+
+\subsection{说明：端点处的导数}
+若 $A$ 是 $\R$ 中的开区间，$\gamma:A\to\C$ 在每一点可导，就简称它在 $A$ 上可导。若 $A=[a,b]$ 为闭区间，则像实函数那样，用单侧极限处理端点：
+\begin{enumerate}
+\item 称 $\gamma$ 在 $a$ 处可导，是指
+\[
+ \lim_{\substack{h\to0\\h>0}}\frac{\gamma(a+h)-\gamma(a)}h
+ =\lim_{\substack{t\to a\\t>a}}\frac{\gamma(t)-\gamma(a)}{t-a}
+\]
+存在，仍记为 $\gamma'(a)$。
+\item 称 $\gamma$ 在 $b$ 处可导，是指
+\[
+ \lim_{\substack{h\to0\\h<0}}\frac{\gamma(b+h)-\gamma(b)}h
+ =\lim_{\substack{t\to b\\t<b}}\frac{\gamma(t)-\gamma(b)}{t-b}
+\]
+存在，仍记为 $\gamma'(b)$。
+\item 称 $\gamma$ 在 $[a,b]$ 上可导，是指它在 $(a,b)$ 内通常意义下可导，且在 $a,b$ 处按上述单侧意义可导。
+\end{enumerate}
+
+\subsection{定义：复值函数的实变量积分}
+设 $\gamma:[a,b]\to\C$。若右端两个实积分都存在，则定义
+\[
+ \int_a^b\gamma(t)\,dt
+ =\int_a^b\operatorname{Re}\gamma(t)\,dt
+ +i\int_a^b\operatorname{Im}\gamma(t)\,dt.
+\]
+当然，若两个被积函数连续，实积分便都存在。
+
+\subsection{练习（附部分解答）}
+说明怎样计算
+\[
+ \int_0^\pi e^{it}(t+i\sin t)\,dt.
+\]
+\noindent\textbf{部分解答}\quad 将复值函数展开：
+\[
+ \gamma(t)=(\cos t+i\sin t)(t+i\sin t)
+ =t\cos t-\sin^2t+i(t\sin t+\sin t\cos t).
+\]
+由此读出实部与虚部，问题就化为计算两个普通实积分
+\[
+ a=\int_0^\pi(t\cos t-\sin^2t)\,dt,\qquad
+ b=\int_0^\pi(t\sin t+\sin t\cos t)\,dt,
+\]
+最终答案为 $a+ib$。
+
+实变量复值函数积分的基本运算法则，例如
+\[
+ \int_a^b(\gamma(t)+\beta(t))\,dt
+ =\int_a^b\gamma(t)\,dt+\int_a^b\beta(t)\,dt,
+ \qquad
+ \int_a^bK\gamma(t)\,dt=K\int_a^b\gamma(t)\,dt
+\]
+（$K$ 为任意常数），都可直接由定义推出。下面这个不那么显然的结论以后会用到。
+
+\subsection{定理：积分的模估计}
+若 $\gamma:[a,b]\to\C$ 连续，则
+\[
+ \boxed{\left|\int_a^b\gamma(t)\,dt\right|
+ \le\int_a^b|\gamma(t)|\,dt.}
+\]
+\noindent\textbf{证明}\quad 将积分写成模—辐角形式：
+\[
+ \int_a^b\gamma(t)\,dt=Re^{i\theta},\qquad R\ge0.
+\]
+我们要估计实数 $R$。由于
+\[
+ R=e^{-i\theta}\int_a^b\gamma(t)\,dt
+ =\int_a^be^{-i\theta}\gamma(t)\,dt
+\]
+是实数，取实部并用 6.2.6 的定义，可得
+\[
+ \begin{aligned}
+ R&=\operatorname{Re}\left(\int_a^be^{-i\theta}\gamma(t)\,dt\right)\\
+ &=\int_a^b\operatorname{Re}\bigl(e^{-i\theta}\gamma(t)\bigr)\,dt\\
+ &\le\int_a^b\left|e^{-i\theta}\gamma(t)\right|\,dt\\
+ &=\int_a^b|\gamma(t)|\,dt.
+ \end{aligned}
+\]
+这里使用了复数的实部不超过其模，以及实积分保持不等式的性质。证毕。

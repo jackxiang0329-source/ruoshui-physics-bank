@@ -1,0 +1,24 @@
+% Six-fix batch 2, original Fig 6.8, PDF p.236:
+% f(x)=exp(1/x)*E1(1/x)/x; leading approximation (log(x)-EulerGamma)/x.
+% Semilog X=.6+1.38*log10(x); linear Y=1.55+2*f(x).
+% Real negative values of the approximation for 1<=x<exp(EulerGamma)
+% are intentionally drawn BELOW the y=0 axis, as in the source figure.
+% 25 high-precision samples: x=10^(k/8), k=0..24.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\draw[gray!75,->](.51,1.55)--(4.94,1.55) node[right] {$\log_{10}x$};
+\draw[gray!75,->](.60,.29)--(.60,3.03) node[above] {$f(x)$};
+\foreach \v/\xx in {0/.600,.5/1.290,1/1.980,1.5/2.670,2/3.360,2.5/4.050,3/4.740}{
+\draw[gray!65](\xx,1.55)--(\xx,1.49) node[below,scale=.62] {$\v$};}
+\foreach \v/\yy in {-.6/.35,-.4/.75,-.2/1.15,0/1.55,.2/1.95,.4/2.35,.6/2.75}{
+\draw[gray!20](.63,\yy)--(4.78,\yy);
+\node[left,scale=.62] at (.57,\yy) {$\v$};}
+\draw[blue!70!black,very thick] plot[smooth] coordinates {
+(0.600,2.7427) (0.772,2.6307) (0.945,2.5183) (1.117,2.4081) (1.290,2.3023) (1.462,2.2027) (1.635,2.1108) (1.808,2.0274) (1.980,1.9529) (2.152,1.8873) (2.325,1.8304) (2.498,1.7814) (2.670,1.7398) (2.842,1.7048) (3.015,1.6756) (3.188,1.6514) (3.360,1.6316) (3.532,1.6153) (3.705,1.6021) (3.877,1.5915) (4.050,1.5829) (4.222,1.5760) (4.395,1.5705) (4.567,1.5661) (4.740,1.5627)};
+\draw[red!70!black,thick,dashed] plot[smooth] coordinates {
+(0.600,0.3956) (0.772,1.1160) (0.945,1.5482) (1.117,1.7914) (1.290,1.9131) (1.462,1.9588) (1.635,1.9589) (1.808,1.9334) (1.980,1.8951) (2.152,1.8519) (2.325,1.8088) (2.498,1.7683) (2.670,1.7319) (2.842,1.7001) (3.015,1.6728) (3.188,1.6498) (3.360,1.6306) (3.532,1.6147) (3.705,1.6018) (3.877,1.5913) (4.050,1.5828) (4.222,1.5759) (4.395,1.5705) (4.567,1.5661) (4.740,1.5627)};
+\node[anchor=west,scale=.67] at (2.57,2.83) {实线：准确积分；虚线：主阶渐近};
+\end{tikzpicture}
+\caption{原书图 6.8 的真实半对数比较：$f(x)=e^{1/x}E_1(1/x)/x$（实线）与 $(\log x-\gamma)/x$（虚线），$1\le x\le1000$。保留了 $x\approx1$ 时主阶近似为负的区段}
+\label{fig:gordon-ch6-stieltjes-h}
+\end{figure}

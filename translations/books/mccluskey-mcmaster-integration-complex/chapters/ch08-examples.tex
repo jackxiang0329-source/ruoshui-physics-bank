@@ -1,0 +1,97 @@
+% 原PDF 179--181页：第8章 §8.3 例题 8.3.1--8.3.6，中文初译。
+\section{例题}
+\subsection{例题}
+利用 $\sin z,\cos z,e^z$ 的已知导数，写出这三个复函数的标准幂级数展开。
+
+\noindent\textbf{部分解答}\quad 只需对每个函数连续求导，直到看出其各阶导数在零点的规律，再应用泰勒定理即可。这是完全常规的练习。
+
+\subsection{例题}
+求函数
+\[
+ f(z)=\frac{e^z}{1-z}
+\]
+在开单位圆盘 $D(0,1)$ 内有效的幂级数展开。
+
+\noindent\textbf{解}\quad $f$ 在 $D(0,1)$ 上正则，泰勒定理保证展开存在。原则上可以反复求导并用 8.2.4 的第一个公式求系数，但利用已知级数更简单：
+\[
+\begin{aligned}
+f(z)&=e^z(1-z)^{-1}\\
+&=\left(1+\frac z{1!}+\frac{z^2}{2!}+\cdots+\frac{z^n}{n!}+\cdots\right)
+ \left(1+z+z^2+\cdots+z^n+\cdots\right)\\
+&=1+\left(1+\frac1{1!}\right)z
+ +\left(1+\frac1{1!}+\frac1{2!}\right)z^2\\
+&\qquad+\left(1+\frac1{1!}+\frac1{2!}+\frac1{3!}\right)z^3+\cdots\\
+&=\sum_{n=0}^\infty a_nz^n,\qquad
+ a_n=\sum_{k=0}^n\frac1{k!}.
+\end{aligned}
+\]
+在 2.3.6 中我们已指出，可以按这种自然方式相乘两个绝对收敛级数，称为级数的\emph{柯西乘积}性质。
+
+\subsection{例题}
+求一个在 $D(0,1)$ 上正则的函数 $f$ 的幂级数表达，使
+$f(0)=f'(0)=1$，且对每个 $n\ge1$，
+\[
+ f^{(n+1)}(0)=\frac{2n+1}{2n+3}f^{(n)}(0).
+\]
+\noindent\textbf{解}\quad 暂且假设函数存在。由泰勒定理，它只能是
+\[
+ f(z)=1+z+\frac{f^{(2)}(0)}{2!}z^2
+ +\frac{f^{(3)}(0)}{3!}z^3+\frac{f^{(4)}(0)}{4!}z^4+\cdots.
+\]
+递推给出
+\[
+ f^{(2)}(0)=\frac35,\qquad
+ f^{(3)}(0)=\frac37,\qquad
+ f^{(4)}(0)=\frac39,
+\]
+于是一般有 $f^{(n)}(0)=3/(2n+1)$（$n\ge1$）。因此
+\[
+ \boxed{f(z)=1+z+\frac{3}{5\cdot2!}z^2
+ +\frac{3}{7\cdot3!}z^3+\frac{3}{9\cdot4!}z^4+\cdots
+ +\frac{3}{(2n+1)n!}z^n+\cdots.}
+\]
+用比值判别法容易验证此级数不仅在 $D(0,1)$ 内，而且在整个 $\C$ 上绝对收敛，所以所求函数确实存在。
+
+\subsection{例题}
+设 $C$ 为逆时针绕行的圆周 $C(0,5)$。计算
+\[
+ \int_C\frac{z^3+2z^2+3z}{(z-2-3i)^3}\,dz.
+\]
+\noindent\textbf{解}\quad 令 $a=2+3i$、$f(z)=z^3+2z^2+3z$。$a$ 位于 $C$ 内（虽非圆心）。取一个以 $a$ 为圆心且位于 $C$ 内部的小圆周 $C_1$。由 7.6.1（或 7.6.5），$f(z)/(z-a)^3$ 沿 $C$ 与 $C_1$ 的积分相同。由 8.2.6，
+\[
+\begin{aligned}
+\int_C\frac{f(z)}{(z-a)^3}\,dz
+&=\int_{C_1}\frac{f(z)}{(z-a)^3}\,dz\\
+&=\frac{2\pi i}{2!}f''(a)
+ =\pi i(6a+4)=\boxed{\pi(-18+16i)}.
+\end{aligned}
+\]
+
+\subsection{例题}
+设 $Q$ 为顶点在 $\pm1\pm i$ 的正方形边界，按逆时针视为简单闭围道。计算
+\[
+ \int_Q\frac{\sin(3z)+e^{2z}}{z^{100}}\,dz.
+\]
+\noindent\textbf{解}\quad 令 $a=0$、$f(z)=\sin(3z)+e^{2z}$，$a$ 位于 $Q$ 内。取以 $a$ 为圆心且位于 $Q$ 内部的小圆周 $C$。由 7.6.1 或 7.6.5，
+\[
+ \int_Q\frac{f(z)}{z^{100}}\,dz
+ =\int_C\frac{f(z)}{z^{100}}\,dz
+ =\frac{2\pi i}{99!}f^{(99)}(0).
+\]
+细心求导可得
+\[
+ f^{(99)}(z)=-3^{99}\cos(3z)+2^{99}e^{2z},
+\]
+所以积分值为
+\[
+ \boxed{\frac{2(2^{99}-3^{99})\pi i}{99!}}.
+\]
+
+\subsection{例题}
+若 $f$ 是整函数\footnote{即在整个 $\C$ 上正则的函数。}，且每个复数 $z$ 都满足 $|f(z)|\le1000|e^z|$，证明 $f$ 必在整个 $\C$ 上为指数函数的常数倍。
+
+\noindent\textbf{解}\quad 因 $e^z$ 是整函数且处处不为零，
+\[
+ g(z)=\frac{f(z)}{e^z}
+\]
+也是整函数，并且 $|g(z)|\le1000$。由刘维尔定理 8.2.5，$g$ 在整个 $\C$ 上恒为常数 $K$，因此 $f(z)=Ke^z$，证毕。

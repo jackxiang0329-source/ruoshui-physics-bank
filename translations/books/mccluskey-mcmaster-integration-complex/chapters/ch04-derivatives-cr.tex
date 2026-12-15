@@ -1,0 +1,227 @@
+% 对照原 PDF 85--91 页（印刷页 72--78），第 4.2.22--4.3.4 节。
+% PDF 第 91 页后半开始 4.4 节；该部分留待下一轮。
+\subsection{定义}
+设 $f:A\to\C$ 是复函数，$w$ 是 $A$ 的\emph{内点}\footnote{可与第 3.4.1 节对实数子集的内点所作的相似定义比较。}，即存在以 $w$ 为圆心、完全包含于 $A$ 的开圆盘。若极限
+\[
+ \lim_{z\to w}\frac{f(z)-f(w)}{z-w}
+\]
+存在，或等价地，若
+\[
+ \lim_{h\to0}\frac{f(w+h)-f(w)}h
+\]
+存在，就称 $f$ 在 $w$ 处\emph{可导}。该极限称为 $f$ 在 $w$ 处的\emph{导数}，通常记为 $f'(w)$，有时记为 $\frac{df}{dz}(w)$。若 $f'(w)$ 在 $A$ 的许多点甚至全部点存在，使 $f'$ 本身成为复函数，则常称 $f'$ 为 $f$ 的\emph{导函数}。无论用什么方法，求导数的过程称为\emph{求导}或\emph{微分}。
+
+\subsection{说明}
+\begin{itemize}
+\item 和实函数一样，容易证明复函数可导必连续，反过来不成立。一个有用的练习是验证：连续复函数 $f(z)=|z|$ 在 $0$ 处不可导。实际上，更令人意外的是，它在整个 $\C$ 的任何点都不可导。
+\item 实函数求导的乘积法则、商法则和链式法则，对复函数也成立，理由相同。
+\item 因而我们可以列出基本可导复函数的目录，例如常数函数、$z$、$z^2$、多项式及有理函数（当然要排除分母为零导致函数无定义的点）。类似地，由可逐项求导的幂级数定义的 $e^z$、$\sin z$、$\cos z$ 等函数也可导，且导数是我们熟悉的形式。
+\item 复函数的高阶导数在存在时，定义与记号都与实函数相同。
+\end{itemize}
+
+\section{柯西—黎曼方程}
+若 $f:A\to\C$ 是复函数，那么每个函数值 $f(z)$ 都是复数，因而有实部和虚部。按照惯例记它们为 $u$ 和 $v$，于是 $f(z)=u+iv$。由于 $u,v$ 随 $z$ 变化，也完全可以写成
+\[
+ f(z)=u(z)+iv(z).
+\]
+不过，$z$ 本身也有实部和虚部，照常记为 $x,y$，所以 $u,v$ 都依赖于 $x,y$。写成略显累赘的
+\[
+ f(z)=u(x,y)+iv(x,y)
+\]
+正是为了同时强调这些事实：左侧只从复数角度考虑，将复数 $f(z)$ 看成随复变量 $z$ 变化；右侧则试图“回到实数”，把一切拆成实量 $u,v$，每一个都受两个实数 $x,y$ 控制，其中 $z=x+iy$。
+
+如果接下来没有什么有趣而重要的事情发生，这种略显含混的记号转换就会十分枯燥且毫无意义。两个二元实函数 $u,v$ 都可能关于 $x,y$ 有偏导数（回忆第 3.5 节），按 3.5.1 的约定，通常写成
+\[
+ u_x,\quad u_y,\quad v_x,\quad v_y,
+\]
+或者
+\[
+ \frac{\partial u}{\partial x},\quad
+ \frac{\partial u}{\partial y},\quad
+ \frac{\partial v}{\partial x},\quad
+ \frac{\partial v}{\partial y}.
+\]
+我们将证明，复函数 $f$ 的可导性与这四个偏导数之间的某些“巧合”紧密相连；这些巧合就是\emph{柯西—黎曼方程}。
+
+\subsection{定理}
+设复函数 $f$ 在复平面上的点 $w=a+ib$ 处可导，且将它写成实部和虚部的形式
+\[
+ f(z)=u(x,y)+iv(x,y).
+\]
+那么在点 $(a,b)$ 处，上述四个偏导数都存在，并且
+\[
+ \boxed{\frac{\partial u}{\partial x}=\frac{\partial v}{\partial y},
+ \qquad
+ \frac{\partial v}{\partial x}=-\frac{\partial u}{\partial y}.}
+\]
+
+\noindent\textbf{证明}\quad 先确认在 $w=(a,b)=a+ib$ 处某些偏导数存在。$f'(w)$ 是
+\[
+ \frac{f(z)-f(w)}{z-w}\qquad(z\to w)
+\]
+的极限。因此，特别对每个非零实数 $h$，有
+\[
+ \begin{aligned}
+ \frac{f(w+h)-f(w)}{(w+h)-w}
+ &=\frac{u(a+h,b)+iv(a+h,b)-u(a,b)-iv(a,b)}h\\
+ &=\frac{u(a+h,b)-u(a,b)}h
+ +i\frac{v(a+h,b)-v(a,b)}h.
+ \end{aligned}
+\]
+当 $h\to0$ 时，上式趋于 $f'(w)$；其极限按定义就是在 $(a,b)$ 处的
+\[
+ \frac{\partial u}{\partial x}
+ +i\frac{\partial v}{\partial x},
+\]
+故这两个偏导数存在。
+
+我们刚才沿水平方向趋近 $w$，现在沿竖直方向重复论证，并利用两个方向的极限必须相同这一事实。对非零实数 $h$，
+\[
+ \begin{aligned}
+ \frac{f(w+ih)-f(w)}{(w+ih)-w}
+ &=\frac{u(a,b+h)+iv(a,b+h)-u(a,b)-iv(a,b)}{ih}\\
+ &=-i\frac{u(a,b+h)-u(a,b)}h
+ +\frac{v(a,b+h)-v(a,b)}h.
+ \end{aligned}
+\]
+当 $h\to0$ 时它也趋于 $f'(w)$；其极限按定义为
+\[
+ -i\frac{\partial u}{\partial y}
+ +\frac{\partial v}{\partial y},
+\]
+故另外两个偏导数也存在。于是（各偏导数均在 $(a,b)$ 处求值）
+\[
+ f'(w)=\frac{\partial u}{\partial x}
+ +i\frac{\partial v}{\partial x}
+ =-i\frac{\partial u}{\partial y}
+ +\frac{\partial v}{\partial y}.
+\]
+分别比较实部和虚部，便得到
+\[
+ \frac{\partial u}{\partial x}=\frac{\partial v}{\partial y},
+ \qquad
+ \frac{\partial v}{\partial x}=-\frac{\partial u}{\partial y}.
+\]
+证毕。
+
+\subsection{说明}
+\begin{itemize}
+\item 值得强调的是，刚才的证明还给出了可导复函数的导数与其实部、虚部的关系式：
+\[
+ f'(w)=\frac{\partial u}{\partial x}
+ +i\frac{\partial v}{\partial x},
+\]
+当然也有用 $y$ 的偏导数表达的等价公式。
+\item 柯西—黎曼方程常能很方便地证明某个复函数\emph{不可导}。例如，暂时假设 $f(z)=|z|^2$ 在某个非零点 $w$ 处可导。按照定理 4.3.1 的记号，
+\[
+ f(z)=u+iv=x^2+y^2,
+\]
+于是 $u=x^2+y^2$，$v\equiv0$，从而
+\[
+ u_x=2x,\quad u_y=2y,\quad v_x=v_y=0.
+\]
+柯西—黎曼方程便要求 $2x=0$ 且 $2y=0$，与 $w\ne0$ 矛盾。换言之，$|z|^2$ 在 $\C$ 中除可能的原点外，任何点都不可导。
+\item 定理 4.3.1 的逆命题并不完全成立。仅仅在某个点 $(a,b)$ 满足
+\[
+ u_x=v_y,\qquad v_x=-u_y
+\]
+并不足以保证 $f(z)=u+iv$ 在 $a+ib$ 处可导。一个相对容易验证的例子是
+\[
+ f(z)=\begin{cases}\dfrac{z^5}{|z|^4},&z\ne0,\\[2pt]0,&z=0.\end{cases}
+\]
+这个函数在 $0$ 处不可导，却满足该点的柯西—黎曼方程（见本章习题 18）。
+\item 4.3.1 没有简单逆命题这一点，在实际应用中并不像表面上那么麻烦。原因之一来自可导性的定义：要讨论 $f$ 在点 $w$ 是否可导，首先要求 $f$ 至少在以 $w$ 为中心的某个开圆盘内处处有定义。因此，与单个点相比，函数在整个开圆盘或若干开圆盘的并——即\emph{开集}——上可导通常更有趣，也更有用。事实上，如果在开集的每一点都满足柯西—黎曼方程，那么函数几乎就必定处处可导了。这里“几乎”的缺口，是还需要偏导数连续这一附加条件；通常很容易核实。由此得到下面实用的充要条件。
+\end{itemize}
+
+\subsection{定理}
+设 $G$ 是复函数 $f$ 的定义域的一个开子集，且在 $G$ 中，若写
+\[
+ f(z)=u(x,y)+iv(x,y),
+\]
+则四个偏导数
+\[
+ \frac{\partial u}{\partial x},\quad
+ \frac{\partial u}{\partial y},\quad
+ \frac{\partial v}{\partial x},\quad
+ \frac{\partial v}{\partial y}
+\]
+都存在且在 $G$ 上连续。那么 $f$ 在 $G$ 上可导，当且仅当柯西—黎曼方程在 $G$ 的每一点成立。
+
+\noindent\textbf{证明}\quad 先假设柯西—黎曼方程在整个 $G$ 上成立。任取 $z_0=a+ib=(a,b)\in G$，并取一个包含于 $G$ 的小圆盘 $D(z_0,r)$。再取圆盘中另一点 $z=(a+h,b+k)$。我们要证明当 $z\to z_0$ 时，
+\[
+ \frac{f(z)-f(z_0)}{z-z_0}
+\]
+趋于某个极限（即 $f'(z_0)$）；也就是说，能够把它写成
+\[
+ \frac{f(z)-f(z_0)}{z-z_0}=f'(z_0)+\varepsilon,
+\]
+其中误差项 $\varepsilon$ 随小圆盘半径趋于 $0$ 而趋于 $0$。先分别处理 $f$ 的实部 $u(x,y)$。
+
+首先在复平面中从 $(a,b)$ 沿水平方向移动到 $(a+h,b)$。此时只有 $x$ 坐标变化，因此涉及的导数都是关于 $x$ 的偏导数。由第一中值定理（3.4.5），
+\[
+ u(a+h,b)=u(a,b)+h\frac{\partial u}{\partial x}(p),
+\]
+其中 $p$ 是连接 $(a,b)$ 与 $(a+h,b)$ 的线段上的某一点。由于 $\partial u/\partial x$ 连续，
+\[
+ \frac{\partial u}{\partial x}(p)
+ =\frac{\partial u}{\partial x}(a,b)+\varepsilon_1,
+\]
+误差项 $\varepsilon_1$ 随圆盘缩小趋于 $0$。因此
+\[
+ u(a+h,b)=u(a,b)+h\left(\frac{\partial u}{\partial x}(a,b)+\varepsilon_1\right).
+\]
+
+接着沿竖直方向从 $(a+h,b)$ 移到 $(a+h,b+k)$。这次变化的是 $y$ 坐标，所以相关导数是 $\partial u/\partial y$，其余论证相同，得到
+\[
+ u(a+h,b+k)=u(a+h,b)
+ +k\left(\frac{\partial u}{\partial y}(a,b)+\varepsilon_2\right),
+\]
+其中 $\varepsilon_2\to0$。合并可得
+\[
+ \begin{aligned}
+ u(a+h,b+k)=u(a,b)
+ &+h\left(\frac{\partial u}{\partial x}(a,b)+\varepsilon_1\right)\\
+ &+k\left(\frac{\partial u}{\partial y}(a,b)+\varepsilon_2\right).
+ \end{aligned}
+\]
+
+对 $v$ 作完全相同的论证，得到
+\[
+ \begin{aligned}
+ v(a+h,b+k)=v(a,b)
+ &+h\left(\frac{\partial v}{\partial x}(a,b)+\varepsilon_3\right)\\
+ &+k\left(\frac{\partial v}{\partial y}(a,b)+\varepsilon_4\right),
+ \end{aligned}
+\]
+其中 $\varepsilon_3,\varepsilon_4\to0$，所有偏导数都在 $(a,b)=z_0$ 处求值。
+
+由于 $f=u+iv$，将两式合并，并利用柯西—黎曼方程，便有
+\[
+ \begin{aligned}
+ f(z)-f(z_0)
+ &=h(u_x+\varepsilon_1)+k(u_y+\varepsilon_2)
+  +i\bigl[h(v_x+\varepsilon_3)+k(v_y+\varepsilon_4)\bigr]\\
+ &=h(u_x+\varepsilon_1)+k(-v_x+\varepsilon_2)
+  +i\bigl[h(v_x+\varepsilon_3)+k(u_x+\varepsilon_4)\bigr]\\
+ &=(h+ik)(u_x+iv_x)
+  +h\varepsilon_1+k\varepsilon_2
+  +ih\varepsilon_3+ik\varepsilon_4.
+ \end{aligned}
+\]
+这里 $u_x,v_x$ 均在 $(a,b)$ 处求值。由于 $z-z_0=h+ik$，而
+\[
+ \left|
+ \frac{h\varepsilon_1+k\varepsilon_2+ih\varepsilon_3+ik\varepsilon_4}{h+ik}
+ \right|
+ \le |\varepsilon_1|+|\varepsilon_2|+|\varepsilon_3|+|\varepsilon_4|
+ \longrightarrow0,
+\]
+所以
+\[
+ \lim_{z\to z_0}\frac{f(z)-f(z_0)}{z-z_0}
+ =u_x(a,b)+iv_x(a,b).
+\]
+即 $f$ 在 $z_0$ 处可导；也可以利用柯西—黎曼方程写成 $v_y-iu_y$。反向蕴含直接由定理 4.3.1 得到。
+
+\subsection{说明与定义}
+这是我们遇到的第一个把函数可导性与定义域中集合的开性强有力地联系起来的结果，以后还会遇到许多。复分析尤其关心这类函数，对它们有若干名称\footnote{包括 analytic（解析的）与 holomorphic（全纯的）。}；本书使用\emph{正则的}（regular）一词。也就是说，若 $f:A\to\C$，$G$ 是 $A$ 的开子集，并且 $f$ 在 $G$ 的每一点都可导，就称 $f$ 在 $G$ 上\emph{正则}。

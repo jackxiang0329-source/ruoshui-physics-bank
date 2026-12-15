@@ -1,0 +1,245 @@
+% Ron Gordon 2023, original PDF pp.92–97 (printed pp.76–81).
+% Chapter 3.3 continuation, equations (3.131)–(3.151). Follow ch03-03-wedge-intro.tex.
+
+在通常的钥匙孔围道 $C$ 上，考虑式~\eqref{eq:3.130} 的积分。大圆和小圆弧上的贡献分别在 $R\to\infty$ 和 $\varepsilon\to0$ 时消失，验证留作练习。因此
+\begin{equation}
+\oint_C\frac{z^m\log z}{1+z^n}\,\dd z
+=-2\pi i\int_0^\infty\frac{x^m}{1+x^n}\,\dd x.
+\tag{3.131}\label{eq:3.131}
+\end{equation}
+根据留数定理，左侧为内部极点处留数之和乘以 $2\pi i$。所选支割线为正实轴，$\arg z\in[0,2\pi)$，所有 $n$ 个极点
+$z_k=\exp(i(2k+1)\pi/n)$ 均位于围道内部。因此
+\begin{equation}
+\begin{aligned}
+&\oint_C\frac{z^m\log z}{1+z^n}\,\dd z\\
+&=\frac{2\pi i}{n}\sum_{k=0}^{n-1}
+  \exp\!\left(\frac{i\pi(m+1-n)(2k+1)}{n}\right)
+  \frac{i\pi(2k+1)}n\\
+&=\frac{2\pi^2}{n^2}
+  \exp\!\left(\frac{i\pi(m+1)}n\right)
+  \left[2\sum_{k=0}^{n-1}k
+    \exp\!\left(\frac{2\pi i(m+1)k}n\right)\right.\\
+&\hspace{9em}\left.
+  +\sum_{k=0}^{n-1}
+    \exp\!\left(\frac{2\pi i(m+1)k}n\right)\right].
+\end{aligned}
+\tag{3.132}\label{eq:3.132}
+\end{equation}
+利用等比级数及其求导式，把 (3.131) 与 (3.132) 联立，便得到
+\begin{equation}
+\int_0^\infty\frac{x^m}{1+x^n}\,\dd x
+=\frac{\pi}{n}\csc\!\left(\frac{m+1}{n}\pi\right).
+\tag{3.133}\label{eq:3.133}
+\end{equation}
+这个结果简洁，但要求计算一组颇为复杂的有限和式。若能只包围一个极点，岂不更好？由此提出选择围道的两项原则：内部极点越少越好，最好只有一个；围道各段积分又须能组合为待求的实积分。
+
+常用的做法是选取\emph{扇形围道} $W$：沿正实轴走向 $R$，沿圆弧转过角度 $2\pi/n$，最后沿这条射线回到原点。图~\ref{fig:gordon-ch3-wedge} 以 $n=7$ 为例。
+\input{figures/ch03-wedge.tex}
+这次被积函数不需要附加 $\log z$，因为两个射线段的分母恰好一样：
+\begin{equation}
+\begin{split}
+\oint_W\frac{z^m}{1+z^n}\,\dd z
+={}&\int_0^R\frac{x^m}{1+x^n}\,\dd x
++iR^{m+1}\int_0^{2\pi/n}
+\frac{\exp(i(m+1)\theta)}{1+R^n\exp(in\theta)}\,\dd\theta\\
+&+\exp\!\left(\frac{2\pi i(m+1)}n\right)
+\int_R^0\frac{t^m}{1+t^n}\,\dd t.
+\end{split}
+\tag{3.134}\label{eq:3.134}
+\end{equation}
+分母的相同并非侥幸，而是围道角度的设计结果。应用 $ML$ 不等式可估计中间的圆弧：
+\begin{equation}
+\left|iR^{m+1}\int_0^{2\pi/n}
+\frac{\exp(i(m+1)\theta)}{1+R^n\exp(in\theta)}\,\dd\theta\right|
+\le\frac{2\pi R^{m+1}}{n(R^n-1)}.
+\tag{3.135}\label{eq:3.135}
+\end{equation}
+当 $n-m\ge2$ 时右侧趋于零，于是
+\begin{equation}
+\oint_W\frac{z^m}{1+z^n}\,\dd z
+=\left[1-\exp\!\left(\frac{2\pi i(m+1)}n\right)\right]
+\int_0^\infty\frac{x^m}{1+x^n}\,\dd x.
+\tag{3.136}\label{eq:3.136}
+\end{equation}
+扇形内部只有一个极点 $z=\exp(i\pi/n)$。留数定理给出
+\begin{equation}
+\left[1-\exp\!\left(\frac{2\pi i(m+1)}n\right)\right]
+\int_0^\infty\frac{x^m}{1+x^n}\,\dd x
+=-\frac{2\pi i}{n}\exp\!\left(\frac{i\pi(m+1)}n\right),
+\tag{3.137}\label{eq:3.137}
+\end{equation}
+这再次证明式~\eqref{eq:3.133}。选择合适围道确实能大幅减少留数计算。
+
+\subsection*{看起来像双曲正弦的例子}
+
+试求
+\begin{equation}
+\int_{-\infty}^{\infty}
+\frac{\sinh(ax)\sinh(bx)}{\cosh(cx)}\,\dd x,
+\qquad |a|+|b|<|c|.
+\tag{3.138}\label{eq:3.138}
+\end{equation}
+先试上半平面的半圆围道，得到
+\begin{equation}
+\begin{split}
+\oint_C\frac{\sinh(az)\sinh(bz)}{\cosh(cz)}\,\dd z
+={}&\int_{-R}^{R}\frac{\sinh(ax)\sinh(bx)}{\cosh(cx)}\,\dd x\\
+&+iR\int_0^\pi e^{i\theta}
+\frac{\sinh(aRe^{i\theta})\sinh(bRe^{i\theta})}
+{\cosh(cRe^{i\theta})}\,\dd\theta.
+\end{split}
+\tag{3.139}\label{eq:3.139}
+\end{equation}
+用 $ML$ 不等式，只能得到
+\begin{equation}
+\left|iR\int_0^\pi e^{i\theta}
+\frac{\sinh(aRe^{i\theta})\sinh(bRe^{i\theta})}
+{\cosh(cRe^{i\theta})}\,\dd\theta\right|
+\le\pi R\max_\theta\left|
+\frac{\sinh(aRe^{i\theta})\sinh(bRe^{i\theta})}
+{\cosh(cRe^{i\theta})}\right|.
+\tag{3.140}\label{eq:3.140}
+\end{equation}
+在 $\theta=\pi/2$ 附近，函数呈现剧烈振荡，极点也沿虚轴分布；这条半圆路径无法提供便于取极限的估计。更适合的围道是长方形：横向宽度趋于无穷，纵向高度固定，且刚好包围一个极点。
+
+先假设 $c>0$，取顶点为 $-R,R,R+i\pi/c,-R+i\pi/c$ 的矩形 $C$，只包围 $z=i\pi/(2c)$。逐边参数化：
+\begin{equation}
+\begin{split}
+\oint_C\frac{\sinh(az)\sinh(bz)}{\cosh(cz)}\,\dd z
+={}&\int_{-R}^R
+\frac{\sinh(ax)\sinh(bx)}{\cosh(cx)}\,\dd x\\
+&+i\int_0^{\pi/c}
+\frac{\sinh(a(R+iy))\sinh(b(R+iy))}
+{\cosh(c(R+iy))}\,\dd y\\
+&-\int_{-R}^R
+\frac{\sinh(a(x+i\pi/c))\sinh(b(x+i\pi/c))}
+{\cosh(cx+i\pi)}\,\dd x\\
+&-i\int_0^{\pi/c}
+\frac{\sinh(a(-R+iy))\sinh(b(-R+iy))}
+{\cosh(c(-R+iy))}\,\dd y .
+\end{split}
+\tag{3.141}\label{eq:3.141}
+\end{equation}
+由于 $|a|+|b|<c$，两条竖边的积分在 $R\to\infty$ 时消失。把两条水平边的双曲函数展开，原著把结果归结为两个实积分的线性组合：
+\begin{equation}
+\begin{split}
+\oint_C\frac{\sinh(az)\sinh(bz)}{\cosh(cz)}\,\dd z
+={}&\left[1+\cos\!\frac{\pi a}{c}\cos\!\frac{\pi b}{c}\right]
+\int_{-\infty}^{\infty}
+\frac{\sinh(ax)\sinh(bx)}{\cosh(cx)}\,\dd x\\
+&-\sin\!\frac{\pi a}{c}\sin\!\frac{\pi b}{c}
+\int_{-\infty}^{\infty}
+\frac{\cosh(ax)\cosh(bx)}{\cosh(cx)}\,\dd x .
+\end{split}
+\tag{3.142}\label{eq:3.142}
+\end{equation}
+\noindent{\footnotesize\textbf{校勘说明：}原印 (3.142) 的三角因子误用 $\pi a/(2c)$、$\pi b/(2c)$。由 (3.141) 的上边平移 $z=x+i\pi/c$，实际应为 $\pi a/c$、$\pi b/c$；两项混合乘积关于 $x$ 为奇函数，在 $(-\infty,\infty)$ 上积分为零。原印 (3.143)、(3.148) 同有这一半角误植，本译稿已一并更正；留数 (3.144)--(3.145) 的半角因子则保持不变。\par}
+
+类似地，考虑双曲余弦分子：
+\begin{equation}
+\begin{split}
+\oint_C\frac{\cosh(az)\cosh(bz)}{\cosh(cz)}\,\dd z
+={}&-\sin\!\frac{\pi a}{c}\sin\!\frac{\pi b}{c}\!
+\int_{-\infty}^{\infty}\frac{\sinh(ax)\sinh(bx)}{\cosh(cx)}\,\dd x\\
+&+\left[1+\cos\!\frac{\pi a}{c}\cos\!\frac{\pi b}{c}\right]
+\int_{-\infty}^{\infty}\frac{\cosh(ax)\cosh(bx)}{\cosh(cx)}\,\dd x .
+\end{split}
+\tag{3.143}\label{eq:3.143}
+\end{equation}
+根据留数定理，矩形围道的积分各自等于 $2\pi i$ 乘以唯一极点处的留数：
+\begin{equation}
+\oint_C\frac{\sinh(az)\sinh(bz)}{\cosh(cz)}\,\dd z
+=-\frac{2\pi}{c}\sin\!\frac{\pi a}{2c}\sin\!\frac{\pi b}{2c},
+\tag{3.144}\label{eq:3.144}
+\end{equation}
+\begin{equation}
+\oint_C\frac{\cosh(az)\cosh(bz)}{\cosh(cz)}\,\dd z
+=\frac{2\pi}{c}\cos\!\frac{\pi a}{2c}\cos\!\frac{\pi b}{2c}.
+\tag{3.145}\label{eq:3.145}
+\end{equation}
+记
+\begin{equation}
+I_1=\int_{-\infty}^{\infty}
+\frac{\sinh(ax)\sinh(bx)}{\cosh(cx)}\,\dd x;
+\tag{3.146}\label{eq:3.146}
+\end{equation}
+\begin{equation}
+I_2=\int_{-\infty}^{\infty}
+\frac{\cosh(ax)\cosh(bx)}{\cosh(cx)}\,\dd x.
+\tag{3.147}\label{eq:3.147}
+\end{equation}
+令 $A=\pi a/c$、$B=\pi b/c$，那么需要求解的二元线性方程组为
+\begin{equation}
+\begin{pmatrix}
+1+\cos A\cos B&-\sin A\sin B\\
+-\sin A\sin B&1+\cos A\cos B
+\end{pmatrix}
+\begin{pmatrix}I_1\\I_2\end{pmatrix}
+=\frac{2\pi}{c}
+\begin{pmatrix}-\sin(A/2)\sin(B/2)\\\cos(A/2)\cos(B/2)\end{pmatrix}.
+\tag{3.148}\label{eq:3.148}
+\end{equation}
+原著得到的结果是
+\begin{equation}
+\boxed{\displaystyle
+\int_{-\infty}^{\infty}
+\frac{\sinh(ax)\sinh(bx)}{\cosh(cx)}\,\dd x
+=\frac{\pi}{2c}\left[
+\sec\!\frac{\pi(a+b)}{2c}
+-\sec\!\frac{\pi(a-b)}{2c}\right]} .
+\tag{3.149}\label{eq:3.149}
+\end{equation}
+\noindent{\footnotesize\textbf{参数说明：}式~\eqref{eq:3.138} 的原题条件写成 $|a|+|b|<|c|$，而 (3.149) 采用本段假设 $c>0$。若 $c<0$，因 $\cosh(cx)=\cosh(|c|x)$，必须将闭式中的 $c$ 全部换为 $|c|$；直接使用负 $c$ 的前因子会改变答案符号。\par}
+由 $|a|+|b|<c$ 可知 $\cos A+\cos B>0$，故系数矩阵的行列式为 $(\cos A+\cos B)^2>0$，可以唯一求解。将 (3.144)--(3.145) 的半角留数代入更正后的 (3.148)，即可得到上述闭式。这个答案还可通过直接数值积分独立检验。作者随后说明：如果把矩形整体向下平移，使实轴成为中线，就可减少代数计算。但直接选择
+\begin{equation}
+\oint_C\frac{\sinh(az)\sinh(bz)}{\cosh(cz)}\,\dd z
+\tag{3.150}\label{eq:3.150}
+\end{equation}
+会让极点落在围道边界上，反而不便。把分母改成 $\sinh(cz)$，即可考虑
+\begin{equation}
+\oint_C\frac{\sinh(az)\sinh(bz)}{\sinh(cz)}\,\dd z,
+\tag{3.151}\label{eq:3.151}
+\end{equation}
+其中矩形四角为 $\pm R\pm i\pi/(2c)$。但原书声称
+\emph{式~\eqref{eq:3.151} 的被积函数在原点有一个极点}，
+这是数学上不正确的。实际上，当 $c\ne0$ 时
+\[
+ \frac{\sinh(az)\sinh(bz)}{\sinh(cz)}
+ =\frac{ab}{c}z+O(z^3),\qquad z\to0.
+\]
+因此 $z=0$ 为\textbf{可去奇点}，留数为 $0$；矩形内部
+也没有其他 $\sinh(cz)$ 的零点。
+原式~\eqref{eq:3.151} 的闭路积分等于零，
+不能再说它「包围一个原点简单极点」。
+
+这一思路仍可以\emph{修正后}用于求值，而无需丢弃对称矩形。
+令 $A=\pi a/(2c)$、$B=\pi b/(2c)$；
+由于 $|a|+|b|<c$，两侧竖边趋零。
+在上、下水平边上分别令 $z=x\pm i\pi/(2c)$，
+利用 $\sinh(cz)=\pm i\cosh(cx)$，可得
+\[
+ \cos A\cos B\,I_1-\sin A\sin B\,I_2=0.
+\]
+这只是一个齐次关系，\emph{还不足以单独确定} $I_1$。
+因此还需另选复被积函数
+\[
+ G(z)=\frac{\cosh(az)\cosh(bz)}{\sinh(cz)}.
+\]
+这一次 $z=0$ 才真正是简单极点，
+$\operatorname{Res}_{z=0}G(z)=1/c$。
+仍沿相同的正向矩形，留数定理及两条水平边给出
+\[
+ -\sin A\sin B\,I_1+\cos A\cos B\,I_2=\frac{\pi}{c}.
+\]
+两式组成的行列式为
+$\cos(A+B)\cos(A-B)>0$。
+故
+\[
+ I_1=\frac{\pi}{c}
+ \frac{\sin A\sin B}{\cos(A+B)\cos(A-B)}
+ =\frac{\pi}{2c}\bigl[\sec(A+B)-\sec(A-B)\bigr],
+\]
+恰好严格恢复式~\eqref{eq:3.149}。这两条围道的原点
+奇性\emph{一条可去、一条确为极点}，不能混为一谈。
+原书在 (3.151) 后「至少在原点有一个极点」的描述
+须按上述理由勘误；补充的第二条围道及求解过程为译者独立校勘推导。

@@ -1,0 +1,154 @@
+\section*{第 3.1.2 节：习题 3.16—3.21 的解答}
+\Sol{3.16}
+令 $\mathscr U=(2\pi)^{-1/2}\mathcal F$，则 $\mathscr U$ 是 $L^2(\R)$ 上的酉算子，而且
+$\widehat T=\mathscr U T\mathscr U^{-1}$（标量因子相消）。
+（1）对有界 $T$，
+\[
+\|\widehat T\|
+=\sup_{\|g\|_2=1}\|\mathscr U T\mathscr U^{-1}g\|_2
+=\sup_{\|f\|_2=1}\|Tf\|_2=\boxed{\|T\|}.
+\]
+对无界算子须解释为单位酉等价的算子及定义域，而不是有限范数等式。
+（2）若 $\widehat T=P_{H_1}$ 是正交投影，则
+$T=\mathscr U^{-1}P_{H_1}\mathscr U$，有 $T^2=T=T^*$，故亦为正交投影，值域是
+$\boxed{\mathscr U^{-1}(H_1)=\mathcal F^{-1}(H_1)}$。
+（3）若 $\widehat T\varphi=\lambda\varphi$，则
+$f=\mathscr U^{-1}\varphi$ 属于 $T$ 的对应域，且 $Tf=\lambda f$。
+（4）对 $\widehat T$ 的标准正交完备特征系 $\{\varphi_n\}$，$\{\mathscr U^{-1}\varphi_n\}$ 仍标准正交完备，且为 $T$ 的特征系；证明直接来自酉变换保持内积和闭线性包络。
+
+\Sol{3.17}
+（1）平移 $T_af(x)=f(x-a)$ 满足
+\[
+\boxed{\widehat{T_a}=M_{e^{ia\omega}}},
+\qquad \widehat{T_af}(\omega)=e^{ia\omega}\widehat f(\omega).
+\]
+（2）在 $D(T)=H^1(\R)$ 上，分部积分（先取施瓦茨函数，再用密度）给出
+$\mathcal F[f']=-i\omega\widehat f$，故
+\[
+\boxed{\widehat T=M_{-i\omega}},\quad
+D(\widehat T)=\{g\in L^2:\omega g\in L^2\}.
+\]
+（3）若 $g\in L^1\cap L^2$，卷积 $Tf=f*g$ 在 $L^2$ 中有意义，且
+$\widehat{Tf}=\widehat f\,\widehat g$，因此
+\[
+\boxed{\widehat T=M_{\widehat g}}.
+\]
+由 $\|\widehat g\|_\infty\le\|g\|_1$ 得到该算子有界；不应额外加入 $\sqrt{2\pi}$，因为此处使用的原书 $\mathcal F$ 未酉归一化。
+
+\Sol{3.18}
+利用
+$\mathcal F^{-1}[\mathbf1_{(-1,1)}](t)
+=\sin t/(\pi t)$，得到
+\[
+\boxed{\widehat{Tf}(\omega)
+=\mathbf1_{[-1,1]}(\omega)\widehat f(\omega)}.
+\]
+（1）乘子仅取 $0,1$，因此 $T^2=T=T^*$；其像为闭的带限子空间
+\[
+PW_1=\{f\in L^2(\R):\widehat f(\omega)=0
+\text{ 对几乎所有 }|\omega|>1\}.
+\]
+（2）这是理想低通滤波器：保留 $|\omega|\le1$ 的频率分量，完全消除高频。
+（3）$g=Tf$ 的频谱支撑于 $[-1,1]$，且
+$\widehat g\in L^1$（有界长度区间上的 $L^2\subset L^1$）。
+对任意整数 $m\ge0$，$\omega^m\widehat g\in L^1$，故
+\[
+g^{(m)}(t)=\frac1{2\pi}\int_{-1}^1(-i\omega)^m
+\widehat g(\omega)e^{-i\omega t}\,d\omega
+\]
+连续，并由 黎曼—勒贝格引理在 $|t|\to\infty$ 时趋零。
+频带有限还使 $g$ 可延拓为复变量的整函数。
+（4）$T_n$ 的频域乘子为 $\mathbf1_{[-n,n]}$，
+故 $\|(T_n-I)f\|_2^2
+=(2\pi)^{-1}\int_{|\omega|>n}|\widehat f(\omega)|^2\,d\omega\to0$。
+因此 $T_n\to I$ 强算子收敛（亦弱收敛）。但是
+$\|T_n-I\|=1$ 对所有有限 $n$ 成立，\emph{不按算子范数收敛}。
+
+\Sol{3.19}
+（1）因为
+$\mathcal F[(1+x^2)^{-1}](\omega)=\pi e^{-|\omega|}$，故
+\[
+\boxed{\widehat T=M_{\pi e^{-|\omega|}}},\qquad \|T\|=\pi.
+\]
+（2）在频域，
+\[
+\operatorname{Ran}\widehat T
+=\{h\in L^2(\R):e^{|\omega|}h(\omega)\in L^2(\R)\}.
+\]
+该空间包含所有频域紧支集 $L^2$ 函数，因此稠密，但不是整个 $L^2$：例如
+$h(\omega)=(1+|\omega|)^{-1}$ 属于 $L^2$，而 $e^{|\omega|}h\notin L^2$。于是 $\operatorname{Ran}T$ 稠密且不闭、非全空间。
+（3）$T-\rho I$ 在频域是乘子
+$\pi e^{-|\omega|}-\rho$，其有界逆存在当且仅当该乘子本性下界严格大于零，也就是
+\[
+\boxed{\rho\in\R\setminus[0,\pi]}.
+\]
+事实上 $\sigma(T)=[0,\pi]$，其端点虽然未必是点谱，仍属于连续谱。
+（4）设 $g=Tf$，因
+$\widehat g=\pi e^{-|\omega|}\widehat f$，对任意整数 $m\ge0$，
+$\omega^m\widehat g\in L^1$（柯西--施瓦茨及
+$\int \omega^{2m}e^{-2|\omega|}d\omega<\infty$）。
+于是 $g\in C^\infty$、所有导数趋零；更强地，由指数衰减估计可知 $g$ 在 $|\operatorname{Im}z|<1$ 的复条带中有解析延拓。
+（5）若 $\{f_n\}$ 完备且某 $h$ 与所有 $Tf_n$ 正交，则
+$\langle h,Tf_n\rangle=\langle Th,f_n\rangle=0$ 对所有 $n$ 成立，因此 $Th=0$。
+乘子 $\pi e^{-|\omega|}$ 几乎处处非零，故 $h=0$，所以 $\{Tf_n\}$ 仍完备（但无需是正交系）。
+（6）对 $a>0$，
+\[
+\widehat{T_af}(\omega)=\pi e^{-a|\omega|}\widehat f(\omega).
+\]
+因 $e^{-a|\omega|}\to1$ 且模不超过 $1$，由控制收敛
+$\|(T_a-\pi I)f\|_2\to0$，故
+$\boxed{T_a\to\pi I}$ 强算子（亦弱算子）收敛。然
+$\|T_a-\pi I\|=\sup_\omega\pi|e^{-a|\omega|}-1|=\pi$
+对所有 $a>0$，故非范数收敛。
+
+\Sol{3.20}
+在频域 $\widehat{T_af}(\omega)=e^{ia\omega}\widehat f(\omega)$，且 $T_a$ 为酉算子。
+（1）对任意 $f,g\in L^2$，
+\[
+\langle T_af,g\rangle
+=\frac1{2\pi}\int_\R
+e^{ia\omega}\widehat f(\omega)\overline{\widehat g(\omega)}\,d\omega.
+\]
+频域乘积属于 $L^1$，黎曼—勒贝格引理推出该内积在 $a\to+\infty$ 时趋零，即
+$\boxed{T_a\rightharpoonup0}$（弱算子拓扑）。但
+$\|T_af\|_2=\|f\|_2$，非零 $f$ 不可能强收敛到零。
+（2）对固定 $f$，
+\[
+\|(T_a-I)f\|_2^2
+=\frac1{2\pi}\int_\R|e^{ia\omega}-1|^2
+|\widehat f(\omega)|^2\,d\omega\to0\quad(a\to0),
+\]
+故强收敛到 $I$。对每个 $a\ne0$，
+$\|T_a-I\|=\operatorname*{ess\,sup}_\omega|e^{ia\omega}-1|=2$，因此不按算子范数收敛。
+
+\Sol{3.21}
+（1）普朗歇雷尔恒等式说明
+$\|\widetilde{\mathcal F}f\|_2=\|f\|_2$。在施瓦茨类上有反演公式；由密度把两个算子延拓到整个 $L^2$，二者互逆，故均酉。
+（2）对施瓦茨函数（再由连续性推广），两次应用正号傅里叶变换给出
+$\widetilde{\mathcal F}^2f(x)=f(-x)=Sf(x)$；
+故 $\widetilde{\mathcal F}^4=S^2=I$。
+（3）注意正号约定下
+$\mathcal F[-f'']=\omega^2\widehat f$，
+$\mathcal F[x^2f]=-\partial_\omega^2\widehat f$。因此
+$\widetilde{\mathcal F}Hf
+=(-\partial_\omega^2+\omega^2)\widetilde{\mathcal F}f
+=H\widetilde{\mathcal F}f$，
+先在施瓦茨类验证，再延拓到 $H$ 的自伴算子域。
+（4）$H$ 的各个特征值 $2n+1$ 为单重，故
+$\widetilde{\mathcal F}u_n=\lambda_nu_n$。
+由标准高斯
+$u_0=e^{-x^2/2}$ 满足 $\widetilde{\mathcal F}u_0=u_0$，
+而埃尔米特升阶算子 $a^\dagger=x-\partial_x$ 在本变换下满足
+$\widetilde{\mathcal F}a^\dagger=i a^\dagger\widetilde{\mathcal F}$，
+归纳得到
+\[
+\boxed{\widetilde{\mathcal F}u_n=i^n u_n},\quad n=0,1,2,\ldots.
+\]
+（5）对 $r=0,1,2,3$ 定义
+$H_r=\overline{\operatorname{span}}\{u_{4k+r}:k\ge0\}$，
+$P_r$ 为对应正交投影。这四个空间正交且直和为整个 $L^2(\R)$，于是
+\[
+\boxed{\widetilde{\mathcal F}
+=P_0+iP_1-P_2-iP_3}.
+\]
+此式由埃尔米特基的完备性和上面的特征值规律逐项得到。

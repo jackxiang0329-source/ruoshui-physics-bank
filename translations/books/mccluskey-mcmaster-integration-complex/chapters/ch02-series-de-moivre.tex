@@ -1,0 +1,353 @@
+% 原 PDF 第 42 页中部至第 50 页上部（原书印刷页 29--37）
+% 第 2.3 节、2.4 节；含 2.3.1--2.3.8、2.4.1--2.4.9。
+\section{复数数列与复数级数}
+
+\subsection{定义}
+\emph{复数数列}是由复数组成的一个无穷序列 $(z_n)_{n\in\N}$。若 $w$ 是一个给定的复数，当对每个 $\eps>0$ 都存在正整数 $n_\eps$，使得
+\[
+n\geqslant n_\eps\quad\Longrightarrow\quad |z_n-w|<\eps,
+\]
+就称 $(z_n)_{n\in\N}$ \emph{收敛}到极限 $w$。
+
+具有极限的复数数列称为\emph{收敛数列}，否则称为\emph{发散数列}。复数数列的子列及其记号，与实数数列的情形完全相同。此外，若存在正常数 $M$，使每个 $n\in\N$ 都满足 $|z_n|<M$，就称 $(z_n)_{n\in\N}$ \emph{有界}。（千万不要在这里写出或想象 $-M<z_n<M$！）
+
+\subsection{练习}
+\begin{enumerate}
+\item 给定满足 $|z|<1$ 的复数 $z$，直接从定义验证 $z^n\to0$（$n\to\infty$）。
+\item 给定满足 $|z|>1$ 的复数 $z$，证明数列 $(z^n)_{n\in\N}$ 发散。（可以考虑第 2.3.4 小节的命题。）
+\end{enumerate}
+
+由于每个复数都可按其实部和虚部写成
+\[
+z=\operatorname{Re}(z)+\operatorname{Im}(z)i,
+\]
+我们自然会问：能否通过考察项的实部、虚部分别组成的两个实数数列，来描述复数数列的收敛性？容易证实，答案是肯定的；不过这样做通常不是最有效率的办法。
+
+\subsection{命题}
+设 $w=u+iv$，且对每个 $n\in\N$ 有 $z_n=x_n+iy_n$，其中 $u,v,x_n,y_n$ 均为实数。\footnote{将 $x_n+iy_n$ 写成这种形式而不是 $x_n+y_ni$，读起来稍容易些，也可避免把 $y_ni$ 误看成“$n$ 的 $i$ 次方”等令人眼花的记号。类似地，人们通常更愿意写 $\cos\theta+i\sin\theta$，而不是 $\cos\theta+\sin\theta i$。} 那么
+\[
+z_n\longrightarrow w
+\quad\Longleftrightarrow\quad
+x_n\longrightarrow u\ \text{且}\ y_n\longrightarrow v.
+\]
+
+\noindent\textbf{证明}\quad
+对任意复数 $z,w$，都有
+\[
+|\operatorname{Re}(z)-\operatorname{Re}(w)|\leqslant|z-w|,
+\qquad
+|\operatorname{Im}(z)-\operatorname{Im}(w)|\leqslant|z-w|.
+\]
+因此，一旦保证 $|z_n-w|<\eps$，便立即得到
+\[
+|\operatorname{Re}(z_n)-\operatorname{Re}(w)|<\eps,\qquad
+|\operatorname{Im}(z_n)-\operatorname{Im}(w)|<\eps.
+\]
+反过来，三角不等式给出一般估计
+\[
+|z-w|
+\leqslant|\operatorname{Re}(z)-\operatorname{Re}(w)|
++|\operatorname{Im}(z)-\operatorname{Im}(w)|.
+\]
+所以，只要同时保证
+\[
+|\operatorname{Re}(z_n)-\operatorname{Re}(w)|<\frac\eps2,\qquad
+|\operatorname{Im}(z_n)-\operatorname{Im}(w)|<\frac\eps2,
+\]
+便有 $|z_n-w|<\eps$。结论得证。\hfill$\square$
+
+下面一组结果，几乎可以照搬其“实数版本”的证明方法。
+
+\subsection{命题}
+\begin{enumerate}
+\item 收敛复数数列的每个子列都收敛，而且与原数列有相同的极限。
+\item 收敛复数数列必有界。
+\item \textbf{博尔查诺--魏尔斯特拉斯定理：}每个有界复数数列都存在收敛子列。
+\item \textbf{复数数列的极限运算法则：}收敛复数数列的和、积，以及在分母极限非零时的商，其极限都遵守通常的运算法则。例如，当 $n\to\infty$ 时若 $z_n\to L_1$、$w_n\to L_2$，则 $z_nw_n\to L_1L_2$；若另有 $L_2\ne0$，则从某项起 $w_n\ne0$，且 $z_n/w_n\to L_1/L_2$。\footnote{译者严谨性说明：英文原著第43页将商的极限法则笼统归入“符合常识”的情形，实际必须补充\emph{分母极限不为零}的条件。本稿仅明确该前提，不更改原著命题的有效部分。}
+\end{enumerate}
+
+关于复数级数的基础理论，本可以说很多，但实际没有太大必要：除少数例外，它与实数级数的基础理论完全相同。我们只需强调若干要点：
+\begin{itemize}
+\item 复数级数收敛还是发散，取决于它的部分和数列收敛还是发散。
+\item 若实数级数 $\sum|z_n|$ 收敛，就称复数级数 $\sum z_n$ \emph{绝对收敛}。
+\item 绝对收敛的复数级数必收敛；无论怎样重排各项，它仍收敛到同一个和。
+\item 复数幂级数 $\sum c_n(z-a)^n$ 通常具有一个\emph{收敛半径} $r$：它在以 $a$ 为圆心、$r$ 为半径的圆（\emph{收敛圆}）内部每一点绝对收敛，在圆外每一点发散。\footnote{学习实分析时，“收敛半径”一词往往令初学者困惑；把它放到复数的情境中，这个名称便十分自然。} 换言之，当 $|z-a|<r$ 时绝对收敛，而当 $|z-a|>r$ 时发散。例外包括：（i）某些幂级数仅在 $z=a$ 时收敛，约定收敛半径为 $0$；（ii）某些重要幂级数在整个复平面上都绝对收敛，约定收敛半径为无穷大。
+\item 对复数幂级数可以像实数幂级数一样逐项求导：若 $\sum c_n(z-a)^n$ 的收敛半径 $r>0$，$f(z)$ 表示收敛圆内部的级数和，则 $f$ 在该圆内可导，\footnote{严格说来，我们尚未定义复数表达式的微分；第 4.2.22 小节将介绍这一概念。眼下只需相信它的初等运算与实数表达式求导完全相同。例如，对 $n\in\N$ 和常数 $a$，$(z+a)^n$ 与 $e^{az}$ 的导数分别是 $n(z+a)^{n-1}$ 与 $ae^{az}$。}且
+\[
+f'(z)=\sum_{n=1}^{\infty}nc_n(z-a)^{n-1}.
+\]
+虽然严格证明相当困难，形式却自然而几乎不可避免：
+\begin{align*}
+f(z)&=c_0+c_1(z-a)+c_2(z-a)^2+c_3(z-a)^3+c_4(z-a)^4+\cdots,\\
+f'(z)&=c_1+2c_2(z-a)+3c_3(z-a)^2+4c_4(z-a)^3+\cdots.
+\end{align*}
+对收敛圆内每一点，两行级数不仅收敛，而且绝对收敛。
+\item 比较判别法不能直接用于复数级数，因为当 $a_n,b_n$ 是复数时，$0\leqslant a_n\leqslant b_n$ 一类条件根本没有意义；不过当然可以把它用于相应的实数级数 $\sum|a_n|$ 和 $\sum|b_n|$。
+\item 同理，比值判别法与 $n$ 次根判别法也不能直接用于复数级数 $\sum z_n$：项的增长比或 $n$ 次方根的极限（如果存在）可能是复数，问它大于还是小于 $1$ 没有意义。另一方面，这些判别法通常可以用于相应的实数级数 $\sum|z_n|$；一旦后者收敛，原级数就绝对收敛，从而收敛。
+\end{itemize}
+
+\subsection{例}
+证明：对每个满足 $|z|<1$ 的复数 $z$，几何级数
+\[
+1+z+z^2+z^3+z^4+\cdots
+\]
+绝对收敛，且其和为 $\dfrac1{1-z}$。
+
+\noindent\textbf{解}\quad
+对原级数 $\sum_{n=0}^{\infty}z^n$ 逐项取模，得到实数级数 $\sum_{n=0}^{\infty}|z|^n$。当 $z=0$ 时，级数只有常数项 $1$ 非零，结论显然成立。以下设 $0<|z|<1$，此时取模后级数的相邻项比值恒为 $|z|<1$，所以由比值判别法可知该实数级数收敛；这就说明原级数绝对收敛。\footnote{译者注：原书对所有 $|z|<1$ 直接使用相邻项比值恒为 $|z|$ 的说法；在 $z=0$ 时后续各项皆为零，比值出现 $0/0$，应单独讨论。}
+
+此外，第 $n$ 个部分和
+\[
+S_n=1+z+z^2+\cdots+z^{n-1}
+\]
+满足 $(1-z)S_n=1-z^n$（左边其余各项全部相消），故
+\[
+S_n=\frac{1-z^n}{1-z}.
+\]
+令 $n\to\infty$，并利用 $z^n\to0$，便得到预期的无穷和。
+
+绝对收敛级数（无论实数还是复数）还有一个“表现良好”的性质：可以用一种自然的方式将两个级数相乘，而且不会破坏收敛性与极限。我们只在幂级数情形下用到它，所以只在这一背景下陈述；此时它看上去几乎就是常识。（不过，想把它证明得逻辑上滴水不漏，仍是颇具挑战的任务。）
+
+\subsection{定理与定义}
+设在某个以 $0$ 为圆心的圆内，两个绝对收敛的幂级数分别以 $f(z)$ 和 $g(z)$ 为和：
+\begin{align*}
+a_0+a_1z+a_2z^2+a_3z^3+\cdots+a_nz^n+\cdots&=f(z),\\
+b_0+b_1z+b_2z^2+b_3z^3+\cdots+b_nz^n+\cdots&=g(z).
+\end{align*}
+则它们的\emph{柯西乘积}，即级数
+\begin{align*}
+&a_0b_0+(a_0b_1+a_1b_0)z\\
+&\quad+(a_0b_2+a_1b_1+a_2b_0)z^2\\
+&\quad+(a_0b_3+a_1b_2+a_2b_1+a_3b_0)z^3+\cdots
+\end{align*}
+在该圆内也绝对收敛，而且和为 $f(z)g(z)$。一般地，若记柯西乘积的系数为 $c_n$，则可用下式把展开中的全部对角项统一表示：
+\[
+\boxed{c_n=\sum_{k=0}^{n}a_kb_{n-k}\qquad(n=0,1,2,\ldots)}.
+\]
+
+当两个幂级数使用不同变量时，乘法规则仍然成立。例如
+\[
+\sum_{n=0}^{\infty}a_nz^n=f(z),\qquad
+\sum_{n=0}^{\infty}b_nw^n=g(w),
+\]
+则乘积级数收敛到 $f(z)g(w)$。\footnote{译者数学说明：当变量分别为 $z,w$ 时，所得自然写法是双重级数 $\sum_{j,k\ge0}a_jb_kz^jw^k$，在两条原级数均绝对收敛的范围内绝对收敛并等于 $f(z)g(w)$；也可按 $j+k=n$ 分组为 $\sum_{n\ge0}\sum_{k=0}^n a_kb_{n-k}z^kw^{n-k}$。它不是一般意义下单一变量 $z$ 的幂级数。原书第45页这里只简述“同样的乘法形式”，故补明变量与求和次序。}
+
+\subsection{练习}
+取第 2.3.5 小节中 $\dfrac1{1-z}$ 的幂级数，以及 $\dfrac1{1+z}$ 的幂级数，求它们的柯西乘积。核实其和等于这两个函数的乘积，即
+\[
+\frac1{1-z}\cdot\frac1{1+z}=\frac1{1-z^2},
+\]
+正如第 2.3.6 小节所预言的那样。
+
+\subsection{练习}
+复指数函数、复正弦函数和复余弦函数由以下级数定义：
+\begin{align*}
+e^z&=1+z+\frac{z^2}{2!}+\frac{z^3}{3!}+\frac{z^4}{4!}
++\frac{z^5}{5!}+\frac{z^6}{6!}+\frac{z^7}{7!}+\cdots,\\
+\sin z&=z-\frac{z^3}{3!}+\frac{z^5}{5!}-\frac{z^7}{7!}+\cdots,\\
+\cos z&=1-\frac{z^2}{2!}+\frac{z^4}{4!}-\frac{z^6}{6!}+\cdots.
+\end{align*}
+证明：对每个 $z\in\C$，这三个级数都绝对收敛。（注意：如果把 $z$ 换成实数 $t$，它们就成为 $e^t,\sin t,\cos t$ 的标准幂级数表达式。因此，这些定义的作用是把熟悉的实函数从实轴延拓到整个复平面。）
+
+\noindent\textbf{部分解答}\quad
+对第一个级数 $\sum z^n/n!$（先设 $z\ne0$），对逐项取模得到的实数级数
+\[
+\sum_{n=0}^{\infty}\left|\frac{z^n}{n!}\right|
+=\sum_{n=0}^{\infty}\frac{|z|^n}{n!}
+\]
+使用比值判别法，可见相邻项比值的极限为 $0$。所以 $\sum z^n/n!$ 绝对收敛。
+
+\section{幂与根：棣莫弗定理}
+现在已有基本（复）指数函数与三角函数的幂级数表示。试把指数级数中的 $z$ 换成 $i\theta$，其中 $\theta$ 为实数。\footnote{顺便指出，这里进行的无穷级数重排，恰好展示了第 1.4.8 小节那样的结果及其复数版本的力量与用处；我们在第 2.3.4 与 2.3.5 小节之间的第三个要点中已经提到后者。}
+\begin{align*}
+e^{i\theta}
+&=1+i\theta-\frac{\theta^2}{2!}
+-\frac{i\theta^3}{3!}+\frac{\theta^4}{4!}
++\frac{i\theta^5}{5!}-\frac{\theta^6}{6!}
+-\frac{i\theta^7}{7!}+\cdots\\
+&=\left(1-\frac{\theta^2}{2!}+\frac{\theta^4}{4!}
+-\frac{\theta^6}{6!}+\cdots\right)
++i\left(\theta-\frac{\theta^3}{3!}+\frac{\theta^5}{5!}
+-\frac{\theta^7}{7!}+\cdots\right)\\
+&=\cos\theta+i\sin\theta.
+\end{align*}
+这一简洁而有力的小公式，把两类看似完全不同的初等函数联系起来，称为\emph{欧拉公式}。
+
+\subsection{欧拉公式}
+对任意实数 $\theta$，
+\[
+e^{i\theta}=\cos\theta+i\sin\theta.
+\]
+
+\subsection{注}
+这个发现的第一个推论，是重新考虑怎样最好地用极坐标（模 $r$ 与辐角 $\theta$）表示复数 $z=x+iy$。前面已知 $x=r\cos\theta$、$y=r\sin\theta$，所以
+\[
+z=r\cos\theta+ir\sin\theta
+=r(\cos\theta+i\sin\theta).
+\]
+欧拉公式把它压缩成极其紧凑的形式 $re^{i\theta}$：
+\begin{itemize}
+\item \textbf{记号：}模为 $r$、辐角为 $\theta$ 的复数写作 $re^{i\theta}$。
+\end{itemize}
+
+在数学中，好的记号常能帮助我们发现规律。现在看看极坐标下的复数乘法多么自然：
+\[
+(re^{i\theta})(se^{i\varphi})=(rs)e^{i(\theta+\varphi)}
+\]
+（指数函数确实这样运作\footnote{我们已知，对任意实数 $a,b$ 有 $e^ae^b=e^{a+b}$；检查复数指数也遵守这一规则并不难，参见本章末练习 17。}），右边显然模为 $rs$、辐角为 $\theta+\varphi$。我们实际上“重新发现”了第 2.2.8 小节的结论；但现在它只是指数运算法则的简单推论。
+
+继续计算典型复数 $z=re^{i\theta}$ 的平方、立方和四次方：
+\begin{align*}
+z^2&=(re^{i\theta})^2=(re^{i\theta})(re^{i\theta})=r^2e^{2i\theta},\\
+z^3&=z^2z=(r^2e^{2i\theta})(re^{i\theta})=r^3e^{3i\theta},\\
+z^4&=z^3z=(r^3e^{3i\theta})(re^{i\theta})=r^4e^{4i\theta}.
+\end{align*}
+显现出的规律几乎明显得不必正式证明，却是一个关键结论，称为\emph{棣莫弗定理}。（注意，复数的整数次幂与实数的定义完全相同：$z^1=z$，对 $n\in\N$ 有 $z^{n+1}=z^nz$；当 $z\ne0$ 时还规定 $z^0=1$，$z^{-n}=1/z^n$。）
+
+\subsection{棣莫弗定理}
+对任意非零复数 $z=re^{i\theta}$ 及任意整数 $m$，都有
+\[
+z^m=r^me^{im\theta}.
+\]
+
+\noindent\textbf{证明（仍然给出）}\quad
+\begin{enumerate}
+\item 当 $m$ 为正整数时，根据前面的试算，作一个极其简单的数学归纳法即可证明；留给感兴趣的读者完成。
+\item 当 $m=0$ 时，所断言的不过是
+\[
+z^0=r^0e^{0i}=r^0(\cos0+i\sin0),
+\]
+这基本上就是“任何非零数的零次幂为 $1$”这一代数约定。
+\item 余下 $m$ 为负整数，即 $m=-n$，其中 $n$ 为正整数。由已经证明的第一种情形，
+\[
+z^n=r^ne^{in\theta}.
+\]
+另一方面，$z^m$ 的定义是 $1/z^n$。又有
+\[
+(r^me^{im\theta})(r^ne^{in\theta})
+=r^{m+n}e^{i(m+n)\theta}=r^0e^{0i}=1,
+\]
+所以
+\[
+\frac1{r^ne^{in\theta}}=r^me^{im\theta}.
+\]
+综合以上事实，负整数 $m$ 的情形也成立：
+\[
+z^m=\frac1{z^n}=\frac1{r^ne^{in\theta}}=r^me^{im\theta}.
+\]
+\end{enumerate}
+\hfill$\square$
+
+\subsection{题外话}
+虽然稍稍偏离本书的主要目标，我们仍应指出：棣莫弗定理最早展示了“复数”计算也能产生有用的“实数”结论。譬如，怎样把 $\cos(7\theta)$ 表成 $\cos\theta$ 的幂的组合？传统的实数方法是先拆成
+\[
+\cos(3\theta+4\theta)
+=\cos(3\theta)\cos(4\theta)-\sin(3\theta)\sin(4\theta),
+\]
+再把四个因子逐一化成较低倍角的表达式。这当然可行，却很费时间和耐心。棣莫弗定理则告诉我们：$\cos(7\theta)$ 是
+\[
+e^{7i\theta}=(\cos\theta+i\sin\theta)^7
+\]
+的实部；于是只需用二项式定理展开，再取实部即可。
+
+\subsection{例}
+将 $\cos(7\theta)$ 表示为 $\cos\theta$ 的多项式。
+
+\noindent\textbf{解}\quad
+为方便起见，记 $c=\cos\theta$、$s=\sin\theta$。由二项式定理，
+\begin{align*}
+(c+is)^7
+&=c^7+7c^6(is)+21c^5(is)^2+35c^4(is)^3\\
+&\quad+35c^3(is)^4+21c^2(is)^5+7c(is)^6+(is)^7\\
+&=c^7+7ic^6s-21c^5s^2-35ic^4s^3\\
+&\quad+35c^3s^4+21ic^2s^5-7cs^6-is^7.
+\end{align*}
+其实部\footnote{注意 $s^2=1-c^2$、$s^4=(1-c^2)^2$，依此类推。}为
+\begin{align*}
+c^7-21c^5s^2+35c^3s^4-7cs^6
+&=c^7-21c^5(1-c^2)+35c^3(1-2c^2+c^4)\\
+&\quad-7c(1-3c^2+3c^4-c^6)\\
+&=64c^7-112c^5+56c^3-7c.
+\end{align*}
+另一方面，由棣莫弗定理，
+\[
+(c+is)^7=(e^{i\theta})^7=e^{7i\theta}
+=\cos(7\theta)+i\sin(7\theta).
+\]
+因此
+\[
+\boxed{\cos(7\theta)=64\cos^7\theta-112\cos^5\theta
++56\cos^3\theta-7\cos\theta}.
+\]
+
+\subsection{注}
+当把复数视为直角坐标平面上的点，写成 $x+iy$ 或 $(x,y)$（$x,y$ 为实数）时，“相等”毫无歧义：$x+iy=x'+iy'$ 当且仅当 $x=x'$ 且 $y=y'$。使用极坐标时，辐角却有歧义：要使 $re^{i\theta}=se^{i\varphi}$，两个点必须与原点等距且方向相同，所以一定有 $r=s$；但 $\theta$ 与 $\varphi$ 可以不同，因为如果它们相差整数圈——例如 $2m\pi$，其中 $m$ 是整数——所指定的方向便无法区分。换句话说（对正半径 $r,s$），
+\[
+re^{i\theta}=se^{i\varphi}
+\quad\Longleftrightarrow\quad
+r=s\ \text{且}\ \varphi=\theta+2m\pi\ (m\in\Z).
+\]
+这种相等的描述看似繁琐，却正是求复数 $n$ 次根所需要的。
+
+\subsection{定义}
+设 $z$ 为复数、$n$ 为正整数。任何满足 $w^n=z$ 的复数 $w$，称为 $z$ 的一个\emph{$n$ 次根}。（显然，零的唯一 $n$ 次根是零，因此以下假设 $z\ne0$。）
+
+\subsection{命题}
+每个非零复数恰好有 $n$ 个互不相同的 $n$ 次根。
+
+\noindent\textbf{解}\quad
+把 $z$ 写成 $re^{i\theta}$，把 $w$ 写成 $se^{i\varphi}$。$w$ 为 $z$ 的 $n$ 次根，当且仅当
+\[
+w^n=z,\qquad\text{即}\qquad s^ne^{in\varphi}=re^{i\theta}.
+\]
+由前面的讨论，这等价于
+\[
+s^n=r,\qquad n\varphi=\theta+2m\pi
+\quad\text{（某个整数 }m\text{）}.
+\]
+也就是说，$s$ 是正实数 $r$ 的正 $n$ 次方根，而
+\[
+\varphi=\frac{\theta+2m\pi}{n},
+\qquad m=0,\pm1,\pm2,\pm3,\ldots.
+\]
+这些数在以 $0$ 为圆心、半径 $\sqrt[n]{r}$ 的圆周上等间隔排列，相邻辐角之差为 $2\pi/n$（即整圈的 $1/n$）。因此，恰好有 $n$ 个互不相同的根：例如 $m=0,1,2,\ldots,n-1$ 给出的根两两不同；其他所有整数 $m$ 只会重复其中某个根。
+
+\begin{center}
+\begin{tikzpicture}[scale=.9,>=stealth]
+% 原PDF第50页的等角根与周期编号示意；n=10只用于画图。
+% 0、1、2、3、n-2、n-1 画辐条；中间四根以红点保留。
+\draw[gray!45] (-2.85,-2.9) rectangle (5.15,2.9);
+\draw[->,gray!80] (-2.55,0)--(2.6,0);
+\draw[->,gray!80] (0,-2.5)--(0,2.6);
+\draw[blue!75!black,thick] (0,0) circle (2.2);
+\foreach \k in {0,...,9}{
+  \coordinate (P\k) at ({2.2*cos(12+36*\k)},{2.2*sin(12+36*\k)});
+  \fill[red!75!black] (P\k) circle (1.8pt);
+}
+\foreach \k in {0,1,2,3,8,9}{
+  \draw[red!75!black,thin] (0,0)--(P\k);
+}
+\node[below left] at (0,0) {$0$};
+\node[right,font=\scriptsize] at (P0) {$w(0)=w(n)$};
+\node[above right,font=\scriptsize] at (P1) {$w(1)=w(n+1)$};
+\node[above,font=\scriptsize] at (P2) {$w(2)$};
+\node[above left,font=\scriptsize] at (P3) {$w(3)$};
+\node[below,font=\scriptsize] at (P8) {$w(n-2)$};
+\node[right,font=\scriptsize] at (P9) {$w(n-1)$};
+\end{tikzpicture}
+
+{\small 以原点为圆心的圆周上，根的等角分布及周期编号示意（此图以 $n=10$ 为例，示意半径不代表实际的 $\sqrt[n]{r}$）。}
+\end{center}
+
+\subsection{命题（改写）}
+若 $z=re^{i\theta}\ne0$，$n$ 为正整数，则 $z$ 恰好有 $n$ 个互不相同的 $n$ 次根
+\[
+w(0),w(1),w(2),\ldots,w(n-1),
+\]
+其中
+\[
+\boxed{w(m)=\sqrt[n]{r}\,e^{i(\theta+2m\pi)/n}},
+\qquad m=0,1,\ldots,n-1.
+\]
+
+% 原PDF第50页下部起的§2.5章末习题已录入 ch02-exercises.tex。

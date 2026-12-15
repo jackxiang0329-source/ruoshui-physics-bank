@@ -1,0 +1,22 @@
+% Original Fig. 5.1, positive k: upper semicircle with pole indentation.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.94,>=Stealth]
+\draw[gray!65,->] (-3.3,0)--(3.3,0) node[right] {$\Re z$};
+\draw[gray!65,->] (0,-.3)--(0,3.25) node[above] {$\Im z$};
+\draw[very thick] (3,0) arc[start angle=0,end angle=180,radius=3];
+\draw[very thick] (-3,0)--(-.35,0);
+\draw[very thick] (-.35,0) arc[start angle=180,end angle=0,radius=.35];
+\draw[very thick] (.35,0)--(3,0);
+\draw[->,thick] (-2,0)--(-1.6,0);
+\draw[->,thick] (1.3,0)--(1.7,0);
+\fill (0,0) circle (1.8pt) node[below] {$0$};
+\node[below] at (-1.85,0) {$\gamma_1$};
+\node[above] at (0,.42) {$\gamma_2$};
+\node[below] at (1.85,0) {$\gamma_3$};
+\node at (-1.75,2.2) {$\gamma_4$};
+\draw[->,thick] ({3*cos(27)},{3*sin(27)}) arc[start angle=27,end angle=45,radius=3];
+\node at (1.65,2.55) {$C,\ k>0$};
+\node[below] at (3,0) {$R$};
+\end{tikzpicture}
+\caption{$k>0$ 时的傅里叶积分上半圆围道，原点处作上方凹口。}
+\label{fig:gordon-ch5-fourier-upper}\end{figure}

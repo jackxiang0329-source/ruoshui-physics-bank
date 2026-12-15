@@ -1,0 +1,15 @@
+% Figure 4.4 semicircle upper contour indented at real pole omega.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=1.05,>=Stealth]
+\draw[gray!65,->] (-3.3,0)--(3.35,0) node[right] {$\Re z$};
+\draw[gray!65,->] (0,-.2)--(0,3.3);
+\draw[very thick] (3.1,0) arc[start angle=0,end angle=180,radius=3.1];
+\draw[very thick] (-3.1,0)--(1.14,0) node[midway,below] {$\gamma_1$};
+\draw[very thick] (1.14,0) arc[start angle=180,end angle=0,radius=.34];
+\draw[very thick] (1.82,0)--(3.1,0) node[midway,below] {$\gamma_3$};
+\fill (1.48,0) circle (1.7pt) node[below=8pt] {$\omega$};
+\node at (1.85,2.7) {$\gamma_4$};
+\node[above] at (1.48,.40) {$\gamma_2$};
+\end{tikzpicture}
+\caption{求希尔伯特变换时绕开实轴上极点 $\omega$ 的上半圆围道。}
+\label{fig:gordon-ch04-hilbert}\end{figure}

@@ -1,0 +1,231 @@
+% 原 PDF 第 185–188 页；原书公式 (5.116)–(5.134)。
+\subsection*{以任意精度计算复变量误差函数}
+
+实变量的误差函数定义为
+\begin{equation}
+\operatorname{erf}(x)=\frac2{\sqrt\pi}\int_0^x e^{-t^2}\,\dd t.
+\tag{5.116}\label{eq:5.116}
+\end{equation}
+由于已有许多高效方法可以在实轴计算它，通常将它看作一个已知特殊函数。对于复变量 $z=x+iy$，则有
+\begin{equation}
+\operatorname{erf}(z)=\frac2{\sqrt\pi}\int_0^z e^{-\zeta^2}\,\dd\zeta .
+\tag{5.117}\label{eq:5.117}
+\end{equation}
+指数函数 $e^{-\zeta^2}$ 在整个复平面解析，所以上式与从 $0$ 到 $z$ 的路径无关。选择先沿实轴从 $0$ 到 $x$，再沿竖线从 $x$ 到 $x+iy$ 的路径，可以写为
+\begin{equation}
+\begin{aligned}
+\operatorname{erf}(x+iy)
+={}&\operatorname{erf}(x)
++\frac{2i}{\sqrt\pi}e^{-x^2}
+\int_0^y e^{u^2}\cos(2xu)\,\dd u\\
+&+\frac2{\sqrt\pi}e^{-x^2}
+\int_0^y e^{u^2}\sin(2xu)\,\dd u .
+\end{aligned}
+\tag{5.118}\label{eq:5.118}
+\end{equation}
+现在的问题转化为高效计算两个含 $e^{u^2}$ 的积分。它们一般不能由初等函数表示，但泊松求和公式允许我们构造任意高精度的级数。
+
+首先，带平移的泊松求和公式是
+\begin{equation}
+\sum_{n=-\infty}^{\infty}f(n+x)
+=\sum_{m=-\infty}^{\infty}e^{-2\pi imx}F(2\pi m).
+\tag{5.119}\label{eq:5.119}
+\end{equation}
+\noindent{\footnotesize\textbf{第六轮数学校勘：}原印将相位写为 $e^{+2\pi imx}$，与本书正变换 $F(k)=\int f(t)e^{ikt}\,\dd t$ 的约定不符。由傅里叶反演或周期化函数的傅里叶系数，正确相位为 $e^{-2\pi imx}$；等价地可写 $e^{+2\pi imx}F(-2\pi m)$。取非偶函数 $f(t)=e^{-10(t-0.37)^2}$、$x=0.23$，原印右端与格点和相差约 $0.5934079632$，更正后高精度一致。后文高斯核为偶函数，式~\eqref{eq:5.120} 不受该正负号错误影响。\par}
+令 $f(x)=e^{-a^2x^2}$，其傅里叶变换为
+$F(k)=(\sqrt\pi/a)e^{-k^2/(4a^2)}$。把位移缩放到 $u=ax$，得到高斯的泊松求和恒等式
+\begin{equation}
+\sum_{n=-\infty}^{\infty}e^{-(u+na)^2}
+=\frac{\sqrt\pi}{a}
+\left[1+2\sum_{m=1}^{\infty}
+e^{-\pi^2m^2/a^2}\cos\!\left(\frac{2\pi mu}{a}\right)\right].
+\tag{5.120}\label{eq:5.120}
+\end{equation}
+记中括号内除常数 $1$ 之外的余项为 $\varepsilon(u)$，则
+\begin{equation}
+|\varepsilon(u)|=
+\left|2\sum_{m=1}^{\infty}
+e^{-\pi^2m^2/a^2}\cos(2\pi mu/a)\right|
+\le2\sum_{m=1}^{\infty}e^{-\pi^2m^2/a^2}.
+\tag{5.121}\label{eq:5.121}
+\end{equation}
+另一方面把式~\eqref{eq:5.120} 左侧直接展开为
+$\sum_{n\in\mathbb Z}e^{-u^2-n^2a^2-2nau}$，
+将正负指标成对合并，得到
+\begin{equation}
+ e^{u^2}[1+\varepsilon(u)]
+ =\frac a{\sqrt\pi}
+ \left[1+2\sum_{n=1}^{\infty}
+ e^{-a^2n^2}\cosh(2nau)\right].
+\tag{5.122}\label{eq:5.122}
+\end{equation}
+这一步是关键：用快速收敛的高斯--双曲函数级数代替原本令我们为难的 $e^{u^2}$。$a>0$ 可自由选择。例如 $a=1/2$ 时，(5.121) 的尾项受到数量级约 $10^{-17}$ 的统一控制，这对双精度计算往往已经很有用。
+
+将 (5.122) 乘以 $\sin(2xu)$ 后从 $0$ 到 $y$ 积分，忽略极小的 $\varepsilon(u)$ 时，
+\begin{equation}
+\begin{aligned}
+&\frac2{\sqrt\pi}e^{-x^2}
+ \int_0^y e^{u^2}\sin(2xu)\,\dd u\\
+&\quad\approx\frac{2a}{\pi}e^{-x^2}\Biggl[
+ \frac{1-\cos(2xy)}{2x}\\
+&\qquad+\sum_{n=1}^{\infty}
+ e^{-a^2n^2}\frac{x[1-\cos(2xy)\cosh(2any)]}{x^2+a^2n^2}\\
+&\qquad+\sum_{n=1}^{\infty}
+ e^{-a^2n^2}\frac{an\sin(2xy)\sinh(2any)}{x^2+a^2n^2}
+ \Biggr].
+\end{aligned}
+\tag{5.123}\label{eq:5.123}
+\end{equation}
+类似地，乘以 $\cos(2xu)$ 积分：
+\begin{equation}
+\begin{aligned}
+&\frac2{\sqrt\pi}e^{-x^2}
+ \int_0^y e^{u^2}\cos(2xu)\,\dd u\\
+&\quad\approx\frac{2a}{\pi}e^{-x^2}\Biggl[
+ \frac{\sin(2xy)}{2x}\\
+&\qquad+\sum_{n=1}^{\infty}
+ e^{-a^2n^2}\frac{x\sin(2xy)\cosh(2any)}{x^2+a^2n^2}\\
+&\qquad+\sum_{n=1}^{\infty}
+ e^{-a^2n^2}\frac{an\cos(2xy)\sinh(2any)}{x^2+a^2n^2}
+ \Biggr].
+\end{aligned}
+\tag{5.124}\label{eq:5.124}
+\end{equation}
+这些式子对 $x=0$ 应取相应的连续极限，而不能直接代入含 $1/x$ 的分项。
+
+取 $a=1/2$，得到计算复误差函数的一种级数表达：
+\begin{equation}
+\begin{aligned}
+\operatorname{erf}(x+iy)
+\approx{}&\operatorname{erf}(x)
++\frac{e^{-x^2}}{2\pi x}
+[1-\cos(2xy)+i\sin(2xy)]\\
+&+\frac{2e^{-x^2}}{\pi}
+\sum_{n=1}^{\infty}
+\frac{e^{-n^2/4}}{n^2+4x^2}
+\left[f_n(x,y)+ig_n(x,y)\right].
+\end{aligned}
+\tag{5.125}\label{eq:5.125}
+\end{equation}
+这里定义
+\begin{equation}
+ f_n(x,y)=2x[1-\cos(2xy)\cosh(ny)]
+ +n\sin(2xy)\sinh(ny);
+\tag{5.126}\label{eq:5.126}
+\end{equation}
+\begin{equation}
+ g_n(x,y)=2x\sin(2xy)\cosh(ny)
+ +n\cos(2xy)\sinh(ny).
+\tag{5.127}\label{eq:5.127}
+\end{equation}
+ \noindent\textbf{严格误差上界（补充校勘）。}
+原书在 (5.125) 后宣称绝对误差 $|\Delta(x,y)|\le5\times10^{-17}$
+对全复平面成立；这个常数不能由 (5.121) 推出。
+设 $\widetilde{\operatorname{erf}}(x+iy)$ 为 (5.125) 右端\emph{无限项}级数
+（不含数值计算时的额外截断误差），
+$\Delta(x,y)=\operatorname{erf}(x+iy)
+-\widetilde{\operatorname{erf}}(x+iy)$。对于实数 $x,y$，定义
+\[
+\begin{aligned}
+ E_{1/2}&=2\sum_{m=1}^{\infty}e^{-4\pi^2m^2}
+ \le\frac{2e^{-4\pi^2}}{1-e^{-12\pi^2}}
+ <1.432\times10^{-17},\\
+ |\Delta(x,y)|&
+ \le\frac{2E_{1/2}}{\sqrt\pi}\,e^{-x^2}
+ \int_0^{|y|}e^{u^2}\,\dd u\\
+ &\le\frac{2E_{1/2}}{\sqrt\pi}\,
+ |y|e^{y^2-x^2}.
+\end{aligned}
+\]
+证明是直接的：在 (5.118) 的竖直积分中将 (5.122) 右端代入，
+所舍去的部分恰为 $e^{u^2}\varepsilon(u)$；
+由于 $|e^{-2ixu}|=1$、$|\varepsilon(u)|\le E_{1/2}$，
+用三角不等式即得上述积分界。
+为估计 $E_{1/2}$，取 $q=e^{-4\pi^2}$；
+因 $m^2\ge1+3(m-1)$（整数 $m\ge1$），
+$\sum_{m\ge1}q^{m^2}\le q/(1-q^3)$。
+本界对 $x,y\in\mathbb R$ 严格成立，也显示大 $|y|$
+时不能承诺统一绝对精度。实际计算若把 (5.125) 中的
+$n$ 级数截断于 $N\ge1$，还需计入额外误差 $T_N$。
+由 (5.122) 中被舍去的高斯--双曲余项，
+$\sinh(n|y|)\le e^{n|y|}/2$ 和相邻尾项的比值估计，
+当 $(2N+3)/4>|y|$ 时严格有
+\[
+\begin{aligned}
+T_N(x,y)
+&\le\frac{2e^{-x^2}}{\pi}
+ \sum_{n=N+1}^{\infty}
+ \frac{e^{-n^2/4}\sinh(n|y|)}{n}\\
+&\le\frac{e^{-x^2}}{\pi(N+1)}
+\frac{\exp\!\left[-(N+1)^2/4+(N+1)|y|\right]}
+{1-\exp\!\left(|y|-(2N+3)/4\right)}.
+\end{aligned}
+\]
+因此把 (5.125) 的无限和截至 $n=N$ 所得值记作
+$\widetilde{\operatorname{erf}}_N(x+iy)$，则其\emph{总绝对误差}
+不超过前述 $|\Delta(x,y)|$ 的上界加上这里的 $T_N(x,y)$ 上界。
+这一条件明确告诉读者：大 $|y|$ 时应提高截断项数。
+$x=0$ 时不能直接代入含 $1/x$ 的分项，而应先取连续极限：
+\[
+\widetilde{\operatorname{erf}}(iy)
+=\frac{i}{\pi}\left[
+y+2\sum_{n=1}^{\infty}
+\frac{e^{-n^2/4}\sinh(ny)}{n}\right].
+\]
+这也给出对原书统一绝对误差界的明确反例：
+在 $y=3$，高精度计算得到
+$|\operatorname{erf}(3i)
+-\widetilde{\operatorname{erf}}(3i)|
+\approx3.9577450810861\times10^{-15}$，
+远大于原印 $5\times10^{-17}$。
+将上式的和截断于 $N=30$ 时，前述 $T_N(0,3)$ 的
+严格上界小于 $1.16\times10^{-66}$，
+因此该差异不是有限项截断造成的。
+作者指出，推导中只使用了泊松求和的主要高斯项，剩余项用于控制近似误差；其他积分路径和相关公式留给习题。
+
+\section{拉普拉斯变换}
+
+拉普拉斯变换是另一个反映因果性的积分变换，也可以看作单边傅里叶变换在复频率上的特例。对定义在 $[0,\infty)$ 上的函数 $f$，定义
+\begin{equation}
+ F(s)=\int_0^\infty f(t)e^{-st}\,\dd t.
+\tag{5.128}\label{eq:5.128}
+\end{equation}
+这里 $s$ 一般为复数。只要 $f$ 满足适当指数增长控制，$F(s)$ 在某个右半平面解析；并不能无条件把任何拉普拉斯变换都称为整个复平面上的亚纯函数。
+
+定义因果延拓
+\begin{equation}
+ f_+(t)=
+ \begin{cases}f(t),&t>0,\\0,&t<0.\end{cases}
+\tag{5.129}\label{eq:5.129}
+\end{equation}
+由此可写单边傅里叶变换
+\begin{equation}
+ F_+(\omega)=\int_{-\infty}^{\infty}
+ f_+(t)e^{i\omega t}\,\dd t.
+\tag{5.130}\label{eq:5.130}
+\end{equation}
+若 $f_+\in L^2(\mathbb R)$，在适当意义下有反演
+\begin{equation}
+ f_+(t)=\frac1{2\pi}\int_{-\infty}^{\infty}
+ F_+(\omega)e^{-i\omega t}\,\dd\omega.
+\tag{5.131}\label{eq:5.131}
+\end{equation}
+对具有指数权重的函数，可把频率路径平移到虚部为 $\tau_0$ 的水平线：
+\begin{equation}
+ f(t)=\frac1{2\pi}\int_{-\infty+i\tau_0}^{\infty+i\tau_0}
+ F_+(\omega)e^{-i\omega t}\,\dd\omega,\qquad t>0.
+\tag{5.132}\label{eq:5.132}
+\end{equation}
+令 $\omega=is$，则 $e^{i\omega t}=e^{-st}$。因而
+\begin{equation}
+ F(s)=F_+(is).
+\tag{5.133}\label{eq:5.133}
+\end{equation}
+进一步代入 $\omega=is$，并以 $\operatorname{Re}s=c$ 表示反演的竖直路径，得到标准的\emph{布罗姆维奇反演公式}
+\begin{equation}
+ \boxed{\displaystyle
+ f(t)=\frac{1}{2\pi i}\int_{c-i\infty}^{c+i\infty}
+ F(s)e^{st}\,\dd s}.
+\tag{5.134}\label{eq:5.134}
+\end{equation}
+积分直线 $c$ 应选择在相关奇点的右侧及变换的收敛区域内。原书以从复频率傅里叶反演变换路径的方式引出它，下一节将进一步说明怎样用留数与围道直接计算这一反演积分。

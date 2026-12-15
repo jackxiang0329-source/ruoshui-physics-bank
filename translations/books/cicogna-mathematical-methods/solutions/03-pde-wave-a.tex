@@ -1,0 +1,122 @@
+\section*{习题 3.106—3.109：波动方程与移动点源}
+\Sol{3.106}
+（1）$u_{tt}=u_{xx}$ 变换后
+$\partial_t^2\widehat u(k,t)+k^2\widehat u(k,t)=0$，通解
+$\widehat u=A(k)e^{ikt}+B(k)e^{-ikt}$，
+在 $k=0$ 应将两项退化理解为一般的 $A(0)+tB(0)$。
+（2）初值为 $f$, 零速度时
+\[
+\boxed{\widehat u(k,t)=\widehat f(k)\cos(kt)},\quad
+\boxed{u(x,t)=\tfrac12[f(x-t)+f(x+t)]}.
+\]
+这是两列速度为 $\pm1$ 的反向传播波。
+（3）若 $f\in L^2$，对任意 $g\in L^2$，平移内积随
+$|t|\to\infty$ 趋零，故 $u(\cdot,t)\rightharpoonup0$
+在 $L^2$ 弱拓扑中成立；也在 $\mathcal S'$ 中趋零。
+但
+\[
+\|u(\cdot,t)\|_2^2
+=\tfrac12\|f\|_2^2+\tfrac12
+\operatorname{Re}\langle f(\cdot-t),f(\cdot+t)\rangle
+\longrightarrow\tfrac12\|f\|_2^2.
+\]
+非零 $f$ 时\emph{不}强收敛到零。
+（4）$t\downarrow0$ 时平移在 $L^2$ 中强连续，故
+$\boxed{\|u(\cdot,t)-f\|_2\to0}$。
+若把时间演化视作 $L^2$ 算子，任意固定 $t>0$ 的乘子
+$\cos(kt)$ 仍有
+$\|T_t-I\|=\sup_k|\cos(kt)-1|=2$，所以不按算子范数收敛。
+
+\Sol{3.107}
+（1）初始位移为零、速度为 $g$，故
+\[
+\widehat u(k,t)=\widehat g(k)\frac{\sin(kt)}k,
+\qquad
+\boxed{\widehat G(k,t)=\frac{\sin(kt)}k}.
+\]
+零频处连续取值 $t$。对 $t>0$，
+\[
+\boxed{G(x,t)=\frac12\mathbf1_{(-t,t)}(x)},\quad
+\boxed{u(x,t)=\frac12\int_{x-t}^{x+t}g(s)\,ds}.
+\]
+（2）$G_t(x,t)=\frac12[\delta(x-t)+\delta(x+t)]$，
+因而 $G_t(\cdot,0)=\delta$，与单位初速度格林函数的定义一致。
+（3）$g(x)=\theta(-x)e^x$ 时
+$\widehat g(k)=1/(1+ik)$，
+所以
+$\boxed{\widehat u(k,t)=\sin(kt)/[k(1+ik)]}$。
+若尔当引理或上述有限传播区间公式表明：当 $x>t>0$，
+区间 $[x-t,x+t]$ 完全在 $s>0$，而 $g$ 在此为零，
+故 $\boxed{u(x,t)=0}$。
+这是波动传播速度有限的直接结果。
+
+\Sol{3.108}
+在空间频域，点源的变换为 $e^{ikvt}$，
+而 PDE 给出
+$\widehat u_{tt}+c^2 k^2\widehat u=-c^2e^{ikvt}$。
+（1）若 $v^2\ne c^2$，可取特解
+\[
+\boxed{u_p(x,t)=\frac{|x-vt|}{2(1-v^2/c^2)}}.
+\]
+因为
+$(\partial_x^2-c^{-2}\partial_t^2)|x-vt|
+=2(1-v^2/c^2)\delta(x-vt)$。
+所以一般分布解为
+$\boxed{u=u_p+F(x-ct)+H(x+ct)}$，
+其中 $F,H$ 是使表达式有定义的任意一维分布。
+\textbf{条件补充：}虽然原题的提取条件是 $v\ne c$，
+若 $v=-c$ 同样使上述分母为零，因此真正的非共振要求
+$\boxed{v\ne\pm c}$；后者亦须用共振法。
+（2）当 $v=c$，置 $r=x-ct,s=x+ct$，则
+$\partial_x^2-c^{-2}\partial_t^2=4\partial_r\partial_s$。
+一个特解是
+$u_p=\tfrac14s\,\theta(r)$，因
+$4\partial_r\partial_s(s\theta(r)/4)=\delta(r)$。
+故
+\[
+\boxed{u(x,t)=\frac{x+ct}{4}\theta(x-ct)
++F(x-ct)+H(x+ct)}.
+\]
+对于 $v=-c$，同理可用
+$\tfrac14(x-ct)\theta(x+ct)$ 作特解。
+为严格核对两种共振，令 $r=x-ct$、$s=x+ct$，
+在分布意义下有
+\[
+4\partial_r\partial_s\!\left(\frac{s\theta(r)}4\right)=\delta(r),
+\qquad
+4\partial_r\partial_s\!\left(\frac{r\theta(s)}4\right)=\delta(s).
+\]
+因此右端若分别为 $\delta(x-ct)$ 或 $\delta(x+ct)$，
+上述特解均成立。
+也可在 $v=c$ 时使用等价的
+$u_p=(ct/4)\operatorname{sgn}(x-ct)$：
+两种特解相差齐次波的组合。这说明移动点力与特征速度相等时
+需用额外线性因子，而不能直接除以 $c^2-v^2$。
+
+
+\Sol{3.109}
+（1）PDE 是 $(\partial_x+\partial_t)^2u=0$。
+作空间正号傅里叶变换后得到
+$(\partial_t-ik)^2\widehat u=0$，故
+\[
+\boxed{\widehat u(k,t)=
+e^{ikt}\bigl[\widehat f(k)+t(\widehat g(k)-ik\widehat f(k))\bigr]}.
+\]
+（2）对于 $f,g\in L^2$，$t\ne0$ 时的乘子
+$-ikt\widehat f$ 可能不属于 $L^2$；
+若 $f\notin H^1$，一般不能保证 $u(\cdot,t)\in L^2$。
+例如取频域
+$\widehat f(k)=(1+|k|)^{-1}\mathbf1_{\{|k|\ge1\}}$
+且 $g=0$，则 $f\in L^2$ 但 $kf̂\notin L^2$。
+（3）置 $r=x-t$，得到
+\[
+\boxed{u(x,t)=f(x-t)+t[f'(x-t)+g(x-t)]}.
+\]
+对低正则初值应在分布意义下解释。
+（4）若 $f=\theta(x)e^{-x}$、$g=0$，则
+$f'=\delta-\theta e^{-x}$，所以
+\[
+\boxed{u(x,t)=(1-t)\theta(x-t)e^{-(x-t)}
++t\delta(x-t)}.
+\]
+$t\ne0$ 时通常含传播的狄拉克奇性，故不是普通 $L^2$ 函数。

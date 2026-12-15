@@ -1,0 +1,269 @@
+% 原书 PDF 第 153--162 页；第 5 章开头及 §5.1 前半。
+% 原书公式编号 (5.1)--(5.34)。数学勘误另见 notes/errata.md。
+\chapter{积分变换}
+\noindent\textbf{摘要}\quad 对希尔伯特变换的研究，是本书深入复积分与柯西主值的一部分。现在可以研究其他有用的积分变换，运用这些知识求解更多积分及级数。本章依次讨论傅里叶变换、拉普拉斯变换与梅林变换。三者尽管性质和用途大不相同，却可以从统一的视角加以联系。傅里叶变换将提供卷积、帕塞瓦尔恒等式及解析性方面的强大工具；拉普拉斯反演尤其适合使用复积分；梅林变换则会把复积分的应用推广至意想不到的积分类型。
+
+本章讨论数学物理中的三种经典积分变换。作者的目标并非罗列抽象定理，而是通过实例说明如何采用前几章建立的围道方法，处理通常并不使用复积分求解的问题。
+
+先从希尔伯特变换的记号出发。对于定义在区间 $I$ 上的函数 $u(x')$，可定义位于区间 $J$ 上的变换
+\begin{equation}
+ U(x)=\operatorname{PV}\int_I K(x',x)u(x')\,\dd x'.
+ \tag{5.1}\label{eq:5.1}
+\end{equation}
+这里 $K$ 是\emph{变换核}。希尔伯特变换对应 $I=J=\mathbb R$ 及核 $K(x',x)=1/[\pi(x'-x)]$。逆变换写为
+\begin{equation}
+ u(x')=\operatorname{PV}\int_J L(x,x')U(x)\,\dd x,
+ \tag{5.2}\label{eq:5.2}
+\end{equation}
+其中 $L$ 为逆变换核。对前述希尔伯特变换，$L(x,x')=-1/[\pi(x'-x)]$。
+
+把两种变换合成：
+\begin{equation}
+\begin{aligned}
+u(x')&=\operatorname{PV}\int_J L(x,x')
+\left[\operatorname{PV}\int_I K(x'',x)u(x'')\,\dd x''\right]\dd x\\
+&=\operatorname{PV}\int_I u(x'')
+\left[\operatorname{PV}\int_J K(x'',x)L(x,x')\,\dd x\right]\dd x''\\
+&=\int_I u(x'')\delta(x'-x'')\,\dd x'' .
+\end{aligned}
+\tag{5.3}\label{eq:5.3}
+\end{equation}
+于是形式上有
+\begin{equation}
+ \delta(x'-x'')=\operatorname{PV}\int_J K(x'',x)L(x,x')\,\dd x,
+ \tag{5.4}\label{eq:5.4}
+\end{equation}
+同样交换正、逆变换可写为
+\begin{equation}
+ \delta(x-x'')=\operatorname{PV}\int_I L(x'',x')K(x',x)\,\dd x'.
+ \tag{5.5}\label{eq:5.5}
+\end{equation}
+这些是形式上的核关系；交换两个奇异积分次序是否成立、以及怎样理解 $\delta$，仍要放在适当函数空间和分布框架内。书中着重用它们寻找各类变换之间的联系。
+
+考虑与帕塞瓦尔等式相似的关系：
+\begin{equation}
+\begin{aligned}
+\operatorname{PV}\int_I|u(x')|^2\,\dd x'
+&=\operatorname{PV}\int_I
+\left[\operatorname{PV}\int_J L(x,x')U(x)\,\dd x\right]
+\left[\operatorname{PV}\int_J \overline{L(x'',x')U(x'')}\,\dd x''\right]\dd x'\\
+&=\operatorname{PV}\int_J U(x)\,\dd x
+\operatorname{PV}\int_J \overline{U(x'')}\,\dd x''
+\left[\operatorname{PV}\int_I L(x,x')\overline{L(x'',x')}\,\dd x'\right].
+\end{aligned}
+\tag{5.6}\label{eq:5.6}
+\end{equation}
+\noindent{\footnotesize\textbf{原书符号说明：}原 PDF 第 154 页的式~\eqref{eq:5.6} 在第二个逆变换因子、$U(x'')$ 及第二个核 $L(x'',x')$ 上实际印有复共轭上划线；先前的 PDF 纯文本提取丢失了这些上划线，导致初译录入遗漏。此处按原版面恢复，不能把这一遗漏误记为原著数学错误。\par}
+这里形式计算仍须处理奇异核的正则化和积分换序；对于一般复值函数，必须使用伴随核。只有当变换与其逆变换满足相应的伴随关系时，才可期望简单的范数守恒公式。因此不同积分变换并非都具有帕塞瓦尔等式。
+
+\section{傅里叶变换}
+
+许多读者都曾接触傅里叶变换。最简单的引入方式，是把前述核取为指数函数，但真正重要的是确定无限区间积分的含义、收敛意义和允许的函数类别。这些细节不仅是数学基础，也决定我们能把复积分用于哪些新问题。
+
+\subsection*{普朗歇雷定理与若尔当引理}
+
+采用本书的物理学符号约定：
+\begin{equation}
+ F(k)=\int_{-\infty}^{\infty}f(x)e^{ikx}\,\dd x,
+ \tag{5.7}\label{eq:5.7}
+\end{equation}
+其逆变换为
+\begin{equation}
+ f(x)=\frac1{2\pi}\int_{-\infty}^{\infty}F(k)e^{-ikx}\,\dd k.
+ \tag{5.8}\label{eq:5.8}
+\end{equation}
+在数学与电气工程中，傅里叶变换有各种不同的正规化和指数符号；书中采用这套不对称但便于物理应用的约定。
+
+首先必须明确无穷积分上下限的含义。一种做法是分别让截断端点趋于无穷：
+\begin{equation}
+\int_{-\infty}^{\infty}f(x)e^{ikx}\,\dd x
+=\lim_{M,N\to\infty}\int_{-N}^{M}f(x)e^{ikx}\,\dd x .
+\tag{5.9}\label{eq:5.9}
+\end{equation}
+这不适合所有具有振荡抵消的函数。另一种办法是采用对称截断：
+\begin{equation}
+ F_M(k)=\int_{-M}^{M}f(x)e^{ikx}\,\dd x .
+\tag{5.10}\label{eq:5.10}
+\end{equation}
+若傅里叶逆变换按适当收敛意义存在，则形式上有
+\begin{equation}
+ f(x)=\frac1{2\pi}\lim_{M\to\infty}
+ \int_{-M}^{M}F(k)e^{-ikx}\,\dd k .
+\tag{5.11}\label{eq:5.11}
+\end{equation}
+在平方平均收敛的语境中，书中写出
+\begin{equation}
+ \lim_{M\to\infty}\int_{-M}^{M}|F_M(k)-F(k)|^2\,\dd k=0.
+\tag{5.12}\label{eq:5.12}
+\end{equation}
+相关函数属于实轴上的平方可积类 $L^2(\mathbb R)$，即
+\begin{equation}
+ \int_{-\infty}^{\infty}|f(x)|^2\,\dd x<\infty.
+ \tag{5.13}\label{eq:5.13}
+\end{equation}
+\noindent{\footnotesize\textbf{数学说明：}普朗歇雷定理的准确叙述是傅里叶变换在适当正规化下从 $L^1\cap L^2$ 等稠密子空间等距延拓到 $L^2$，并且按 $L^2$ 范数收敛。式~\eqref{eq:5.11} 需解释为适当的 $L^2$ 极限，不能仅由一个形式上的积分公式推出 (5.12)。\par}
+
+作为例子，考虑
+\begin{equation}
+ \oint_C\frac{e^{ikz}}{z}\,\dd z .
+ \tag{5.14}\label{eq:5.14}
+\end{equation}
+对于 $k>0$，使用上半平面半圆围道，并在原点作小半圆凹口，如图~\ref{fig:gordon-ch5-fourier-upper}。
+\input{figures/ch05-fourier-upper.tex}
+按围道上半个极点的贡献，得到
+\begin{equation}
+ \operatorname{PV}\int_{-R}^{R}\frac{e^{ikx}}x\,\dd x
+ +i\int_0^\pi e^{ikR\cos\theta}e^{-kR\sin\theta}\,\dd\theta
+ =i\pi .
+\tag{5.15}\label{eq:5.15}
+\end{equation}
+大圆弧积分可以按如下方式估计：
+\begin{equation}
+\begin{aligned}
+\left|i\int_0^\pi e^{ikR\cos\theta}e^{-kR\sin\theta}\,\dd\theta\right|
+&\le\int_0^\pi e^{-kR\sin\theta}\,\dd\theta\\
+&=2\int_0^{\pi/2}e^{-kR\sin\theta}\,\dd\theta\\
+&\le2\int_0^{\pi/2}e^{-2kR\theta/\pi}\,\dd\theta\\
+&\le2\int_0^\infty e^{-2kR\theta/\pi}\,\dd\theta
+=\frac{\pi}{kR}.
+\end{aligned}
+\tag{5.16}\label{eq:5.16}
+\end{equation}
+这里用到 $\sin\theta\ge2\theta/\pi$（$0\le\theta\le\pi/2$）。估计显示，即使被积函数对某些固定角度指数衰减，整个圆弧的积分也可能仅以 $1/R$ 的速度趋零。因此在后面的围道计算中必须注意极限估计。
+
+令 $R\to\infty$，得
+\begin{equation}
+ \operatorname{PV}\int_{-\infty}^{\infty}\frac{e^{ikx}}x\,\dd x=i\pi,
+ \quad k>0 .
+\tag{5.17}\label{eq:5.17}
+\end{equation}
+如果 $k<0$，应改用下半平面的围道，实轴上的方向相反，见图~\ref{fig:gordon-ch5-fourier-lower}。
+\input{figures/ch05-fourier-lower.tex}
+因此
+\begin{equation}
+ \operatorname{PV}\int_{-\infty}^{\infty}\frac{e^{ikx}}x\,\dd x=-i\pi,
+ \quad k<0 .
+\tag{5.18}\label{eq:5.18}
+\end{equation}
+合并为
+\begin{equation}
+ \boxed{\displaystyle\operatorname{PV}\int_{-\infty}^{\infty}
+ \frac{e^{ikx}}x\,\dd x=i\pi\,\operatorname{sgn}(k)} ,
+\tag{5.19}\label{eq:5.19}
+\end{equation}
+其中 $k\ne0$；当 $k=0$，主值为零，取 $\operatorname{sgn}(0)=0$ 可使公式统一。
+
+接下来在更一般的情况下研究若尔当引理。设 $f$ 为复平面上的亚纯函数，$k>0$，并考虑
+\begin{equation}
+ \oint_C f(z)e^{ikz}\,\dd z .
+ \tag{5.20}\label{eq:5.20}
+\end{equation}
+上半圆围道分成直径和大圆弧：
+\begin{equation}
+\int_{-R}^{R}f(x)e^{ikx}\,\dd x
++iR\int_0^\pi e^{i\theta}f(Re^{i\theta})
+e^{ikR\cos\theta}e^{-kR\sin\theta}\,\dd\theta.
+\tag{5.21}\label{eq:5.21}
+\end{equation}
+定义
+\begin{equation}
+ M(R)=\max_{\theta\in[0,\pi]}|f(Re^{i\theta})|.
+ \tag{5.22}\label{eq:5.22}
+\end{equation}
+于是
+\begin{equation}
+\begin{aligned}
+\left|iR\int_0^\pi e^{i\theta}f(Re^{i\theta})
+e^{ikR\cos\theta}e^{-kR\sin\theta}\,\dd\theta\right|
+&\le RM(R)\int_0^\pi e^{-kR\sin\theta}\,\dd\theta\\
+&\le2RM(R)\int_0^{\pi/2}e^{-2kR\theta/\pi}\,\dd\theta\\
+&\le\frac{\pi M(R)}{k}.
+\end{aligned}
+\tag{5.23}\label{eq:5.23}
+\end{equation}
+这就是本书所使用的若尔当引理的核心：一般非振荡围道积分常要求 $RM(R)\to0$；这里指数因子提供额外衰减，只需 $M(R)\to0$。对 $k<0$，可改在下半平面构造相应围道。
+
+用它研究 $|x|^{-1/2}$ 的傅里叶型振荡积分。原书写出
+\begin{equation}
+ \int_{-\infty}^{\infty}|x|^{-1/2}e^{ikx}\,\dd x
+ =4\operatorname{Re}\int_0^\infty e^{ikt^2}\,\dd t,\qquad k\ne0 .
+\tag{5.24}\label{eq:5.24}
+\end{equation}
+\noindent{\footnotesize\textbf{原印纠错：}这条等式缺少因子 $2$：先利用偶性得 $2\int_0^\infty x^{-1/2}\cos(kx)\,\dd x$，再置 $x=t^2$ 得 $4\operatorname{Re}\int_0^\infty e^{ikt^2}\,\dd t$。原书后续 (5.31)、(5.32) 的系数因此也少了因子 $4$。本稿已直接更正 (5.24)，并在此记录原印的系数差异。\par}
+
+为计算右侧菲涅耳型积分，考虑扇形围道上的
+\begin{equation}
+ \oint_C e^{ikz^2}\,\dd z ,
+ \tag{5.25}\label{eq:5.25}
+\end{equation}
+其夹角为 $\pi/4$（见图~\ref{fig:gordon-ch5-fresnel-wedge}）。
+\input{figures/ch05-fresnel-wedge.tex}
+三段路径分别为
+\begin{equation}
+ \int_{\gamma_1}e^{ikz^2}\,\dd z
+ =\int_0^R e^{ikx^2}\,\dd x;
+\tag{5.26}\label{eq:5.26}
+\end{equation}
+\begin{equation}
+ \int_{\gamma_2}e^{ikz^2}\,\dd z
+ =iR\int_0^{\pi/4}e^{i\theta}e^{ikR^2e^{2i\theta}}\,\dd\theta;
+\tag{5.27}\label{eq:5.27}
+\end{equation}
+\begin{equation}
+ \int_{\gamma_3}e^{ikz^2}\,\dd z
+ =e^{i\pi/4}\int_R^0 e^{-kt^2}\,\dd t .
+\tag{5.28}\label{eq:5.28}
+\end{equation}
+利用 $|\exp(ikR^2e^{2i\theta})|=\exp(-kR^2\sin2\theta)$ 以及先前的正弦估计，
+\begin{equation}
+\begin{aligned}
+\left|\int_{\gamma_2}e^{ikz^2}\,\dd z\right|
+&\le R\int_0^{\pi/4}e^{-kR^2\sin2\theta}\,\dd\theta\\
+&=\frac R2\int_0^{\pi/2}e^{-kR^2\sin\phi}\,\dd\phi\\
+&\le\frac R2\int_0^{\pi/2}e^{-2kR^2\phi/\pi}\,\dd\phi
+\le\frac{\pi}{4kR}.
+\end{aligned}
+\tag{5.29}\label{eq:5.29}
+\end{equation}
+于是柯西定理给出
+\begin{equation}
+ \int_0^\infty e^{ikx^2}\,\dd x
+ =e^{i\pi/4}\int_0^\infty e^{-kt^2}\,\dd t
+ =\frac12e^{i\pi/4}\sqrt{\frac{\pi}{k}} .
+\tag{5.30}\label{eq:5.30}
+\end{equation}
+由 (5.24) 的正确换元及 (5.30)，得到
+\begin{equation}
+ \int_{-\infty}^{\infty}|x|^{-1/2}e^{ikx}\,\dd x
+ =\sqrt{2\pi}\,k^{-1/2},
+\qquad k>0 .
+\tag{5.31}\label{eq:5.31}
+\end{equation}
+原书在 (5.31) 印作 $\sqrt{\pi}/(2\sqrt2)\,k^{-1/2}$，比正确值小四倍；此处已按正确结果修正。$k<0$ 可用下半平面的扇形围道得到同样的实值，因此更正后的全参数公式
+\begin{equation}
+ \int_{-\infty}^{\infty}|x|^{-1/2}e^{ikx}\,\dd x
+ =\sqrt{2\pi}\,|k|^{-1/2}
+\tag{5.32}\label{eq:5.32}
+\end{equation}
+对 $k\ne0$ 应按振荡反常积分（例如 Abel 极限）理解；原印 (5.32) 的系数同样小四倍。原书称 $|x|^{-1/2}$ 为 $L^2$ 空间的特征函数并不严格，因为
+$\int_{-1}^1|x|^{-1}\,\dd x$ 发散；更适合在广义函数框架下讨论这个傅里叶关系。
+
+\subsection*{卷积：一切皆是 Faltung}
+
+先用幂级数说明卷积的概念。若 $f(z)=\sum_{m=0}^\infty f_mz^m$ 与 $g(z)=\sum_{n=0}^\infty g_nz^n$，则其乘积的幂级数系数满足
+\begin{equation}
+\begin{aligned}
+ h(z)=f(z)g(z)
+ &=\left(\sum_{m=0}^\infty f_mz^m\right)
+   \left(\sum_{n=0}^\infty g_nz^n\right)\\
+ &=\sum_{m=0}^\infty\sum_{n=0}^\infty f_mg_nz^{m+n}
+ =\sum_{k=0}^\infty h_kz^k .
+\end{aligned}
+\tag{5.33}\label{eq:5.33}
+\end{equation}
+其中
+\begin{equation}
+ h_k=\sum_{\ell=0}^{k}f_\ell g_{k-\ell}.
+\tag{5.34}\label{eq:5.34}
+\end{equation}
+这正是两个系数序列的离散卷积。对实变量函数，连续卷积的定义和对应的傅里叶卷积定理将在下一段给出。

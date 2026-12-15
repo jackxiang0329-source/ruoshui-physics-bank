@@ -1,0 +1,22 @@
+% QC round 6: restore all six horizontal thresholds visible in original Fig. 5.6
+% (original PDF p.180). The earlier simplified diagram showed only tau_0 and tau_1.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1cm,y=.82cm,>=Stealth]
+\fill[blue!9] (-3.05,.65) rectangle (3.05,2.25);
+\fill[orange!12] (-3.05,-2.25) rectangle (3.05,-.65);
+\draw[gray!65,->] (-3.3,0)--(3.7,0) node[right] {$\Re k$};
+\draw[gray!65,->] (0,-2.55)--(0,2.55) node[above] {$\Im k$};
+\foreach \y/\lab in {0.65/{\tau_0^\prime},1.35/{\tau_0},2.25/{\tau_0^{\prime\prime}}}{
+  \draw[blue!70!black,thin] (-3.05,\y)--(3.05,\y);
+  \node[blue!65!black,anchor=west] at (3.12,\y) {$\lab$};
+}
+\foreach \y/\lab in {-0.65/{\tau_1^{\prime\prime}},-1.35/{\tau_1},-2.25/{\tau_1^\prime}}{
+  \draw[orange!75!black,thin] (-3.05,\y)--(3.05,\y);
+  \node[orange!70!black,anchor=west] at (3.12,\y) {$\lab$};
+}
+\node[blue!60!black,fill=white,fill opacity=.88,text opacity=1,inner sep=1.5pt] at (-1.65,1.55) {$F_+\ \text{解析区}$};
+\node[orange!70!black,fill=white,fill opacity=.88,text opacity=1,inner sep=1.5pt] at (-1.65,-1.55) {$F_-\ \text{解析区}$};
+\end{tikzpicture}
+\caption{复频率平面上的上、下解析区域及原图所标的 $\tau_0^\prime,\tau_0,\tau_0^{\prime\prime}$ 与 $\tau_1^\prime,\tau_1,\tau_1^{\prime\prime}$ 三层边界。}
+\label{fig:gordon-ch5-poisson-strip}
+\end{figure}

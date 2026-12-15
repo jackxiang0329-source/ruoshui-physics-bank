@@ -1,0 +1,16 @@
+% Original Fig. 5.3, pi/4 wedge for Fresnel Gaussian.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+\def\rad{3.0}
+\draw[gray!65,->] (-.2,0)--(3.5,0) node[right] {$\Re z$};
+\draw[gray!65,->] (0,-.2)--(0,2.55);
+\draw[very thick] (0,0)--(\rad,0) node[midway,below] {$\gamma_1$};
+\draw[very thick] (\rad,0) arc[start angle=0,end angle=45,radius=\rad];
+\draw[very thick] ({\rad*cos(45)},{\rad*sin(45)})--(0,0) node[midway,above left] {$\gamma_3$};
+\draw[->] (.75,0) arc[start angle=0,end angle=45,radius=.75];
+\node at (.96,.28) {$\pi/4$};
+\node at (3.05,.9) {$\gamma_2$};
+\node at (2.85,-.24) {$R$};
+\end{tikzpicture}
+\caption{角度为 $\pi/4$ 的扇形围道，用来计算菲涅耳积分。}
+\label{fig:gordon-ch5-fresnel-wedge}\end{figure}

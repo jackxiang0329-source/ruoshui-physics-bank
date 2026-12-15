@@ -1,0 +1,130 @@
+% Original PDF pp.212–216, equations (5.241)–(5.258).
+
+\subsection*{两个支点与对数的梅林变换}
+
+首先求
+\begin{equation}
+M_1(s)=\int_0^\infty x^{s-1}\log(1+x)\,\dd x .
+\tag{5.241}\label{eq:5.241}
+\end{equation}
+当 $x\to0^+$ 时，$\log(1+x)\sim x$；当 $x\to\infty$ 时，$\log(1+x)\sim\log x$。故积分的收敛带为 $-1<\operatorname{Re}s<0$。
+
+为了用复积分计算，考虑
+\begin{equation}
+\oint_Cz^{s-1}\log(1+z)\,\dd z.
+\tag{5.242}\label{eq:5.242}
+\end{equation}
+注意，无需再乘一个 $\log z$：$z^{s-1}$ 自身已经提供原点的多值性。另外，$\log(1+z)$ 在 $z=-1$ 还有支点。因此需要分别处理正实轴及 $(-\infty,-1]$ 上的两条支割线，选择图~\ref{fig:gordon-ch5-mellin-cuts} 的围道。
+\input{figures/ch05-mellin-cuts.tex}
+由 $-1<\operatorname{Re}s<0$，围道的大圆及两个支点附近的小圆贡献在相应极限下消失，留下四条直线段：
+\begin{equation}
+\int_{\gamma_1}z^{s-1}\log(1+z)\,\dd z
+=\int_0^\infty x^{s-1}\log(1+x)\,\dd x;
+\tag{5.243}\label{eq:5.243}
+\end{equation}
+\begin{equation}
+\int_{\gamma_3}z^{s-1}\log(1+z)\,\dd z
+=e^{i\pi s}
+\int_\infty^1x^{s-1}[\log(x-1)+i\pi]\,\dd x;
+\tag{5.244}\label{eq:5.244}
+\end{equation}
+\begin{equation}
+\int_{\gamma_5}z^{s-1}\log(1+z)\,\dd z
+=e^{i\pi s}
+\int_1^\infty x^{s-1}[\log(x-1)-i\pi]\,\dd x;
+\tag{5.245}\label{eq:5.245}
+\end{equation}
+\begin{equation}
+\int_{\gamma_7}z^{s-1}\log(1+z)\,\dd z
+=e^{2\pi is}
+\int_\infty^0x^{s-1}\log(1+x)\,\dd x .
+\tag{5.246}\label{eq:5.246}
+\end{equation}
+这里对 $z^{s-1}$ 选取 $\arg z\in[0,2\pi)$，而对 $\log(1+z)$ 选取主支 $\arg(1+z)\in(-\pi,\pi]$。这些分支必须\emph{分别}指定：走到 $\log(1+z)$ 的负实轴支割线时，前一因子使用 $\arg z=\pi$；走到 $z^{s-1}$ 的正实轴支割线时，后一因子的辐角为零。
+
+把四段相加：
+\begin{equation}
+\oint_Cz^{s-1}\log(1+z)\,\dd z
+=(1-e^{2\pi is})\int_0^\infty x^{s-1}\log(1+x)\,\dd x
+-2\pi i\,e^{i\pi s}\int_1^\infty x^{s-1}\,\dd x .
+\tag{5.247}\label{eq:5.247}
+\end{equation}
+利用 $\int_1^\infty x^{s-1}\dd x=-1/s$ 以及柯西定理，得到原书结果
+\begin{equation}
+\boxed{\displaystyle
+\int_0^\infty x^{s-1}\log(1+x)\,\dd x
+=\frac{\pi}{s\sin(\pi s)}},\qquad -1<\operatorname{Re}s<0.
+\tag{5.248}\label{eq:5.248}
+\end{equation}
+\noindent{\footnotesize\textbf{第二轮独立质检修正：}原书 (5.244)、(5.245)、(5.250)、(5.251) 处理负实轴时相位不一致，而且遗漏了参数代换 $z=xe^{i\pi}$ 的微分因子 $\dd z=e^{i\pi}\dd x$。由于 $\arg z\in[0,2\pi)$，负实轴上下两侧均有 $\arg z\to\pi$，所以 $z^{s-1}\dd z$ 的正确共同因子是 $e^{i\pi(s-1)}e^{i\pi}=e^{i\pi s}$，而非 $e^{\pm i\pi(s+1)}$；$\log(1+z)$ 则仍有 $\pm i\pi$ 的跳跃。由此 (5.247) 中单对数跳跃项应取负号，(5.253) 中平方对数的跳跃项亦应取负号。四处一起修正后应用柯西定理，立即得到 (5.248) 的正确正号及 (5.258) 的正确闭式。此处为与原印不同的确定性数学更正，而非保留未解的符号争议。\par}
+
+接着研究 $\log^2(1+x)$：
+\begin{equation}
+\int_{\gamma_1}z^{s-1}\log^2(1+z)\,\dd z
+=\int_0^\infty x^{s-1}\log^2(1+x)\,\dd x;
+\tag{5.249}\label{eq:5.249}
+\end{equation}
+\begin{equation}
+\int_{\gamma_3}z^{s-1}\log^2(1+z)\,\dd z
+=e^{i\pi s}\int_\infty^1
+x^{s-1}[\log(x-1)+i\pi]^2\,\dd x;
+\tag{5.250}\label{eq:5.250}
+\end{equation}
+\begin{equation}
+\int_{\gamma_5}z^{s-1}\log^2(1+z)\,\dd z
+=e^{i\pi s}\int_1^\infty
+x^{s-1}[\log(x-1)-i\pi]^2\,\dd x;
+\tag{5.251}\label{eq:5.251}
+\end{equation}
+\begin{equation}
+\int_{\gamma_7}z^{s-1}\log^2(1+z)\,\dd z
+=e^{2\pi is}\int_\infty^0
+x^{s-1}\log^2(1+x)\,\dd x.
+\tag{5.252}\label{eq:5.252}
+\end{equation}
+此时积分在 $-2<\operatorname{Re}s<0$ 内收敛。负实轴两边相减时，平方产生一项含单个对数的积分：
+\begin{equation}
+\begin{aligned}
+\int_{\gamma_3+\gamma_5}z^{s-1}\log^2(1+z)\,\dd z
+&=-4\pi i\,e^{i\pi s}\int_1^\infty x^{s-1}\log(x-1)\,\dd x\\
+&=-4\pi i\,e^{i\pi s}
+\int_0^1 x^{-s-1}[\log(1-x)-\log x]\,\dd x.
+\end{aligned}
+\tag{5.253}\label{eq:5.253}
+\end{equation}
+按对数的幂级数展开，
+\begin{equation}
+\begin{aligned}
+\int_0^1 x^{-s-1}\log(1-x)\,\dd x
+&=-\sum_{k=1}^\infty\frac1k\int_0^1x^{k-s-1}\,\dd x\\
+&=\sum_{k=1}^\infty\frac1{k(s-k)}
+=\frac{\psi(1-s)+\gamma}{s},
+\end{aligned}
+\tag{5.254}\label{eq:5.254}
+\end{equation}
+其中 $\gamma$ 为欧拉--马歇罗尼常数，
+\begin{equation}
+\psi(z)=\frac{\Gamma'(z)}{\Gamma(z)}
+\tag{5.255}\label{eq:5.255}
+\end{equation}
+是欧拉伽马函数 $\Gamma$ 的\emph{对数导数}，称为\emph{双伽马函数}（digamma function），亦写作 $\psi$ 函数。注意它不是 Barnes 双重伽马函数（double gamma function）；原译文将“伽马函数的对数导数”误写成“\emph{双伽马函数}的对数导数”，此处更正。
+
+另外
+\begin{equation}
+\int_0^1x^{-s-1}\log x\,\dd x=-\frac1{s^2},
+\tag{5.256}\label{eq:5.256}
+\end{equation}
+而 digamma 函数满足递推关系
+\begin{equation}
+\psi(1-s)=\psi(-s)-\frac1s.
+\tag{5.257}\label{eq:5.257}
+\end{equation}
+于是由柯西定理及上述式子，
+\begin{equation}
+\boxed{\displaystyle
+\int_0^\infty x^{s-1}\log^2(1+x)\,\dd x
+=-\frac{2\pi[\psi(-s)+\gamma]}{s\sin(\pi s)}},
+\qquad -2<\operatorname{Re}s<0.
+\tag{5.258}\label{eq:5.258}
+\end{equation}
+例如取 $s=-1/2$，右侧为 $8\pi\log2$；这也可通过实变量积分独立确认。

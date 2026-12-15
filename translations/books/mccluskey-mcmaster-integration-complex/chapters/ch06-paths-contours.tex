@@ -1,0 +1,206 @@
+% 原PDF第127–133页：§6.3.1–6.3.5（含全部例子及原图示意）；中文初译，图待逐图终审。
+\section{路径与围道}
+\subsection{定义}
+\begin{enumerate}
+\item 复平面 $\C$ 中的一条\emph{路径}，是定义在实数轴某个闭有界区间上的连续映射
+\[
+ \gamma:[a,b]\longrightarrow\C.
+\]
+复数 $\gamma(a)$ 与 $\gamma(b)$ 分别称为路径的\emph{起点}（或首点）与\emph{终点}（或末点）。我们也称 $\gamma$ 为从 $\gamma(a)$ 到 $\gamma(b)$ 的路径。\footnote{不同作者对“路径、线、曲线、弧、围道”等术语的用法存在相当大的差异。}
+\item 复数集合
+\[
+ \{\gamma(t):t\in[a,b]\}
+\]
+称为 $\gamma$ 的\emph{轨迹}（对一般映射通常称为值域）。若 $G\subseteq\C$ 包含该轨迹，也称 $\gamma$ 为 $G$ 内的一条路径。
+\item 若 $\gamma(a)=\gamma(b)$，则称 $\gamma$ 为\emph{闭路径}。
+\item 若任意不同的 $t_1,t_2\in[a,b]$ 都有 $\gamma(t_1)\ne\gamma(t_2)$，唯一允许的例外是 $\{t_1,t_2\}=\{a,b\}$，则称 $\gamma$ 为\emph{简单路径}。特别要注意：仅要求 $\gamma$ 在 $[a,b)$ 上单射并不足够；还须排除 $\gamma(b)$ 与某个内部参数 $t\in(a,b)$ 的像重合。若路径闭合，则可将简单闭路径等价地表述为 $\gamma|_{[a,b)}$ 单射。\footnote{译者校勘：原著 PDF 第127页括号中直接将“简单路径”等价表述为“限制到 $[a,b)$ 后单射”，对不闭合的路径并不充分。反例：先从 $0$ 沿实轴走至 $1$，再沿以 $2$ 为圆心、半径 $1$ 的圆周完整绕行一圈，最后回到 $1$；舍去终点前的全部参数像互异，但终点与路径内部圆周起点重复，而起点为 $0$。因此这条路径不简单。此处保留原书的严格定义，修正其后不等价的简写。}
+\end{enumerate}
+
+\subsection{说明：运动观点与路径的等价}
+以下主要是帮助理解的思维方式，而非严格意义上的新数学内容。
+\begin{enumerate}
+\item 可以把 $\gamma:[a,b]\to\C$ 看作一个运动质点的运动史：它在时刻 $a$ 位于 $\gamma(a)$，连续移动，最终在时刻 $b$ 到达 $\gamma(b)$。轨迹就是它经过的全部位置；若最终回到出发点，则路径闭合；若不重复经过同一点（首尾可能重合），则路径简单。在此观点下，$[a,b]$ 是时间区间，$\gamma(t)$ 是质点在时刻 $t$ 的位置。
+\item 若两条路径 $\gamma:[a,b]\to\C$ 与 $\beta:[c,d]\to\C$ 具有相同轨迹、相同起点、相同终点，且以相同顺序经过轨迹上的点，我们就认为它们\emph{等价}。须注意：
+\begin{enumerate}
+\item 从 $z_0$ 沿直线走到 $z_1$ 与从 $z_1$ 走回 $z_0$，虽然轨迹相同，但起点、终点互换，经过各点的顺序也反了，故不等价。图中的箭头用来显示这一差别。
+\begin{center}
+\begin{tikzpicture}[x=.80cm,y=.80cm,>=stealth]
+% 原PDF第128页两幅独立箭头示意：同迹、首尾互换。
+\begin{scope}
+\draw[gray!50,thin](-.65,-.60)rectangle(2.60,2.25);
+\draw[thick,->](0,0)--(2,1.5);
+\node[below]at(0,0){$z_0$};\node[above]at(2,1.5){$z_1$};
+\end{scope}
+\begin{scope}[xshift=4cm]
+\draw[gray!50,thin](-.65,-.60)rectangle(2.60,2.25);
+\draw[thick,<-](0,0)--(2,1.5);
+\node[below]at(0,0){$z_0$};\node[above]at(2,1.5){$z_1$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\item 从某一点出发逆时针绕圆一周回到起点，与沿同一圆顺时针绕一周，即使轨迹及起终点相同，也不等价，因为经过各点的次序不同。
+\begin{center}
+\begin{tikzpicture}[x=.83cm,y=.83cm,>=stealth]
+% 原PDF第128页：逆时针/顺时针各一张灰框，不能仅用文字替代。
+\begin{scope}
+\draw[gray!50,thin](-1.85,-1.72)rectangle(1.85,1.80);
+\draw[thick] (0,0) circle (1.18);
+\draw[thick,->] (0:1.18) arc (0:65:1.18);
+\fill (1.18,0)circle(1.6pt);
+\node[font=\scriptsize]at(0,-1.48){起点＝终点};
+\end{scope}
+\begin{scope}[xshift=4.6cm]
+\draw[gray!50,thin](-1.85,-1.72)rectangle(1.85,1.80);
+\draw[thick] (0,0) circle (1.18);
+\draw[thick,->] (0:1.18) arc (0:-65:1.18);
+\fill (1.18,0)circle(1.6pt);
+\node[font=\scriptsize]at(0,-1.48){起点＝终点};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\item 一条折线路径依次经过 $(0,0),(1,1),(2,1),(3,0)$；另一条则依次经过
+\[
+ (0,0),(1,1),(2,1),(1,1),(2,1),(3,0).
+\]
+两者轨迹、起点与终点全都相同，却不等价。此时单凭图中的箭头已不容易辨别差异，必须关注定义路径的函数，而不能只看示意图。
+\begin{center}
+\begin{tikzpicture}[x=.80cm,y=.80cm,>=stealth]
+% 原PDF第128—129页：轨迹相同但第二路对一段作了往返。
+\begin{scope}
+\draw[gray!50,thin](-.45,-.70)rectangle(3.48,1.80);
+\draw[thick,->] (0,0)--(1,1);
+\draw[thick,->] (1,1)--(2,1);
+\draw[thick,->] (2,1)--(3,0);
+\node[below,font=\scriptsize] at (0,0){起点};
+\node[below,font=\scriptsize] at (3,0){终点};
+\end{scope}
+\begin{scope}[xshift=4.7cm]
+\draw[gray!50,thin](-.45,-.70)rectangle(3.48,1.80);
+\draw[thick,->] (0,0)--(1,1);
+\draw[thick,->] (1,1)--(2,1);
+\draw[very thick,red!65!black,<-] (1,1.10)--(2,1.10);
+\draw[thick,->] (1,.90)--(2,.90);
+\draw[thick,->] (2,1)--(3,0);
+\node[below,font=\scriptsize] at (0,0){起点};
+\node[below,font=\scriptsize] at (3,0){终点};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\item 沿同一圆逆时针绕三周的路径，与前述任一绕一周的路径不等价；顺时针绕五周的路径也一样。在这种情形下，即使给图形画上适当数量的箭头，也未必很有帮助。
+\begin{center}
+\begin{tikzpicture}[x=.83cm,y=.83cm,>=stealth]
+% 原PDF第129页三圈逆时针与五圈顺时针：圆形轨迹相同但绕数不同。
+\begin{scope}
+\draw[gray!50,thin](-1.85,-1.66)rectangle(1.85,1.85);
+\draw[thick](0,0)circle(1.15);
+\foreach \a in {25,145,265}{\draw[->,thick,blue!70!black] (\a:1.15)arc[start angle=\a,end angle={\a+35},radius=1.15];}
+\fill (1.15,0)circle(1.5pt);
+\node[font=\scriptsize]at(0,-1.48){逆时针三周};
+\end{scope}
+\begin{scope}[xshift=4.6cm]
+\draw[gray!50,thin](-1.85,-1.66)rectangle(1.85,1.85);
+\draw[thick](0,0)circle(1.15);
+\foreach \a in {20,92,164,236,308}{\draw[->,thick,red!70!black] (\a:1.15)arc[start angle=\a,end angle={\a-25},radius=1.15];}
+\fill (1.15,0)circle(1.5pt);
+\node[font=\scriptsize]at(0,-1.48){顺时针五周};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+\end{enumerate}
+
+
+\begin{enumerate}[start=3]
+\item 我们\emph{可以}（但不必）假定每条路径的定义域都是 $[0,1]$。事实上，对任意 $\gamma:[a,b]\to\C$，定义
+\[
+ \gamma^*:[0,1]\to\C,\qquad \gamma^*(t)=\gamma(a+(b-a)t).
+\]
+可把 $\gamma^*$ 理解为将 $\gamma$ 的运动加速或减速，使它恰好在一秒内走完全程，秒表从起点开始计时。两者轨迹相同，以相同顺序经过各点，起点、终点也相同，所以按上述意义等价。后面的定理 6.6.12 还将说明：若 $f$ 在 $\gamma$ 的轨迹上连续，那么沿 $\gamma$ 和 $\gamma^*$ 的积分相等。因此在复积分问题中，是使用各种不同定义区间，还是统一“标准化”为 $[0,1]$，纯粹是方便与习惯的问题。
+\end{enumerate}
+
+\subsection{定义：光滑、分段光滑、围道}
+\begin{enumerate}
+\item 若路径 $\gamma:[a,b]\to\C$ 在 $[a,b]$ 上可导且导函数 $\gamma'$ 在 $[a,b]$ 上连续，则称 $\gamma$ 为\emph{光滑路径}。依 6.2.5，在端点处导数取单侧极限：
+\[
+ \gamma'(a)=\lim_{\substack{h\to0\\h>0}}\frac{\gamma(a+h)-\gamma(a)}h,\qquad
+ \gamma'(b)=\lim_{\substack{h\to0\\h<0}}\frac{\gamma(b+h)-\gamma(b)}h.
+\]
+\item 若可将 $[a,b]$ 分为有限多个只在端点重叠的闭区间
+\[
+ [a,b]=[a,c_1]\cup[c_1,c_2]\cup\cdots\cup[c_n,b],
+\]
+使 $\gamma$ 在每个小区间上的限制都光滑，则称 $\gamma$ 为\emph{分段光滑路径}。
+\item 分段光滑路径称为\emph{围道}。
+\end{enumerate}
+
+\subsection{说明}
+不严格地说，“光滑”表示沿路径运动的质点在每个时刻都有确定的运动方向，而且该方向随时间连续变化。“分段光滑”允许这一性质在有限多个特殊点失效，几何上就允许轨迹出现少量尖角或尖点。实际最常用的是把若干直线段与圆弧拼接成所需围道；分段光滑的定义使我们不必为各段连接处方向突然改变而烦恼。
+
+\subsection{例子}
+\begin{enumerate}
+\item 最简单的路径之一是\emph{直线段}。给定不同的 $z_0,z_1\in\C$，令
+\[
+ \gamma(t)=(1-t)z_0+tz_1,\qquad0\le t\le1.
+\]
+这显然是从 $z_0$ 到 $z_1$ 的光滑路径，因为导数 $\gamma'(t)=z_1-z_0$ 为常数。我们将它记作 $[z_0,z_1]$。
+\begin{center}
+\begin{tikzpicture}[x=.83cm,y=.83cm,>=stealth]
+% 原PDF第131页原图起点z0在右上、终点z1在左下，行进方向斜向左下。
+\draw[gray!50,thin](-1,-1)rectangle(3.1,3.0);
+\draw[->,gray!65](-.65,0)--(2.8,0);
+\draw[->,gray!65](0,-.65)--(0,2.75);
+\draw[thick,<-](-.45,-.65)--(2.05,2.35);
+\node[font=\small,above]at(2.05,2.35){起点 $z_0$};
+\node[font=\scriptsize,below right]at(-.45,-.65){终点 $z_1$};
+\end{tikzpicture}
+\end{center}
+\item 任意依次连接的折线都可看作分段光滑路径。例如
+\[
+ \gamma(t)=
+ \begin{cases}
+ (1-t)(-2)+t(4+4i),&0\le t\le1,\\
+ (2-t)(4+4i)+(t-1)(-2+4i),&1\le t\le2,\\
+ (3-t)(-2+4i)+(t-2)(1+i),&2\le t\le3,\\
+ (4-t)(1+i)+(t-3)(-3i),&3\le t\le4
+ \end{cases}
+\]
+所表示的折线依次经过 $-2,4+4i,-2+4i,1+i,-3i$。这条路径既不闭合也不简单；它分段光滑，在 $4+4i,-2+4i,1+i$ 处有尖角。\footnote{译者注：这里“不简单”不仅因为有尖角。将第一段 $-2+t(6+4i)$（$0\le t\le1$）与第三段 $(-2+4i)+u(3-3i)$（$0\le u\le1$）联立，解得 $t=2/5$、$u=4/5$，故第一段的参数 $t=2/5$ 与整条路径第三段的参数 $t=14/5$ 对应同一点 $2/5+8i/5$。两参数不同且不是首尾，按定义 6.3.1 证明该路径不简单。}
+\begin{center}
+\begin{tikzpicture}[scale=.46]
+% 原PDF第132页：五节点自交折线，完整灰框与方向。
+\draw[gray!50,thin](-3.5,-4.30)rectangle(5.5,5.25);
+\draw[->](-3,0)--(5,0);\draw[->](0,-4)--(0,5);
+\draw[thick,->](-2,0)--(4,4);\draw[thick,->](4,4)--(-2,4);
+\draw[thick,->](-2,4)--(1,1);\draw[thick,->](1,1)--(0,-3);
+\node[left]at(-2,0){起点 $-2$};\node[below right]at(0,-3){终点 $-3i$};
+\end{tikzpicture}
+\end{center}
+\item 特别重要的一条路径是\emph{单位圆}：以 $0$ 为圆心、$1$ 为半径，从 $1$ 出发逆时针绕行一周，再回到 $1$。它可以表示为
+\[
+ \gamma(t)=e^{it},\quad0\le t\le2\pi,
+ \qquad\text{或等价地}\qquad
+ \gamma_1(t)=e^{2\pi it},\quad0\le t\le1.
+\]
+这是一条光滑（而不仅是分段光滑）、闭合、简单的路径。
+\item 更一般地，圆心为 $a$、半径为 $r$ 的圆可以表示为简单逆时针路径
+\[
+ \beta(t)=a+re^{it},\quad0\le t\le2\pi,
+ \qquad\text{或}\qquad
+ \beta_1(t)=a+re^{2\pi it},\quad0\le t\le1.
+\]
+除非另有声明，说“以一个圆为路径”，默认是从轨迹上实部最大的点出发，逆时针绕行一周后回到该点。
+\item 处理圆或圆弧时，一定要留意参数公式的细节。例如将上一项改为
+\[
+ \beta(t)=a+re^{-it},\quad0\le t\le2\pi
+\]
+时，图形几乎没有变化，但行进方向已变成顺时针，因此不等价。若改成 $\beta(t)=a+re^{it}$、$0\le t\le4\pi$，则逆时针绕两周；若写成 $\beta(t)=a+re^{-it}$、$0\le t\le10\pi$，则顺时针绕五周。这些细节非常重要，也很容易看漏。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=.7]
+% 原PDF第133页简单闭合单位圆，补回灰色独立图框。
+\draw[gray!50,thin](-2.05,-2.08)rectangle(2.55,2.07);
+\draw[->](-1.8,0)--(1.9,0);\draw[->](0,-1.8)--(0,1.9);
+\draw[thick,->](0:1.3)arc(0:200:1.3);\draw[thick](200:1.3)arc(200:360:1.3);
+\fill(1.3,0)circle(2pt);\node[font=\scriptsize]at(0,-1.75){起点＝终点 $1$};
+\end{tikzpicture}
+\end{center}

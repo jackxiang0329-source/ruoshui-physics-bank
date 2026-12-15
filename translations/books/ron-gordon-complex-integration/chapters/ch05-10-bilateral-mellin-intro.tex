@@ -1,0 +1,88 @@
+% Original PDF pp.210–212, numbered equations (5.230)–(5.240).
+
+由于双侧拉普拉斯变换不要求函数在 $t<0$ 消失，它可以分成两个单侧变换：
+\begin{equation}
+\begin{aligned}
+F(s)&=\int_{-\infty}^\infty f(t)e^{-st}\,\dd t\\
+&=\int_0^\infty f(t)e^{-st}\,\dd t
++\int_0^\infty f(-t)e^{st}\,\dd t
+=F_+(s)+F_-(s).
+\end{aligned}
+\tag{5.230}\label{eq:5.230}
+\end{equation}
+若第一部分在 $\operatorname{Re}s>s_0$ 收敛、第二部分在 $\operatorname{Re}s<s_1$ 收敛，那么双侧变换在带状区域 $s_0<\operatorname{Re}s<s_1$ 收敛，前提是该带非空。
+
+以分段指数函数为例：
+\[
+f(t)=\begin{cases}e^{at},&t>0,\\e^{bt},&t<0,\end{cases}\qquad a<b.
+\]
+则
+\begin{equation}
+F_+(s)=\int_0^\infty e^{(a-s)t}\,\dd t=\frac1{s-a},
+\tag{5.231}\label{eq:5.231}
+\end{equation}
+\begin{equation}
+F_-(s)=\int_0^\infty e^{(s-b)t}\,\dd t=-\frac1{s-b},
+\tag{5.232}\label{eq:5.232}
+\end{equation}
+故
+\begin{equation}
+F(s)=\frac1{s-a}-\frac1{s-b},\qquad a<\operatorname{Re}s<b.
+\tag{5.233}\label{eq:5.233}
+\end{equation}
+其逆变换为
+\begin{equation}
+f(t)=\frac1{2\pi i}\int_{\tau_0-i\infty}^{\tau_0+i\infty}
+\left(\frac1{s-a}-\frac1{s-b}\right)e^{st}\,\dd s,
+\qquad a<\tau_0<b.
+\tag{5.234}\label{eq:5.234}
+\end{equation}
+$t>0$ 时在左侧闭合，围住 $s=a$，恢复 $e^{at}$；$t<0$ 时在右侧闭合，考虑方向反转后的留数，恢复 $e^{bt}$。这里反演直线\emph{必须}取在收敛带内，而不能如普通单侧因果变换那样任意取在全部极点右侧。
+
+\subsection*{梅林变换}
+
+在双侧拉普拉斯变换 (5.229) 中令 $t=-\log x$，定义 $g(x)=f(-\log x)$，便得到
+\begin{equation}
+G(s)=\int_0^\infty g(x)x^{s-1}\,\dd x .
+\tag{5.235}\label{eq:5.235}
+\end{equation}
+这就是\emph{梅林变换}，通常在某个竖直带 $s_0<\operatorname{Re}s<s_1$ 收敛。相应反演公式为
+\begin{equation}
+g(x)=\frac1{2\pi i}\int_{\tau_0-i\infty}^{\tau_0+i\infty}
+G(s)x^{-s}\,\dd s .
+\tag{5.236}\label{eq:5.236}
+\end{equation}
+它可以看作双侧拉普拉斯变换在对数坐标下的改写，但也能提供非常适合乘法尺度问题的新方法。
+
+先看一个简单例子：
+\begin{equation}
+g(x)=\begin{cases}\log x,&0<x<1,\\0,&x>1.\end{cases}
+\tag{5.237}\label{eq:5.237}
+\end{equation}
+它的梅林变换为
+\begin{equation}
+\begin{aligned}
+G(s)&=\int_0^1x^{s-1}\log x\,\dd x
+=-\int_0^\infty te^{-st}\,\dd t=-\frac1{s^2},
+\qquad \operatorname{Re}s>0.
+\end{aligned}
+\tag{5.238}\label{eq:5.238}
+\end{equation}
+接着研究 $h(x)=(1+x^2)^{-1/2}$。先置 $x=\tan\theta$、再置 $u=\sin\theta$、$v=u^2$，得到
+\begin{equation}
+\begin{aligned}
+H(s)&=\int_0^\infty\frac{x^{s-1}}{\sqrt{1+x^2}}\,\dd x\\
+&=\int_0^{\pi/2}\sin^{s-1}\theta\cos^{-s}\theta\,\dd\theta\\
+&=\int_0^1u^{s-1}(1-u^2)^{-(s+1)/2}\,\dd u\\
+&=\frac12\int_0^1v^{s/2-1}(1-v)^{(1-s)/2-1}\,\dd v.
+\end{aligned}
+\tag{5.239}\label{eq:5.239}
+\end{equation}
+这是 Beta 函数，因此
+\begin{equation}
+\boxed{\displaystyle
+H(s)=\frac{\Gamma(s/2)\Gamma((1-s)/2)}{2\sqrt\pi}},
+\qquad 0<\operatorname{Re}s<1.
+\tag{5.240}\label{eq:5.240}
+\end{equation}
+梅林变换中出现 Gamma、Beta 函数并不奇怪；有趣的是，这些特殊函数将使某些复积分的计算反而更简洁。接下来，作者讨论具有两个支点的 $\log(1+x)$ 与 $\log^2(1+x)$ 的梅林变换。

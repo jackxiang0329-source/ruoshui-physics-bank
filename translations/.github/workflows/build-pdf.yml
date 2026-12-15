@@ -1,0 +1,263 @@
+name: Build changed physics books
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'books/**/*.tex'
+      - 'books/**/*.cls'
+      - 'books/**/*.sty'
+      - 'books/**/*.py'
+      - 'books/**/Makefile'
+      - 'books/**/*.png'
+      - 'books/**/*.jpg'
+      - 'books/**/*.svg'
+      - 'scripts/select_changed_books.py'
+      - '.github/workflows/build-pdf.yml'
+  workflow_dispatch:
+    inputs:
+      book:
+        description: 'Book directory ID or all'
+        type: choice
+        required: true
+        default: all
+        options:
+          - all
+          - cicogna-mathematical-methods
+          - ron-gordon-complex-integration
+          - mccluskey-mcmaster-integration-complex
+
+permissions:
+  contents: read
+
+jobs:
+  discover:
+    runs-on: ubuntu-24.04
+    outputs:
+      books: ${{ steps.pick.outputs.books }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: pick
+        env:
+          BUILD_BOOK: ${{ inputs.book || 'all' }}
+        run: python3 scripts/select_changed_books.py
+  build:
+    needs: discover
+    if: ${{ needs.discover.outputs.books != '[]' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        book: ${{ fromJSON(needs.discover.outputs.books) }}
+    concurrency:
+      group: physics-book-${{ matrix.book }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify catalog and entrypoints
+        run: |
+          python3 scripts/update_book_catalog.py --check
+          python3 scripts/verify_book_entrypoints.py
+      - name: Cicogna source and terminology checks
+        if: ${{ matrix.book == 'cicogna-mathematical-methods' }}
+        working-directory: books/cicogna-mathematical-methods
+        run: |
+          python3 scripts/check_coverage.py
+          python3 scripts/check_editorial.py --strict
+      - name: Ron Gordon source/figure/number checks
+        if: ${{ matrix.book == 'ron-gordon-complex-integration' }}
+        working-directory: books/ron-gordon-complex-integration
+        run: python3 scripts/check_sources.py
+      - name: Ron Gordon full mathematical regression suite
+        if: ${{ matrix.book == 'ron-gordon-complex-integration' }}
+        working-directory: books/ron-gordon-complex-integration
+        shell: bash
+        run: |
+          python3 -m venv /tmp/ron-gordon-qc
+          /tmp/ron-gordon-qc/bin/python -m pip install --quiet mpmath 'PyMuPDF==1.26.7'
+          set -euo pipefail
+          for script in scripts/qc_*.py; do
+            echo "::group::Math QC $script"
+            /tmp/ron-gordon-qc/bin/python "$script"
+            echo "::endgroup::"
+          done
+      - name: McCluskey-McMaster QA script AST and CI/offline manifest consistency
+        if: ${{ matrix.book == 'mccluskey-mcmaster-integration-complex' }}
+        working-directory: books/mccluskey-mcmaster-integration-complex
+        run: python3 scripts/check_qc_runner_manifest.py
+      - name: McCluskey-McMaster full 52-module TeX structure regression
+        if: ${{ matrix.book == 'mccluskey-mcmaster-integration-complex' }}
+        working-directory: books/mccluskey-mcmaster-integration-complex
+        run: python3 scripts/check_tex_structure_52.py
+      - name: McCluskey-McMaster source and math regression checks
+        if: ${{ matrix.book == 'mccluskey-mcmaster-integration-complex' }}
+        working-directory: books/mccluskey-mcmaster-integration-complex
+        run: python3 scripts/check_sources.py
+      - name: McCluskey-McMaster chapters 6-9 exercise regression
+        if: ${{ matrix.book == 'mccluskey-mcmaster-integration-complex' }}
+        working-directory: books/mccluskey-mcmaster-integration-complex
+        run: python3 scripts/check_exercise_math.py
+      - name: McCluskey-McMaster Chapter 10 exercise mathematical regression
+        if: ${{ matrix.book == 'mccluskey-mcmaster-integration-complex' }}
+        working-directory: books/mccluskey-mcmaster-integration-complex
+        run: python3 scripts/check_ch10_math.py
+      - name: McCluskey-McMaster Chapter 2 exercise mathematical regression
+        if: ${{ matrix.book == 'mccluskey-mcmaster-integration-complex' }}
+        working-directory: books/mccluskey-mcmaster-integration-complex
+        run: python3 scripts/check_ch02_math.py
+      - name: McCluskey-McMaster Chapter 3-4 exercise mathematical regression
+        if: ${{ matrix.book == 'mccluskey-mcmaster-integration-complex' }}
+        working-directory: books/mccluskey-mcmaster-integration-complex
+        run: python3 scripts/check_ch03_ch04_math.py
+      - name: McCluskey-McMaster Chapter 5 original-source diagrams, improper integrals and independent CPV poles
+        if: ${{ matrix.book == 'mccluskey-mcmaster-integration-complex' }}
+        working-directory: books/mccluskey-mcmaster-integration-complex
+        run: python3 scripts/check_ch05_strict_source_geometry.py
+      - name: McCluskey-McMaster Chapter-exercise QC coverage ledger
+        if: ${{ matrix.book == 'mccluskey-mcmaster-integration-complex' }}
+        working-directory: books/mccluskey-mcmaster-integration-complex
+        run: python3 scripts/check_qc_ledger.py
+      - name: McCluskey-McMaster second-pass mathematics and proof audit
+        if: ${{ matrix.book == 'mccluskey-mcmaster-integration-complex' }}
+        working-directory: books/mccluskey-mcmaster-integration-complex
+        run: python3 scripts/check_second_pass_math.py
+      - name: McCluskey-McMaster Chapter 7 star-domain geometry audit
+        if: ${{ matrix.book == 'mccluskey-mcmaster-integration-complex' }}
+        working-directory: books/mccluskey-mcmaster-integration-complex
+        run: python3 scripts/check_ch07_figure_geometry.py
+      - name: McCluskey-McMaster Chapter 11 Taylor-Laurent radius and t=0 test
+        if: ${{ matrix.book == 'mccluskey-mcmaster-integration-complex' }}
+        working-directory: books/mccluskey-mcmaster-integration-complex
+        run: python3 scripts/check_ch11_power_series_boundary.py
+      - name: McCluskey-McMaster Chapter 11 final-mathematics regression
+        if: ${{ matrix.book == 'mccluskey-mcmaster-integration-complex' }}
+        working-directory: books/mccluskey-mcmaster-integration-complex
+        run: python3 scripts/check_ch11_math.py
+      - name: McCluskey-McMaster bilingual index and bibliography audit
+        if: ${{ matrix.book == 'mccluskey-mcmaster-integration-complex' }}
+        working-directory: books/mccluskey-mcmaster-integration-complex
+        run: python3 scripts/check_backmatter.py
+      - name: McCluskey-McMaster Chapter 10 two CCW semicircle figures and residues
+        if: ${{ matrix.book == 'mccluskey-mcmaster-integration-complex' }}
+        working-directory: books/mccluskey-mcmaster-integration-complex
+        run: python3 scripts/check_ch10_semicircle_figures.py
+      - name: McCluskey-McMaster Chapter 10 all 18 original editorial solutions CPV and Fourier checks
+        if: ${{ matrix.book == 'mccluskey-mcmaster-integration-complex' }}
+        working-directory: books/mccluskey-mcmaster-integration-complex
+        run: python3 scripts/check_ch10_exercise_supplement_10_18.py
+      - name: McCluskey-McMaster Chapter 10 nine editorial exercise solutions and numerical checks
+        if: ${{ matrix.book == 'mccluskey-mcmaster-integration-complex' }}
+        working-directory: books/mccluskey-mcmaster-integration-complex
+        run: python3 scripts/check_ch10_exercise_supplement_01_09.py
+      - name: McCluskey-McMaster Chapter 10 signed triangles and unit-circle integrals
+        if: ${{ matrix.book == 'mccluskey-mcmaster-integration-complex' }}
+        working-directory: books/mccluskey-mcmaster-integration-complex
+        run: python3 scripts/check_ch10_trigonometric_geometry.py
+      - name: McCluskey-McMaster Chapter 10-11 Gaussian/Laurent/path consistency regression
+        if: ${{ matrix.book == 'mccluskey-mcmaster-integration-complex' }}
+        working-directory: books/mccluskey-mcmaster-integration-complex
+        run: python3 scripts/check_ch10_ch11_crosschapter.py
+      - name: McCluskey-McMaster Chapter 9 all 15 editorial solutions and independent residue checks
+        if: ${{ matrix.book == 'mccluskey-mcmaster-integration-complex' }}
+        working-directory: books/mccluskey-mcmaster-integration-complex
+        run: python3 scripts/check_ch09_exercise_supplement_01_15.py
+      - name: McCluskey-McMaster Chapter 9 source-verified cut-contour winding and integration
+        if: ${{ matrix.book == 'mccluskey-mcmaster-integration-complex' }}
+        working-directory: books/mccluskey-mcmaster-integration-complex
+        run: python3 scripts/check_ch09_cut_contours.py
+      - name: McCluskey-McMaster Chapter 9 Laurent and residue numerical regression
+        if: ${{ matrix.book == 'mccluskey-mcmaster-integration-complex' }}
+        working-directory: books/mccluskey-mcmaster-integration-complex
+        run: python3 scripts/check_ch09_residues.py
+      - name: McCluskey-McMaster Chapter 7 Cauchy formula numerical/source regression
+        if: ${{ matrix.book == 'mccluskey-mcmaster-integration-complex' }}
+        working-directory: books/mccluskey-mcmaster-integration-complex
+        run: python3 scripts/check_ch07_cauchy_examples.py
+      - name: McCluskey-McMaster Chapter 7 star-domain diagram/singularity regression
+        if: ${{ matrix.book == 'mccluskey-mcmaster-integration-complex' }}
+        working-directory: books/mccluskey-mcmaster-integration-complex
+        run: python3 scripts/check_ch07_diagram_geometry.py
+      - name: McCluskey-McMaster Chapter 8 Taylor and zero theorem regression
+        if: ${{ matrix.book == 'mccluskey-mcmaster-integration-complex' }}
+        working-directory: books/mccluskey-mcmaster-integration-complex
+        run: python3 scripts/check_ch08_taylor_zeros.py
+      - name: McCluskey-McMaster Chapter 6 path self-intersection and star-domain geometry
+        if: ${{ matrix.book == 'mccluskey-mcmaster-integration-complex' }}
+        working-directory: books/mccluskey-mcmaster-integration-complex
+        run: python3 scripts/check_ch06_paths_star_geometry.py
+      - name: McCluskey-McMaster Chapter 6 contour geometry and integral regression
+        if: ${{ matrix.book == 'mccluskey-mcmaster-integration-complex' }}
+        working-directory: books/mccluskey-mcmaster-integration-complex
+        run: python3 scripts/check_ch06_core_contours.py
+      - name: McCluskey-McMaster chapters 3-5 source conditions and mathematics regression
+        if: ${{ matrix.book == 'mccluskey-mcmaster-integration-complex' }}
+        working-directory: books/mccluskey-mcmaster-integration-complex
+        run: python3 scripts/check_ch03_ch05_final_audit.py
+      - name: McCluskey-McMaster chapter 2 source, edge-case and geometry regression
+        if: ${{ matrix.book == 'mccluskey-mcmaster-integration-complex' }}
+        working-directory: books/mccluskey-mcmaster-integration-complex
+        run: python3 scripts/check_ch02_body_math.py
+      - name: McCluskey-McMaster front matter and Chapter 1 source/math regression
+        if: ${{ matrix.book == 'mccluskey-mcmaster-integration-complex' }}
+        working-directory: books/mccluskey-mcmaster-integration-complex
+        run: python3 scripts/check_frontmatter_ch01.py
+      - name: McCluskey-McMaster Chapter 10 contour-decay regression
+        if: ${{ matrix.book == 'mccluskey-mcmaster-integration-complex' }}
+        working-directory: books/mccluskey-mcmaster-integration-complex
+        run: python3 scripts/check_ch10_contour_decay.py
+      - name: XeLaTeX build
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: main.tex
+          working_directory: books/${{ matrix.book }}
+          texlive_version: '2026'
+          os: debian
+          extra_system_packages: 'fonts-noto-cjk'
+          latexmk_use_xelatex: true
+          args: -pdfxe -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Check PDF paper size and embedded fonts
+        shell: bash
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y poppler-utils
+          test -s 'books/${{ matrix.book }}/main.pdf'
+          pdfinfo 'books/${{ matrix.book }}/main.pdf' | grep -E '^Pages:|^Page size:'
+          pdffonts 'books/${{ matrix.book }}/main.pdf' | awk 'NR>2 && $4=="no" {bad=1} END {exit bad}'
+      - name: Ron Gordon whole-PDF publication preflight
+        if: ${{ matrix.book == 'ron-gordon-complex-integration' }}
+        working-directory: books/ron-gordon-complex-integration
+        run: python3 scripts/check_pdf_preflight.py main.pdf main.log
+      - name: Ron Gordon exact AMS destination and clickable equation audit
+        if: ${{ matrix.book == 'ron-gordon-complex-integration' }}
+        working-directory: books/ron-gordon-complex-integration
+        run: /tmp/ron-gordon-qc/bin/python scripts/check_pdf_exact_links.py main.pdf main.aux
+      - name: McCluskey-McMaster whole-PDF geometry and index preflight
+        if: ${{ matrix.book == 'mccluskey-mcmaster-integration-complex' }}
+        working-directory: books/mccluskey-mcmaster-integration-complex
+        run: python3 scripts/check_pdf_preflight.py main.pdf --require-chinese-index
+      - name: Cicogna PDF preflight
+        if: ${{ matrix.book == 'cicogna-mathematical-methods' }}
+        run: python3 books/cicogna-mathematical-methods/scripts/check_pdf_preflight.py books/cicogna-mathematical-methods/main.pdf
+      - name: Preserve Ron Gordon PDF and XeLaTeX log on failed preflight
+        if: ${{ failure() && matrix.book == 'ron-gordon-complex-integration' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: physics-ron-gordon-qc6-diagnostic
+          path: |
+            books/ron-gordon-complex-integration/main.pdf
+            books/ron-gordon-complex-integration/main.log
+            books/ron-gordon-complex-integration/main.aux
+            books/ron-gordon-complex-integration/main.out
+            books/ron-gordon-complex-integration/main.toc
+          retention-days: 7
+          if-no-files-found: warn
+      - name: Upload private PDF artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: physics-${{ matrix.book }}-pdf
+          path: books/${{ matrix.book }}/main.pdf
+          retention-days: 14
+          if-no-files-found: error

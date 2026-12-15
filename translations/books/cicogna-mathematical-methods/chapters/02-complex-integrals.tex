@@ -1,0 +1,215 @@
+\section{利用复变函数方法计算积分}
+本节主要运用柯西积分公式、留数定理及若尔当引理。计算实积分时，应区分通常的广义积分与柯西主值，并明确闭路方向以及实轴极点的绕行方式。
+
+\Pb{2.21}
+（1）证明若 $f$ 在无穷远点解析且在该点有至少二阶零点，则 $\operatorname{Res}_{\infty}f=0$。
+（2）设 $P,Q$ 为实系数多项式、$Q$ 在实轴无零点，且 $\deg Q\ge\deg P+2$。证明有理函数 $P(z)/Q(z)$ 的无穷远点留数为零。
+（3）用上半平面或下半平面的半圆闭合路径计算 $\int_\R P(x)/Q(x)\,dx$，说明为何所得结果不依赖所选半平面。
+
+\Pb{2.22}
+计算
+\[
+\int_{-\infty}^{\infty}\frac{x^2}{(x^2+1)^2}\,dx,
+\qquad
+\int_{-\infty}^{\infty}
+\frac{x\,dx}{(x+i)(x-2i)^2(x-3i)}.
+\]
+
+\Pb{2.23}
+取逆时针方向，计算闭路积分
+\[
+\oint_{|z|=2}\frac{\sin z}{(z-1)^5}\,dz,\qquad
+\oint_{|z-2|=3}\frac{z}{\sin^2z}\,dz,\qquad
+\oint_{|z|=5}\frac{1-e^z}{1+e^z}\,dz.
+\]
+
+\Pb{2.24}
+取逆时针方向，计算
+\[
+\oint_{|z|=1}\frac{z^2}{(2z-1)(z^2+2)}\,dz,
+\qquad
+\oint_{|z|=1}\frac{e^z}{z}\,dz.
+\]
+另将 $z=e^{i\theta}$，说明圆周积分的结果可转化为不平凡的三角函数定积分。
+
+\Pb{2.25}
+利用 $z=e^{i\theta}$ 将积分改写为单位圆闭路积分并计算：
+\[
+\int_0^{2\pi}\frac{d\theta}{1+\cos^2\theta},\qquad
+\int_0^{2\pi}\frac{\cos\theta\,d\theta}{2+\cos\theta},\qquad
+\int_0^{2\pi}\frac{\sin\theta\,d\theta}{(2+\sin\theta)^2}.
+\]
+
+\Pb{2.26}
+使用若尔当引理，计算（$a>0$）
+\[
+\int_{-\infty}^{\infty}\frac{e^{\pm iax}}{(x-i)^2}\,dx,
+\qquad
+\int_{-\infty}^{\infty}\frac{e^{ix}}{(x^2+1)^2}\,dx.
+\]
+
+\Pb{2.27}
+将正弦、余弦写成复指数以选择合适的闭合半圆，计算
+\[
+\int_{-\infty}^{\infty}\frac{\cos x}{1+x^2}\,dx,
+\qquad
+\int_{-\infty}^{\infty}\frac{\sin x}{1+x+x^2}\,dx.
+\]
+
+\input{figures/fig-2-1.tex}
+\Pb{2.28}
+计算下列实积分。使用若尔当引理时，某些复指数替换会在实轴上出现简单极点，必须根据图 2.1 的思想绕开；原实被积函数在相关位置可能已因分子零点而有可去奇点：
+\[
+\int_\R\frac{\sin x}{x(1+x^2)}\,dx,\quad
+\int_\R\frac{\sin x}{x}\,dx,\quad
+\int_\R\frac{\cos(\pi x/2)}{(1-x)(x^2+1)}\,dx,\quad
+\int_\R\frac{\sin(\pi x)}{x(1-x^2)}\,dx.
+\]
+其中 $\int_\R\sin x/x$ 理解为对称截断极限；其余在可去点采用连续延拓。
+
+\Pb{2.29}
+计算
+\[
+\int_\R\frac{\sin x}{x(x-i)}\,dx,\qquad
+\int_\R\frac{e^{ix}-e^{-2ix}}{x(x-i)}\,dx.
+\]
+原点处若形式表达式出现 $0/0$，应先判断是否可去，不可直接把它当作需要加主值的真正极点。
+
+\Pb{2.30}
+计算
+\[
+\int_{-\infty}^{\infty}\frac{\sin^2x}{x^2}\,dx.
+\]
+提示：将 $\sin^2x/x^2$ 写为
+$\operatorname{Re}\bigl[(1-e^{2ix})/(2x^2)\bigr]$；
+另见习题 3.9(1) 的不同算法。
+
+\Pb{2.31}
+用柯西主值（$\operatorname{PV}$）计算
+\[
+\operatorname{PV}\!\int_{-\infty}^{\infty}
+\frac{e^{i\pi x}}{(x+1)(x+i)}\,dx,\qquad
+\operatorname{PV}\!\int_{-\infty}^{\infty}
+\frac{e^{ix}}{x(x-i)(x+2i)}\,dx.
+\]
+
+\input{figures/fig-2-2.tex}
+\Pb{2.32}
+利用图 2.2 所示高度为 $\pi i$ 的矩形闭合路线及
+$\cosh(z+\pi i)=-\cosh z$，求
+\[
+\int_{-\infty}^{\infty}\frac{\cos(ax)}{\cosh x}\,dx
+\qquad(a\in\R).
+\]
+
+\input{figures/fig-2-3.tex}
+\Pb{2.33}
+沿图 2.3 所示与实轴成 $\pi/4$ 角的闭合路径求菲涅耳积分
+\[
+\int_0^\infty e^{ix^2}\,dx,
+\]
+并推出
+\[
+\int_0^\infty\sin(x^2)\,dx,\qquad
+\int_0^\infty\cos(x^2)\,dx.
+\]
+
+\subsection*{译者小标题：带分支割线的留数与积分}
+本小节以下各题涉及 $\log z$、$z^\alpha$ 等具有分支点和割线的函数。为后续积分的计算，原作者先安排若干关于留数和割线跳跃的预备问题。
+\EditorialNote{割线位置与分支归一化是不同的数据；只给出割线而未固定分支时，边界值及跳跃的符号可能仍有歧义。}
+
+\Pb{2.34}
+预备以下留数及分支跳跃的计算。
+（1）令割线取正实轴，求：（a）$z=\pm i$ 处 $\sqrt z/(z\mp i)$ 的留数；
+（b）$z=\pm i$ 处 $\log z/(z\mp i)$ 的留数；
+（c）$z=-1$ 处 $\sqrt z/(z+1)$ 的留数；
+（d）$z=-i$ 处 $z^{4/3}/(z+i)^2$ 的留数；
+（e）$z=-i$ 处 $\sin(\pi\sqrt{2z})/(z+i)$ 的留数；
+（f）$z=-i$ 处 $\exp(\pi\sqrt{2z})/(z+i)$ 的留数。
+（2）求：（a）$z=i$ 处 $\log(z^2-1)/(z-i)$ 的留数，割线为实轴上 $(-\infty,-1]\cup[1,\infty)$；
+（b）$z=i$ 处 $\sqrt{z^2-1}/(z-i)$ 的留数，割线为 $[-1,1]$；
+（c）在实轴 $x\ge1$ 取割线时，求 $\sqrt{z-1}/[(z^2-1)(z^2+1)]$ 的各孤立极点留数。
+（3）以下“跳跃”定义为割线上边界值减去下边界值。计算：
+（a）$\sqrt{z^2-1}$，割线 $[-1,1]$；
+（b）$(z-1)^\alpha$，$\alpha\in\R\setminus\mathbb Z$，割线 $[1,\infty)$；
+（c）$\log(z^2-1)$，割线 $(-\infty,-1]\cup[1,\infty)$；
+（d）$\log\frac{z+1}{z-1}$，取与（c）相同的割线；
+（e）$\log\frac{z+1}{z-1}$，割线 $[-1,1]$。
+特别注意：只指定割线而未指定归一化分支时，跳跃的符号可能随分支取向而变化。
+
+\input{figures/fig-2-4.tex}
+\Pb{2.35}
+使用原书图 2.4 所示钥匙孔形闭路（割线为正实轴），计算
+\[
+\int_0^\infty\frac{x^{\pm1/2}}{1+x^2}\,dx,\qquad
+\int_0^\infty\frac{x^{\pm1/3}}{1+x^2}\,dx,\qquad
+\int_0^\infty\frac{\sqrt x}{(x+i)^2}\,dx.
+\]
+
+\Pb{2.36}
+继续使用图 2.4 的闭路，计算
+\[
+\int_0^\infty\frac{x^a}{(1+x)^2}\,dx\quad(-1<a<1),
+\qquad
+\int_0^\infty\frac{x^b}{1+x^3}\,dx\quad(-1<b<2).
+\]
+（注意：$a\ne0$；$b\ne0$ 且 $b\ne1$，否则就不会出现割线。）
+
+\Pb{2.37}
+（1）沿图 2.4 的钥匙孔闭路分别积分
+$\log z/(1+z+z^2)$ 与 $\log z/(1+z^3)$，得到
+\[
+\int_0^\infty\frac{dx}{1+x+x^2},\qquad
+\int_0^\infty\frac{dx}{1+x^3}.
+\]
+（2）沿相同闭路积分 $(\log z)^2/(1+z^2)$，求
+\[
+\int_0^\infty\frac{\log x}{1+x^2}\,dx,\qquad
+\int_0^\infty\frac{dx}{1+x^2}.
+\]
+原作者指出：这两个积分也可以用其他方法求得；其中第一个积分的另一种求法见下一题。
+
+\input{figures/fig-2-5.tex}
+\Pb{2.38}
+计算以下两个积分：
+\[
+\int_0^\infty\frac{\log x}{1+x^2}\,dx,
+\qquad
+\int_0^\infty\frac{\log x}{1+x^4}\,dx.
+\]
+第一积分使用原图 2.5(a) 所示闭路。按图示，沿正实轴的路径取在割线的“上岸”；提示：当 $x<0$ 时，确定该分支下 $\log x$ 的值。第二积分使用原图 2.5(b) 所示闭路；提示：当 $y>0$ 时，确定 $\log(iy)$ 的值。
+
+\Pb{2.39}
+计算
+\[
+\int_{-\infty}^{\infty}\frac{e^{ax}}{1+e^x}\,dx
+\quad(0<a<1),\qquad
+\int_0^\infty\frac{dx}{x^b(1+x)}
+\quad(0<b<1).
+\]
+令 $t=e^x$，证明第一个积分可化为第二个积分，其中 $b=1-a$。第一个积分可使用类似图 2.2、但高度为 $2\pi i$ 的矩形闭路计算；原书关于第二个积分的说明在此处以省略号结束。
+
+\Pb{2.40}
+计算
+\[
+\int_0^\infty\frac{\log^2x}{1+x^2}\,dx.
+\]
+提示：令 $t=\log x$，并使用与图 2.2 相同的闭路。
+令 $t=\log x$，可用类似图 2.2 的矩形闭路计算。
+
+\input{figures/fig-2-6.tex}
+\Pb{2.41}
+使用图 2.6 的闭路，并注意无穷远点的留数，计算
+\[
+\int_{-1}^1\sqrt{\frac{1+x}{1-x}}\,dx,\qquad
+\int_{-1}^1\frac{\sqrt{1-x^2}}{2-x}\,dx,\qquad
+\int_0^1\frac{1+x^2}{\sqrt{x(1-x)}}\,dx.
+\]
+
+\input{figures/fig-2-7.tex}
+\Pb{2.42}
+利用图 2.7 的闭路计算
+\[
+\int_{-\infty}^{\infty}
+\frac{\log(a^2+x^2)}{1+x^2}\,dx,\qquad a>1.
+\]

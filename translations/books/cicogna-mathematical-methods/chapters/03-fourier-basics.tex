@@ -1,0 +1,224 @@
+\chapter{傅里叶与拉普拉斯变换、分布}
+\section{$L^1(\R)$ 与 $L^2(\R)$ 中的傅里叶变换}
+本书对傅里叶变换的记号和定义采用了某种约定，但这种约定并非唯一。首先，待变换函数的自变量通常取为时间 $t\in\R$，相应地，变换后函数的自变量取为“频率” $\omega\in\R$。这样选择，是因为傅里叶变换具有鲜明的物理解释，即“频率分析”。下文常用的记号为
+\[
+\mathcal F[f(t)]=\widehat f(\omega)=g(\omega).
+\]
+如果函数 $f$ 的自变量改为空间位置 $x\in\R$，其傅里叶变换则依赖于相应的物理变量 $k=2\pi/\lambda$，此时也可写成
+$\mathcal F[f(x)]=\widehat f(k)=g(k)$。
+不过，在不涉及特定物理解释、只讨论数学性质时，函数 $f(x)$ 的傅里叶变换自变量也记作 $k$、$\omega$，有时还用一般变量 $y\in\R$ 表示。
+
+对 $f(t)\in L^1(\R)$，本书采用的傅里叶变换定义为
+\[
+\boxed{\mathcal F[f(t)]=\widehat f(\omega)
+=\int_{-\infty}^{+\infty}f(t)e^{i\omega t}\,dt=g(\omega),}
+\]
+相应的逆变换为
+\[
+\boxed{\mathcal F^{-1}[g(\omega)]
+=\frac1{2\pi}\int_{-\infty}^{+\infty}
+g(\omega)e^{-i\omega t}\,d\omega=f(t).}
+\]
+
+傅里叶变换还可以采用其他定义：第一式中的因子 $e^{i\omega t}$ 可以改为 $e^{-i\omega t}$，同时第二式中的因子 $e^{-i\omega t}$ 也必须改为 $e^{i\omega t}$。第二个积分前的因子 $1/(2\pi)$ 也可以分配为两个 $1/\sqrt{2\pi}$，分别置于正变换和逆变换之前。众所周知，采用这种对称归一化（此时使用自变量 $x,y$）的变换
+\[
+\bigl(\widetilde{\mathcal F}f\bigr)(y)
+=\frac1{\sqrt{2\pi}}\int_{-\infty}^{+\infty}
+f(x)e^{ixy}\,dx=g(y),
+\qquad
+\bigl(\widetilde{\mathcal F}^{-1}g\bigr)(x)
+=\frac1{\sqrt{2\pi}}\int_{-\infty}^{+\infty}
+g(y)e^{-ixy}\,dy=f(x)
+\]
+在希尔伯特空间 $L^2(\R)$ 中是酉算子。
+
+注意：若 $f(t)\in L^2(\R)$ 但 $f\notin L^1(\R)$，原书给出的傅里叶变换积分应理解为关于无穷远处的柯西主值，即
+\[
+\widehat f(\omega)
+=P\int_{-\infty}^{+\infty}f(t)e^{i\omega t}\,dt
+=\lim_{T\to+\infty}\int_{-T}^{T}f(t)e^{i\omega t}\,dt.
+\]
+为简便起见，下文通常省略符号 $P$；逆傅里叶变换也有同样的说明。
+\EditorialNote{对一般 $L^2$ 函数，傅里叶变换的严格定义是由 $L^1\cap L^2$ 上的变换由普朗歇雷尔定理延拓得到的 $L^2$ 等价类；对称截断主值并非对每个 $L^2$ 函数都逐点存在。原题中的记号应按上述意义理解。}
+
+本书将给出若干线性系统的例子。线性系统的特征是：施加一个“输入”后产生一个依赖于该输入的“输出”，且这种依赖是线性的。这种联系通常由线性微分方程表达，也可以更一般地通过指定格林函数来描述。若自变量为时间 $t$，把输入记为 $a=a(t)$，相应输出记为 $b=b(t)$，则可写为
+\[
+b(t)=\int_{-\infty}^{+\infty}G(t,t')a(t')\,dt',
+\]
+其中 $G=G(t,t')$ 为格林函数。许多情况下 $G=G(t-t')$，即系统具有“时间平移不变性”，此时
+\[
+b(t)=G*a(t)
+=\int_{-\infty}^{+\infty}G(t-t')a(t')\,dt'
+=\int_{-\infty}^{+\infty}G(\tau)a(t-\tau)\,d\tau.
+\]
+等价地，在频域中有
+\[
+\widehat b(\omega)=\widehat G(\omega)\widehat a(\omega),
+\]
+其中 $\widehat G(\omega)$ 有时称为传递函数。格林函数是输入 $a(t)=\delta(t)$（狄拉克 δ 分布）时系统的输出；反过来，若 $G(t)=\delta(t)$，则对任意输入 $a(t)$ 都有 $b(t)=a(t)$。众所周知，若 $G(t)=0$ 对 $t<0$ 成立，则称格林函数为“因果的”。这保证任一时刻 $t$ 的输出 $b(t)$ 只依赖于过去时刻 $t'<t$ 的输入值。等价地，若存在某个时刻 $t_0$，使输入在所有 $t<t_0$ 时均为零，那么相应的解或输出在所有 $t<t_0$ 时也为零。换言之，输出不会“先于”输入出现。若自变量不是时间而是空间变量 $x$，参见习题 3.87 之前的说明。
+
+列出一些“基本”傅里叶变换及逆变换是很有用的。许多变换可以通过初等积分得到。例如，若
+\[
+f(t)=\theta(\pm t)e^{\mp t},\qquad
+\theta(t)=
+\begin{cases}
+0,&t<0,\\
+1,&t>0,
+\end{cases}
+\]
+则
+\[
+\widehat f(\omega)=\frac1{1\mp i\omega}.
+\]
+又如，若
+\[
+\widehat f(\omega)=
+\begin{cases}
+1,&|\omega|<1,\\
+0,&|\omega|>1,
+\end{cases}
+\]
+则
+\[
+f(t)=\frac{\sin t}{\pi t}.
+\]
+其他变换则需要使用若尔当引理，或者在某些情况下更简便地使用傅里叶反演定理。例如，利用上述变换，可以立即推出
+\[
+\mathcal F^{-1}\!\left[\frac1{\omega+i}\right]=\cdots,
+\qquad
+\mathcal F\!\left[\frac{\sin t}{t}\right]=\cdots.
+\]
+变换的初等性质，例如
+$\mathcal F[t^nf(t)]=\cdots$、平移定理等，也很有用。对有理函数作变换时，可以使用若尔当引理，也可以先将函数分解为若干简单分式之和。
+
+\subsection{基本性质和应用}
+\Pb{3.1}
+准单色波
+$f(t)=e^{-i\omega_0t}$（$|t|<t_0$）、其余处为零。求 $\widehat f(\omega)$，并在 $t_0$ 很大时绘制其模。说明频谱主峰以 $\omega_0$ 为中心，峰值与 $t_0$ 成正比，并联系频率分析的物理解释；关于 $t_0\to\infty$ 参见习题 3.25(1)。
+
+\Pb{3.2}
+对两类准单色波重复习题 3.1 的计算与解释（$a$ 很大）：
+\[
+f_1(t)=e^{-i\omega_0t}\frac{a^2}{a^2+t^2},
+\qquad
+f_2(t)=e^{-i\omega_0t}e^{-t^2/a^2}.
+\]
+关于 $a\to\infty$ 的极限，另见 3.25(2)。
+
+\Pb{3.3}
+在本节傅里叶符号约定下求以下正变换和逆变换：
+\[
+\begin{gathered}
+\mathcal F\left[\frac1{t^2+t+1}\right],\qquad
+\mathcal F\left[\frac{t}{(t^2+1)^2}\right],\qquad
+\mathcal F\left[\frac{\cos t}{1+t^2}\right],\\
+\mathcal F^{-1}\left[\frac{\omega\sin\omega}{1+\omega^2}\right],\qquad
+\mathcal F^{-1}\left[\frac1{(\omega\pm i)^3}\right],\qquad
+\mathcal F^{-1}\left[\frac{\sin\omega}{(\omega\pm i)^4}\right].
+\end{gathered}
+\]
+
+\Pb{3.4}
+（1）给定 $f\in L^2(\R)$，利用傅里叶变换求
+$\dot x+x=f(t)$ 在 $L^2(\R)$ 内的解，写成 $x=G*f$，求并描绘格林函数 $G$。解释为何一般一阶常微分方程有无穷多解，而在这里仅有一个满足所选函数空间约束的解。
+（2）对 $\dot x-x=f(t)$ 重复。
+（3）串联 RL 电路满足 $L\dot I+RI=V(t)$，其中 $L,R>0$。解释传递函数的物理意义，并说明为何采用本书傅里叶正变换约定时阻抗写法与惯常 $Z(\omega)=R+i\omega L$ 的符号相反。
+
+\Pb{3.5}
+对上一题的两个一阶方程，在
+$f(t)=\theta(t)e^{-ct}$ 和 $f(t)=e^{-c|t|}$（$c>0$）两种输入情况下，用傅里叶变换求 $x(t)$，分别处理 $c\ne1$ 与 $c=1$。原书指出，直接计算卷积可能较繁，可先变换输入，再对乘积作逆变换。
+
+\Pb{3.6}
+（1）对实系数 $a,b,c$ 的常微分方程
+$a\ddot x+b\dot x+cx=f(t)$，利用傅里叶变换求格林函数，讨论不同系数及极点情形。
+（2）特别在 $a,b,c>0$ 时，讨论复 $\omega$ 平面中传递函数的奇点，依欠阻尼、过阻尼和临界阻尼三种情况写出并描绘 $G(t)$，证明因果性 $G(t)=0$（$t<0$）。原书将对应极点称为“两共轭复单极点、两虚轴单极点、一个二阶极点”，此处必须区分特征指数平面和频率平面。
+
+\Pb{3.7}
+对四种情形（两处符号独立选择），逆变换求格林函数并判定因果性：
+\[
+\widehat G(\omega)=\frac{e^{\pm i\omega}}{1\pm i\omega}.
+\]
+
+\Pb{3.8}
+（1）设 $f\in L^1(\R)\cap L^2(\R)$。利用傅里叶变换再次证明（另见 1.4）：满足
+$\int_\R f(x)\,dx=0$ 的函数在 $L^2(\R)$ 中稠密。
+原书另要求讨论
+$\int_\R f(x)\sin(qx)\,dx=0$（$q\in\R$）的函数集是否稠密。注意“对任意 $q$”可能指每个固定参数分别研究，也可能指同一函数同时对所有 $q$ 满足条件；两个量词解释并不等价，必须注明。
+（2）证明对每个非负整数 $n$ 都满足 $x^nf(x)\in L^1(\R)\cap L^2(\R)$ 的函数构成 $L^2(\R)$ 的稠密子集。
+（3）额外要求 $\int_\R x^nf(x)\,dx=0$ 对所有 $n\ge0$ 成立，证明这样的函数集仍在 $L^2(\R)$ 中稠密。
+
+\Pb{3.9}
+回忆 $\mathcal F[(\sin x)/x]$，应用帕塞瓦尔恒等式：
+（1）计算 $\int_{-\infty}^{\infty}\sin^2x/x^2\,dx$（另见 2.30）。
+（2）求 $f_n(x)=d^n[(\sin x)/x]/dx^n$ 在 $L^2(\R)$ 中的范数，$n=0,1,2,\ldots$。
+（3）证明 $f_n(x)=\sin x/(x-n\pi)$（$n\in\mathbb Z$）构成正交但不完备的函数系，并描述满足 $\langle h,f_n\rangle=0$ 对所有整数 $n$ 成立的 $h\in L^2(\R)$。
+
+\Pb{3.10}
+（1）把下列积分视为 $L^2$ 内积，并利用帕塞瓦尔恒等式计算（$a>0$）：
+\[
+I(a)=\int_{-\infty}^\infty
+\frac{e^{i\omega a}-1}{i\omega(1+i\omega)}\,d\omega.
+\]
+计算 $\lim_{a\to+\infty}I(a)$。
+（2）同法计算
+\[
+\lim_{a\to+\infty}\int_{-\infty}^\infty
+\frac{e^{i\omega a}-1}{i\omega}e^{-\omega^2}\,d\omega.
+\]
+
+\Pb{3.11}
+（1）求以下逆变换：
+\[
+\mathcal F^{-1}\left[\frac{e^{i\omega}}{1-i\omega}\right],
+\qquad
+\mathcal F^{-1}\left[\frac{e^{-i\omega}}{1+i\omega}\right].
+\]
+（2）利用频率反射关系 $\widehat f(-\omega)$ 与 $f(-t)$ 的关系从前一结果推出后一结果。
+（3）以复平面留数法计算
+\[
+I=\int_{-\infty}^\infty\frac{e^{2i\omega}}{(1-i\omega)^2}\,d\omega.
+\]
+（4）再用帕塞瓦尔恒等式、（1）的两项时域结果以及适当的频域内积表示核对该积分。
+
+\Pb{3.12}
+设质量 $m=1$ 的粒子受实外力 $f(t)$ 及线性阻尼作用，速度 $v(t)$ 满足
+$\dot v+\beta v=f(t)$（$\beta>0$）。
+（1）若 $f(t)=\theta(t)e^{-t}$ 且 $\beta\ne1$，求 $\widehat v(\omega)$ 与 $v(t)$。
+（2）由 $v(+\infty)=0$ 说明最终动能为零。计算外力做功
+$W_f=\int_\R f(t)v(t)\,dt$ 和阻力耗散功
+$W_\beta=\beta\int_\R v(t)^2\,dt$，验证二者相等。
+（3）使用帕塞瓦尔恒等式把上述功改写成频域积分，并通过复平面计算再次验证。
+（4）对于 $\beta=1$ 重复以上计算。
+
+\Pb{3.13}
+与上一题相同，但假定 $f\in L^1(\R)\cap L^2(\R)$ 为任意实函数且 $\beta>0$。
+（1）求格林函数的变换 $\widehat G(\omega)$；证明 $\widehat v\in L^1(\R)$，由此说明 $v(t)\to0$（$t\to+\infty$），最终动能为零。
+（2）（a）将
+$W_f=\langle f,v\rangle=\int_\R f(t)v(t)\,dt$
+用频域内积表达，包含 $\widehat G$；
+（b）类似地表达 $W_\beta=\beta\langle v,v\rangle$，证明 $W_f=W_\beta$。注意实函数对应
+$\overline{\widehat v(\omega)}=\widehat v(-\omega)$ 及对称积分的奇部为零。
+
+\Pb{3.14}
+设平移不变线性系统输入 $a\in L^2(\R)$，输出 $b=G*a$。
+（1）若 $G\in L^1(\R)$，证明 $b\in L^2(\R)$ 并求使
+$\|b\|_2\le C\|a\|_2$ 成立的常数。
+（2）若 $G\in L^2(\R)$，证明 $b$ 有连续代表元，且当 $|t|\to\infty$ 时该代表元趋零。
+（3）若 $\widehat G\in L^2(\R)$ 且具有紧支集，证明 $b$ 有连续且可任意阶求导的代表元；$b$ 是否也必具有紧支集？
+
+\Pb{3.15}
+经典不确定性关系为 $\Delta t\,\Delta\omega\ge1/2$。设
+\[
+(\Delta t)^2=\frac{\int_\R(t-\bar t)^2|f(t)|^2dt}{\|f\|_2^2},
+\quad
+\bar t=\frac{\int_\R t|f(t)|^2dt}{\|f\|_2^2},
+\]
+频率 $\bar\omega$ 与方差 $(\Delta\omega)^2$ 由 $|\widehat f(\omega)|^2$ 以同样方式定义。
+（1）假定 $f,tf,\omega\widehat f\in L^2$，且满足所需衰减与分部积分条件。先取 $\bar t=\bar\omega=0$，完成原书的平方非负性论证，证明不确定性关系。
+（2）讨论等号情形，并对一般中心给出高斯包络准单色波
+$f(t)=C\exp[-\alpha^2(t-\bar t)^2/2]\exp[-i\bar\omega t]$；
+求 $\alpha$ 与两个标准差的关系。
+（3）对波长约 $7000\,\text{\AA}$ 的红光，分别在
+$\Delta\omega/\omega\simeq10^{-6}$ 与 $10^{-12}$ 的条件下，估算波包空间长度 $\Delta x=c\Delta t$。
+（4）用 $k=2\pi/\lambda$ 与德布罗意关系 $\lambda=h/p$ 导出量子力学的
+$\Delta x\,\Delta p\ge\hbar/2$。

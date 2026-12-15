@@ -1,0 +1,485 @@
+\section*{第 2.2 节　复变积分方法：习题 2.21—2.27}
+
+\Sol{2.21}
+（1）在局部变量 $w=1/z$ 中，若 $f(z)=O(z^{-2})$，则
+$f(1/w)=O(w^2)$。因此无穷远处 洛朗 展开没有 $z^{-1}$ 项，留数
+$\operatorname{Res}_{\infty}f=-[z^{-1}]f=0$。
+（2）由次数关系 $f(z)=P(z)/Q(z)=O(z^{-2})$（$z\to\infty$），所以满足（1）。
+（3）取足够大的 $R$，沿实轴 $[-R,R]$ 及上半圆逆时针闭合，弧上积分趋零，故
+$\int_\R f(x)\,dx=2\pi i\sum_{\operatorname{Im}z_k>0}\operatorname{Res}_{z_k}f$。
+下半圆按从 $R$ 到 $-R$ 的顺时针方向闭合时则为
+$-2\pi i\sum_{\operatorname{Im}z_k<0}\operatorname{Res}_{z_k}f$。
+因全有限平面留数之和等于 $-\operatorname{Res}_\infty f=0$，两式一致；实际计算中还须核查实轴无极点和弧积分确实消失。
+
+\Sol{2.22}
+（1）可写成
+$\int_\R\bigl((1+x^2)^{-1}-(1+x^2)^{-2}\bigr)\,dx
+=\pi-\pi/2=\boxed{\pi/2}$。
+也可在上半平面计算 $z=i$ 的二阶极点留数。
+（2）令 $f(z)=z/((z+i)(z-2i)^2(z-3i))$。在上半平面极点为 $2i$（二阶）和 $3i$（一阶）。直接计算
+\[
+\operatorname{Res}_{2i}f=
+\left.\frac d{dz}\frac{z}{(z+i)(z-3i)}\right|_{z=2i}
+=\frac79,\qquad
+\operatorname{Res}_{3i}f=
+\frac{3i}{(4i)(i)^2}=-\frac34.
+\]
+故两留数之和为 $1/36$，且无穷远弧积分趋零，于是
+\[
+\boxed{\int_\R\frac{x\,dx}{(x+i)(x-2i)^2(x-3i)}
+=\frac{\pi i}{18}}.
+\]
+
+\Sol{2.23}
+（1）由高阶柯西积分公式，
+\[
+\oint_{|z|=2}\frac{\sin z}{(z-1)^5}\,dz
+=\frac{2\pi i}{4!}\sin^{(4)}(1)
+=\boxed{\frac{\pi i}{12}\sin1}.
+\]
+（2）在圆 $|z-2|<3$ 内的 $\sin z$ 零点仅为 $0,\pi$；对每个 $k\pi$，
+$\sin^2z=(z-k\pi)^2+O((z-k\pi)^4)$，
+因此 $z/\sin^2z$ 的留数均为 $1$。留数和为 $2$，结果是
+$\boxed{4\pi i}$。
+更具体地，令 $w=z-k\pi$，则
+$\sin^2z=w^2+O(w^4)$，故
+\[
+\frac{z}{\sin^2z}
+=\frac{k\pi+w}{w^2}\bigl(1+O(w^2)\bigr)
+=\frac{k\pi}{w^2}+\frac1w+O(1).
+\]
+两处的 $w^{-1}$ 系数皆为 $1$，不是 $k\pi$。
+原书作者给出的 $2\pi i(1+\pi)$ 与该留数计算不一致，
+可能误把二阶极点的系数当成留数；译文保留原印并在勘误登记。
+（3）在 $|z|<5$ 内的极点为 $z=\pm i\pi$，分母 $1+e^z$ 各有简单零点，分子 $1-e^z$ 在零点值为 $2$，分母导数为 $-1$，所以每个留数均为 $-2$。结果
+$\boxed{-8\pi i}$。
+
+\Sol{2.24}
+（1）$z^2/((2z-1)(z^2+2))$ 的极点中只有 $z=1/2$ 在单位圆内，留数
+\[
+\operatorname{Res}_{1/2}
+=\frac{(1/2)^2}{2((1/2)^2+2)}
+=\frac1{18}.
+\]
+故结果 $\boxed{\pi i/9}$。
+（2）$e^z/z$ 在零点有一阶极点、留数为 $1$，积分
+$\boxed{2\pi i}$。
+将 $z=e^{i\theta}$ 代入上述两个圆周积分，分别得到单位圆上有理三角函数的复积分表示；其中涉及复值函数时，实部和虚部可进一步拆出实三角定积分。
+
+\Sol{2.25}
+（1）令 $t=\tan\theta$ 并使用对称性，
+\[
+\int_0^{2\pi}\frac{d\theta}{1+\cos^2\theta}
+=4\int_0^{\pi/2}\frac{d\theta}{1+\cos^2\theta}
+=4\int_0^\infty\frac{dt}{t^2+2}
+=\boxed{\sqrt2\,\pi}.
+\]
+（2）使用恒等变形
+$\cos\theta/(2+\cos\theta)=1-2/(2+\cos\theta)$ 及经典圆周积分
+$\int_0^{2\pi}(a+b\cos\theta)^{-1}d\theta
+=2\pi/\sqrt{a^2-b^2}$（$a>|b|$），得到
+\[
+\boxed{2\pi-\frac{4\pi}{\sqrt3}}.
+\]
+（3）考虑
+$I(b)=\int_0^{2\pi}(2+b\sin\theta)^{-1}d\theta
+=2\pi(4-b^2)^{-1/2}$（$|b|<2$）。
+对参数求导（在闭区间一致有界，可交换求导与积分）给出
+$-I'(1)=\int_0^{2\pi}\sin\theta/(2+\sin\theta)^2\,d\theta$，因此答案为
+\[
+\boxed{-\frac{2\pi}{3\sqrt3}}.
+\]
+这些实变量变换是 $z=e^{i\theta}$ 与留数法所得结果的交叉核验；计算时须统一单位圆的逆时针取向。
+
+\Sol{2.26}
+（1）对 $e^{iax}$（$a>0$）在上半平面闭合，$z=i$ 为二阶极点：
+\[
+\operatorname{Res}_{z=i}\frac{e^{iaz}}{(z-i)^2}
+=ia\,e^{-a}.
+\]
+故
+$\int_\R e^{iax}/(x-i)^2\,dx
+=2\pi i(ia e^{-a})=\boxed{-2\pi a e^{-a}}$。
+对 $e^{-iax}$ 在下半平面闭合（若尔当引理），无极点，结果为 $\boxed{0}$。
+（2）在上半平面闭合
+$e^{iz}/(z^2+1)^2$，取 $z=i$ 的二阶极点。令
+$h(z)=e^{iz}/(z+i)^2$，则
+\[
+\operatorname{Res}_{i}
+=h'(i)
+=e^{-1}\left(\frac{i}{(2i)^2}-\frac2{(2i)^3}\right)
+=-\frac{i}{2e}.
+\]
+故积分为
+$2\pi i(-i/(2e))=\boxed{\pi/e}$。
+
+\Sol{2.27}
+（1）使用 $e^{ix}$ 的上半圆闭路，$1/(z^2+1)$ 在 $z=i$ 的留数
+$1/(2i)$，因此
+$\int_\R e^{ix}/(1+x^2)\,dx
+=2\pi i\,e^{-1}/(2i)=\pi/e$。
+取实部得
+$\boxed{\int_\R\cos x/(1+x^2)\,dx=\pi/e}$。
+（2）令 $y=x+\tfrac12$，则
+$1+x+x^2=y^2+3/4$，
+$\sin x=\sin y\cos(1/2)-\cos y\sin(1/2)$。
+奇函数 $\sin y/(y^2+3/4)$ 的积分为零；对余弦项使用
+$\int_\R\cos y/(y^2+a^2)\,dy=(\pi/a)e^{-a}$（$a>0$），得
+\[
+\boxed{\int_{-\infty}^{\infty}
+\frac{\sin x}{1+x+x^2}\,dx
+=-\frac{2\pi}{\sqrt3}e^{-\sqrt3/2}\sin\frac12}.
+\]
+
+\Sol{2.28}
+（1）部分分式
+$\frac1{x(1+x^2)}=\frac1x-\frac{x}{1+x^2}$。
+由狄利克雷积分 $\int_\R\sin x/x\,dx=\pi$ 和上半平面留数法
+$\int_\R x\sin x/(1+x^2)\,dx=\pi/e$，得到
+\[
+\boxed{\int_\R\frac{\sin x}{x(1+x^2)}\,dx
+=\pi(1-e^{-1})}.
+\]
+（2）$\int_\R\sin x/x\,dx=\boxed{\pi}$。可先用 $e^{ix}/z$ 的上半圆绕开原点，也可用阻尼因子证明。
+（3）分解
+\[
+\frac1{(1-x)(1+x^2)}
+=\frac12\left(\frac1{1-x}+\frac{x+1}{1+x^2}\right).
+\]
+令 $u=x-1$，因
+$\cos(\pi x/2)=-\sin(\pi u/2)$ 与 $1-x=-u$，第一部分积分为
+$\int_\R\sin(\pi u/2)/u\,du=\pi$。其余 $x\cos(\pi x/2)/(1+x^2)$ 为奇函数，积分零；常数余弦部分积分为 $\pi e^{-\pi/2}$。故
+\[
+\boxed{\int_\R\frac{\cos(\pi x/2)}{(1-x)(1+x^2)}\,dx
+=\frac\pi2(1+e^{-\pi/2})}.
+\]
+（4）
+\[
+\frac1{x(1-x^2)}
+=\frac1x+\frac1{2(1-x)}-\frac1{2(1+x)}.
+\]
+分别代换平移，可得
+$\int_\R\sin(\pi x)/x\,dx=\pi$、
+$\int_\R\sin(\pi x)/(1-x)\,dx=\pi$、
+$\int_\R\sin(\pi x)/(1+x)\,dx=-\pi$。
+故结果是 $\boxed{2\pi}$。
+上述各原式在 $x=0,\pm1$ 出现的零分母与零分子共同构成可去点；拆开后的复指数积分可能需要主值，但原式本身不存在对应的不可积极点。
+
+\Sol{2.29}
+利用
+\[
+\frac1{x(x-i)}=i\left(\frac1x-\frac1{x-i}\right).
+\]
+（1）$\int_\R\sin x/x\,dx=\pi$。
+由于
+$\sin x=(e^{ix}-e^{-ix})/(2i)$，前一指数项在上半平面有 $z=i$ 的一阶极点，后一指数项在下半平面没有极点；故
+$\int_\R\sin x/(x-i)\,dx=\pi e^{-1}$。
+于是
+\[
+\boxed{\int_\R\frac{\sin x}{x(x-i)}\,dx
+=i\pi(1-e^{-1})}.
+\]
+（2）差分的实轴零点可去，因此
+\[
+\int_\R\frac{e^{ix}-e^{-2ix}}x\,dx
+=i\pi-(-i\pi)=2\pi i,
+\]
+其中分开的两项分别按相同对称主值规范处理，其差作为原函数积分有普通极限。
+另外沿适当半平面闭合：
+$\int_\R e^{ix}/(x-i)\,dx=2\pi i e^{-1}$，
+$\int_\R e^{-2ix}/(x-i)\,dx=0$。
+代回得到
+\[
+\boxed{\int_\R\frac{e^{ix}-e^{-2ix}}{x(x-i)}\,dx
+=-2\pi(1-e^{-1})}.
+\]
+
+\Sol{2.30}
+被积函数在原点可去，且在无穷远处为 $O(x^{-2})$。在 $\varepsilon<|x|<R$ 上分部积分并令 $\varepsilon\to0$、$R\to\infty$：
+\[
+\int_\R\frac{\sin^2x}{x^2}\,dx
+=\int_\R\frac{\sin 2x}{x}\,dx
+=\boxed{\pi}.
+\]
+这里分部积分的边界项
+$\sin^2x/x$ 在零点和无穷远均趋零。最后一步可由上半平面小半圆绕过 $z=0$ 的留数法或标准狄利克雷积分得到；因此不需要对原来的非负可积函数施加主值。
+
+\Sol{2.31}
+对于 $a>0$，
+$\operatorname{PV}\int_\R e^{iax}/(x-x_0)\,dx=i\pi e^{iax_0}$（$x_0\in\R$）。其他离轴极点按若尔当引理闭合。
+（1）分解
+\[
+\frac1{(x+1)(x+i)}
+=\frac1{i-1}\frac1{x+1}-\frac1{i-1}\frac1{x+i}.
+\]
+因为 $z=-i$ 在下半平面，后一项的正指数积分为零；前一项的主值为
+$i\pi e^{-i\pi}=-i\pi$，所以
+\[
+\boxed{\operatorname{PV}\int_\R
+\frac{e^{i\pi x}}{(x+1)(x+i)}\,dx
+=\frac\pi2(-1+i)}.
+\]
+这里须与原书作者简答区分：原印给出 $\pi/(1-i)=\pi(1+i)/2$，
+但由
+\[
+\operatorname{PV}\!\int_\R\frac{e^{i\pi x}}{x+1}\,dx=-i\pi,\qquad
+\int_\R\frac{e^{i\pi x}}{x+i}\,dx=0
+\]
+可直接得到上式。原书值与该主值结果的实部相差 $\pi$；
+这不是改变傅里叶变换约定造成的差别。
+（2）在上半平面有极点 $z=i$，留数
+$\operatorname{Res}_i e^{iz}/[z(z-i)(z+2i)]=-e^{-1}/3$；
+实轴零点 $z=0$ 的留数为 $1/2$。上半平面绕行的主值公式给出
+\[
+\begin{aligned}
+\operatorname{PV}\int_\R\frac{e^{ix}}{x(x-i)(x+2i)}\,dx
+&=2\pi i\left(-\frac1{3e}\right)+i\pi\frac12\\
+&=\boxed{i\pi\left(\frac12-\frac{2}{3e}\right)}.
+\end{aligned}
+\]
+实轴极点须以同一个上方/下方绕行约定导出半留数项，不能把它直接当成普通可积奇点。
+
+\Sol{2.32}
+先记
+$I(a)=\int_\R e^{iax}/\cosh x\,dx$。$\cosh z$ 在带状区域
+$0<\operatorname{Im}z<\pi$ 仅于 $z=i\pi/2$ 有一阶零点，且
+\[
+\operatorname{Res}_{i\pi/2}\frac{e^{iaz}}{\cosh z}
+=\frac{e^{-a\pi/2}}{\sinh(i\pi/2)}
+=\frac{e^{-a\pi/2}}i.
+\]
+沿高 $\pi i$ 的矩形积分，顶边使用
+$\cosh(z+\pi i)=-\cosh z$、$e^{ia(z+\pi i)}=e^{-\pi a}e^{iaz}$，竖边随 $R\to\infty$ 消失。故
+$(1+e^{-\pi a})I(a)=2\pi e^{-a\pi/2}$，从而
+\[
+I(a)=\frac{\pi}{\cosh(\pi a/2)}.
+\]
+右侧为实数，取实部即
+\[
+\boxed{\int_{-\infty}^{\infty}\frac{\cos(ax)}{\cosh x}\,dx
+=\frac{\pi}{\cosh(\pi a/2)}},\quad a\in\R.
+\]
+
+\Sol{2.33}
+把 $e^{iz^2}$ 在第一象限内沿角度 $\pi/4$ 旋转积分路径。由适当圆弧估计（必要时用带阻尼因子极限）得到
+\[
+\int_0^\infty e^{ix^2}\,dx
+=e^{i\pi/4}\int_0^\infty e^{-t^2}\,dt
+=e^{i\pi/4}\frac{\sqrt\pi}{2}
+=\boxed{(1+i)\sqrt{\frac\pi8}}.
+\]
+因为 $e^{ix^2}=\cos(x^2)+i\sin(x^2)$，分别取实部和虚部，
+\[
+\boxed{\int_0^\infty\cos(x^2)\,dx
+=\int_0^\infty\sin(x^2)\,dx
+=\sqrt{\frac\pi8}}.
+\]
+菲涅耳积分为条件收敛；将轮廓旋转需验证连接弧在所选极限下贡献消失。
+
+\section*{割线、分支和钥匙孔积分：习题 2.34—2.42}
+\noindent\textbf{分支规范}\quad 当割线为正实轴时，以下具体留数采用 $\Log z=\log|z|+i\arg z$，$0<\arg z<2\pi$，并令 $z^\alpha=\exp(\alpha\Log z)$。其他割线按各题另外说明。割线位置本身不能唯一规定复对数的加法常数或平方根的整体符号；未固定分支的结果必须注明其依赖性。
+
+\Sol{2.34}
+（1）若 $w$ 是所指单极点，$\operatorname{Res}_w h(z)/(z-w)=h(w)$；二阶极点则
+$\operatorname{Res}_w h(z)/(z-w)^2=h'(w)$。按本节正实轴割线规范，
+\[
+\begin{array}{lll}
+\mathrm{(a)}&
+\operatorname{Res}_{i}\dfrac{\sqrt z}{z-i}=e^{i\pi/4},&
+\operatorname{Res}_{-i}\dfrac{\sqrt z}{z+i}=e^{3i\pi/4};\\[2mm]
+\mathrm{(b)}&
+\operatorname{Res}_{i}\dfrac{\Log z}{z-i}=\dfrac{\pi i}{2},&
+\operatorname{Res}_{-i}\dfrac{\Log z}{z+i}=\dfrac{3\pi i}{2};\\[2mm]
+\mathrm{(c)}&
+\operatorname{Res}_{-1}\dfrac{\sqrt z}{z+1}=i;&\\[2mm]
+\mathrm{(d)}&
+\operatorname{Res}_{-i}\dfrac{z^{4/3}}{(z+i)^2}
+=\dfrac43(-i)^{1/3}=\dfrac{4i}{3};&\\[2mm]
+\mathrm{(e)}&
+\operatorname{Res}_{-i}\dfrac{\sin(\pi\sqrt{2z})}{z+i}
+=\sin(\pi(-1+i))=-i\sinh\pi;&\\[2mm]
+\mathrm{(f)}&
+\operatorname{Res}_{-i}\dfrac{e^{\pi\sqrt{2z}}}{z+i}
+=e^{\pi(-1+i)}=-e^{-\pi}.&
+\end{array}
+\]
+在（d）—（f）中，$(-i)^{1/3}=i$、$\sqrt{-2i}=-1+i$ 均依赖所选择的正实轴割线分支。
+（2a）留数为所选分支的 $\Log(-2)$，例如取在上半平面连续且 $\arg(-2)=\pi$ 的分支时为 $\boxed{\log2+i\pi}$；若另选相差 $2\pi i$ 的分支，则留数随之改变。
+（2b）选择 $\sqrt{z^2-1}\sim z$ 于正实无穷远处且沿上半平面解析延拓，$\sqrt{i^2-1}=i\sqrt2$，故留数为 $\boxed{i\sqrt2}$；换另一整体符号分支结果相反。
+（2c）记 $r(z)=\sqrt{z-1}$，按割线 $[1,\infty)$ 与 $0<\arg(z-1)<2\pi$ 取分支。有限孤立极点为 $z=-1,i,-i$，其留数分别为
+\[
+\boxed{-\frac{i\sqrt2}{4}},\qquad
+\boxed{\frac{i}{4}\sqrt{i-1}},\qquad
+\boxed{-\frac{i}{4}\sqrt{-i-1}},
+\]
+各根沿上述同一分支取值；$z=1$ 是分支点而非普通孤立极点。
+（3）\emph{跳跃需选定分支与边界方向。}给出一组可核算的标准约定：
+（a）若 $\sqrt{z^2-1}\sim z$（$z\to+\infty$），$-1<x<1$ 上上、下边界分别为 $\pm i\sqrt{1-x^2}$，所以跳跃为
+$\boxed{2i\sqrt{1-x^2}}$。
+（b）对 $x>1$，将 $\arg(z-1)$ 取在 $(0,2\pi)$，则上、下侧值为
+$(x-1)^\alpha$ 与 $e^{2\pi i\alpha}(x-1)^\alpha$，跳跃
+$\boxed{(1-e^{2\pi i\alpha})(x-1)^\alpha}$。
+（c）指定沿 $(-\infty,-1]\cup[1,\infty)$ 的割线，并取
+$\Log(z^2-1)=\log|z^2-1|+i\Arg(z^2-1)$，
+其中 $0<\Arg(z^2-1)<2\pi$。因为
+$\operatorname{Im}(z^2-1)=2xy$，在 $x>1$ 的上侧该虚部为正、下侧为负，故跳跃为
+$\boxed{-2\pi i}$；在 $x<-1$ 上则虚部符号相反，故跳跃为
+$\boxed{+2\pi i}$。
+（d）仍取同一外侧割线。令
+$R(z)=(z+1)/(z-1)$，在该区域采用
+$0<\Arg R(z)<2\pi$ 的对数分支。实轴 $x>1$ 和 $x<-1$ 上均有 $R(x)>0$，且
+$R'(x)=-2/(x-1)^2<0$，所以从上半平面趋近时
+$\operatorname{Im}R(z)<0$，从下半平面趋近时为正，故两段割线上的跳跃都是
+$\boxed{+2\pi i}$。
+（e）对于只沿 $[-1,1]$ 切割的情形，选取 $\Arg R\in(-\pi,\pi)$（即 $R$ 平面的负实轴割线）。在 $-1<x<1$，$R(x)<0$，上侧的 $R$ 值趋近负实轴的下边界，下侧反之，故跳跃是
+$\boxed{-2\pi i}$。
+以上数值依本小问明确写出的分支归一化成立；其他解析分支选择须同步调整侧值，不可只更改符号而不更改定义域。
+
+\Sol{2.35}
+记
+\[
+I(a)=\int_0^\infty\frac{x^a}{1+x^2}\,dx,\qquad-1<a<1.
+\]
+代换 $t=x^2$，然后使用欧拉反射公式，得
+\[
+I(a)=\frac12 B\!\left(\frac{a+1}2,\frac{1-a}2\right)
+=\frac{\pi}{2\cos(\pi a/2)}.
+\]
+这也可以由图 2.4 的两侧边界相位差
+$1-e^{2\pi i a}$ 和极点 $z=\pm i$ 的留数直接得出。于是
+\[
+\boxed{\int_0^\infty\frac{x^{\pm1/2}}{1+x^2}\,dx
+=\frac{\pi}{\sqrt2}},\qquad
+\boxed{\int_0^\infty\frac{x^{\pm1/3}}{1+x^2}\,dx
+=\frac{\pi}{\sqrt3}}.
+\]
+对第三式，可先在 $\operatorname{Re}c>0$ 使用
+$\int_0^\infty x^{1/2}/(x+c)^2\,dx
+=\frac\pi2 c^{-1/2}$，再解析延拓到 $c=i$（主根），得到
+\[
+\boxed{\int_0^\infty\frac{\sqrt x}{(x+i)^2}\,dx
+=\frac{\pi}{2\sqrt i}
+=\frac{\pi(1-i)}{2\sqrt2}}.
+\]
+积分随 $x\to\infty$ 按 $x^{-3/2}$ 收敛，没有实轴极点。
+
+\Sol{2.36}
+由 beta 积分
+$\int_0^\infty x^{p-1}/(1+x)^m\,dx=B(p,m-p)$，得到
+\[
+\int_0^\infty\frac{x^a}{(1+x)^2}\,dx
+=B(1+a,1-a)
+=\Gamma(1+a)\Gamma(1-a)
+=\boxed{\frac{\pi a}{\sin\pi a}},
+\quad-1<a<1.
+\]
+在 $a=0$ 以连续极限给出值 $1$。
+另令 $t=x^3$，有
+\[
+\int_0^\infty\frac{x^b}{1+x^3}\,dx
+=\frac13B\!\left(\frac{b+1}3,1-\frac{b+1}3\right)
+=\boxed{\frac{\pi}{3\sin((b+1)\pi/3)}},
+\quad -1<b<2.
+\]
+$b=0,1$ 时无须割线计算，可由该公式直接求极限；所有收敛条件均由零点与无穷远处的幂次分别验证。
+
+\Sol{2.37}
+（1）配方
+$1+x+x^2=(x+1/2)^2+3/4$，故
+\[
+\int_0^\infty\frac{dx}{1+x+x^2}
+=\frac2{\sqrt3}\left[\arctan\frac{2x+1}{\sqrt3}\right]_0^\infty
+=\boxed{\frac{2\pi}{3\sqrt3}}.
+\]
+另一式由 2.36 取 $b=0$，
+$\int_0^\infty(1+x^3)^{-1}\,dx
+=\boxed{2\pi/(3\sqrt3)}$。
+（2）令 $x=1/t$，则
+$\int_0^\infty\log x/(1+x^2)\,dx
+=-\int_0^\infty\log t/(1+t^2)\,dt$，故该积分绝对收敛且为 $\boxed0$。
+另
+$\int_0^\infty dx/(1+x^2)=\boxed{\pi/2}$。
+这些实变量恒等式也可作为原书钥匙孔留数计算的独立核对。
+
+\Sol{2.38}
+第一积分由上题的 $x\mapsto1/x$ 对称性得到 $\boxed0$。
+对第二式，引入参数
+\[
+F(s)=\int_0^\infty\frac{x^{s-1}}{1+x^4}\,dx
+=\frac\pi4\csc\frac{\pi s}{4},
+\qquad 0<s<4.
+\]
+可在 $s=1$ 附近由控制收敛定理交换积分与求导，因而
+\[
+\int_0^\infty\frac{\log x}{1+x^4}\,dx
+=F'(1)
+=-\frac{\pi^2}{16}\csc\frac\pi4\cot\frac\pi4
+=\boxed{-\frac{\pi^2\sqrt2}{16}}.
+\]
+
+\Sol{2.39}
+第一积分中令 $t=e^x$，得到
+\[
+\int_{-\infty}^{\infty}\frac{e^{ax}}{1+e^x}\,dx
+=\int_0^\infty\frac{t^{a-1}}{1+t}\,dt
+=B(a,1-a)=\boxed{\frac\pi{\sin\pi a}}.
+\]
+第二积分令 $a=1-b$，则
+\[
+\int_0^\infty\frac{dx}{x^b(1+x)}
+=B(1-b,b)=\boxed{\frac\pi{\sin\pi b}}.
+\]
+因 $\sin(\pi(1-b))=\sin\pi b$，两式相容。
+
+\Sol{2.40}
+令
+$G(s)=\int_0^\infty x^{s-1}/(1+x^2)\,dx
+=(\pi/2)\csc(\pi s/2)$，$0<s<2$。
+两次对 $s$ 求导并取 $s=1$，得到
+\[
+\int_0^\infty\frac{\log^2x}{1+x^2}\,dx
+=G''(1)=\boxed{\frac{\pi^3}{8}}.
+\]
+原题建议的 $x=e^t$ 变换给出等价积分
+$\frac12\int_\R t^2/\cosh t\,dt$，可用高度为 $\pi i$ 的矩形留数法核对。
+
+\Sol{2.41}
+（1）令 $x=\cos\theta$，$0\le\theta\le\pi$，并用
+$\sqrt{(1+\cos\theta)/(1-\cos\theta)}=\cot(\theta/2)$，
+得
+\[
+\int_{-1}^1\sqrt{\frac{1+x}{1-x}}\,dx
+=\int_0^\pi 2\cos^2(\theta/2)\,d\theta
+=\boxed\pi.
+\]
+（2）一般参数 $c>1$ 时
+$\int_{-1}^1\sqrt{1-x^2}/(c-x)\,dx
+=\pi(c-\sqrt{c^2-1})$，可用
+$x=\cos\theta$ 或带无穷远点留数的闭路推导。因此 $c=2$ 给出
+$\boxed{\pi(2-\sqrt3)}$。
+（3）拆成 beta 函数积分
+\[
+\int_0^1\frac{1+x^2}{\sqrt{x(1-x)}}\,dx
+=B(1/2,1/2)+B(5/2,1/2)
+=\pi+\frac{3\pi}8
+=\boxed{\frac{11\pi}{8}}.
+\]
+
+\Sol{2.42}
+令
+$I(a)=\int_\R\log(a^2+x^2)/(1+x^2)\,dx$，$a>1$。
+可在任意局部有界的 $a$ 区间把求导交换进积分：
+\[
+I'(a)=2a\int_\R
+\frac{dx}{(x^2+a^2)(1+x^2)}
+=\frac{2\pi}{a+1},
+\]
+其中对第二积分分解部分分式，或在上半平面用 $z=i,ia$ 的留数。故
+$I(a)=2\pi\log(a+1)+C$。
+取 $a\downarrow1$，令 $x=\tan\theta$ 可得
+$I(1)=2\pi\log2$，于是 $C=0$，最终
+\[
+\boxed{\int_{-\infty}^{\infty}
+\frac{\log(a^2+x^2)}{1+x^2}\,dx
+=2\pi\log(a+1)}.
+\]

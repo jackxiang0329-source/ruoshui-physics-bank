@@ -1,0 +1,149 @@
+% 原 PDF 247--250页：§10.4 变体二、命题10.4.5及例10.4.6开头。
+\subsection*{变体二：绕开困难}
+按照目前的方法，分母在实轴上有零点的函数，例如
+\[
+\frac{x}{x^2-a^2},\qquad
+\frac{xe^{iax}}{x^2-a^2},
+\]
+还无法处理。不过，有时几乎可以\emph{直接绕开}这些奇点：不再使用普通的大半圆，而是在直径线上开出几个微小的半圆凹口，使积分路径与实轴上的零点保持 $\varepsilon$ 距离。只要我们愿意接受柯西主值而非普通反常积分，这个办法居然可行。
+
+为建立直观认识，考虑
+\[
+\operatorname{CPV}\int_0^\infty\frac{dx}{1-x^4}.
+\]
+被积函数是偶函数，因此若主值存在，它是
+\[
+\operatorname{CPV}\int_{-\infty}^\infty\frac{dx}{1-x^4}
+\]
+的一半。乍看可以沿无穷大半圆积分。但自然的复函数
+\[
+f(z)=\frac1{1-z^4}
+\]
+在 $1,i,-1,-i$ 处有奇点，其中 $1$ 和 $-1$ 恰落在大半圆的直径上。它们既不能视为围道内部点，也不能视为外部点，因此留数定理无法直接使用。
+
+如果稍微修改围道，在 $1$、$-1$ 附近各用小半圆绕行，使这两个奇点被包含或被排除在围道之外，留数定理便重新适用：
+\begin{center}
+% 源PDF248页有两幅各自带灰框的红色围道：上图凹口向下（包含±1），下图向上（排除±1）。
+\begin{tikzpicture}[x=.78cm,y=.78cm,>=stealth]
+\begin{scope}
+\draw[gray!55,thin](-4.55,-1.42)rectangle(4.55,4.48);
+\draw[->,gray!75](-4.35,0)--(4.35,0);
+\draw[->,gray!75](0,-.63)--(0,4.24);
+\draw[red!77!black,very thick](4,0)arc(0:180:4);
+\draw[red!77!black,very thick](-4,0)--(-1.35,0)
+ arc[start angle=180,end angle=360,radius=.35]
+ --(.65,0) arc[start angle=180,end angle=360,radius=.35]
+ --(4,0);
+\draw[red!77!black,->,thick](30:4)arc(30:53:4);
+\draw[red!77!black,->,thick](-2.95,0)--(-2.4,0);
+\fill(-1,0)circle(1.3pt)node[above,font=\scriptsize]{$-1$};
+\fill(1,0)circle(1.3pt)node[above,font=\scriptsize]{$1$};
+\node[below,font=\scriptsize]at(-4,0){$-K$};
+\node[below,font=\scriptsize]at(4,0){$K$};
+\node[red!77!black,font=\scriptsize]at(3.38,3.22){$S_K$};
+\node[font=\scriptsize]at(0,-1.12){向下绕行：两实极点包含在围道内部};
+\end{scope}
+\begin{scope}[yshift=-7.00cm]
+\draw[gray!55,thin](-4.55,-1.42)rectangle(4.55,4.48);
+\draw[->,gray!75](-4.35,0)--(4.35,0);
+\draw[->,gray!75](0,-.63)--(0,4.24);
+\draw[red!77!black,very thick](4,0)arc(0:180:4);
+\draw[red!77!black,very thick](-4,0)--(-1.35,0)
+ arc[start angle=180,end angle=0,radius=.35]
+ --(.65,0) arc[start angle=180,end angle=0,radius=.35]
+ --(4,0);
+\draw[red!77!black,->,thick](30:4)arc(30:53:4);
+\draw[red!77!black,->,thick](-2.95,0)--(-2.4,0);
+\fill(-1,0)circle(1.3pt)node[below,font=\scriptsize]{$-1$};
+\fill(1,0)circle(1.3pt)node[below,font=\scriptsize]{$1$};
+\node[below,font=\scriptsize]at(-4,0){$-K$};
+\node[below,font=\scriptsize]at(4,0){$K$};
+\node[red!77!black,font=\scriptsize]at(3.38,3.22){$S_K$};
+\node[font=\scriptsize]at(0,-1.12){向上绕行：两实极点排除在围道外部};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\emph{上图}的两段小弧向下绕行，因而将实轴上的 $-1$ 和 $1$ 包含在正向闭围道内部；\emph{下图}的两段小弧向上绕行，因而将这两个极点排除在围道外。两种围道都没有穿过奇点，故都可以使用留数定理，但围道内部的奇点集合不相同。此时新的问题是：沿这些微小半圆的积分应如何计算？
+
+一个合理的猜测是：围绕单个奇点的完整逆时针圆周积分等于 $2\pi i$ 乘以留数，因此半圆积分或许贡献其一半，即 $\pi i$ 乘以留数。实际情况并不完全如此，但也相去不远；准确地说，有下列命题。
+
+\subsection{命题}
+在变体二的记号下：
+\begin{enumerate}
+\item 在某些情形，沿小半圆的积分与完整圆周积分的一半完全不同；
+\item 若奇点是简单极点，则当凹口半径趋于零时，小半圆积分确实趋于完整圆周积分的一半，即 $\pi i$ 乘以留数（这里先按逆时针参数化；反向则须变号）。
+\end{enumerate}
+
+\noindent\textbf{证明}\quad
+\begin{enumerate}
+\item 取 $f(z)=z^{-2}$，唯一奇点是 $0$。由于它本身就是洛朗级数，$z^{-1}$ 项系数为零，所以留数为零；围绕原点的任意完整圆周积分也为零。
+
+但若取以原点为圆心的典型半圆弧
+\[
+S(t)=Re^{i(\alpha+t)},\qquad0\leq t\leq\pi,
+\]
+按路径积分定义，
+\[
+\begin{aligned}
+\int_S f(z)\,dz
+&=\int_0^\pi R^{-2}e^{-2i(\alpha+t)}
+\,Ri e^{i(\alpha+t)}\,dt\\
+&=i\int_0^\pi R^{-1}e^{-i(\alpha+t)}\,dt\\
+&=\left[-R^{-1}e^{-i(\alpha+t)}\right]_0^\pi
+=2R^{-1}e^{-i\alpha}.
+\end{aligned}
+\]
+这与“零的一半”完全无关。例如 $\alpha=0$ 时是 $2/R$，$\alpha=\pi$ 时是 $-2/R$，$\alpha=\pi/2$ 时是 $-2i/R$。当 $R\to0$ 时，这些积分的模甚至都趋于无穷大。
+
+\item 现在设 $f$ 在 $z_0$ 处有简单极点。固定角度 $\alpha$，对足够小的 $R>0$ 考虑半圆
+\[
+S_R(t)=z_0+Re^{i(\alpha+t)},\qquad0\leq t\leq\pi.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[->](-.2,0)--(3.1,0);
+\draw[->](0,-.2)--(0,2.6);
+\fill(1,.7)circle(.07)node[below left]{$z_0$};
+\draw[blue!70!black,thick,->](2.2,.7)arc(0:90:1.2);
+\draw[blue!70!black,thick](1,1.9)arc(90:180:1.2);
+\draw[dashed](1,.7)--(2.2,.7);
+\node at(2.5,1.8){$S_R$};
+\end{tikzpicture}
+\end{center}
+设 $K$ 为 $f$ 在 $z_0$ 处的留数。在 $z_0$ 的某邻域中，
+\[
+f(z)=g(z)+\frac K{z-z_0},
+\]
+其中 $g$ 为洛朗级数的正则（泰勒）部分，$K/(z-z_0)$ 为主要部分。取闭圆盘 $\overline{D(z_0,\delta)}$，使上述分解在盘内成立，并设 $M$ 是 $|g|$ 在盘上的最大值。对 $0<R<\delta$，
+\[
+\left|\int_{S_R}g(z)\,dz\right|
+\leq M L(S_R)=M\pi R\longrightarrow0.
+\]
+因此 $f$ 沿 $S_R$ 积分的极限等于
+\[
+\int_{S_R}\frac K{z-z_0}\,dz
+=iK\int_0^\pi dt=\pi iK.
+\]
+它实际上与 $\alpha$ 和 $R$ 均无关，命题得证。
+\end{enumerate}
+
+现在回到前面被打断的问题。
+
+\subsection{例题}
+求
+\[
+\operatorname{CPV}\int_0^\infty\frac{dx}{1-x^4}.
+\]
+\noindent\textbf{解（续至原 PDF 第 250 页）}\quad 取很大的 $R$ 与很小的 $\varepsilon$。考虑简单闭围道 $\Gamma$：它由上半平面以原点为圆心、半径为 $R$ 的半圆弧，以及直径 $[-R,R]$ 构成；但在直径上 $1$ 和 $-1$ 附近分别开出半径为 $\varepsilon$ 的\emph{上半圆}凹口，使两点位于围道外。相应围道内唯一的奇点是 $z=i$，其留数为
+\[
+\operatorname{Res}(f,i)
+=\left.\frac1{-4z^3}\right|_{z=i}=-\frac i4.
+\]
+所以
+\[
+\int_\Gamma f(z)\,dz
+=2\pi i\left(-\frac i4\right)=\frac\pi2.
+\]
+当 $R\to\infty$、$\varepsilon\to0$ 时，大半圆上的积分如前趋于零。根据命题 10.4.5(2)，两段小半圆积分分别趋于\emph{负的} $\pi i$ 乘以各自中心的留数，因为它们的方向是顺时针，积分符号应反转。
+
+% 原 PDF 第250页在此处以“the limit of”断页；下一文件须从PDF251页继续例10.4.6，不能据此宣布例题完成。

@@ -1,0 +1,44 @@
+% Fig. 2.2. Exact six-segment branch-cut contour, not a scan.
+% Both sets of endpoints are derived from epsA, epsR, outerR.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.03,>=Stealth,line cap=round,
+    contourline/.style={very thick,postaction={decorate},
+      decoration={markings,mark=at position 0.52 with {\arrow{Stealth}}}}]
+\pgfmathsetmacro{\epsA}{0.22}
+\pgfmathsetmacro{\epsR}{0.45}
+\pgfmathsetmacro{\outerR}{3.0}
+\pgfmathsetmacro{\branchY}{1.38}
+\pgfmathsetmacro{\topLegY}{\branchY+sqrt(\epsR*\epsR-\epsA*\epsA)}
+\pgfmathsetmacro{\outerLegY}{sqrt(\outerR*\outerR-\epsA*\epsA)}
+\pgfmathsetmacro{\deltaAngle}{asin(\epsA/\epsR)}
+\pgfmathsetmacro{\etaAngle}{asin(\epsA/\outerR)}
+\draw[gray!65,thin] (-3.22,0)--(3.22,0);
+\draw[gray!65,thin] (0,-0.13)--(0,1.33);
+\draw[gray!65,thin,dashed] (0,\branchY)--(0,3.22);
+\draw[contourline] (-\outerR,0)--(\outerR,0);
+\draw[contourline] (\outerR,0) arc[start angle=0,
+    end angle={90-\etaAngle},radius=\outerR];
+\draw[contourline] (\epsA,\outerLegY)--(\epsA,\topLegY);
+\draw[contourline] (\epsA,\topLegY) arc[start angle={90-\deltaAngle},
+    end angle={-270+\deltaAngle},radius=\epsR];
+\draw[contourline] (-\epsA,\topLegY)--(-\epsA,\outerLegY);
+\draw[contourline] (-\epsA,\outerLegY) arc[start angle={90+\etaAngle},
+    end angle=180,radius=\outerR];
+\fill (0,\branchY) circle (1.4pt);
+\node[anchor=east,inner sep=3pt] at (0,\branchY) {$i$};
+\node[below=2pt] at (0,0) {$0$};
+\node[below] at (-\outerR,0) {$-R$};
+\node[below] at (\outerR,0) {$R$};
+\node[below=1pt] at (-1.53,0) {$\gamma_1$};
+\node at (2.04,2.33) {$\gamma_2$};
+\node[anchor=west] at ({\epsA+0.09},2.38) {$\gamma_3$};
+\node at (0.83,1.08) {$\gamma_4$};
+\node[anchor=east] at ({-\epsA-0.09},2.38) {$\gamma_5$};
+\node at (-2.04,2.33) {$\gamma_6$};
+\node[anchor=west] at (0.39,1.60) {$\varepsilon_R$};
+\node[anchor=west] at ({\epsA+0.12},2.92) {$\varepsilon_A$};
+\end{tikzpicture}
+\caption{绕开支点 $z=i$ 及其上方支割线的六段围道（各段端点精确相接）。}
+\label{fig:gordon-branch-contour}
+\end{figure}

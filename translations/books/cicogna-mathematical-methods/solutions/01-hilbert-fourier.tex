@@ -1,0 +1,226 @@
+\section*{习题 1.20—1.41：解答}
+\Sol{1.20}
+（1）由奇偶性与直接积分，
+\[
+f_1(x)\sim\frac4\pi\sum_{k=0}^\infty\frac{\sin((2k+1)x)}{2k+1},\qquad
+f_2(x)=\frac\pi2-\frac4\pi\sum_{k=0}^\infty\frac{\cos((2k+1)x)}{(2k+1)^2}.
+\]
+两级数均在 $L^2$ 意义下收敛；第一式在不连续点取两侧极限的平均值 $0$，其他处取周期延拓值；第二式绝对一致收敛到连续的周期延拓。
+（2）$1\sim\frac4\pi\sum_{k\ge0}\frac{\sin((2k+1)x)}{2k+1}$，代表 $2\pi$ 周期方波。在 $x=\pi$ 的值为 $0$，在 $x=3\pi/2$ 的值为 $-1$。
+
+\Sol{1.21}
+（1）对 $-\pi<x<\pi$，
+\[
+ x=2\sum_{n\ge1}\frac{(-1)^{n+1}}n\sin nx
+\]
+（在跳跃端点取平均值 $0$）。（2）$f_2(x)$ 是 $f_1(x+\pi)$ 的周期表示。频率 $n$ 的系数因此乘 $(-1)^n$，得到
+$f_2(x)=-2\sum_{n\ge1}\sin nx/n$，在 $x=0$ 的跳点取 $0$。
+
+\Sol{1.22}
+第（i）组给出 $a$ 周期的锯齿函数，基本区间
+$(0,a)$ 上为 $x$，在周期跳点的级数值为 $a/2$。
+第（ii）组给出\emph{连续的三角波}，即先在
+$-a\le x\le a$ 取 $|x|$，再延拓为 $2a$ 周期函数。
+具体在一个周期中，
+\[
+\widetilde f_2(x)=
+\begin{cases}
+x,&0\le x\le a,\\
+2a-x,&a\le x\le2a,
+\end{cases}
+\quad \widetilde f_2(x+2a)=\widetilde f_2(x).
+\]
+由于边界连续，余弦展开一致收敛。
+第（iii）组给出 $(-a,a)$ 上等于 $x$ 的奇延拓，
+周期 $2a$，在 $x=(2k+1)a$ 的跳点取左右极限均值 $0$。
+原书（1.22）作者答案把 $\widetilde f_2(x)=|x|$
+写作“对所有实数 $x$ 成立”，但真正的周期延拓
+只在相应基本区间与 $|x|$ 相同。
+
+\Sol{1.23}
+（1）系数
+\[
+\langle e_{nm},1\rangle=\frac2\pi
+\frac{1-(-1)^n}{n}\frac{1-(-1)^m}{m}
+=\begin{cases}8/(\pi nm),&n,m\text{ 均奇},\\0,&\text{其他}.\end{cases}
+\]
+延拓是两个一维方波的乘积，在基本方形内部为 $1$，邻接方形按奇延拓符号变化，网格线 $x=k\pi$ 或 $y=k\pi$ 上为 $0$。
+（2）由 $x$ 方向正交性，仅 $n=1$ 项保留，$m$ 为奇数时系数为 $2/m$；所得函数在 $0<y<\pi$ 为 $\sin x$，在 $\pi<y<2\pi$ 为 $-\sin x$，对 $y$ 作 $2\pi$ 周期延拓。
+
+\Sol{1.24}
+（1）$\sum|a_n|<\infty$ 使傅里叶级数按魏尔斯特拉斯判别法绝对一致收敛，极限连续。
+（2）$\sum|n^ha_n|<\infty$ 保证逐项求导 $h$ 次的级数一致收敛，所以至少属于 $C^h$。
+（3）由于 $\alpha>k+1/2$，$\sum|n^ka_n|^2<\infty$，因此第 $k$ 阶弱导数在 $L^2$ 中；对 $j\le k-1$，$\sum|n^ja_n|<\infty$，故 $f\in C^{k-1}$。题设不迫使第 $k$ 阶导数连续。
+（4）指数衰减系数使所有阶导数的傅里叶级数绝对一致收敛；更进一步，它在复带状区域 $|\operatorname{Im}z|<\log2$ 内解析，所以实轴上为实解析函数。
+
+\Sol{1.25}
+（1）系数满足 $a_n=O(n^{-11/4})$。于是
+$\sum n|a_n|<\infty$，故 $f\in C^1$；且
+$\sum n^4|a_n|^2<\infty$，所以 $f''\in L^2$（弱导数意义下）。本条件不自动推出 $f''$ 连续。
+（2）由柯西—施瓦茨，
+\[
+\sum_{n\ge1}\left|\frac{a_n}{n}\right|
+\le\left(\sum_{n\ge1}|a_n|^2\right)^{1/2}
+\left(\sum_{n\ge1}\frac1{n^2}\right)^{1/2}<\infty.
+\]
+故该正弦级数一致收敛到连续函数。
+
+\Sol{1.26}
+（1a）原函数在 $-\pi$ 和 $\pi$ 的周期拼接处有跳跃，故 $x=\pi$ 处的傅里叶级数收敛到 $(0+\pi\sqrt\pi)/2=\pi^{3/2}/2$；$x=4$ 对应的 $2\pi$ 周期代表点 $4-2\pi\in(-\pi,0)$，收敛到 $0$。
+（1b）若系数属于 $\ell^1$，级数将一致收敛到连续的周期函数，与原函数的端点跳跃矛盾，所以不属于 $\ell^1$。
+（2）\textbf{关键判断：}本题给定 $f(x)=\sqrt{|x|}$。
+它满足
+$\int_{-\pi}^{\pi}|f(x)|^2\,dx=\pi^2<\infty$。
+但在 $x\ne0$ 处
+\[
+f'(x)=\frac{\operatorname{sgn}x}{2\sqrt{|x|}},\qquad
+\int_{-\pi}^{\pi}|f'(x)|^2\,dx
+=\frac12\int_0^\pi\frac{dx}{x}=+\infty.
+\]
+所以 $f$ 没有平方可积的周期弱导数。
+若余弦傅里叶系数满足 $(na_n)\in\ell^2$，由
+傅里叶—索博列夫定理，$f$ 的周期弱导数必属于
+$L^2(-\pi,\pi)$，与上述计算矛盾。
+因此答案仍为\textbf{否}，但原因是 $f'\notin L^2$，
+并非 $f\notin L^2$。这里的必要条件针对导数 $f'$，而不是 $f$ 本身。
+（3）$e^{x^2}$ 的 $2\pi$ 周期延拓连续，且有平方可积的分段导数，故 $(na_n)\in\ell^2$；但其导数在 $\pm\pi$ 处不匹配，若 $(na_n)\in\ell^1$ 则导数级数一致收敛成连续函数，会造成矛盾。
+
+\Sol{1.27}
+奇数频正弦函数对 $x\mapsto\pi-x$ 对称，而偶数频正弦函数反对称。（1）$f_1$ 对称，展开收敛至自身；（2）$f_2$ 反对称，正交投影为零；（3）$x=\pi/2+(x-\pi/2)$，故投影为常数 $\pi/2$；（4）在 $(0,\pi/2)$ 上把待检函数作关于 $\pi/2$ 的偶延拓至 $(0,\pi)$，奇数频系数全零即迫使延拓为零，所以原子系完备。
+
+\Sol{1.28}
+所给函数系的闭线性张成空间是“常数加奇函数”空间。正交投影公式为
+$Pf=\frac1{2\pi}\int_{-\pi}^{\pi}f(t)\,dt+
+\bigl(f(x)-f(-x)\bigr)/2$。
+故三个结果依次为 $2+i\sin2x$、$x\log|x|$、常数 $1/2$。
+
+\Sol{1.29}
+在 $(0,4\pi)$，向 $2\pi$ 周期函数空间的正交投影为
+$Pf(x)=\bigl(f(x)+f(x+2\pi)\bigr)/2$（对 $0<x<2\pi$，再周期延拓）。因此 $f_1$ 的投影是常数 $1/2$；$f_2=|\sin(x/2)|$ 已是 $2\pi$ 周期函数，投影仍为自身。
+
+\Sol{1.30}
+因为 $\norm{v_n}_2^2=n\pi/2$，
+$\langle v_n,f_1\rangle=\int_0^\pi\sin nx\,dx=(1-(-1)^n)/n$。
+故 $f_1$ 的正交投影在 $L^2(0,\infty)$ 中为
+\[
+P f_1(x)=\sum_{\substack{n\ge1\\n\ \mathrm{odd}}}
+\frac4{\pi n^2}\,v_n(x).
+\]
+\textbf{严格的 贝塞尔—帕塞瓦尔复核：}
+原书书末称投影等于 $f_1$，但
+\[
+\|Pf_1\|_2^2
+=\sum_{n\ge1}\frac{|(v_n,f_1)|^2}{\|v_n\|_2^2}
+=\frac8\pi\sum_{\substack{n\ge1\\n\ {\rm odd}}}\frac1{n^3}
+=\frac{7\zeta(3)}{\pi}<\pi=\|f_1\|_2^2.
+\]
+这里 $\zeta(3)=\sum_{n\ge1}n^{-3}$，
+严格不等式例如由
+$\zeta(3)\le1+1/8+\int_2^\infty x^{-3}dx=5/4$
+得到 $7\zeta(3)/\pi\le35/(4\pi)<\pi$。
+因为 $P$ 是闭线性张成空间的正交投影，
+其范数严格小于 $f_1$ 的范数意味着 $Pf_1\ne f_1$。
+故该原作者简答在原印函数系下不成立；原题保持原样。
+对于 $f_2$，只有 $n=1$ 的投影系数非零，结果是
+\[
+P f_2(x)=\begin{cases}(4/\pi)\sin x,&0<x<\pi,\\0,&x>\pi.\end{cases}
+\]
+
+\Sol{1.31}
+（1）$f$ 的展开是分段常数函数，在 $(n-1,n)$ 上的值为
+$c_n=\int_{n-1}^nf(t)\,dt$。
+（2）$u_n(x)$ 对每个固定 $x$ 最终为零，故逐点趋零，但 $\norm{u_n}_\infty=1$，不一致收敛；任意不同下标的距离为 $\sqrt2$，故不是 $L^2$ 柯西列。贝塞尔不等式使 $\langle u_n,g\rangle\to0$ 对任意 $g\in L^2$ 成立，所以弱收敛至零。
+
+\Sol{1.32}
+（1）傅里叶系数满足 $(1-n^2)u_n=g_n$。周期解存在当且仅当 $g_{1}=g_{-1}=0$，此时 $u_n=g_n/(1-n^2)$（$n\ne\pm1$），而 $u_{\pm1}$ 任意，故不唯一。
+（2）对于 $\ddot u+2u=g$，有 $u_n=g_n/(2-n^2)$。因为 $2-n^2\ne0$ 对所有整数 $n$ 成立，且倒数有界，周期解对任意 $L^2$ 外力存在且唯一。
+
+\Sol{1.33}
+（1）$\dot u+u=g$ 的系数关系为 $(1+in)u_n=g_n$，于是
+\[
+u(t)=\sum_{n\in\mathbb Z}\frac{g_n}{1+in}e^{int}.
+\]
+所有整数 $n$ 的分母非零，故周期解唯一。
+（2）由柯西—施瓦茨与 $g\in L^2$，
+\[
+\sum_n\left|\frac{g_n}{1+in}\right|
+\le\left(\sum_n|g_n|^2\right)^{1/2}
+\left(\sum_n\frac1{1+n^2}\right)^{1/2}<\infty,
+\]
+所以该级数一致收敛于连续函数。
+
+\Sol{1.34}
+这些傅里叶展开从始至终都在\emph{指定周期为 $2\pi$ 的函数空间}内寻求解。共振特解 $-(t/2)\cos t$ 不具有所要求的周期性，因而不会被此空间中的傅里叶展开表示。第二题与第三题的一般齐次解包含非 $2\pi$ 周期的部分，例如 $\ddot u+2u=0$ 的 $\cos(\sqrt2t)$、$\sin(\sqrt2t)$ 和 $\dot u+u=0$ 的 $e^{-t}$；它们均不满足周期条件，因此对应的周期解可唯一。
+
+\Sol{1.35}
+（1a）$U=1$。（1b）$\cos^2\varphi=(1+\cos2\varphi)/2$，故
+$U(r,\varphi)=(1+r^2\cos2\varphi)/2$。
+（1c）弧边值的傅里叶级数为
+$\frac4\pi\sum_{k\ge0}\sin((2k+1)\varphi)/(2k+1)$，所以
+\[
+U(r,\varphi)=\frac4\pi\sum_{k\ge0}
+\frac{r^{2k+1}\sin((2k+1)\varphi)}{2k+1}.
+\]
+（2）对任意 $\rho<1$，所有阶偏导级数在 $r\le\rho$ 上绝对一致收敛，因此内部 $U\in C^\infty$。
+
+\Sol{1.36}
+（1）沿两条半径边界为零迫使只保留 $\sin n\varphi$，故
+$U=\sum_{n\ge1}r^nb_n\sin n\varphi$，其中
+$b_n=(2/\pi)\int_0^\pi F(\varphi)\sin n\varphi\,d\varphi$。
+（2）当 $F\equiv1$ 时，$b_n=4/(\pi n)$ 当 $n$ 奇，偶数 $n$ 为零；其奇延拓在 $3\pi/2$ 的值为 $-1$。
+（3）先对 $F-a$ 求上述零半径边值问题，再加常数 $a$，得到
+$U=a+\sum_{n\ge1}r^nb_n(F-a)\sin n\varphi$；边界角点在不相容时按 $L^2$ 或适当边界意义解释。
+
+\Sol{1.37}
+（1）沿 $\varphi=0$ 消去全部余弦项；沿 $\varphi=\pi/2$ 要求 $\sin(n\pi/2)=0$，只剩 $n=2m$，故
+$U=\sum_{m\ge1}b_{2m}r^{2m}\sin(2m\varphi)$。
+（2）若 $F=1$，则
+$b_{2m}=(4/\pi)\int_0^{\pi/2}\sin(2m\varphi)\,d\varphi
+=2(1-(-1)^m)/(\pi m)$。这是周期为 $\pi$ 的方波奇延拓：在 $3\pi/4$、$5\pi/4$、$7\pi/4$ 处依次为 $-1,1,-1$。
+
+\Sol{1.38}
+（1）将 $G$ 展为
+$G(\varphi)=g_0+\sum_{n\ge1}(g_n^c\cos n\varphi+g_n^s\sin n\varphi)$。
+因为任一正则调和函数的径向导数在圆周上的平均值为零，故必须 $g_0=0$；反过来若成立，取
+\[
+U(r,\varphi)=a_0+
+\sum_{n\ge1}\frac{r^n}{nR^{n-1}}
+(g_n^c\cos n\varphi+g_n^s\sin n\varphi)
+\]
+即可。常数 $a_0$ 任意，故不唯一。
+（2）对无源二维静电场，$\Delta U=0$ 表示圆内无电荷，电场沿闭合圆周的法向通量为零；电势整体加常数不改变电场。
+
+\Sol{1.39}
+（1）两侧竖边为零使 $X_n(x)=\sin nx$；$Y_n''-n^2Y_n=0$，故 $Y_n=a_ne^{ny}+b_ne^{-ny}$。设 $F_1,F_2$ 的正弦傅里叶系数为 $A_n,B_n$，则唯一解为
+\[
+U(x,y)=\sum_{n\ge1}\sin nx
+\left(A_n\frac{\sinh n(h-y)}{\sinh nh}
++B_n\frac{\sinh ny}{\sinh nh}\right).
+\]
+（2）$U(x,y)=\sin x\,\sinh(h-y)/\sinh h+\sin2x\,\sinh(2y)/\sinh(2h)$。
+（3）在上方无界的条带中要求平方可积，必须去掉 $e^{ny}$ 增长项，得到 $U(x,y)=\sum A_ne^{-ny}\sin nx$；不能再独立指定无穷远端的任意边值。
+
+\Sol{1.40}
+将四边边值分为两组：第一组只在上、下边非零，另两边取零，按 1.39 的正弦分离变量求解；第二组只在左、右边非零，上、下边取零，可交换 $x,y$ 采用相同方法。两组调和解相加即给出原问题的边值。若要求连续延伸至四个角点，还需确保相邻两边给出的角点数据一致。
+
+\Sol{1.41}
+（1）对角频率 $n\ne0$，两条圆周给出的模态系数满足
+\[
+\begin{pmatrix}R_1^{|n|}&R_1^{-|n|}\\R_2^{|n|}&R_2^{-|n|}\end{pmatrix}
+\begin{pmatrix}a_n\\b_n\end{pmatrix}
+=\begin{pmatrix}\widehat F_1(n)\\\widehat F_2(n)\end{pmatrix}.
+\]
+因 $R_1<R_2$，行列式非零。常数模态由 $a_0+b_0\log r$ 的两个边值确定。因此适当的边界函数有唯一的调和解。
+（2a）
+\[
+U(r)=c_1+\frac{c_2-c_1}{\log(R_2/R_1)}
+\log\frac r{R_1}.
+\]
+（2b）
+$U(r,\varphi)=\frac25(r+r^{-1})\cos\varphi$，在 $r=1/2,2$ 均还原 $\cos\varphi$。
+（2c）
+\[
+U(r,\varphi)=\left(\frac4{3r}-\frac r3\right)\cos\varphi
++\frac4{15}(r^2-r^{-2})\cos2\varphi.
+\]
+代入 $r=1$、$r=2$ 分别得到指定的两个边值。

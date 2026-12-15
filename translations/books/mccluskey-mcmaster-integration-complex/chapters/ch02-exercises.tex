@@ -1,0 +1,155 @@
+% 原书第 2 章末练习 2.5，逐题对照原 PDF 第 50--53 页（印刷页 37--40）
+% 原书15(c)的印刷命题确实错误；正文已编辑性改为可由(b)推出的正确式，脚注与errata.md保存原印及不确定性。
+\section{习题}
+\begin{enumerate}[label=\arabic*.,leftmargin=2.4em]
+\item 使用“代数式”记号（典型复数写成 $x+iy$），证明对任意复数 $u,v,w$：
+\begin{enumerate}[label=(\alph*)]
+\item $uv=vu$；
+\item $u(v+w)=uv+uw$。
+\end{enumerate}
+
+\item 使用“几何式”记号（典型复数是坐标平面上的一个点），证明：
+\begin{enumerate}[label=(\alph*)]
+\item 对任意非零 $u\in\C$，存在复数 $u^{-1}$，使得 $uu^{-1}=1$；
+\item 对任意 $u,v,w\in\C$，有 $u(vw)=(uv)w$。
+\end{enumerate}
+
+\item 将下列复数分别表示成极坐标形式：
+\begin{enumerate}[label=(\alph*)]
+\item $-6\sqrt3+6i$；
+\item $-2-2i$；
+\item $20i$；
+\item $\displaystyle\frac1{5+5\sqrt3\,i}$。
+\end{enumerate}
+
+\item 将下列各式表示成 $x+iy$ 的形式：
+\begin{enumerate}[label=(\alph*)]
+\item $100e^{\pi i/3}$；
+\item $2e^{\pi i/4}+3e^{3\pi i/4}$；
+\item $(1-i)^6$；
+\item $\displaystyle\frac{(2+2\sqrt3\,i)^4}{(2-2i)^3}$。
+\end{enumerate}
+
+\item 已知 $|z|=5$，证明：
+\begin{enumerate}[label=(\alph*)]
+\item $10\leqslant|3z+5i|\leqslant20$；
+\item $23\leqslant|z^2+1+\sqrt3\,i|\leqslant27$。
+\end{enumerate}
+并尝试确定：在 $|z|=5$ 的条件下，$|z^2+1+\sqrt3\,i|$ 实际能够达到的最大值是多少？
+
+\item 已知 $z$ 位于圆环
+\[
+\{z\in\C:7\leqslant|z|\leqslant8\}
+\]
+中，且 $w=1-z+z^2$。证明 $w$ 必定位于圆环
+\[
+\{w\in\C:40\leqslant|w|\leqslant73\}
+\]
+中。$|w|$ 能否等于 $73$？$|w|$ 能否等于 $40$？
+
+\item （如第 2.2.3 小节所述）验证：对每一对复数 $w,z$，
+\begin{enumerate}[label=(\alph*)]
+\item $\overline{wz}=\overline w\,\overline z$；
+\item $|wz|=|w|\,|z|$；
+\item 当 $z\ne0$ 时，$\displaystyle\left|\frac wz\right|=\frac{|w|}{|z|}$。
+\end{enumerate}
+
+\item （设 $z,w$ 都不为零）证明：
+\[
+\operatorname{Im}\left(\frac wz\right)=0
+\]
+当且仅当 $\arg w$ 与 $\arg z$ 相差 $\pi$ 的整数倍。
+
+\item 已知复数 $z$ 满足
+\[
+|z+1|=K|z-1|,
+\]
+其中 $K>1$ 为实常数。证明 $z$ 位于复平面中的某个圆上，并求这个圆的圆心坐标和半径。
+
+\item 将博尔查诺--魏尔斯特拉斯定理推广到复数：假设每个有界实数数列都有收敛子列，证明每个有界复数数列也都有收敛子列。
+
+\item 求下列复数数列的极限；各数列的第 $n$ 项分别为：
+\begin{enumerate}[label=(\alph*)]
+\item $\displaystyle\frac{3n^2-2n+5}{n^2+4}+\frac{n^3}{n^3-6}i$；
+\item $12+5i$ 的所有 $n$ 次根中，辐角为正且尽可能小的那一个；
+\item $\displaystyle\left(\frac{5+7i}{9}\right)^n$。
+\end{enumerate}
+
+\item （设 $|z|<1$）求下列级数的和：
+\begin{enumerate}[label=(\alph*)]
+\item $1+2z+3z^2+4z^3+\cdots+nz^{n-1}+\cdots$；
+\item $\displaystyle\sum_{k=0}^{\infty}\frac{(k+1)(k+2)(k+3)}6\,z^k$。
+\end{enumerate}
+
+\item 双曲函数 $\sinh$ 和 $\cosh$ 定义为
+\[
+\sinh(t)=\frac{e^t-e^{-t}}2,\qquad
+\cosh(t)=\frac{e^t+e^{-t}}2,
+\]
+其中 $t$ 可以是实数，也可以是复数。证明（对实数或复数 $t$）：
+\begin{enumerate}[label=(\alph*)]
+\item $(\cosh t)'=\sinh t$，$(\sinh t)'=\cosh t$；
+\item $\cosh(it)=\cos t$，$\cos(it)=\cosh t$；
+\item $\sinh(it)=i\sin t$，$\sin(it)=i\sinh t$；
+\item $\cosh^2t-\sinh^2t=1$；
+\item $\sinh(2t)=2\sinh t\cosh t$；
+\item $\cosh(2t)=\cosh^2t+\sinh^2t$。
+\end{enumerate}
+
+\item
+\begin{enumerate}[label=(\alph*)]
+\item 把 $\cos(5\theta)$ 表示成 $\cos\theta$ 的多项式，并把 $\sin(7\theta)$ 表示成 $\sin\theta$ 的多项式。
+\item 求常数 $a,b,c$，使对每个实数 $\theta$，$\sin^4\theta$ 都能写成
+\[
+a\cos(4\theta)+b\cos(2\theta)+c;
+\]
+再为 $\cos^6\theta$ 求一个类似表达式。（首先验证：若 $z=e^{i\theta}$，则对每个 $n\in\N$，
+\[
+z^n+z^{-n}=2\cos(n\theta),\qquad
+z^n-z^{-n}=2i\sin(n\theta).
+\]）
+\end{enumerate}
+
+\item
+\begin{enumerate}[label=(\alph*)]
+\item 若 $n$ 次多项式
+\[
+p(t)=a_nt^n+a_{n-1}t^{n-1}+a_{n-2}t^{n-2}+\cdots+a_1t+a_0
+\]
+可完全分解成
+\[
+p(t)=a_n(t-t_1)(t-t_2)(t-t_3)\cdots(t-t_n),
+\]
+证明其全部根之和为
+\[
+t_1+t_2+\cdots+t_n=-\frac{a_{n-1}}{a_n}.
+\]
+（这里的变量、系数和根都可以是实数，也可以是复数。）
+\item 证明：若 $w$ 是任意非零复数、$n$ 是不小于 $2$ 的整数，则 $w$ 的所有不同 $n$ 次根之和为零。
+\item 据此推出\footnote{译者原书勘误：英文原版 PDF 第53页（印刷第40页）此题各项实际印为 $\sin(k\pi/17)$，却要求和为零，命题不成立：原印之和等于 $\cot(\pi/34)>0$。为与(b)中“17次单位根之和为零”的推论衔接，本版将每项的角改为 $2k\pi/17$（$k=1,\ldots,16$）；这是一种数学上合理的\emph{编辑性修复}，尚不能证明它就是作者原定题意。原印形式和证据已完整保存在勘误表。}
+\[
+\boxed{\sin\frac{2\pi}{17}+\sin\frac{4\pi}{17}
++\sin\frac{6\pi}{17}+\cdots+\sin\frac{32\pi}{17}=0}.
+\]
+\item 求
+\[
+\cos\frac{\pi}{17}+\cos\frac{2\pi}{17}
++\cos\frac{3\pi}{17}+\cdots+\cos\frac{16\pi}{17}
+\]
+的值。
+\end{enumerate}
+
+\item 取第 2.3.8 小节幂级数定义的复三角函数，将 $\sin z$ 的级数与 $\cos z$ 的级数作柯西乘积，至少算到 $z^7$ 项。结合第 2.3.6 小节的结果，以此作为恒等式
+\[
+\sin(2z)=2\sin z\cos z
+\]
+的部分证据。
+
+\item 取第 2.3.8 小节幂级数定义的复指数函数，将 $e^z$ 的级数与 $e^w$ 的级数作柯西乘积。结合第 2.3.6 小节，证明
+\[
+e^ze^w=e^{z+w}.
+\]
+（还需要使用二项式定理。）
+\end{enumerate}
+
+% 本章正文与17道原著编号习题均已录入，后续第3章已接入 main.tex。

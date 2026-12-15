@@ -1,0 +1,195 @@
+% 原 PDF 98–104 页；原书第5章 §5.1–5.4.1，保留表5.1及示意图；中文初译。
+\chapter{背景知识 C：实积分}
+\section{引言}
+积分是微分的逆过程。更具体地说：
+\begin{itemize}
+\item “求函数 $f(x)$ 在区间 $J$ 上的一个不定积分”，就是设法找到另一个函数 $F(x)$，使得在 $x\in J$ 时有 $F'(x)=f(x)$\footnote{事实上，在 $J$ 的端点处并不要求 $F'=f$，只要 $F$ 在那些端点连续即可。}。
+\item “计算 $f(x)$ 从 $a$ 到 $b$ 关于 $x$ 的定积分”，就是找到这样的 $F(x)$，并计算 $F(b)-F(a)$。
+\end{itemize}
+严格说来，这个开场说明是一种极大的简化。若从第一原理完整定义定积分，需要大量细致论证；证明其基本性质又要付出更多努力，而这还只是积分理论的基础。不过，前述工作的顶点——微积分基本定理——给出了我们平常实际计算定积分所需的工具。对于本书研究复数所支持的积分而言，这些实积分背景就足够了。因此，正如第1.2节对集合论的处理，我们只复习这个庞大领域中必要的初等部分。
+
+\subsection{定义}
+\begin{enumerate}
+\item 实函数 $f(x)$ 在区间 $J$ 上的一个\emph{不定积分}，是指任何在 $J$ 上满足 $F'(x)=f(x)$ 的函数 $F$。记号
+\[
+ \int f(x)\,dx
+\]
+表示其中任意一个或所有这样的函数。
+\item 对于实数 $a<b$，$f$ 从 $a$ 到 $b$ 的\emph{定积分}通常记作
+\[
+ \int_a^b f(x)\,dx,
+\]
+定义为上述原函数在端点的值之差 $F(b)-F(a)$，也写作
+\[
+ [F(x)]_{x=a}^{x=b}\quad\text{或}\quad[F(x)]_a^b.
+\]
+\end{enumerate}
+这种定义没有立即回答几个问题：是否总有 $F$ 满足 $F'=f$？若有多个原函数，为何所得定积分与所选原函数无关？本章仅复习背景，因而只陈述以下事实：
+\begin{itemize}
+\item 若 $f$ 在 $[a,b]$ 上连续，则必有 $F$ 在该区间上满足 $F'=f$（端点按前述约定）。
+\item 但这样的 $F$ 未必能用通常意义上的显式“公式”写出。
+\item 定积分的值总与所选不定积分无关。
+\item 至少当 $f(x)$ 在 $[a,b]$ 上为正时，$\int_a^b f(x)\,dx$ 可解释为曲线 $y=f(x)$、横轴及直线 $x=a$、$x=b$ 所围区域的面积。
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[x=.88cm,y=.88cm,>=stealth]
+% 原英文PDF第99页为两端略高、内部有两个低谷的连续正值曲线。
+% 保持 a,b 两竖线之间的曲线下方阴影与定积分面积相对应。
+\draw[gray!45,thin] (-.2,-.65) rectangle (5.35,3.05);
+\draw[->] (.3,0)--(5.05,0);\node[below] at (4.95,0) {$x$};
+\fill[blue!12] (1,0)--(1,1.25)
+ .. controls (1.40,.55) and (1.60,.95) ..(2.25,1.25)
+ .. controls (2.80,1.65) and (3.25,.35) ..(3.75,.60)
+ --(3.75,0)--cycle;
+\draw[thick] (.73,2.65)
+ .. controls (.85,1.85) and (.96,1.40) .. (1,1.25)
+ .. controls (1.40,.55) and (1.60,.95) ..(2.25,1.25)
+ .. controls (2.80,1.65) and (3.25,.35) ..(3.75,.60)
+ .. controls (4.10,.35) and (4.45,2.1) ..(4.68,2.78);
+\draw[gray!70] (1,0)--(1,1.25) (3.75,0)--(3.75,.60);
+\node[below] at (1,0) {$a$};
+\node[below] at (3.75,0) {$b$};
+\node[font=\scriptsize] at (2.30,.46) {$\int_a^b f(x)\,dx$};
+\end{tikzpicture}
+\end{center}
+如果函数图像在横轴下方，则为了推广这种面积解释，相应面积须按负数计入。下面回顾寻找重要函数不定积分的基本方法。
+
+\section{观察求积分法}
+最简单的情形，只须把表3.1中的求导公式反过来读，得到表5.1。请注意：表中每个不定积分的右端都应再加任意常数 $C$，因为 $F'=f$ 蕴含 $(F+C)'=f$。
+
+\noindent\textit{译者校勘：原版表5.1的任意实指数幂函数行漏明统一定义域 $x>0$；对整数幂等特殊情况可进一步放宽。}
+\begin{table}[htbp]\centering\small
+\caption{常用不定积分}
+\begin{tabular}{lll}\toprule
+$f(x)$ & $\displaystyle\int f(x)\,dx$（略去 $+C$） & 条件\\\midrule
+$x^a$ & $\displaystyle\frac{x^{a+1}}{a+1}$ & $a\in\R,\ a\ne-1,\ x>0$\\
+$\cos x$ & $\sin x$ &\\
+$\sin x$ & $-\cos x$ &\\
+$\sec^2x$ & $\tan x$ & $x\ne(2n+1)\pi/2,\ n\in\Z$\\
+$e^x$ & $e^x$ &\\
+$1/x$ & $\log x$ & $x>0$\\
+$1/\sqrt{1-x^2}$ & $\arcsin x$ & $-1<x<1$\\
+$1/(1+x^2)$ & $\arctan x$ &\\\bottomrule
+\end{tabular}
+\end{table}
+
+对于与表中第一列相近的函数，也可通过“观察”来积分：先猜一个答案，求导检查，必要时修正。
+
+例如要积分 $\sec^2(\pi-3x)$，表的第四行提示试用 $\tan(\pi-3x)$。但它的导数为 $-3\sec^2(\pi-3x)$，多了常数因子 $-3$。所以
+\[
+ \int\sec^2(\pi-3x)\,dx=-\frac13\tan(\pi-3x)+C.
+\]
+有些学生把这种方法称为“猜测求积分法”，也并非完全没有道理。
+
+再求 $\int(16-x^2)^{-1/2}\,dx$。注意
+\[
+ \frac1{\sqrt{16-x^2}}=\frac1{4\sqrt{1-(x/4)^2}},
+\]
+故可猜测 $\arcsin(x/4)$；求导恰好得到原被积函数，因此
+\[
+ \int\frac{dx}{\sqrt{16-x^2}}=\arcsin\left(\frac x4\right)+C\qquad(-4<x<4).
+\]
+
+\section{分部积分法}
+基本公式\footnote{常见的简写形式是 $\int uv' = uv-\int u'v$。}
+\[
+ \int f(x)g'(x)\,dx=f(x)g(x)-\int f'(x)g(x)\,dx
+\]
+实际上是乘积求导法则
+\[
+ (f(x)g(x))'=f(x)g'(x)+f'(x)g(x)
+\]
+的另一种表述。原则上，任何能写成一个函数乘以另一函数导数的被积式都可使用它，但只有转换后右边的积分更容易时才真正有帮助。
+
+例如求 $\int xe^{3x}\,dx$。可把 $x$ 看作 $(x^2/2)'$，也可把 $e^{3x}$ 看作 $(e^{3x}/3)'$。后者不会增加复杂性，故选用它：
+\[
+ \begin{aligned}
+ \int xe^{3x}\,dx
+ &=x\left(\frac13e^{3x}\right)-\int1\cdot\frac13e^{3x}\,dx\\
+ &=\frac{x}{3}e^{3x}-\frac19e^{3x}+C
+ =\frac{3x-1}{9}e^{3x}+C.
+ \end{aligned}
+\]
+再记住两点：有时必须连续使用分部积分两次或多次（见5.3.1）；有些积分，特别是 $\log x$ 和反三角函数的积分，可以把被积式乘以 $1$，再把这个 $1$ 看作 $x$ 的导数（见5.3.2）。
+
+\subsection{例题}
+求 $\int x^2\sin x\,dx$。
+
+\noindent\textbf{解}\quad 首先
+\[
+ \int x\cos x\,dx=\int x(\sin x)'\,dx
+ =x\sin x-\int\sin x\,dx=x\sin x+\cos x.
+\]
+因此
+\[
+ \begin{aligned}
+ \int x^2\sin x\,dx
+ &=\int x^2(-\cos x)'\,dx
+ =-x^2\cos x+2\int x\cos x\,dx\\
+ &=-x^2\cos x+2(x\sin x+\cos x)\\
+ &=(2-x^2)\cos x+2x\sin x+C.
+ \end{aligned}
+\]
+
+\subsection{例题}
+求 $\int\log x\,dx$。
+
+\noindent\textbf{解}\quad
+\[
+ \begin{aligned}
+ \int\log x\,dx
+ &=\int(\log x)\cdot1\,dx
+ =\int(\log x)(x)'\,dx\\
+ &=x\log x-\int x\cdot\frac1x\,dx
+ =x\log x-x+C.
+ \end{aligned}
+\]
+
+\section{换元积分法}
+基本公式
+\[
+ \int f(x)\,dx=\int f(x(u))\,\frac{dx}{du}\,du
+\]
+是链式法则在积分中的另一种表达。人们常把它简写成
+\[
+ \int y\,dx=\int y\frac{dx}{du}\,du,
+\]
+仿佛 $du$ 可像普通数字一样在“分式”中约去。然而 $du,dx$ 并非数，而是说明由哪个变量控制变化；$dx/du$ 是以极限定义的导数，并非普通分数。尽管如此，“约分”的表象有助于记忆。
+
+\subsection{说明}
+\begin{enumerate}
+\item 链式法则与换元积分都允许我们改变自变量，只须乘上适当的“换算因子”。不过，与求导时通常容易看出新变量不同，积分时未必有明显提示。
+\item 例如
+\[
+ \int x^3e^{x^4}\,dx.
+\]
+经验提示取 $u=x^4$，于是 $du/dx=4x^3$，从而
+\[
+ \int x^3e^{x^4}\,dx
+ =\frac14\int e^u\,du=\frac14e^{x^4}+C.
+\]
+\item 积分三角表达式时，三角恒等式常很有用。求
+\[
+ \int\sin^5x\cos^3x\,dx.
+\]
+由于 $\cos^2x=1-\sin^2x$，原式化为
+\[
+ \int(\sin^5x-\sin^7x)\cos x\,dx.
+\]
+令 $u=\sin x$，则
+\[
+ \int(u^5-u^7)\,du
+ =\frac{u^6}{6}-\frac{u^8}{8}+C
+ =\frac{4\sin^6x-3\sin^8x}{24}+C.
+\]
+\item 下面的换元将在第10章用到：
+\[
+ \int\frac{x^2}{1+x^6}\,dx.
+\]
+虽然 $x^2$ 不是 $x^6$ 的导数，但它几乎是 $x^3$ 的导数，而 $x^6=(x^3)^2$。令 $u=x^3$，则 $x^2=\frac13du/dx$，故
+\[
+ \int\frac{x^2}{1+x^6}\,dx
+ =\frac13\int\frac{du}{1+u^2}
+ =\frac13\arctan(x^3)+C.
+\]
+\end{enumerate}

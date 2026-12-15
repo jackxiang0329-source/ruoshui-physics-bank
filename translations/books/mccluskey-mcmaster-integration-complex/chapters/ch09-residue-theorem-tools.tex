@@ -1,0 +1,237 @@
+% 原 PDF 203--208 页：§9.2.1--9.2.5、§9.3.1--9.3.5；第208页习题另文件。
+\section{留数定理}
+首先重申 9.1.2(5) 中出现的定义。
+
+\subsection{定义}
+设 $f$ 至少在穿孔圆盘
+\[
+D\setminus\{a\}=\{z\in\C:0<|z-a|<r\}
+\]
+上正则，则它在 $a$ 处的\emph{留数}就是洛朗展开中 $1/(z-a)$ 的系数，记作 $\operatorname{Res}(f,a)$。
+
+这种定义本身或许并不讨人喜欢，但它直接指出常见计算方法：找出相应洛朗展开的相关项，或使用从展开推导出的快捷方法（见 §9.3）。
+
+\subsection{另一种定义}
+若 $f$ 在上述穿孔圆盘上正则，则
+\[
+\boxed{\operatorname{Res}(f,a)=\frac1{2\pi i}\int_K f(z)\,dz,}
+\]
+其中 $K$ 是穿孔圆盘内任意以 $a$ 为圆心、逆时针绕行的圆形围道。
+
+乍看之下，这个定义似乎更吓人：为了求留数，竟然还得计算围道积分！但倒过来读，它恰好说明留数的真正用途：只要找到洛朗展开中的一个系数，不必真正做积分，就能求出绕奇点的积分。
+
+\subsection{例题}
+回顾 9.1.2、9.1.3，使用留数记号有
+\[
+\begin{gathered}
+\operatorname{Res}\left(\frac{1-\cos z}{z^5},0\right)=-\frac1{24},\qquad
+\operatorname{Res}(e^{1/z},0)=1,\\
+\operatorname{Res}\left(\frac{z-\sin z}{z^n},0\right)=
+\begin{cases}
+0,&n=3,5,\\
+1/6,&n=4,\\
+-1/120,&n=6,
+\end{cases}\\
+\operatorname{Res}\left(\frac2{1-\cos2z},0\right)=0,\qquad
+\operatorname{Res}\left(\frac1{z^2+1},i\right)=-\frac i2,\\
+\operatorname{Res}\left(\frac1{z^2+1},-i\right)=\frac i2.
+\end{gathered}
+\]
+若回顾柯西定理与柯西积分公式的几何意义，就会发现积分围道必须是圆形这一点几乎无关紧要；真正重要的是它为逆时针的简单闭曲线。
+
+\subsection{引理}
+若 $f$ 在逆时针简单闭围道 $\Gamma$ 上及其内部正则，唯独在 $\Gamma$ 内部的一点 $a$ 例外，则
+\[
+\boxed{\int_\Gamma f(z)\,dz=2\pi i\,\operatorname{Res}(f,a).}
+\]
+\noindent\textbf{证明}\quad 如原书图所示，将闭围道缩至围绕唯一奇点的小圆周，连接线积分抵消。
+\begin{center}
+\begin{tikzpicture}[x=.79cm,y=.79cm,>=stealth]
+% 原PDF第204页：大开域G虚线、凹凸闭围道Gamma、蓝色环绕a的小圆及两条蓝色拼接线。
+\draw[gray!55,thin](-4.02,-3.05)rectangle(4.02,3.45);
+\draw[gray!70,densely dotted,thick]
+  (-3.65,-1.83)..controls(-4.20,.75)and(-3.32,2.58)..(-.75,2.89)
+  ..controls(1.50,3.23)and(3.42,3.05)..(3.73,2.65)
+  ..controls(3.84,-.1)and(4.0,-1.46)..(2.25,-2.54)
+  ..controls(-.36,-3.20)and(-2.98,-2.93)..cycle;
+\draw[very thick](-2.71,-1.71)..controls(-1.71,-1.45)and(-1.05,-1.80)..(.08,-2.19)
+  ..controls(1.10,-1.76)and(3.13,-.02)..(2.98,.92)
+  ..controls(2.92,1.66)and(2.08,2.20)..(1.40,1.75)
+  ..controls(.80,.43)and(.67,2.42)..(.15,1.35)
+  ..controls(-.66,.55)and(-.93,2.32)..(-1.70,2.07)
+  ..controls(-2.79,1.91)and(-3.26,.20)..(-2.71,-1.71);
+\draw[blue!75!black,thick](-1.73,-.45)circle(.63);
+\fill(-1.73,-.45)circle(1.8pt)node[below right]{$a$};
+\draw[blue!75!black,thick](-1.73,.18)--(-1.70,2.07);
+\draw[blue!75!black,thick](-1.226,-.828)--(.08,-2.19);
+\draw[red!75!black,->,thick](1.99,-1.24)--(2.22,-.95);
+\node[font=\scriptsize]at(3.36,2.75){$G$};
+\node[font=\scriptsize]at(2.85,-.52){$\Gamma$};
+\node[blue!75!black,font=\scriptsize]at(-.80,-.55){$C$};
+\end{tikzpicture}
+\end{center}
+由 7.6.1，取以 $a$ 为圆心、充分小的逆时针圆周 $C$，有
+\[
+\int_\Gamma f(z)\,dz=\int_C f(z)\,dz.
+\]
+由 9.2.2，右端等于 $2\pi i$ 乘以 $f$ 在 $a$ 的留数。\hfill$\square$
+
+
+接下来是稍难一点的问题：若围道内有多个奇点，如何计算积分？答案异常简单：逐一计算每个奇点的贡献，再把它们相加。
+
+\subsection{柯西留数定理}
+设 $G$ 是开集，包含一条逆时针简单闭围道 $\Gamma$ 及其内部；$f$ 在 $G$ 上正则，除了有限个奇点，且没有奇点落在 $\Gamma$ 的轨迹上。那么
+\[
+\boxed{\int_\Gamma f(z)\,dz
+=2\pi i\sum_{\substack{a_k\\\text{位于 }\Gamma\text{ 内部}}}
+\operatorname{Res}(f,a_k).}
+\]
+通俗地说：沿这样一条围道积分，结果就是围道内全部留数之和乘以 $2\pi i$。只需注意围道不能穿过奇点，并且所涉及的奇点数目必须有限。
+
+\noindent\textbf{证明（概要）}\quad 若 $\Gamma$ 内没有奇点，则由一般柯西定理 7.5.2，积分为零，而右端空和按约定也等于零。下设有有限个内部奇点。参看原书分割示意：
+\begin{center}
+\begin{tikzpicture}[x=.80cm,y=.80cm,>=stealth]
+% 原PDF第205页：四组具有真实边界端点的平行蓝色切割线，五个分属不同子域的示意奇点，红箭头示抵消。
+\draw[gray!55,thin](-4.10,-3.34)rectangle(4.13,3.40);
+\draw[gray!65,densely dotted,thick]
+  (-3.75,-1.65)..controls(-4.0,.80)and(-3.0,3.10)..(-1.4,3.06)
+  ..controls(.3,3.16)and(2.9,3.35)..(3.78,2.55)
+  ..controls(3.70,.1)and(3.85,-2.48)..(1.45,-2.92)
+  ..controls(-1.1,-3.48)and(-3.6,-3.03)..cycle;
+\draw[very thick](-3,-1)--(-3,1.1)
+  ..controls(-3,2.05)and(-2.3,2.48)..(-2,2.2)
+  ..controls(-1.62,2.17)and(-1.94,1.28)..(-1.5,1.5)
+  ..controls(-1.05,1.73)and(-.85,1.9)..(-.8,1.6)
+  ..controls(-.68,1.11)and(-.43,.90)..(-.3,1)
+  ..controls(.2,1.20)and(.05,1.85)..(.4,1.7)
+  ..controls(.75,1.63)and(.86,1.42)..(1,1.55)
+  ..controls(1.10,2.00)and(1.27,2.35)..(1.45,2.25)
+  ..controls(2.45,2.18)and(2.90,1.62)..(2.65,1.5)
+  ..controls(2.98,1.17)and(3.18,.69)..(3.05,.4)
+  --(2.8,-.6)--(1.2,-2.2)--(.1,-2.7)--(-1.2,-2)--cycle;
+% Every cut's endpoint is an explicit point on the drawn outer boundary.
+\draw[blue!70!black,thick](-1.5,1.5)--(-2.40,-1.333333);
+\draw[blue!70!black,thick](-.8,1.6)--(-1.2,-2);
+\draw[blue!70!black,thick](1,1.55)--(.1,-2.7);
+\draw[blue!70!black,thick](2.65,1.5)--(1.2,-2.2);
+\draw[red!80!black,->,thick](-1.73,.70)--(-1.90,.10);
+\draw[red!80!black,->,thick](-1.55,-.10)--(-1.48,.48);
+\draw[red!80!black,->,thick](-.56,.45)--(-.65,-.22);
+\draw[red!80!black,->,thick](-.35,-.23)--(-.30,.45);
+\draw[red!80!black,->,thick](.63,.12)--(.48,-.55);
+\draw[red!80!black,->,thick](.77,-.50)--(.87,.12);
+\fill(-2.35,.57)circle(1.7pt)node[above left,font=\scriptsize]{$a_{k-1}$};
+\fill(-1.27,.86)circle(1.6pt);
+\fill(1.40,-.53)circle(1.6pt);
+\fill(-.26,-1.28)circle(1.7pt)node[below left,font=\scriptsize]{$a_k$};
+\fill(2.28,-.25)circle(1.7pt)node[above right,font=\scriptsize]{$a_{k+1}$};
+\node[font=\small]at(3.40,2.65){$G$};
+\draw[->,thick](2.22,-1.42)--(2.55,-1.12);
+\node[font=\small]at(2.9,-.84){$\Gamma$};
+\end{tikzpicture}
+\end{center}
+用若干线段\footnote{例如，选择一个不与任意两奇点连线平行的方向。}把 $\Gamma$ 及其内部划分成若干小块，使每一块 $S_k$ 内恰有一个奇点 $a_k$。对每块的逆时针边界应用上一个引理：
+\[
+\int_{\partial S_k}f(z)\,dz=2\pi i\,\operatorname{Res}(f,a_k).
+\]
+将各式相加。左端沿内部切割线往返走过的积分互相抵消，剩下的恰是 $\Gamma$ 上的积分；右端是 $\Gamma$ 内所有留数之和乘以 $2\pi i$。证毕。\hfill$\square$
+
+
+\section{计算留数的工具}
+9.1.3 已说明：若容易求得函数在奇点的洛朗级数或主要部分，留数可以直接读出。不过这未必是最快的办法；下面给出几种无需完整展开的捷径。
+
+\subsection{引理：单极点}
+若 $f$ 在 $a$ 处有单极点，则
+\[
+\boxed{\operatorname{Res}(f,a)=\lim_{z\to a}(z-a)f(z).}
+\]
+\noindent\textbf{证明}\quad 在 $a$ 附近，
+\[
+f(z)=\frac{a_{-1}}{z-a}+a_0+a_1(z-a)+a_2(z-a)^2+\cdots.
+\]
+两边乘以 $z-a$ 再取极限，便得所求留数 $a_{-1}$。\hfill$\square$
+
+\subsection{引理：二阶极点}
+若 $f$ 在 $a$ 处有二阶极点，则
+\[
+\boxed{\operatorname{Res}(f,a)
+=\lim_{z\to a}\frac{d}{dz}\bigl((z-a)^2f(z)\bigr).}
+\]
+\noindent\textbf{证明}\quad 此时
+\[
+f(z)=\frac{a_{-2}}{(z-a)^2}+\frac{a_{-1}}{z-a}
++a_0+a_1(z-a)+\cdots.
+\]
+乘以 $(z-a)^2$ 并求导，常数 $a_{-2}$ 消失，余下
+\[
+a_{-1}+2a_0(z-a)+3a_1(z-a)^2+\cdots,
+\]
+当 $z\to a$ 时趋于 $a_{-1}$。三阶及更高阶极点可用同样思路导出类似公式。\hfill$\square$
+
+\subsection{例题}
+用 9.3.2 求 $\csc^2 z$ 在 $0$ 的留数，避免 9.1.3(8) 中的幂级数运算。
+
+\noindent\textbf{解}\quad
+\[
+z^2\csc^2z=\frac{z^2}{\sin^2z},
+\]
+由商法则，
+\[
+\begin{aligned}
+\frac{d}{dz}\left(\frac{z^2}{\sin^2z}\right)
+&=\frac{2z\sin^2z-2z^2\sin z\cos z}{\sin^4z}\\
+&=\frac{2z\sin z-2z^2\cos z}{\sin^3z}\\
+&=\left(\frac z{\sin z}\right)^2
+\frac{2(\sin z-z\cos z)}{z\sin z}.
+\end{aligned}
+\]
+第一因子在 $z\to0$ 时趋于 $1$。对第二因子，直接使用第~8~章的\emph{复变量泰勒展开}：
+\[
+\sin z=z-\frac{z^3}{6}+O(z^5),\qquad
+\cos z=1-\frac{z^2}{2}+O(z^4).
+\]
+因此
+\[
+\sin z-z\cos z=\frac{z^3}{3}+O(z^5),
+\qquad z\sin z=z^2+O(z^4),
+\]
+进而
+\[
+\frac{2(\sin z-z\cos z)}{z\sin z}
+=\frac{2z}{3}+O(z^3)\longrightarrow0
+\quad(z\to0).
+\]
+所以 $\operatorname{Res}(\csc^2z,0)=0$。\footnote{译者严谨性补充：原书第194页（原PDF第207页）这里使用洛必达法则求一个复变量极限。为避免将实变量洛必达法则未经说明直接推广到复变量，此处采用已证明的复泰勒级数，结论与原书相同。}\par
+
+最实用的办法之一来自 9.3.1。它没有公认的名称，我们姑且叫它“$f/g'$ 引理”。
+
+\subsection{引理：$f/g'$ 公式}
+设 $f,g$ 都在以 $a$ 为圆心的某开圆盘上正则，$g$ 在 $a$ 处有单零点，且 $f(a)\ne0$。\footnote{$f(a)=0$ 时公式仍成立，但此时 $f/g$ 仅有可去奇点，结果没有那么有趣。}则
+\[
+\boxed{\operatorname{Res}\left(\frac fg,a\right)=\frac{f(a)}{g'(a)}.}
+\]
+\noindent\textbf{证明}\quad 由 9.1.7(3)，$f/g$ 在 $a$ 有单极点；于是 9.3.1 给出
+\[
+\operatorname{Res}\left(\frac fg,a\right)
+=\lim_{z\to a}(z-a)\frac{f(z)}{g(z)}
+=\lim_{z\to a}\frac{f(z)}{[g(z)-g(a)]/(z-a)}
+=\frac{f(a)}{g'(a)}.
+\]
+\hfill$\square$
+
+\subsection{例题}
+求函数
+\[
+\frac{e^{iz^3}}{(z^2+1)(z+2i)^3}
+\]
+在 $z=i$ 处的留数。
+
+\noindent\textbf{解}\quad 分子 $f(z)=e^{iz^3}$ 在 $\C$ 上正则且处处非零。分母 $g(z)=(z^2+1)(z+2i)^3$ 也处处正则，在 $i,-i$ 有单零点，在 $-2i$ 有三阶零点。因此商函数在 $i,-i$ 有单极点，在 $-2i$ 有三阶极点。由 9.3.4，
+\[
+\begin{aligned}
+\operatorname{Res}\left(\frac fg,i\right)
+&=\frac{f(i)}{g'(i)}
+=\frac{e^{i(i)^3}}{3(i^2+1)(i+2i)^2+2i(i+2i)^3}\\
+&=\frac{e}{2i(27i^3)}=\boxed{\frac e{54}}.
+\end{aligned}
+\]

@@ -1,0 +1,642 @@
+\section*{习题 3.69—3.70：格林函数与分布极限}
+\Sol{3.69}
+（1）本书采用
+$\widehat h(\omega)=\int_\R h(t)e^{i\omega t}\,dt$，因而
+$\mathcal F[\dot G]=-i\omega\widehat G$。
+对 $\dot G+aG=\delta$（$a>0$），
+\[
+\boxed{\widehat G_+(\omega)=\frac1{a-i\omega}},
+\qquad
+\boxed{G_+(t)=\theta(t)e^{-at}}.
+\]
+由于频域乘子 $a-i\omega$ 在实轴不为零，这个格林函数是唯一的\emph{缓增分布}解。但如果不限制增长，原微分方程的全部局部可积函数分布解为
+\[
+\boxed{G(t)=\theta(t)e^{-at}+C e^{-at}},\quad C\in\C;
+\]
+齐次项在负无穷处指数增长，因此仅 $C=0$ 是缓增分布。
+（2）在 $t<0,t>0$ 上分别有
+$G_-(t)=C_-e^{-at}$、
+$G_+(t)=C_+e^{-at}$。
+分布导数的狄拉克系数等于
+$G(0+)-G(0-)=C_+-C_-$。
+右端是单位狄拉克，故须
+$\boxed{C_+-C_-=1}$，得
+$G(t)=C_-e^{-at}+\theta(t)e^{-at}$，与（1）吻合。
+（3）对 $\dot G-aG=\delta$，傅里叶变换给出
+\[
+\boxed{\widehat G_-(\omega)=\frac1{-a-i\omega}},
+\qquad
+\boxed{G_-(t)=-\theta(-t)e^{at}}.
+\]
+非缓增的最一般解还可加
+$C e^{at}$：
+\[
+\boxed{G(t)=-\theta(-t)e^{at}+C e^{at}}.
+\]
+直接分段求解时，
+$G(t)=C_-e^{at}$（$t<0$）和
+$G(t)=C_+e^{at}$（$t>0$），且仍满足
+$C_+-C_-=1$。在缓增分布类中唯一选择为 $C_+=0,C_-=-1$。
+（4）对于 $\dot x+ax=f$，
+$\theta(t)e^{-at}$ 同时因果且属于
+$L^1\cap L^2\cap\mathcal S'$。
+对于 $\dot x-ax=f$，因果格林函数是
+$\theta(t)e^{at}$，它在正无穷处指数增长，既不属于 $L^2$，也不是缓增分布；唯一缓增（并属于 $L^2$）的格林函数
+$-\theta(-t)e^{at}$ 是反因果的。因此后一方程不存在同时因果又属于 $L^2$ 或 $\mathcal S'$ 的格林函数。
+
+\Sol{3.70}
+（1a）对 $a>0$，前题的缓增格林函数分别为
+$G_a^+(t)=\theta(t)e^{-at}$、
+$G_a^-(t)=-\theta(-t)e^{at}$。
+由控制收敛，它们在 $\mathcal S'$ 中有极限
+\[
+\boxed{G_a^+\longrightarrow\theta(t)},\qquad
+\boxed{G_a^-\longrightarrow-\theta(-t)}
+\quad(a\downarrow0).
+\]
+在 $t\ne0$ 处也逐点收敛；但
+$\|G_a^\pm\|_2=(2a)^{-1/2}\to\infty$，
+故不能说在 $L^2$ 范数下收敛。
+频域等价式为
+\[
+\frac1{a-i\omega}\to
+\pi\delta(\omega)+i\operatorname{PV}\frac1\omega,
+\qquad
+\frac1{-a-i\omega}\to
+-\pi\delta(\omega)+i\operatorname{PV}\frac1\omega .
+\]
+（1b）两个极限不相同；其差恰为常数分布
+$\theta(t)+\theta(-t)=1$（单点处取值不影响分布）。
+（1c）因
+$D\theta=\delta$，
+$D[-\theta(-t)]=\delta$，所以两个极限都满足
+$\dot x=\delta$。
+（2）若 $Dx=\delta$，则
+$D(x-\theta)=0$。
+导数为零的分布为常数，故所有缓增分布解为
+\[
+\boxed{x(t)=\theta(t)+C,\qquad C\in\C}.
+\]
+上述两个极限分别对应 $C=0$ 与 $C=-1$；这说明频率零点处允许额外 $\delta(\omega)$ 分量，也说明不同的 $a>0$ 稳定化方式会选择不同的积分常数。
+
+\section*{习题 3.71—3.73：一阶方程、零频极限及可解性}
+\Sol{3.71}
+（1）令 $\alpha>0$ 以便 $f=\theta e^{-\alpha t}\in L^2$，在本书正号约定下
+\[
+\widehat x=\frac{\widehat f}{1-i\omega}
+=\frac1{(1-i\omega)(\alpha-i\omega)}.
+\]
+对于 $\alpha\ne1$，逆变换为
+\[
+x_0(t)=\theta(t)\frac{e^{-\alpha t}-e^{-t}}{1-\alpha}.
+\]
+这是唯一 $L^2(\R)$ 解。普通微分方程的全体解为
+$\boxed{x(t)=x_0(t)+Ce^{-t}}$。
+以 $x(1)=1$ 确定
+$\boxed{C=e\!\left[1-\frac{e^{-\alpha}-e^{-1}}{1-\alpha}\right]}$。
+即使 $\alpha\le0$、傅里叶积分不能按 $L^2$ 函数使用，卷积/常微分方程的上述显式公式仍作为局部绝对连续解成立（$\alpha\ne1$）。
+当 $\alpha=1$，两个极点合并：
+\[
+\boxed{x_0(t)=\theta(t)\,t e^{-t}},\qquad
+x=x_0+Ce^{-t},\qquad
+\boxed{x(1)=1\Longrightarrow C=e-1}.
+\]
+（2）取 $f(t)=\operatorname{sgn}t$（属于 $\mathcal S'$，不属于 $L^2$）。因果衰减卷积给出
+\[
+x_0(t)=
+\begin{cases}-1,&t<0,\\1-2e^{-t},&t\ge0.\end{cases}
+\]
+在 $t=0$ 连续，且逐段有 $x_0'+x_0=\operatorname{sgn}t$。全体普通解仍为
+$x=x_0+Ce^{-t}$；当 $x(1)=1$，得 $\boxed{C=2}$。
+$Ce^{-t}$ 在 $t\to-\infty$ 指数增长，不属于 $\mathcal S'$；故以上 $x_0$ 是唯一缓增分布解，不能把任意常数项说成缓增分布。
+
+\Sol{3.72}
+（1）方程的频域乘子为 $i(1-\omega)$，在实频率 $\omega=1$ 有一个简单零点。
+一个缓增基本解是
+$G_0(t)=\theta(t)e^{-it}$，满足
+$(D+i)G_0=\delta$。
+$\mathcal F[G_0]=\pi\delta(\omega-1)+i\operatorname{PV}(1/(\omega-1))$；
+$\ker_{\mathcal S'}(D+i)=\operatorname{span}\{e^{-it}\}$，于是
+\[
+\boxed{G(t)=\theta(t)e^{-it}+Ce^{-it}},\quad C\in\C
+\]
+是全部缓增格林函数（均不属于 $L^2$）。
+（2）令 $f=\theta e^{-t}$，取因果特解
+\[
+x_0(t)=\theta(t)\int_0^t e^{-i(t-s)}e^{-s}\,ds
+=\boxed{\theta(t)\frac{e^{-it}-e^{-t}}{1-i}}.
+\]
+故全体解是 $x=x_0+Ce^{-it}$，条件 $x(1)=1$ 给出
+$\boxed{C=e^i\left[1-\frac{e^{-i}-e^{-1}}{1-i}\right]}$。
+（3）取 $f=\operatorname{sgn}t$，可构造在整个实轴有界、连续的特解
+\[
+x_0(t)=\begin{cases}
+i,&t<0,\\-i+2i e^{-it},&t\ge0.
+\end{cases}
+\]
+两侧满足 $\dot x_0+i x_0=\pm1$，在零点无跳跃狄拉克；
+所以 $x=x_0+Ce^{-it}$ 为全体解。若还要求 $x(1)=1$，
+$\boxed{C=e^i[1+i-2i e^{-i}]}$。
+（4）对于 3.71 的 $(D+1)$，频域因子 $1-i\omega$ 在实轴无零点，所以在 $\mathcal S'$ 内只有一个格林函数；
+本题的 $i(1-\omega)$ 有实零点，故在 $\mathcal S'$ 中允许任意一个 $Ce^{-it}$ 齐次项，格林函数不唯一。不能把两种方程的\emph{普通 ODE 通解}与它们在 $\mathcal S'$ 中的解数混为一谈。
+
+\Sol{3.73}
+（1）$f=\sin t$ 时，在整轴缓增类中唯一解为
+\[
+\boxed{x(t)=\frac{a\sin t-\cos t}{a^2+1}}.
+\]
+直接求导验证 $x'+ax=\sin t$；普通解还可加 $Ce^{-at}$，它不属于整轴缓增类。
+（2a）由平移定理，
+\[
+\widehat{x_a}(\omega)=
+\frac{2i\sin\omega}{a-i\omega}\,\widehat h(\omega).
+\]
+对任意 $a>0$，利用 $|\sin\omega|\le|\omega|$，
+\[
+\left|\frac{2i\sin\omega}{a-i\omega}\right|
+\le2,\qquad
+\boxed{\|x_a\|_2\le2\|h\|_2}.
+\]
+这里 $L^2$ 解存在且唯一。
+（2b）对几乎所有 $\omega$，乘子随 $a\downarrow0$ 趋于
+$-2\sin\omega/\omega$，并一致有界于 $2$；
+普朗歇雷尔与控制收敛给出
+\[
+\boxed{\widehat{\widetilde x}(\omega)
+=-\frac{2\sin\omega}{\omega}\widehat h(\omega)},\qquad
+\boxed{\widetilde x(t)=-\int_{t-1}^{t+1}h(s)\,ds},
+\quad\|\widetilde x\|_2\le2\|h\|_2.
+\]
+该极限既为 $L^2$ 强极限，也满足分布方程
+$\widetilde x'=h(t-1)-h(t+1)$。
+（3a）对于和号输入，
+\[
+\widehat{x_a}=
+\frac{2\cos\omega}{a-i\omega}\widehat h,\qquad
+\boxed{\|x_a\|_2\le\frac2a\|h\|_2}.
+\]
+（3b）\textbf{原题结论不能对一般 $L^2$ 输入成立。}
+零频处乘子趋于 $2i\cos\omega/\omega$，不是 $L^2$ 有界乘子。精确地，因收敛乘子逐点存在，
+\[
+x_a\longrightarrow\widetilde x\text{ 于 }L^2
+\quad\Longleftrightarrow\quad
+\frac{\cos\omega}{\omega}\widehat h(\omega)\in L^2(\R).
+\]
+当此条件成立，用
+$|a-i\omega|^{-1}\le|\omega|^{-1}$ 及控制收敛可证明
+$\widehat{\widetilde x}=(2i\cos\omega/\omega)\widehat h$。
+例如取 $h(t)=e^{-t^2}$，则 $\widehat h(0)=\sqrt\pi\ne0$，
+\[
+\|x_a\|_2^2
+=\frac1{2\pi}\int_\R
+\frac{4\cos^2\omega}{a^2+\omega^2}|\widehat h(\omega)|^2\,d\omega
+\longrightarrow\infty.
+\]
+故此时不存在 $L^2$ 极限，亦不存在独立于 $h$ 的统一估计常数。应保留原题要求并将这一条件缺失列入原印核查记录。
+
+\section*{习题 3.74—3.76：微分激励与能量恒等式}
+\Sol{3.74}
+（1）变换 $a\dot x+bx=\dot f$ 得
+$(b-ia\omega)\widehat x=-i\omega\widehat f$，所以
+\[
+\boxed{\widehat x(\omega)
+=\frac{-i\omega}{b-ia\omega}\widehat f(\omega)}.
+\]
+对于 $a,b>0$，
+$\sup_{\omega\in\R}|\omega|/\sqrt{b^2+a^2\omega^2}=1/a$，故
+$\boxed{\|x\|_2\le a^{-1}\|f\|_2}$，且 $1/a$ 是最优算子范数。
+（2）$a=b=1$ 时
+$(-i\omega)/(1-i\omega)=1-1/(1-i\omega)$，所以
+\[
+\boxed{x=f+x_1,\qquad
+x_1=-\theta(t)e^{-t}*f}.
+\]
+因为 $(D+1)x_1=-f$，这正是原书要求写出的方程
+$\boxed{\dot x_1+x_1=-f}$。
+（3）若 $f=\delta$，则
+$\boxed{x=\delta-\theta(t)e^{-t}}$；
+若 $f=\theta$，由于
+$\theta e^{-t}*\theta=\theta(t)(1-e^{-t})$，
+得
+$\boxed{x=\theta(t)e^{-t}}$。
+二者均在 $\mathcal S'$ 中求得；不能把 $\delta$ 输入或 $\theta$ 输入称为属于 $L^2$。
+
+\Sol{3.75}
+（1）对任意 $\beta>0$，因果格林核
+$G_\beta(t)=\theta(t)e^{-\beta t}$ 的变换为
+$(\beta-i\omega)^{-1}$。
+于是
+\[
+\boxed{\widehat v_\beta(\omega)=
+\frac1{(1-i\omega)(\beta-i\omega)}},\qquad
+v_\beta(t)=
+\begin{cases}
+\displaystyle\theta(t)\frac{e^{-t}-e^{-\beta t}}{\beta-1},
+&\beta\ne1,\\[2mm]
+\theta(t)t e^{-t},&\beta=1.
+\end{cases}
+\]
+当 $\beta\downarrow0$，逐点及 $\mathcal S'$ 极限为
+$\boxed{v^{(0)}(t)=\theta(t)(1-e^{-t})}$。
+但 $v^{(0)}(t)\to1$（$t\to+\infty$），所以
+$v^{(0)}\notin L^2$，故\emph{不存在} $L^2$ 范数收敛。
+（2）对 $\beta=0$ 直接积分：
+$v(t)=\int_{-\infty}^t\theta(s)e^{-s}ds=
+\theta(t)(1-e^{-t})$，由零前史条件选择积分常数。末速度为
+$\boxed{v^{(0)}(+\infty)=1}$，最终动能
+$\boxed{K_\infty=\tfrac12}$。
+（3a）外力功为
+\[
+W_\beta=\int_\R f(t)v_\beta(t)dt
+=\frac1{\beta-1}\left(\frac12-\frac1{\beta+1}\right)
+=\boxed{\frac1{2(\beta+1)}}.
+\]
+在 $\beta=1$ 处取连续值 $1/4$。因此
+$\boxed{W_f^{(0)}=\lim_{\beta\downarrow0}W_\beta=\tfrac12}$。
+又
+$\int_0^\infty e^{-t}(1-e^{-t})dt=1/2$，
+且对 $0<\beta\le1$ 速度满足 $0\le v_\beta(t)\le1$，故可对功的时间积分使用控制收敛；
+无阻尼时 $W=K_\infty-K_{-\infty}=1/2$。
+（3b）帕塞瓦尔（本书未酉归一化）给出
+\[
+\begin{aligned}
+W_\beta&=\frac1{2\pi}\int_\R
+\frac{|\widehat f(\omega)|^2}{\beta-i\omega}\,d\omega\\
+&=\frac1{2\pi}\int_\R
+\frac{\beta\,d\omega}{(\beta^2+\omega^2)(1+\omega^2)}
+=\frac1{2(\beta+1)}.
+\end{aligned}
+\]
+虚部由于 $|\widehat f|^2$ 为偶函数而积分为零。
+中间的实积分可由上半平面 $\omega=i,i\beta$ 的留数（$\beta=1$ 为二阶极点），或部分分式得
+$\int_\R[(\omega^2+\beta^2)(\omega^2+1)]^{-1}d\omega
+=\pi/[\beta(\beta+1)]$。
+（3c）使用泊松核的分布极限
+\[
+\frac{\beta}{\beta^2+\omega^2}
+\ \longrightarrow\ \pi\delta(\omega)
+\quad\text{于 }\mathcal S'(\R),
+\]
+以及光滑有界的测试因子 $(1+\omega^2)^{-1}$（这里它不是施瓦茨，但可独立以控制与近似恒等核论证），得到
+\[
+\lim_{\beta\downarrow0}W_\beta
+=\frac1{2\pi}\int_\R\frac{\pi\delta(\omega)}
+{1+\omega^2}\,d\omega=\boxed{\tfrac12}.
+\]
+与时间直接积分及留数法一致。
+
+\Sol{3.76}
+（1）对实值 $f\in L^1\cap L^2$，
+\[
+\boxed{\widehat v_\beta(\omega)=
+\frac{\widehat f(\omega)}{\beta-i\omega}},
+\qquad v_\beta=G_\beta*f,\quad
+G_\beta=\theta(t)e^{-\beta t}.
+\]
+（2）利用实值条件
+$\widehat f(-\omega)=\overline{\widehat f(\omega)}$，
+$\lvert\widehat f\rvert^2$ 为偶函数。由帕塞瓦尔，
+\[
+\boxed{W_\beta=
+\frac1{2\pi}\int_\R
+\frac{\beta\,|\widehat f(\omega)|^2}
+{\beta^2+\omega^2}\,d\omega}.
+\]
+因为 $f\in L^1$ 保证 $\widehat f$ 有界连续，在 $\omega=0$ 处可用泊松核近似恒等式，得到
+\[
+\boxed{W_f^{(0)}=\lim_{\beta\downarrow0}W_\beta
+=\tfrac12\bigl|\widehat f(0)\bigr|^2}.
+\]
+（3）零阻尼及条件 $v(-\infty)=0$ 给出
+$v^{(0)}(t)=\int_{-\infty}^t f(s)ds$。
+故
+$\boxed{v^{(0)}(+\infty)=\int_\R f(s)ds=\widehat f(0)}$，
+而
+\[
+\int_\R f(t)v^{(0)}(t)dt
+=\int_\R v^{(0)\prime}(t)v^{(0)}(t)dt
+=\tfrac12\lvert\widehat f(0)\rvert^2,
+\]
+与频域极限相同（$f$ 实值、速度绝对连续且有界）。
+（4）$\boxed{W_f^{(0)}=0\iff\int_\R f(t)\,dt=0}$，
+即实外力的总冲量为零；这并不要求 $f$ 在每个时刻都为零。
+
+\section*{习题 3.77—3.80：共振与二阶格林函数}
+\Sol{3.77}
+对 $s\in\{-1,+1\}$ 统一写方程
+$(D+ia)x=\delta(t)+s\delta(t-1)$。
+由傅里叶变换
+\[
+i(a-\omega)\widehat x(\omega)=1+s e^{i\omega}.
+\]
+即使分母在实轴 $\omega=a$ 有零点，在 $\mathcal S'$ 中也始终可按主值解，并可加
+$C\delta(\omega-a)$。在时域，一个直接可验证的特解为
+\[
+x_{a,s}(t)=\theta(t)e^{-iat}
++s\,\theta(t-1)e^{-ia(t-1)},
+\qquad
+\boxed{x=x_{a,s}+C e^{-iat}}.
+\]
+对 $t>1$，$x_{a,s}=e^{-iat}(1+s e^{ia})$；对 $t<0$，$x_{a,s}=0$。
+若 $x\in L^2(\R)$，负半轴必须令 $C=0$，而正半轴必须满足
+$1+s e^{ia}=0$。因此：
+\[
+\boxed{\begin{aligned}
+s=-1:&\quad a=2k\pi,\quad k\in\mathbb Z,\\
+s=+1:&\quad a=(2k+1)\pi,\quad k\in\mathbb Z.
+\end{aligned}}
+\]
+这些参数下唯一 $L^2$ 解为
+$\boxed{x(t)=e^{-iat}\mathbf1_{(0,1)}(t)}$。
+（2）对原题差号：
+\[
+\begin{array}{c|c|c}
+a&\text{普通/缓增分布通解}&L^2\text{ 是否可解}\\\hline
+0&\mathbf1_{(0,1)}(t)+C&\text{是，}C=0\\
+\pi&\theta(t)e^{-i\pi t}-\theta(t-1)e^{-i\pi(t-1)}+Ce^{-i\pi t}&\text{否}\\
+2\pi&e^{-2\pi it}\mathbf1_{(0,1)}(t)+Ce^{-2\pi it}&\text{是，}C=0
+\end{array}
+\]
+（3）对和号，在 $a=0,\pi,2\pi$ 的最一般解始终可使用
+$\theta(t)e^{-iat}+\theta(t-1)e^{-ia(t-1)}+Ce^{-iat}$；
+其中只有 $a=\pi$ 可取 $C=0$ 得到 $L^2$ 解
+$e^{-i\pi t}\mathbf1_{(0,1)}$，而 $a=0$ 与 $a=2\pi$ 均没有 $L^2$ 解。
+上述通解都属于 $\mathcal S'$，因为它们至多有界；这里与具有实频零点却不存在 $L^2$ 解不矛盾。
+
+\Sol{3.78}
+（1）求 $(D^2+1)G=\delta$。在傅里叶空间
+$(1-\omega^2)\widehat G=1$，可取
+$\widehat G_0=\operatorname{PV}[1/(1-\omega^2)]$，其逆变换为
+\[
+\boxed{G_0(t)=\frac12\sin|t|}.
+\]
+由于频域乘子的实零点是 $\pm1$，全部缓增格林函数可以再加
+$Ae^{it}+Be^{-it}$，或等价写为
+\[
+\boxed{G(t)=\tfrac12\sin|t|+A\cos t+B\sin t}.
+\]
+这也已经是\emph{不限制缓增性}的全部分布/经典分段通解，因为两个齐次基函数均有界，故不存在遗漏的指数增长齐次项。
+因果格林函数为
+\[
+\boxed{G_{\mathrm c}(t)=\theta(t)\sin t
+=\tfrac12\sin|t|+\tfrac12\sin t}.
+\]
+它是缓增分布，但 $\int_0^\infty\sin^2t\,dt=\infty$，故不属于 $L^2$；事实上任一基本解都不可能同时在正、负两端平方可积。
+（2）不用傅里叶变换，在 $t\ne0$ 解
+$G_\pm=A_\pm\cos t+B_\pm\sin t$。
+若 $G$ 在零点不连续，则 $G''$ 会含有 $\delta'$，故须
+$G(0+)=G(0-)$，即 $A_+=A_-$。
+单位狄拉克的条件为
+$G'(0+)-G'(0-)=1$，即 $B_+-B_-=1$。
+因此分段解族等价于前面的二参数通解，选择 $G_-=0$ 得到因果表达式。
+
+\Sol{3.79}
+对 $D^2G=\delta$，频域方程
+$-\omega^2\widehat G=1$，
+可取
+$\widehat G_0=-\operatorname{Pf}(1/\omega^2)$，
+对应
+$G_0(t)=|t|/2$。
+因零点 $\omega=0$ 为二阶，可在频域加
+$A\delta+B\delta'$，逆变换对应任意一次多项式：
+\[
+\boxed{G(t)=\tfrac12|t|+At+B}.
+\]
+因果基本解是 $\boxed{G_{\mathrm c}(t)=t\theta(t)}$，
+其分布二阶导数是 $\delta$。
+直接分段法令 $G_\pm(t)=a_\pm t+b_\pm$；
+由连续性 $b_+=b_-$ 和导数跳跃 $a_+-a_-=1$，
+仍得到上述通解。
+它们均属于 $\mathcal S'$，但没有一个属于全实轴的 $L^2$，因为两侧的一次斜率不可能同时为零（其差必须为 $1$）。
+
+\Sol{3.80}
+第一方程 $(D^2-1)G=\delta$ 的傅里叶乘子为
+$-(1+\omega^2)$，在实轴无零点，因此\emph{唯一缓增}格林函数为
+\[
+\boxed{\widehat G=-\frac1{1+\omega^2}},\qquad
+\boxed{G(t)=-\tfrac12e^{-|t|}}.
+\]
+普通 ODE 的全部基本解还可加
+$Ae^t+Be^{-t}$，这些新增项除系数均为零外均不在整轴缓增类。
+因果解 $\theta(t)\sinh t$ 是普通分布解，但不是缓增分布。
+
+对 $(D^2+D)G=\delta$，傅里叶乘子
+$-\omega^2-i\omega$ 在实轴仅有一个简单零点 $\omega=0$。
+选择因果缓增解
+\[
+\boxed{G_+(t)=\theta(t)(1-e^{-t})}.
+\]
+所有缓增解为 $G_++C$；不限制缓增性时的二参数通解为
+\[
+\boxed{G(t)=\theta(t)(1-e^{-t})+C+De^{-t}}.
+\]
+其中 $De^{-t}$ 在负无穷处增长，因而傅里叶变换法在 $\mathcal S'$ 中不会产生该方向。
+
+对 $(D^2-D)G=\delta$，可选择缓增解
+\[
+\boxed{G_-(t)=\theta(-t)(1-e^t)}.
+\]
+它在原点连续，左导数 $-1$、右导数 $0$，导数跳跃为 $1$，故确满足方程。
+所有缓增解为 $G_-+C$，普通分布的二参数通解为
+\[
+\boxed{G(t)=\theta(-t)(1-e^t)+C+De^t}.
+\]
+这时因果基本解为 $\theta(t)(e^t-1)$，在正无穷处指数增长，
+故\emph{不}属于 $\mathcal S'$。
+
+\textbf{比较：}$(D^2-1)$ 在 $\mathcal S'$ 中无齐次自由度，
+$(D^2\pm D)$ 各有一个常数齐次自由度；均少于不限制增长时预期的两个常数。
+原因在于 $\mathcal S'$ 排除了 $e^{\pm t}$ 型指数增长解，
+而不是傅里叶变换遗漏了合法的缓增解。
+
+\section*{习题 3.81—3.84：强迫二阶方程的完整解}
+\Sol{3.81}
+频域满足
+$-\omega^2\widehat x=1/(1-i\omega)$；
+因此可以选取 $\operatorname{Pf}(1/\omega^2)$ 的分布解，再加任意
+$A\delta+B\delta'$，其时域差别恰是一次多项式。
+最便于核验的特解是
+\[
+x_{\mathrm c}(t)=\boxed{\theta(t)(t-1+e^{-t})}.
+\]
+因为在 $t=0$ 有 $x_{\mathrm c}(0+)=x_{\mathrm c}'(0+)=0$，
+其分布二阶导数不会产生 $\delta,\delta'$ 项，而
+$x_{\mathrm c}''=\theta(t)e^{-t}$。
+所以所有缓增分布解（亦为全部局部绝对连续的一阶导数解）为
+\[
+\boxed{x(t)=\theta(t)(t-1+e^{-t})+At+B}.
+\]
+由在负半轴取零，可得唯一因果解 $A=B=0$。
+直接两次积分亦得：当 $t<0$，$x_-=At+B$；
+当 $t>0$，$x_+=t-1+e^{-t}+At+B$；
+在零点要求函数及一阶导数连续，正是上述结果。
+这里频域的 $\delta$ 与 $\delta'$ 齐次自由度对应时间域的常数和线性项。
+
+\Sol{3.82}
+对 $(D^2-1)x=\theta(t)e^{-2t}$，频域有
+$\widehat x=-\widehat f/(1+\omega^2)$；
+因 $1+\omega^2$ 在实轴无零点，缓增解\emph{唯一}：
+\[
+x_*(t)=-\frac12\int_0^\infty
+e^{-|t-s|}e^{-2s}\,ds
+=\boxed{\begin{cases}
+-\frac16 e^t,&t<0,\\[1mm]
+-\frac12e^{-t}+\frac13e^{-2t},&t\ge0.
+\end{cases}}
+\]
+这个解属于 $L^2(\R)\cap\mathcal S'(\R)$，且是\emph{唯一} $L^2$ 解。
+若不要求缓增性，通解为
+$\boxed{x=x_*+Ae^t+Be^{-t}}$。
+要求 $x(t)=0$ 对 $t<0$ 成立，则取
+$A=1/6,B=0$，得到
+\[
+\boxed{x_{\mathrm c}(t)=
+\theta(t)\left(\frac16e^t-\frac12e^{-t}+\frac13e^{-2t}\right)}.
+\]
+该解在 $t=0$ 的函数及一阶导数都连续，
+满足原方程，但在正无穷远按 $e^t/6$ 增长，
+\emph{不属于} $L^2$，也\emph{不属于}缓增分布空间 $\mathcal S'$。
+这里不能把仅靠逆傅里叶方法得到的唯一缓增解误称为全部 ODE 解。
+
+\Sol{3.83}
+对 $(D^2+D)x=\theta(t)e^{-t}$，频域乘子
+$-\omega^2-i\omega$ 在 $\omega=0$ 有一个实零点，
+故缓增解可差一个常数。
+满足零前史的因果特解为
+\[
+\boxed{x_{\mathrm c}(t)=
+\theta(t)\bigl[1-(1+t)e^{-t}\bigr]}.
+\]
+确有
+$x_{\mathrm c}'=\theta(t)t e^{-t}$、
+$x_{\mathrm c}''+x_{\mathrm c}'=\theta(t)e^{-t}$；
+原点的函数及一阶导数均连续。
+全部普通解：
+\[
+\boxed{x=x_{\mathrm c}+A+Be^{-t}};
+\]
+所有缓增分布解为 $x_{\mathrm c}+A$，因为
+$e^{-t}$ 在负无穷远指数增长。
+因果解属于 $\mathcal S'$，但在正无穷远趋于 $1$，不属于 $L^2$。
+事实上任意缓增解 $x_{\mathrm c}+A$ 的左右极限分别为
+$A$ 与 $1+A$，不可能同时为零，所以\emph{不存在}全实轴 $L^2$ 解。
+
+\Sol{3.84}
+对 $(D^2+1)x=\theta(t)e^{-t}$，频域中
+$(1-\omega^2)\widehat x=1/(1-i\omega)$。
+因乘子在 $\omega=\pm1$ 有两个简单实零点，
+傅里叶方法在 $\mathcal S'$ 中给出的通解为一特解再加
+$A e^{it}+B e^{-it}$，即两个实三角基函数的线性组合。
+因果特解为
+\[
+\boxed{x_{\mathrm c}(t)=
+\frac{\theta(t)}2\bigl(e^{-t}-\cos t+\sin t\bigr)}.
+\]
+它在原点连同一阶导数均为零，直接计算
+$x_{\mathrm c}''+x_{\mathrm c}=\theta(t)e^{-t}$；
+故
+\[
+\boxed{x=x_{\mathrm c}+A\cos t+B\sin t}.
+\]
+所有这些解均为缓增分布，傅里叶变换法在 $\mathcal S'$ 内没有遗漏齐次解。
+但因果解在 $t\to\infty$ 持续振荡，不属于 $L^2$。
+若要求 $L^2$，两个无衰减振荡分量无法同时在正负两端消去，
+因此无 $L^2(\R)$ 解。
+
+\section*{习题 3.85—3.86：共振与截断波的分布极限}
+\Sol{3.85}
+（1a）对 $\alpha\ne1$，
+\[
+(D+i)\bigl(C_\alpha e^{-i\alpha t}\bigr)
+=i(1-\alpha)C_\alpha e^{-i\alpha t}.
+\]
+故最一般解为
+\[
+\boxed{x(t)=\frac{e^{-i\alpha t}}{i(1-\alpha)}
++Ce^{-it}},\qquad \alpha\ne1.
+\]
+直接积分因子 $e^{it}$ 给出相同结果。
+傅里叶空间对应
+$i(1-\omega)\widehat x=2\pi\delta(\omega-\alpha)$；
+当 $\alpha\ne1$ 可直接求商，再加
+$A\delta(\omega-1)$，反演即上式。
+（1b）共振 $\alpha=1$ 时，直接积分
+$(e^{it}x)'=1$，得到
+\[
+\boxed{x(t)=(t+C)e^{-it}}.
+\]
+频域中
+$\mathcal F[t e^{-it}]=-2\pi i\delta'(\omega-1)$，
+且
+$(\omega-1)\delta'(\omega-1)=-\delta(\omega-1)$，
+因此
+$i(1-\omega)[-2\pi i\delta'(\omega-1)]
+=2\pi\delta(\omega-1)$，独立验证共振解。
+
+（2）对 $\ddot x+x=\sin(\alpha t)$，
+若 $\alpha^2\ne1$，直接代入（或在频域对
+$\widehat{\sin\alpha t}=i\pi[\delta(\omega-\alpha)-\delta(\omega+\alpha)]$ 除以 $1-\omega^2$），得到
+\[
+\boxed{x(t)=\frac{\sin(\alpha t)}{1-\alpha^2}
++A\cos t+B\sin t}.
+\]
+当 $\alpha=1$，分母与狄拉克的支撑重合，普通频域商不合法；
+利用实轴简单零点与 $\delta'$ 的分布乘法或直接代入，
+\[
+\boxed{x(t)=-\frac t2\cos t
++A\cos t+B\sin t}.
+\]
+确有 $(D^2+1)(-\tfrac12t\cos t)=\sin t$。
+若允许任意实 $\alpha$，$\alpha=-1$ 也发生共振；
+此时右端为 $-\sin t$，相应特解为 $+\tfrac12t\cos t$。
+这里的频域方法求得的解都属于 $\mathcal S'$，但共振项随 $|t|$ 线性增长，不能称为有界稳态振动。
+
+\Sol{3.86}
+记 $L=2n\pi$，则
+$f_n=\sin t\,\mathbf1_{(-L,L)}(t)$。
+由于 $\sin(\pm L)=0$，$f_n$ 在边界连续，
+其一阶分布导数没有狄拉克项，而二阶导数含有导数跳跃：
+\[
+\boxed{f_n''=-\sin t\,\mathbf1_{(-L,L)}(t)
++\delta(t+L)-\delta(t-L)}.
+\]
+（1b）因此
+$(D^2+1)f_n=\delta(t+L)-\delta(t-L)$，
+最一般分布解为
+\[
+\boxed{x(t)=f_n(t)+A\cos t+B\sin t}.
+\]
+（2）对两侧取傅里叶变换，
+\[
+(1-\omega^2)\widehat f_n(\omega)
+=e^{-iL\omega}-e^{iL\omega}.
+\]
+由于 $L=2n\pi$，右端在 $\omega=\pm1$ 也为零，
+而且这些点处的商有可去奇点。
+$f_n$ 有紧支集，故其傅里叶变换是良定义的连续函数，
+由傅里叶反演唯一确定：
+\[
+\boxed{g_n(t)=f_n(t)}.
+\]
+这里相同的频域乘法方程允许加
+$\delta(\omega\pm1)$ 型齐次分布，但原题明确定义的
+$\widehat g_n$ 是\emph{作为普通连续函数延拓的商}，
+不包括额外狄拉克项。
+（3）对任意施瓦茨测试函数，
+$\int_\R e^{\pm iL\omega}\varphi(\omega)d\omega\to0$
+（黎曼—勒贝格引理），故
+\[
+\boxed{e^{-iL\omega}-e^{iL\omega}\to0}
+\quad\text{于 }\mathcal S'(\R).
+\]
+另一方面 $f_n(t)\to\sin t$，且
+$|f_n(t)|\le1$，由控制收敛
+$f_n\to\sin t$ 于 $\mathcal S'$；傅里叶变换连续性推出
+\[
+\boxed{\frac{e^{-iL\omega}-e^{iL\omega}}{1-\omega^2}
+\longrightarrow
+i\pi[\delta(\omega-1)-\delta(\omega+1)]}
+\quad\text{于 }\mathcal S'(\R).
+\]
+于是可见：\emph{分子趋零并不意味着分母具有实轴零点的商也趋零}。
+后者的极限恰好集中在 $\omega=\pm1$ 的共振频率上。

@@ -1,0 +1,38 @@
+% Figure 4.1: ordered 12-piece keyhole contour; paths may retrace the two cut lips.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=1.08,>=Stealth,line cap=round]
+  \draw[gray!60,->] (-3.75,0)--(3.85,0) node[right] {$\Re z$};
+  \draw[gray!60,->] (0,-3.55)--(0,3.55) node[above] {$\Im z$};
+  % Positive-axis upper lip, upper indentation at z=1, upper outer semicircle.
+  \draw[very thick] (.22,0)--(.78,0);
+  \draw[very thick] (.78,0) arc[start angle=180,end angle=0,radius=.22];
+  \draw[very thick] (1.22,0)--(3.3,0);
+  \draw[very thick] (3.3,0) arc[start angle=0,end angle=180,radius=3.3];
+  % Negative-axis upper lip, clockwise full circle around z=-1, lower lip.
+  \draw[very thick] (-3.3,0)--(-1.22,0);
+  \draw[very thick] (-1.22,0) arc[start angle=180,end angle=-180,radius=.22];
+  \draw[very thick] (-1.22,0)--(-3.3,0);
+  \draw[very thick] (-3.3,0) arc[start angle=180,end angle=360,radius=3.3];
+  % Positive-axis lower lip, lower indentation at z=1, and return to origin.
+  \draw[very thick] (3.3,0)--(1.22,0);
+  \draw[very thick] (1.22,0) arc[start angle=0,end angle=-180,radius=.22];
+  \draw[very thick] (.78,0)--(.22,0);
+  \draw[very thick] (.22,0) arc[start angle=0,end angle=-360,radius=.22];
+  \foreach \x/\label in {-1/-1,0/0,1/1} {
+    \fill (\x,0) circle (1.5pt) node[below=7pt] {$\label$};
+  }
+  \node[above] at (.50,.47) {$\gamma_1$};
+  \node[above] at (1.20,.83) {$\gamma_2$};
+  \node[above] at (2.2,.06) {$\gamma_3$};
+  \node[above] at (1.1,3.0) {$\gamma_4$};
+  \node[above] at (-2.2,.07) {$\gamma_5$};
+  \node[above] at (-1.05,.87) {$\gamma_6$};
+  \node[below] at (-2.2,-.07) {$\gamma_7$};
+  \node[below] at (1.1,-3.0) {$\gamma_8$};
+  \node[below] at (2.2,-.07) {$\gamma_9$};
+  \node[below] at (1.11,-.57) {$\gamma_{10}$};
+  \node[below] at (.49,-.52) {$\gamma_{11}$};
+  \node[above left] at (-.05,.88) {$\gamma_{12}$};
+\end{tikzpicture}
+\caption{$-1,0$ 两个支点与 $1$ 处可去奇点的十二段围道。两条支割线的上下唇在图中投影到同一实轴，沿 $\gamma_5,\gamma_7$ 和 $\gamma_1,\gamma_{11}$ 时取不同的对数边界值。}
+\label{fig:gordon-ch04-two-cuts}\end{figure}

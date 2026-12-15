@@ -1,0 +1,161 @@
+\section*{时间演化问题：习题 1.101—1.111 的解答}
+\Sol{1.101}
+（1）设 $a_n=(2/\pi)\int_0^\pi f(x)\sin nx\,dx$。分离变量给出
+\[
+u(x,t)=\sum_{n\ge1}a_ne^{-n^2t}\sin nx,\quad t\ge0,
+\]
+级数在任意 $t\ge0$ 的 $L^2$ 意义下收敛，并满足初值。
+（2）正交性与 $n^2\ge1$ 给出
+$\norm{u(\cdot,t)}_2^2=(\pi/2)\sum|a_n|^2e^{-2n^2t}\le e^{-2t}\norm f_2^2$，
+所以至少按 $e^{-t}$ 衰减；若首个非零系数为 $a_{n_0}$，实际主导速率是 $e^{-n_0^2t}$。
+（3）在 $t\ge t_0>0$ 上，任意多次对 $x,t$ 求导只带来 $n^k$ 的多项式因子。由于
+$\sum n^{2k}e^{-2n^2t_0}<\infty$，由柯西—施瓦茨导数级数一致收敛；故解在 $t>0$ 时为 $C^\infty$。
+
+\Sol{1.102}
+（1）正弦基 $s_n=\sqrt{2/\pi}\sin nx$ 是 $E_t$ 的特征向量，其特征值为 $e^{-n^2t}$。
+（2）$\norm{E_t}=\sup_{n\ge1}e^{-n^2t}=e^{-t}\to0$。
+（3）对 $f=\sum b_ns_n$，
+$\norm{(E_t-I)f}^2=\sum|b_n|^2(e^{-n^2t}-1)^2\to0$（控制收敛），故强收敛；但对每个 $t>0$，
+$\norm{E_t-I}=\sup_n(1-e^{-n^2t})=1$，故不按范数收敛。
+
+\Sol{1.103}
+\textbf{源书原印条件警示：}PDF p.54 把第二个
+周期边界印成 $u_x(-\pi,t)=u_x(-\pi,t)$（恒等式），
+这并未限定右端点的导数；下面按原题标题所说的
+\emph{真正周期边界}
+$u_x(-\pi,t)=u_x(\pi,t)$ 求解。
+（1）若 $f=\sum_{n\in\mathbb Z}a_ne^{inx}$，则
+$u(x,t)=\sum_{n\in\mathbb Z}a_ne^{-n^2t}e^{inx}$。
+（2）$t\to\infty$ 时仅常数模态保留，
+$u(\cdot,t)\to a_0=(2\pi)^{-1}\int_{-\pi}^\pi f$。
+（3）$n=0$ 的系数随时间不变，故零平均性保持。
+（4）记 $P_0$ 是到常数函数的投影，则
+$\norm{E_t-P_0}=\sup_{n\ne0}e^{-n^2t}=e^{-t}\to0$，是范数收敛；而 $t\to0^+$ 时 $E_t\to I$ 强收敛却不范数收敛，因为 $\norm{E_t-I}=1$。
+
+\Sol{1.104}
+各傅里叶系数满足
+$a_n'(t)=-n^2a_n(t)+F_n$，$a_n(0)=f_n$。因此
+\[
+a_0(t)=f_0+tF_0,\qquad
+a_n(t)=f_ne^{-n^2t}+\frac{1-e^{-n^2t}}{n^2}F_n\quad(n\ne0).
+\]
+令 $u=\sum a_n(t)e^{inx}$ 即得对任意有限 $t\ge0$ 的 $L^2$ 解。若 $F_0\ne0$，常数模态线性增长；若 $F_0=0$，则向零平均的平衡解加上保留初值平均数的常数收敛。
+
+\Sol{1.105}
+（1）写 $v_0=\sum_{n\ge1}a_ne_n$，则
+$v(t)=\sum_{n\ge1}a_ne^{-n^2t}e_n$，$t\ge0$。
+（2）双侧指标时使用 $n\in\mathbb Z$，相同公式保留 $n=0$ 常数模态。
+（3）$E_t$ 对角、有界、自伴、紧（$t>0$），单侧时 $\norm{E_t}=e^{-t}$，双侧时 $\norm{E_t}=1$，均有特征值 $e^{-n^2t}$；作为紧算子，谱还包括零这一聚点。$t\to0^+$ 时强而非范数收敛到 $I$；$t\to\infty$ 时单侧范数收敛到零，双侧范数收敛到 $P_{e_0}$，误差不超过 $e^{-t}$。
+
+\Sol{1.106}
+记 $J=T$，则 $J^2=I$，且 $T$ 有界（$\norm T=1$），于是
+\[
+e^{tT}=\cosh t\,I+\sinh t\,T.
+\]
+（1）$Te_0=e_0$，所以 $v(t)=e^te_0$。
+（2）$Te_1=e_{-1}$，所以
+$v(t)=\cosh t\,e_1+\sinh t\,e_{-1}$。
+（3）若 $v_0=\sum a_ne_n$，则
+$v(t)=\sum_{n\in\mathbb Z}(\cosh t\,a_n+\sinh t\,a_{-n})e_n$。
+对任何固定有限 $t$，该式在 $\Hil$ 中收敛；增长性来自 $T$ 的正特征值。
+
+\Sol{1.107}
+算子满足 $Te_0=0$，
+$Te_n=n e_{-n}$、$Te_{-n}=-n e_n$（$n>0$），在每个二维子空间上
+$T=\begin{psmallmatrix}0&-n\\n&0\end{psmallmatrix}$，故
+\[
+e^{tT}e_n=\cos(nt)e_n+\sin(nt)e_{-n},\quad
+e^{tT}e_{-n}=-\sin(nt)e_n+\cos(nt)e_{-n}.
+\]
+（1）$v_0=e_0$ 时 $v(t)=e_0$。
+（2）$v_0=e_n$（$n\ne0$）时，须按 $n$ 的正负使用以上旋转公式，统一写为
+$v(t)=\cos(nt)e_n+\sin(nt)e_{-n}$。
+（3）一般初值 $v_0=\sum a_ne_n$，把每一对 $\pm n$ 的系数分别旋转角度 $nt$ 后求和，即得 $v(t)$。各块均酉，故 $\norm{v(t)}=\norm{v_0}$。自然定义域下 $T$ 是无界反自伴算子，演化是强连续酉群。
+
+\Sol{1.108}
+（1）反周期条件要求 $e^{2\pi\lambda}=-1$，所以
+\[
+\lambda_n=i(n+\tfrac12),\quad
+u_n(x)=\frac1{\sqrt{2\pi}}e^{i(n+1/2)x},
+\qquad n\in\mathbb Z.
+\]
+乘上 $e^{ix/2}$ 后它就是通常傅里叶基，故标准正交且完备。
+（2）若 $f_0=\sum a_nu_n$，则
+$f(x,t)=\sum_{n\in\mathbb Z}a_ne^{i(n+1/2)t}u_n(x)$。
+（3）所有频率为半整数，所以 $E_{4\pi}=I$ 且 $E_{2\pi}=-I$；共同最小正周期为 $4\pi$。
+（4）$E_tu_n=e^{i(n+1/2)t}u_n$，系数模均为 $1$，故 $E_t$ 酉。
+（5）对每个 $f_0=\sum_n a_nu_n\in L^2$，
+\[
+\|(E_t-I)f_0\|_2^2
+=\sum_{n\in\mathbb Z}|a_n|^2|e^{i(n+1/2)t}-1|^2
+\longrightarrow0\quad(t\to0),
+\]
+因为对每一固定 $n$ 指数因子趋于 $1$，且平方模均不超过 $4$，
+由级数版控制收敛定理可得强连续性。
+然而算子范数为
+\[
+\|E_t-I\|=\sup_{n\in\mathbb Z}|e^{i(n+1/2)t}-1|.
+\]
+取 $t_m=2\pi/(2m+1)\to0$、$n=m$，
+即有 $e^{i(m+1/2)t_m}=-1$，所以
+$\boxed{\|E_{t_m}-I\|=2}$，从而\emph{不按算子范数连续}。
+同时 $E_{4\pi k}=I$、$\|E_{4\pi k}-I\|=0$；
+因此原书作者答案声称该范数“对所有 $t$ 与 $t$ 无关且等于 $2$”
+不能作为普遍成立的精确恒等式。
+
+\Sol{1.109}
+（1）$A=I+N$，$N=\begin{psmallmatrix}0&0\\1&0\end{psmallmatrix}$ 满足 $N^2=0$，因此
+\[
+e^{At}=e^t(I+tN)
+=e^t\begin{pmatrix}1&0\\t&1\end{pmatrix},\quad
+u(t)=e^t(a_1,\;ta_1+a_2)^{\mathsf T}.
+\]
+（2a）$B=I+\widetilde B$，其中
+$\widetilde Be_{2k-1}=e_{2k}$、$\widetilde Be_{2k}=0$，所以 $\widetilde B^2=0$ 且
+$e^{Bt}=e^t(I+t\widetilde B)$。
+（2b）对于原印明确给出的 $u_0=e_1$，
+$u(t)=e^t(e_1+te_2)$。
+原书 PDF p.56 的清晰图中，第二初值\emph{确实再次印为}
+$u_0=e_1$，所以按字面两次得到同一个解。
+若为消除重复而将第二种情形\emph{推测}为
+$u_0=e_2$，则对应解是 $e^te_2$；
+该候选更正没有作者确认，绝不冒称原题实际印成 $e_2$。
+（2c）对 $u_0=\sum_{n\ge1}a_ne_n$，
+\[
+u(t)=e^t\left[\sum_{n\ge1}a_ne_n+t\sum_{k\ge1}a_{2k-1}e_{2k}\right].
+\]
+这给出任何初值的唯一全局强连续演化。
+
+\Sol{1.110}
+（1）若 $f=\sum_{n\ge1}a_n\sin nx$，反向热方程的形式解为
+$u(x,t)=\sum_{n\ge1}a_ne^{n^2t}\sin nx$。
+若 $\norm{u(\cdot,t)}_2$ 对全部 $t>0$ 一致有界，则每个固定 $n$ 有 $|a_n|e^{n^2t}\le C'$，令 $t\to\infty$ 得 $a_n=0$。故仅初值 $f=0$ 满足。
+（2）有限正弦多项式在 $L^2$ 中稠密；它们的演化是有限和，对每个有限 $t$ 都存在。
+（3）取
+$f(x)=\sum_{n\ge1}n^{-2}\sin nx$，系数绝对可和，所以 $f$ 在闭区间连续；但对每个 $t>0$，
+$\sum n^{-4}e^{2n^2t}=\infty$，故其形式解不属于 $L^2$。
+（4）令 $f_N=N^{-1}\sin Nx$，则 $\norm{f_N}_2\to0$，然而
+$\norm{u_N(\cdot,t)}_2=(\pi/2)^{1/2}N^{-1}e^{N^2t}\to\infty$（任意固定 $t>0$）。因此初值微扰不连续，问题为不适定。
+
+\Sol{1.111}
+（1）设
+$a_n=\frac2\pi\int_0^\pi f(x)\sin nx\,dx$。
+按模态解 $q_n''+n^2q_n=0$、$q_n(0)=a_n$、$q_n'(0)=0$，得到
+$u(x,t)=\sum_{n\ge1}a_n\sin nx\cos nt$。对 $L^2$ 初值，该式每个时刻按 $L^2$ 收敛。
+（2）令关于中点的反射 $Rf(x)=f(\pi-x)$。注意
+$f(x)-Rf(x)=\sin2x$ 在整个 $(0,\pi)$ 成立，所以初值的反对称部分是 $\frac12\sin2x$，其他部分
+$f_1(x)=f(x)-\frac12\sin2x$ 满足 $f_1(\pi-x)=f_1(x)$。
+只有奇数 $n$ 的正弦模态关于中点对称，故
+\[
+u_1(x,t)=\sum_{k\ge0}
+\left(\frac2\pi\int_0^\pi f_1(y)\sin((2k+1)y)\,dy\right)
+\sin((2k+1)x)\cos((2k+1)t).
+\]
+在 $t=\pi$ 时，$\cos((2k+1)\pi)=-1$，故
+$u_1(x,\pi)=-u_1(x,0)$；另一方面
+$\cos(2\pi)=1$，所以
+\[
+u(x,\pi)=\tfrac12\sin2x-f_1(x)
+=\sin2x-f(x)=-f(\pi-x).
+\]
+因此在 $0<x<\pi/2$ 时该时刻为 $0$，在 $\pi/2<x<\pi$ 时为 $\sin2x$，恰呈现波形反射与相位翻转。

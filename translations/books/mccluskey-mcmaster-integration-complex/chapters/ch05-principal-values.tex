@@ -1,0 +1,291 @@
+% 原 PDF 109 页末—118 页 §5.6.1–5.6.7；中文初译；图示为可编辑 TikZ 初绘。
+\section{柯西主值——稍高阶的话题}
+有些反常积分虽然发散，因而没有第5.5节意义下的数值，但若利用其描述中的对称性重新解释，有时仍可赋予一个数值。对多数初学者而言，这种做法颇为奇特，因此仍从例子入手。
+
+\subsection{例题}
+考虑两个反常积分
+\[
+ \int_{-\infty}^\infty\frac{2x}{1+x^2}\,dx,\qquad
+ \int_{-\infty}^\infty\frac{6x}{(1+x^2)(4+x^2)}\,dx.
+\]
+用 $u=1+x^2$ 换元，可知第一个被积函数的原函数是 $\log(1+x^2)$。第二个看似较难，但部分分式分解给出
+\[
+ \frac{6x}{(1+x^2)(4+x^2)}
+ =\frac{2x}{1+x^2}-\frac{2x}{4+x^2},
+\]
+因此其原函数是
+\[
+ \log(1+x^2)-\log(4+x^2)
+ =\log\frac{1+x^2}{4+x^2}.
+\]
+现在用三种不同方式尝试计算它们；依照第5.5节的定义，只有一种正确。
+
+\begin{enumerate}
+\item \textbf{图像观察。}两个被积函数的示意图如下。它们都是奇函数：$f(-x)=-f(x)$。图像在原点右侧与横轴之间的正面积，似乎正好抵消左侧的负面积，于是人们容易猜想两个积分都等于 $0$。
+\begin{center}
+\begin{tikzpicture}[x=.76cm,y=.72cm,>=stealth]
+% 依据原PDF第110页：两函数为上下两幅独立灰框图，不可合并成一张。
+\begin{scope}
+\draw[gray!50,thin] (-4.3,-1.55) rectangle (4.3,1.65);
+\draw[->,gray!70] (-4.05,0)--(4.12,0);
+\draw[->,gray!70] (0,-1.35)--(0,1.4);
+\draw[thick,domain=-4:4,samples=140] plot (\x,{2*\x/(1+\x*\x)});
+\node[font=\small,anchor=west] at (1.1,-1.12) {$\frac{2x}{1+x^2}$};
+\end{scope}
+\begin{scope}[yshift=-3.55cm]
+\draw[gray!50,thin] (-4.3,-1.55) rectangle (4.3,1.65);
+\draw[->,gray!70] (-4.05,0)--(4.12,0);
+\draw[->,gray!70] (0,-1.35)--(0,1.4);
+\draw[thick,domain=-4:4,samples=140] plot (\x,{6*\x/((1+\x*\x)*(4+\x*\x))});
+\node[font=\small,anchor=west] at (1.0,-1.12) {$\frac{6x}{(1+x^2)(4+x^2)}$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+更一般地，奇函数图像与横轴之间位于上方的每一块面积，似乎都有位于下方的对应部分将其抵消。
+\begin{center}
+\begin{tikzpicture}[x=.81cm,y=.78cm,>=stealth]
+% 原PDF第111页：单幅带灰框的奇函数示意（而非三角波形）。
+\draw[gray!50,thin] (-3.65,-1.55) rectangle (3.8,1.58);
+\draw[->,gray!70] (-3.35,0)--(3.55,0);
+\draw[->,gray!70] (0,-1.35)--(0,1.4);
+\draw[thick,domain=-3.3:3.3,samples=120] plot (\x,{2*\x/(1+\x*\x)});
+\fill[red!65] (-1.45,-.52) ellipse (.12 and .22);
+\fill[blue!65] (1.45,.52) ellipse (.12 and .22);
+\node[font=\small] at (2.15,-1.20) {奇函数图像};
+\end{tikzpicture}
+\end{center}
+\item \textbf{对称截断取极限。}对每个较大的 $K>0$，
+\[
+ \begin{aligned}
+ \int_{-K}^K\frac{2x}{1+x^2}\,dx
+ &=[\log(1+x^2)]_{-K}^K=0,\\
+ \int_{-K}^K\frac{6x}{(1+x^2)(4+x^2)}\,dx
+ &=\left[\log\frac{1+x^2}{4+x^2}\right]_{-K}^K=0.
+ \end{aligned}
+\]
+若令 $K\to\infty$，很容易（但不正确地）断言这两个从 $-\infty$ 到 $\infty$ 的反常积分均收敛于 $0$。
+\item \textbf{按定义5.5.3与说明5.5.4计算。}必须把每个反常积分拆为负半轴与正半轴的两部分，分别取极限。对于第二个，
+\[
+ \int_{-\infty}^0\frac{6x\,dx}{(1+x^2)(4+x^2)}
+ +\int_0^\infty\frac{6x\,dx}{(1+x^2)(4+x^2)}.
+\]
+两项的截断原函数分别为
+\[
+ \left[\log\frac{1+x^2}{4+x^2}\right]_{-K}^{0},
+ \qquad
+ \left[\log\frac{1+x^2}{4+x^2}\right]_{0}^{K}.
+\]
+由于
+\[
+ \lim_{K\to\infty}\frac{1+K^2}{4+K^2}
+ =\lim_{K\to\infty}\frac{K^{-2}+1}{4K^{-2}+1}=1,
+\]
+并利用 $\log$ 的连续性，两项\emph{各自}存在有限极限：
+\[
+ \begin{aligned}
+ \lim_{K\to\infty}\left[\log\frac{1+x^2}{4+x^2}\right]_{-K}^{0}
+ &=\log\frac14-\log1=\log\frac14,\\
+ \lim_{K\to\infty}\left[\log\frac{1+x^2}{4+x^2}\right]_{0}^{K}
+ &=\log1-\log\frac14=-\log\frac14.
+ \end{aligned}
+\]
+所以第二个反常积分确实收敛，且值为 $0$。
+
+然而第一个积分的情况截然不同。按照定义仍须分别考察
+\[
+ \int_{-\infty}^0\frac{2x}{1+x^2}\,dx
+ \quad\text{和}\quad
+ \int_0^\infty\frac{2x}{1+x^2}\,dx.
+\]
+例如
+\[
+ \lim_{K\to\infty}\int_{-K}^0\frac{2x}{1+x^2}\,dx
+ =\lim_{K\to\infty}\bigl(\log1-\log(1+K^2)\bigr)
+\]
+不存在有限极限；正半轴部分也同样发散。因此第一个积分实际上发散，尽管前两种方法似乎都支持它“等于零”。
+\end{enumerate}
+
+如果读者有兴趣，可以再看一对因被积函数在区间内部一点无定义而反常的例子，并研究从奇点两侧对称趋近的作用。
+
+\subsection{例题}
+考虑
+\[
+ \int_{-1}^{2}\frac25x^{-3/5}\,dx,\qquad
+ \int_{-1}^{2}\frac25x^{-7/5}\,dx.
+\]
+两者在 $x=0$ 处无定义；在 $x\ne0$ 的区间上，原函数分别是 $x^{2/5}$ 与 $-x^{-2/5}$（实数五次根取实值）。
+\begin{enumerate}
+\item 两个被积函数的草图大致如下。图像似乎暗示负半轴与正半轴之间的部分面积可以相互抵消，只留下从 $1$ 到 $2$ 的积分；第一种情形给出 $2^{2/5}-1$，第二种给出 $1-2^{-2/5}$。
+\begin{center}
+\begin{tikzpicture}[x=1.12cm,y=.78cm,>=stealth]
+% 原PDF第113页只画 x^(-3/5) 的一条奇函数示意；不额外叠加第二条曲线。
+\draw[gray!50,thin] (-1.42,-2.23) rectangle (2.55,2.34);
+\draw[->,gray!70] (-1.3,0)--(2.40,0);
+\draw[gray!70,densely dashed] (0,-2.08)--(0,2.12);
+\draw[thick,domain=.10:2,samples=120] plot (\x,{.4/pow(\x,.6)});
+\draw[thick,domain=-1:-.10,samples=120] plot (\x,{-.4/pow(-\x,.6)});
+\draw[red!75!black] (-1,0)--(-1,-.4) (1,0)--(1,.4) (2,0)--(2,{.4/pow(2,.6)});
+\node[below] at (-1,0) {$-1$};
+\node[below] at (1,0) {$1$};
+\node[below] at (2,0) {$2$};
+\end{tikzpicture}
+\end{center}
+\item 对称趋近奇点的方法是取很小的 $h>0$，分别从 $-1$ 积到 $-h$、从 $h$ 积到 $2$，再相加取极限。第一种情形：
+\[
+ \begin{aligned}
+ &\int_{-1}^{-h}\frac25x^{-3/5}\,dx
+ +\int_h^2\frac25x^{-3/5}\,dx\\
+ &\quad=[x^{2/5}]_{-1}^{-h}+[x^{2/5}]_h^2\\
+ &\quad=h^{2/5}-1+2^{2/5}-h^{2/5}
+ \longrightarrow2^{2/5}-1.
+ \end{aligned}
+\]
+第二种情形：
+\[
+ \begin{aligned}
+ &\int_{-1}^{-h}\frac25x^{-7/5}\,dx
+ +\int_h^2\frac25x^{-7/5}\,dx\\
+ &\quad=[-x^{-2/5}]_{-1}^{-h}+[-x^{-2/5}]_h^2\\
+ &\quad=-h^{-2/5}+1-2^{-2/5}+h^{-2/5}
+ \longrightarrow1-2^{-2/5}.
+ \end{aligned}
+\]
+\item 但严格的收敛性须按5.5.3分别检查 $[-1,0)$ 和 $(0,2]$。对 $f(x)=\frac25x^{-3/5}$，两部分的极限分别为 $-1$ 和 $2^{2/5}$，故原积分收敛，值为 $2^{2/5}-1$。对于 $g(x)=\frac25x^{-7/5}$，两部分的截断积分分别含 $-h^{-2/5}+1$ 与 $-2^{-2/5}+h^{-2/5}$，各自都没有有限极限，故原积分发散。前两种“抵消”论证在这里并不能证明其收敛。
+\end{enumerate}
+这种“对称方法”虽可能误导，仍有独立的重要意义。如此得到的极限通常称为\emph{柯西主值}（Cauchy principal value，简称 CPV）。
+
+\subsection{定义}
+\begin{itemize}
+\item 若
+\[
+ \lim_{K\to\infty}\int_{-K}^{K}f(x)\,dx
+\]
+存在，则称之为 $\int_{-\infty}^\infty f(x)\,dx$ 的\emph{柯西主值}，有时记为
+$\operatorname{CPV}\int_{-\infty}^\infty f(x)\,dx$。
+\item 设 $\int_a^bf(x)\,dx$ 反常的原因是 $f$ 在唯一内点 $c$（$a<c<b$）无定义。若
+\[
+ \lim_{h\downarrow0}\left(
+ \int_a^{c-h}f(x)\,dx+\int_{c+h}^bf(x)\,dx\right)
+\]
+存在，则称之为该反常积分的柯西主值，记为
+$\operatorname{CPV}\int_a^bf(x)\,dx$。
+\end{itemize}
+下面再看两个例子。
+
+\subsection{例题}
+求
+\[
+ \int_{-\infty}^\infty\frac{x^3}{81+x^4}\,dx,\qquad
+ \int_{-\infty}^\infty\frac{x}{81+x^4}\,dx
+\]
+的柯西主值，并判断各自是否真正收敛。
+
+\noindent\textbf{解}\quad 因为
+\[
+ \frac{d}{dx}\log(81+x^4)=\frac{4x^3}{81+x^4},\quad
+ \frac{d}{dx}\arctan(x^2/9)=\frac{18x}{81+x^4},
+\]
+故对 $K>0$，
+\[
+ \begin{aligned}
+ \int_{-K}^K\frac{x^3}{81+x^4}\,dx
+ &=\left[\frac14\log(81+x^4)\right]_{-K}^K=0,\\
+ \int_{-K}^K\frac{x}{81+x^4}\,dx
+ &=\left[\frac1{18}\arctan(x^2/9)\right]_{-K}^K=0.
+ \end{aligned}
+\]
+两者 CPV 均为 $0$。但
+\[
+ \int_0^K\frac{x^3}{81+x^4}\,dx
+ =\frac14\log(81+K^4)-\frac14\log81
+\]
+随 $K\to\infty$ 无界，负半轴亦然。因此第一个原积分发散，其正半轴、负半轴部分都发散。
+
+另一方面，
+\[
+ \int_0^K\frac{x}{81+x^4}\,dx
+ =\frac1{18}\arctan(K^2/9)\longrightarrow\frac{\pi}{36}.
+\]
+负半轴部分收敛于 $-\pi/36$，故第二个原积分真正收敛，正半轴、负半轴及全轴的值依次为 $\pi/36$、$-\pi/36$、$0$。
+
+\subsection{例题}
+求
+\[
+ \int_{-8}^{27}\frac{dx}{\sqrt[3]{x}},\qquad
+ \int_{-2}^{3}\frac{dx}{x^3}
+\]
+的柯西主值，并判断收敛性。
+
+\noindent\textbf{解}\quad $\frac{d}{dx}x^{2/3}=\frac23x^{-1/3}$（$x\ne0$），而 $(x^{-2})'=-2x^{-3}$。对很小的 $h>0$，
+\[
+ \begin{aligned}
+ &\int_{-8}^{-h}\frac{dx}{\sqrt[3]x}
+ +\int_h^{27}\frac{dx}{\sqrt[3]x}\\
+ &=\left[\frac32x^{2/3}\right]_{-8}^{-h}
+ +\left[\frac32x^{2/3}\right]_{h}^{27}
+ =\frac{15}{2},
+ \end{aligned}
+\]
+以及
+\[
+ \begin{aligned}
+ &\int_{-2}^{-h}\frac{dx}{x^3}
+ +\int_h^3\frac{dx}{x^3}\\
+ &=\left[-\frac1{2x^2}\right]_{-2}^{-h}
+ +\left[-\frac1{2x^2}\right]_{h}^{3}
+ =\frac5{72}.
+ \end{aligned}
+\]
+故两个柯西主值分别为 $15/2$ 和 $5/72$。
+
+但是
+\[
+ \int_h^3\frac{dx}{x^3}
+ =-\frac1{18}+\frac1{2h^2}
+\]
+在 $h\downarrow0$ 时无界；负侧亦然，所以第二个原积分发散。
+
+对于第一个原积分，
+\[
+ \int_h^{27}\frac{dx}{\sqrt[3]x}
+ =\frac32(27^{2/3}-h^{2/3})
+ =\frac{27}{2}-\frac32h^{2/3}\longrightarrow\frac{27}{2}.
+\]
+从 $-8$ 到 $0$ 的积分收敛于 $-6$。所以两个半区间与整个区间的积分均收敛，值分别为 $-6$、$27/2$、$15/2$。
+
+\subsection{命题}
+若反常积分
+\[
+ \int_{-\infty}^{\infty}f(x)\,dx
+\]
+收敛，则它的数值等于其柯西主值。通俗地说：原积分真正收敛时，CPV 这一捷径会给出正确答案。
+
+\noindent\textbf{证明}\quad 假设原积分收敛。按定义，
+\[
+ \int_0^K f(x)\,dx\longrightarrow\int_0^\infty f(x)\,dx,\qquad
+ \int_{-K}^0 f(x)\,dx\longrightarrow\int_{-\infty}^0 f(x)\,dx.
+\]
+又有
+\[
+ \int_{-\infty}^\infty f(x)\,dx
+ =\int_{-\infty}^0f(x)\,dx+\int_0^\infty f(x)\,dx.
+\]
+因此
+\[
+ \int_{-K}^K f(x)\,dx
+ =\int_{-K}^0f(x)\,dx+\int_0^Kf(x)\,dx
+ \longrightarrow\int_{-\infty}^\infty f(x)\,dx,
+\]
+即得证。
+
+为什么本书要讨论柯西主值，要到第10章才能充分显现。先简述其原因。
+
+\subsection{说明}
+\begin{itemize}
+\item 本书的核心思想之一是：许多看似困难的实积分问题，转换成复积分后，可以利用强大而优美的方法较快求解。
+\item 这些困难的实积分有不少是反常积分。
+\item 但利用复积分方法计算反常实积分时，通常直接得到的是它的柯西主值。
+\item 若事先知道原反常积分确实收敛，问题就解决了，因为收敛积分的 CPV 与其真正数值相同（见5.6.6）。收敛性可用5.5.5、5.5.6等判别法检查。\footnote{例如参见5.6.6。}
+\item 即使原反常积分发散，其 CPV 仍可能有用，但这超出了本书范围。
+\item 若只求得一个发散积分的 CPV，就必须清楚这只是 CPV。例如在5.6.1(2)中，若由 $\lim_{K\to\infty}\int_{-K}^K2x/(1+x^2)\,dx=0$ 便声称全轴反常积分收敛于 $0$，就犯了类似“无穷减无穷等于零”的错误。理解柯西主值及其局限性十分重要。
+\end{itemize}

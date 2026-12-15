@@ -1,0 +1,241 @@
+% 原 PDF 86--91；原书 pp.70--75，公式 (3.99)--(3.128)。
+% 其中第 3.3 节在原 PDF 第 91 页开始，后续文件单独接入。
+在本科乃至研究生的常见课程中，二重对数函数通常并不占据突出位置；不过，玻色--爱因斯坦和费米--狄拉克统计中有关积分的研究，已使人们越来越重视它。我们将看到，二重对数函数的众多恒等式非常适合用来简化刚才得到的积分。
+
+先对主值积分的有理函数因子作部分分式分解：
+\begin{equation}
+ \begin{split}
+ \frac{8x^2}{x^4-6x^2+1}
+ ={}&\left(1+\frac1{\sqrt2}\right)
+ \left(\frac1{x-(\sqrt2+1)}-\frac1{x+(\sqrt2+1)}\right)\\
+ &-\left(1-\frac1{\sqrt2}\right)
+ \left(\frac1{x-(\sqrt2-1)}-\frac1{x+(\sqrt2-1)}\right).
+ \end{split}
+ \tag{3.99}\label{eq:3.99}
+\end{equation}
+于是只需研究四类积分：
+\begin{equation}
+ \operatorname{PV}\int_0^1\frac{\log x}{x-(\sqrt2+1)}\,\dd x .
+ \tag{3.100}\label{eq:3.100}
+\end{equation}
+\begin{equation}
+ \operatorname{PV}\int_0^1\frac{\log x}{x+(\sqrt2+1)}\,\dd x .
+ \tag{3.101}\label{eq:3.101}
+\end{equation}
+\begin{equation}
+ \operatorname{PV}\int_0^1\frac{\log x}{x-(\sqrt2-1)}\,\dd x .
+ \tag{3.102}\label{eq:3.102}
+\end{equation}
+\begin{equation}
+ \operatorname{PV}\int_0^1\frac{\log x}{x+(\sqrt2-1)}\,\dd x .
+ \tag{3.103}\label{eq:3.103}
+\end{equation}
+真正必须采用柯西主值定义的只有 (3.102)，因为只有这一式的分母在积分区间内部为零。
+
+先从 $y\notin[0,1]$ 出发，有
+\begin{equation}
+ \int_0^1\frac{\log x}{x-y}\,\dd x
+ =\operatorname{Li}_2\!\left(\frac1y\right),
+ \tag{3.104}\label{eq:3.104}
+\end{equation}
+其中二重对数函数可定义为
+\begin{equation}
+ \operatorname{Li}_2(z):=
+ -\int_0^1\frac{\log(1-zt)}{t}\,\dd t .
+ \tag{3.105}\label{eq:3.105}
+\end{equation}
+这是其许多表示之一。读者或许熟悉
+$-\log(1-z)$ 的幂级数，它可以称为一重对数函数：
+\begin{equation}
+ \operatorname{Li}_1(z)=-\log(1-z)
+ =\sum_{k=1}^{\infty}\frac{z^k}{k},
+ \tag{3.106}\label{eq:3.106}
+\end{equation}
+相应地，
+\begin{equation}
+ \operatorname{Li}_2(z)
+ =\sum_{k=1}^{\infty}\frac{z^k}{k^2},
+ \tag{3.107}\label{eq:3.107}
+\end{equation}
+更一般的\emph{多重对数函数}为
+\begin{equation}
+ \operatorname{Li}_s(z)
+ =\sum_{k=1}^{\infty}\frac{z^k}{k^s}.
+ \tag{3.108}\label{eq:3.108}
+\end{equation}
+这里的级数首先在 $|z|<1$ 收敛；向其他区间延拓时，需要按具体情形讨论分支与主值。二重对数函数满足
+$\operatorname{Li}_2(0)=0$、$\operatorname{Li}_2(1)=\pi^2/6$，尽管已知的简单函数值很少，它却拥有大量恒等式。
+
+为计算 (3.102) 的柯西主值，需把函数延拓到参数 $w>1$ 的情形。本书使用关系
+\begin{equation}
+ \operatorname{Re}\operatorname{Li}_2(w\pm i0)
+ =\frac{\pi^2}{3}-\frac12\log^2w
+ -\operatorname{Li}_2\!\left(\frac1w\right),
+ \qquad w>1.
+ \tag{3.109}\label{eq:3.109}
+\end{equation}
+\noindent{\footnotesize\textbf{原印分支差异与严格说明：}原书 (3.109) 将左端直接写为 $\operatorname{Li}_2(w)$，但 $w>1$ 位于二重对数的支割线上。复解析延拓的两侧边界值相差 $2\pi i\log w$，并非右端所示的纯实数；其\emph{实部}才等于该右端。现在已直接修改编号公式，明确 $w>1$ 与两侧实部相同的边界值。若在实积分中定义实值主值二重对数，也可不写 $\operatorname{Re}$ 而使用该特殊定义，但不能把它混同未经指定分支的复数恒等式。\par}
+
+推导这些恒等式留给习题。借助它们，前面四个积分分别得到
+\begin{equation}
+ \operatorname{PV}\int_0^1
+ \frac{\log x}{x-(\sqrt2-1)}\,\dd x
+ =\frac{\pi^2}{3}
+ -\frac12\log^2(\sqrt2+1)
+ -\operatorname{Li}_2(\sqrt2-1).
+ \tag{3.110}\label{eq:3.110}
+\end{equation}
+\begin{equation}
+ \int_0^1\frac{\log x}{x-(\sqrt2+1)}\,\dd x
+ =\operatorname{Li}_2(\sqrt2-1).
+ \tag{3.111}\label{eq:3.111}
+\end{equation}
+\begin{equation}
+ \int_0^1\frac{\log x}{x+(\sqrt2+1)}\,\dd x
+ =\operatorname{Li}_2(-(\sqrt2-1)).
+ \tag{3.112}\label{eq:3.112}
+\end{equation}
+\begin{equation}
+ \int_0^1\frac{\log x}{x+(\sqrt2-1)}\,\dd x
+ =\operatorname{Li}_2(-(\sqrt2+1)).
+ \tag{3.113}\label{eq:3.113}
+\end{equation}
+因此
+\begin{equation}
+\begin{aligned}
+&8\operatorname{PV}\int_0^1
+  \frac{x^2\log x}{x^4-6x^2+1}\,\dd x\\
+&=\left(1+\frac1{\sqrt2}\right)
+  \left[\operatorname{Li}_2(\sqrt2-1)
+       -\operatorname{Li}_2(1-\sqrt2)\right]\\
+&\quad-\left(1-\frac1{\sqrt2}\right)
+  \left[\frac{\pi^2}{3}-\frac12\log^2(\sqrt2+1)\right.\\
+&\hspace{7em}\left.
+       -\operatorname{Li}_2(\sqrt2-1)
+       -\operatorname{Li}_2(-1-\sqrt2)\right].
+\end{aligned}
+\tag{3.114}\label{eq:3.114}
+\end{equation}
+如果愿意，计算到这里已经可以结束，因为二重对数函数本身已是一种闭式表达。不过它满足的恒等式极其丰富，往往能够进一步化简。
+
+对于 $z<0$，有
+\begin{equation}
+ \operatorname{Li}_2(z)+\operatorname{Li}_2(1/z)
+ =-\frac{\pi^2}{6}-\frac12\log^2(-z).
+ \tag{3.115}\label{eq:3.115}
+\end{equation}
+原书的对数平方记法写作 $\log^2 z$；对负实数参数，若要求实值，应写作 $\log^2(-z)$，故译文把这个分支约定明示。
+
+另外，对于 $z\in(0,1)$，
+\begin{equation}
+ \begin{split}
+ \operatorname{Li}_2\left(\frac{1-z}{1+z}\right)
+ -\operatorname{Li}_2\left(-\frac{1-z}{1+z}\right)
+ ={}&\operatorname{Li}_2(-z)-\operatorname{Li}_2(z)
+ +\frac{\pi^2}{4}\\
+ &-\log z\log\left(\frac{1-z}{1+z}\right).
+ \end{split}
+ \tag{3.116}\label{eq:3.116}
+\end{equation}
+在 (3.115) 中取 $z=-(\sqrt2-1)$，得
+\begin{equation}
+ \operatorname{Li}_2(-(\sqrt2-1))
+ +\operatorname{Li}_2(-(\sqrt2+1))
+ =-\frac{\pi^2}{6}
+ -\frac12\log^2(\sqrt2+1).
+ \tag{3.117}\label{eq:3.117}
+\end{equation}
+在 (3.116) 中令 $z=\sqrt2-1$。此时恰有
+$z=(1-z)/(1+z)$，因此
+\begin{equation}
+ \operatorname{Li}_2(\sqrt2-1)
+ -\operatorname{Li}_2(-(\sqrt2-1))
+ =\frac{\pi^2}{8}-\frac12\log^2(\sqrt2+1).
+ \tag{3.118}\label{eq:3.118}
+\end{equation}
+我们真正需要的是 (3.114) 中的
+$\operatorname{Li}_2(\sqrt2-1)+\operatorname{Li}_2(-(\sqrt2+1))$。
+把 (3.117) 与 (3.118) 相加，得到
+\begin{equation}
+ \operatorname{Li}_2(\sqrt2-1)
+ +\operatorname{Li}_2(-(\sqrt2+1))
+ =-\frac{\pi^2}{24}-\log^2(\sqrt2+1).
+ \tag{3.119}\label{eq:3.119}
+\end{equation}
+如此便从最终结果中消去了二重对数函数。这并不一定是计算的终极目标，毕竟数值计算二重对数并不困难。但用初等函数表达结果，或许会让人觉得还存在一条更简单的求解道路。无论如何，真正的重点是：我们已经把复积分方法扩展到了一个新的积分类型，而这段旅程本身比终点更加重要。
+
+将上述结果代回 (3.98)，整理得到
+\begin{equation}
+ \begin{split}
+ \int_0^\pi\frac{x\cos x}{1+\sin^2x}\,\dd x
+ ={}&\left(1-\frac1{\sqrt2}\right)
+ \left[\frac12\log^2(\sqrt2+1)-\frac{\pi^2}{8}\right]\\
+ &+\left(1+\frac1{\sqrt2}\right)
+ \left[\frac12\log^2(\sqrt2+1)-\frac{\pi^2}{8}\right].
+ \end{split}
+ \tag{3.120}\label{eq:3.120}
+\end{equation}
+\noindent{\footnotesize\textbf{校勘说明：}式~\eqref{eq:3.120} 保留原书经二重对数恒等式化简后的两项结构。两项相加即得下一式，不应再重复添加式~\eqref{eq:3.98} 中的独立贡献。\par}
+最后得到
+\begin{equation}
+ \boxed{\displaystyle
+ \int_0^\pi\frac{x\cos x}{1+\sin^2x}\,\dd x
+ =\log^2(\sqrt2+1)-\frac{\pi^2}{4}} .
+ \tag{3.121}\label{eq:3.121}
+\end{equation}
+如此复杂的计算，最终竟有如此简洁的答案！或许存在更短的解法，但本书此处的目的仍是把复积分技术用于传统上不采用这一方法的积分。把本节研究的两个积分相加，还可得到一个非平凡的结果：
+\begin{equation}
+ \int_0^\pi
+ \frac{x(\sin x+\cos x)(2-\sin x\cos x)}
+ {2+\cos^2x\sin^2x}\,\dd x
+ =\log^2(\sqrt2+1).
+ \tag{3.122}\label{eq:3.122}
+\end{equation}
+读者不妨尝试只用实变量方法求它。
+
+\subsection*{本性奇点}
+
+前面提到过本性奇点，例如许多关于 $1/z$ 的三角函数、指数函数都在 $z=0$ 处具有此类奇性。对于不愿超出低阶极点留数公式的人，本性奇点的留数计算似乎很麻烦；但在概念上并不困难：只需分析洛朗级数，提取 $1/z$ 的系数。真正的难题通常是计算，它可能涉及无穷级数的求和。
+
+下面以单位圆积分为例。求
+\begin{equation}
+ \int_0^{2\pi}\e^{a\cos\theta}\cos(\sin\theta)\,\dd\theta
+ =\operatorname{Re}\int_0^{2\pi}
+ \e^{a\cos\theta+i\sin\theta}\,\dd\theta .
+ \tag{3.123}\label{eq:3.123}
+\end{equation}
+像之前一样代入 $z=\e^{i\theta}$，简单整理后得到
+\begin{equation}
+ -i\oint_{|z|=1}\frac{\dd z}{z}
+ \exp\left[\frac12(a+1)z+\frac12(a-1)z^{-1}\right].
+ \tag{3.124}\label{eq:3.124}
+\end{equation}
+在 $z=0$ 处有本性奇点。由于式中已经有 $z^{-1}$ 因子，要找到整个被积函数的留数，只需展开指数并提取其中 $z^0$ 的系数：
+\begin{equation}
+ -i\oint_{|z|=1}\frac{\dd z}{z}
+ \sum_{k=0}^{\infty}\frac1{2^k k!}
+ \left[(a+1)z+(a-1)z^{-1}\right]^k.
+ \tag{3.125}\label{eq:3.125}
+\end{equation}
+应用二项式定理：
+\begin{equation}
+ \sum_{k=0}^{\infty}\frac1{2^k k!}
+ \sum_{m=0}^{k}\binom{k}{m}
+ (a+1)^m(a-1)^{k-m}z^{2m-k}.
+ \tag{3.126}\label{eq:3.126}
+\end{equation}
+只有 $m=k/2$ 才出现 $z^0$ 项，因此 $k$ 必须为偶数。系数之和为
+\begin{equation}
+ \sum_{k=0}^{\infty}
+ \frac{(a^2-1)^k}{2^{2k}(k!)^2}
+ =I_0\!\left(\sqrt{a^2-1}\right),
+ \tag{3.127}\label{eq:3.127}
+\end{equation}
+其中 $I_0$ 表示零阶第一类修正贝塞尔函数。留数定理表明所求积分是 $2\pi$ 乘以上述系数的实部，故
+\begin{equation}
+ \boxed{\displaystyle
+ \int_0^{2\pi}\e^{a\cos\theta}\cos(\sin\theta)\,\dd\theta
+ =2\pi I_0\!\left(\sqrt{a^2-1}\right)} .
+ \tag{3.128}\label{eq:3.128}
+\end{equation}
+原书先在 $|a|>1$ 的条件下讨论式~\eqref{eq:3.127}，并留给读者思考 $|a|\le1$ 时的结果。在这一范围，右侧可通过解析延拓理解；由于幂级数只含 $a^2-1$ 的整数次幂，所得函数仍为实数。

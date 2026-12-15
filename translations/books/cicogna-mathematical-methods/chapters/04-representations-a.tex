@@ -1,0 +1,74 @@
+\section{旋转群 \texorpdfstring{$SO(3)$、$SU(2)$、$SU(3)$}{SO(3), SU(2), SU(3)}}
+\Pb{4.27}
+（1）由二次齐次单项式
+$x^2,y^2,z^2,xy,xz,yz$ 张成的六维空间在 $SO(3)$
+旋转下不变。将其分解为不可约表示，联系球谐函数
+$Y_{\ell m}(\theta,\varphi)$。
+（2）对三次齐次单项式构成的空间重复，求其维数和不可约分解。
+
+\Pb{4.28}
+（1）若两个 $r$ 维李代数的生成元满足
+$[A_i,A_j]=c_{ijk}A_k$ 与
+$[A'_i,A'_j]=\lambda c_{ijk}A'_k$（$\lambda\ne0$），
+证明可重新缩放 $A'_i$ 使结构常数相同。
+（2）$SO(3)$ 的实反对称生成元
+\[
+A_1=\begin{pmatrix}0&0&0\\0&0&-1\\0&1&0\end{pmatrix},\
+A_2=\begin{pmatrix}0&0&1\\0&0&0\\-1&0&0\end{pmatrix},\
+A_3=\begin{pmatrix}0&-1&0\\1&0&0\\0&0&0\end{pmatrix}
+\]
+以及 $SU(2)$ 的
+\[
+A'_1=-i\sigma_1,\quad A'_2=-i\sigma_2,\quad
+A'_3=-i\sigma_3
+\]
+（$\sigma_j$ 为 泡利 矩阵）给出何种 $\lambda$？
+计算两个二次 卡西米尔 $\sum_j A_j^2$ 和 $\sum_j(A'_j)^2$。
+（3）取与 $SO(3)$ 结构常数一致的 $A''_j$，
+计算 $e^{aA_3}$ 和 $e^{aA''_3}$，
+分别求返回单位矩阵的参数周期，说明双覆盖现象。
+
+\Pb{4.29}
+（1）证明 $SU(n)$（$n\ge2$）有非平凡中心，
+因此作为群并不简单。
+（2）证明 $SU(2)$ 的中心是 $\mathbb Z_2$，商群
+$SU(2)/\mathbb Z_2\simeq SO(3)$。
+哪些 $SU(2)$ 不可约表示不忠实？
+
+\Pb{4.30}
+（1）基本向量表示 $3$ 在九维张量空间
+$\R^3\otimes\R^3\simeq M_3(\R)$ 上作用为
+$M\mapsto RMR^T$。
+找不变子空间并作不可约分解，把它解释为两个角动量
+$\ell=1$ 的耦合 $3\otimes3$。
+（2）对三阶张量的 $3\otimes3\otimes3$ 重复，给出各角动量的重数。
+
+\Pb{4.31}
+（1）$SU(3)$ 的基本表示 $3$ 由 $U\in SU(3)$ 给出，
+共轭表示 $3^*$ 的矩阵为
+$U^*=(U^T)^{-1}$（这里星号表示复共轭）。
+考虑两种张量积表示 $3\otimes3$ 与
+$3\otimes3^*$。原书明确给出的作用律分别为
+\[
+\begin{aligned}
+T_{ij}&\longmapsto T'_{ij}
+ =\sum_{r,s}U_{ir}U_{js}T_{rs}
+ =(UTU^T)_{ij},\\
+T_{ij}&\longmapsto T'_{ij}
+ =\sum_{r,s}U_{ir}(U^*)_{js}T_{rs}
+ =(UTU^\dagger)_{ij}.
+\end{aligned}
+\]
+将两种张量表示分别分解成不可约表示。
+对于 $3\otimes3$，可使用原书的
+$T_{(ij)}$、$T_{[ij]}$ 来表示对称与反对称张量；
+并回忆借助全反对称不变张量 $\varepsilon_{ijk}$，
+三维反对称张量表示等价于共轭向量表示：
+\[
+z^k=\sum_{i,j}\varepsilon^{kij}T_{[ij]}.
+\]
+
+（2）分别分解 $3^*\otimes3^*$ 与
+$3\otimes3\otimes3$，写出维数并核对。
+
+\noindent\textit{原书脚注 4：}需要指出，与 $n>2$ 的 $SU(n)$ 不同，$SU(2)$ 的两个基本不可约表示 $R$ 和 $R^*$（由 $2\times2$ 酉矩阵给出）是等价的。

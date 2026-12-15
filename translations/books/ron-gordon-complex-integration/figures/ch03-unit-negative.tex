@@ -1,0 +1,47 @@
+% Fig. 3.3: exact eight-segment negative-axis keyhole (original PDF p.85).
+% The upper and lower cut lips, pole semicircles and inner circle meet exactly.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=3.15,>=Stealth,line cap=round,
+ contour/.style={very thick,postaction={decorate},decoration={markings,
+ mark=at position .52 with {\arrow{Stealth}}}}]
+\pgfmathsetmacro{\outR}{1}
+\pgfmathsetmacro{\lipY}{0.035}
+\pgfmathsetmacro{\innerR}{0.13}
+\pgfmathsetmacro{\poleX}{0.52}
+\pgfmathsetmacro{\poleR}{0.11}
+\pgfmathsetmacro{\outX}{sqrt(\outR*\outR-\lipY*\lipY)}
+\pgfmathsetmacro{\innerX}{sqrt(\innerR*\innerR-\lipY*\lipY)}
+\pgfmathsetmacro{\poleDx}{sqrt(\poleR*\poleR-\lipY*\lipY)}
+\pgfmathsetmacro{\angleOuter}{asin(\lipY/\outR)}
+\pgfmathsetmacro{\angleInner}{asin(\lipY/\innerR)}
+\pgfmathsetmacro{\anglePole}{asin(\lipY/\poleR)}
+\draw[gray!65,thin,->] (-1.22,0)--(1.23,0);
+\draw[gray!65,thin,->] (0,-1.20)--(0,1.23);
+\draw[contour] (-\outX,-\lipY) arc[start angle={180+\angleOuter},
+ end angle={540-\angleOuter},radius=\outR];
+\draw[very thick] (-\outX,\lipY)--({-\poleX-\poleDx},\lipY);
+\draw[contour] ({-\poleX-\poleDx},\lipY) arc[start angle={180-\anglePole},
+ end angle=\anglePole,radius=\poleR];
+\draw[very thick] ({-\poleX+\poleDx},\lipY)--(-\innerX,\lipY);
+\draw[contour] (-\innerX,\lipY) arc[start angle={180-\angleInner},
+ end angle={-180+\angleInner},radius=\innerR];
+\draw[very thick] (-\innerX,-\lipY)--({-\poleX+\poleDx},-\lipY);
+\draw[contour] ({-\poleX+\poleDx},-\lipY) arc[start angle={-\anglePole},
+ end angle={-180+\anglePole},radius=\poleR];
+\draw[very thick] ({-\poleX-\poleDx},-\lipY)--(-\outX,-\lipY);
+\fill (-\poleX,0) circle (.7pt);
+\node[below=2pt] at (-\poleX,-.015) {$-z_0$};
+\node[below right=2pt] at (0,0) {$0$};
+\node at (.45,.77) {$\gamma_1$};
+\node at (-.84,.17) {$\gamma_2$};
+\node at (-.52,.26) {$\gamma_3$};
+\node at (-.28,.21) {$\gamma_4$};
+\node at (.25,.23) {$\gamma_5$};
+\node at (-.28,-.20) {$\gamma_6$};
+\node at (-.51,-.25) {$\gamma_7$};
+\node at (-.85,-.17) {$\gamma_8$};
+\end{tikzpicture}
+\caption{负实轴支割线上含极点 $-z_0$ 的八段围道；两处凹入弧及其相邻直线精确相接。}
+\label{fig:gordon-ch3-unit-negative}
+\end{figure}

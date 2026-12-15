@@ -1,0 +1,1011 @@
+\section*{第 3.2.1 节：习题 3.22—3.27 的解答}
+\Sol{3.22}
+对于固定 $x>0$，当 $n>\pi/x$ 时 $f_n(x)=0$；对于固定 $x<0$，所有 $n$ 都为零；在 $x=0$ 有 $f_n(0)=0$。故 $f_n\to0$ 逐点收敛。
+但对任意 $\varphi\in\mathcal S(\R)$，
+\[
+\langle f_n,\varphi\rangle
+=\int_0^{\pi/n}n\sin(nx)\varphi(x)\,dx
+=\int_0^\pi\sin u\,\varphi(u/n)\,du
+\longrightarrow\varphi(0)\int_0^\pi\sin u\,du
+=2\varphi(0).
+\]
+使用控制收敛定理是合法的，因为 $\varphi$ 有界且区间固定。因此
+\[
+\boxed{f_n\to2\delta\quad\text{于 }\mathcal S'(\R)},
+\]
+与逐点零极限不同。
+
+\Sol{3.23}
+（1）\textbf{原著两式并不等价，必须分开。}
+对原印 $f_n(x)=\theta(x)e^{-nx}$，
+\[
+|\langle f_n,\varphi\rangle|
+\le\|\varphi\|_\infty\int_0^\infty e^{-nx}dx
+=\|\varphi\|_\infty/n\longrightarrow0,
+\]
+故 $\boxed{f_n\to0}$ 于 $\mathcal S'$。
+而第二式 $F_\varepsilon(x)=\varepsilon^{-1}\theta(x)e^{-x/\varepsilon}$，换元 $x=\varepsilon u$ 得
+\[
+\langle F_\varepsilon,\varphi\rangle
+=\int_0^\infty e^{-u}\varphi(\varepsilon u)\,du
+\longrightarrow\varphi(0),
+\]
+所以 $\boxed{F_\varepsilon\to\delta}$。
+若第一式在原印应为 $n\theta(x)e^{-nx}$，那它才与 $F_{1/n}$ 相同、极限为 $\delta$；这里不把推测替代原文。
+（1b）傅里叶变换
+$\widehat f_n(\omega)=(n-i\omega)^{-1}\to0$，
+$\widehat F_\varepsilon(\omega)=(1-i\varepsilon\omega)^{-1}\to1$；
+相应的极限分布分别是 $0$ 和 $\widehat\delta=1$。这也验证原印两式不能同时称作相同序列。
+（2）
+\[
+\langle ne^{-n|x|},\varphi\rangle
+=\int_\R e^{-|u|}\varphi(u/n)\,du
+\to2\varphi(0),
+\quad\boxed{ne^{-n|x|}\to2\delta}.
+\]
+其傅里叶变换为 $2n^2/(n^2+\omega^2)\to2$。
+（3）
+\[
+\langle ne^{-n^2x^2},\varphi\rangle
+=\int_\R e^{-u^2}\varphi(u/n)\,du
+\to\sqrt\pi\,\varphi(0),
+\quad
+\boxed{ne^{-n^2x^2}\to\sqrt\pi\,\delta}.
+\]
+傅里叶变换为 $\sqrt\pi\,e^{-\omega^2/(4n^2)}\to\sqrt\pi$。
+（4）
+\[
+\langle n/(1+n^2x^2),\varphi\rangle
+=\int_\R\frac{\varphi(u/n)}{1+u^2}du
+\to\pi\varphi(0),
+\quad
+\boxed{\frac n{1+n^2x^2}\to\pi\delta}.
+\]
+其傅里叶变换为 $\pi e^{-|\omega|/n}\to\pi$。
+（5）设 $h_n(x)=ne^{-n^2x^2}$，则
+$h_n'(x)=-2n^3xe^{-n^2x^2}=-2g_n$。
+分布求导在 $\mathcal S'$ 中连续，而 $h_n\to\sqrt\pi\delta$，故
+\[
+\boxed{g_n\to-\frac{\sqrt\pi}{2}\delta'}.
+\]
+频域中 $\mathcal F[\delta']=-i\omega$，
+所以右侧的傅里叶变换为 $i\sqrt\pi\,\omega/2$；
+直接对 $\widehat h_n$ 使用 $\mathcal F[h_n']=-i\omega\widehat h_n$
+也得到同样极限。
+
+\Sol{3.24}
+回忆本书正号变换公式
+\[
+\widehat f_n(\omega)
+=\mathcal F[\sin(nx)/x](\omega)
+=\pi\mathbf1_{(-n,n)}(\omega)
+\quad(n>0).
+\]
+该序列在每个固定频率点最终等于 $\pi$，且在 $\mathcal S'$ 中趋于常数分布 $\pi$：对任意施瓦茨测试函数，由控制收敛即可。傅里叶变换在 $\mathcal S'$ 上是连续同构，且 $\mathcal F[\delta]=1$，因此
+\[
+\boxed{\frac{\sin(nx)}x\to\pi\delta\quad
+\text{于 }\mathcal S'(\R)}.
+\]
+但在时域逐点上，对 $x\ne0$，$\sin(nx)/x$ 一般振荡而不收敛（例如固定 $x=\pi/2$，子列值在 $0,\pm2/\pi$ 间变化）。某些特殊 $x$ 例如整倍 $\pi$ 则为零；连续延拓到 $x=0$ 的值为 $n$，也不收敛。不能把分布极限误作逐点极限。
+
+\Sol{3.25}
+（1）对测试函数 $\varphi$，
+$\int_{-t_0}^{t_0}e^{-i\omega_0t}\varphi(t)\,dt
+\to\int_\R e^{-i\omega_0t}\varphi(t)\,dt$，
+故 $f_{t_0}\to e^{-i\omega_0t}$ 于 $\mathcal S'$（且逐点）。
+习题 3.1 中
+$\widehat f_{t_0}(\omega)=
+2\sin[(\omega-\omega_0)t_0]/(\omega-\omega_0)$，
+因此
+\[
+\boxed{\widehat f_{t_0}\to
+2\pi\delta(\omega-\omega_0)}.
+\]
+其物理意义是无限持续的纯单色波只包含单个频率。
+（2）两种时域窗
+$a^2/(a^2+t^2)$、$e^{-t^2/a^2}$ 在每个固定 $t$ 都趋于 $1$，且均以模不超过 $1$ 的函数乘在单色波上，故两者在 $\mathcal S'$ 中趋于 $e^{-i\omega_0t}$。
+对应频谱分别为
+\[
+\pi a\,e^{-a|\omega-\omega_0|},
+\qquad
+a\sqrt\pi\,e^{-a^2(\omega-\omega_0)^2/4},
+\]
+它们均为总质量 $2\pi$、宽度趋零的近似恒等核，故
+\[
+\boxed{\widehat f_a,\widehat h_a\longrightarrow
+2\pi\delta(\omega-\omega_0)}.
+\]
+这一结论是分布极限，不能把频谱峰值趋于无穷称为普通函数的收敛。
+
+\Sol{3.26}
+（1）直接计算
+\[
+\widehat u(\omega)=\int_0^1e^{i\omega t}dt
+=\begin{cases}
+(e^{i\omega}-1)/(i\omega),&\omega\ne0,\\
+1,&\omega=0.
+\end{cases}
+\]
+分布意义下
+$\mathcal F[\theta(t)]=\pi\delta(\omega)+i\operatorname{PV}(1/\omega)$，
+$\mathcal F[\theta(t-1)]=
+e^{i\omega}[\pi\delta+i\operatorname{PV}(1/\omega)]$。
+两者相减时 $\delta$ 项消失，余下
+$i(1-e^{i\omega})/\omega=(e^{i\omega}-1)/(i\omega)$，与直接计算吻合。
+（2）$v=1-u$，而 $\mathcal F[1]=2\pi\delta$，故
+\[
+\boxed{\widehat v(\omega)
+=2\pi\delta(\omega)
+-\frac{e^{i\omega}-1}{i\omega}}
+\]
+作为缓增分布成立；其中第二项在 $\omega=0$ 具有可去奇点。若把 $v$ 当作 $L^1$ 函数直接套普通积分，则会漏掉 $2\pi\delta$ 项。
+
+\Sol{3.27}
+（a）$x^2/(1+x^2)=1-(1+x^2)^{-1}$，故
+\[
+\boxed{\mathcal F\left[\frac{x^2}{1+x^2}\right]
+=2\pi\delta(\omega)-\pi e^{-|\omega|}}.
+\]
+（b）令 $g(\omega)=e^{-|\omega|}$。对 $\omega\ne0$，
+$g''=g$，但一阶导数在零点的跳跃为
+$g'(0^+)-g'(0^-)=-1-(+1)=-2$，
+所以\emph{分布意义下} $g''=g-2\delta$。由
+$\mathcal F[x^2f]=-\partial_\omega^2\widehat f$，
+\[
+-\partial_\omega^2(\pi e^{-|\omega|})
+=-\pi(e^{-|\omega|}-2\delta)
+=2\pi\delta-\pi e^{-|\omega|},
+\]
+与（a）完全一致。
+
+\section*{第 3.2 节：习题 3.28—3.31 的解答}
+\noindent\textbf{规范}\quad $P(1/x)$ 指柯西主值 $\operatorname{PV}(1/x)$；$P(1/x^2)$ 不能按通常的对称截断积分理解，应按有限部分
+$\operatorname{Pf}(1/x^2)=-D\operatorname{PV}(1/x)$。
+本书傅里叶正变换为 $e^{+i\omega t}$，逆变换为 $(2\pi)^{-1}e^{-i\omega t}$。
+记 $\operatorname{sgn}0=0$（单点值不影响常规函数的分布）。
+
+\Sol{3.28}
+逐一使用以下基本恒等式：
+\[
+\mathcal F[\theta(t)]=\pi\delta(\omega)+i\operatorname{PV}\frac1\omega,
+\quad
+\mathcal F[\operatorname{PV}(1/t)]=i\pi\operatorname{sgn}\omega,
+\quad
+\mathcal F[t f]=-iD_\omega\widehat f.
+\]
+（1）因为 $D_t^2|t|=2\delta$ 且 $|t|$ 是偶函数，有
+\[
+\boxed{\mathcal F(|t|)=-2\operatorname{Pf}\frac1{\omega^2}},
+\qquad
+\boxed{\mathcal F^{-1}(|\omega|)
+=-\frac1\pi\operatorname{Pf}\frac1{t^2}}.
+\]
+这些恒等式使用由导数定义的标准有限部分；孤立写 $1/\omega^2$ 的普通主值积分会发散。
+（2）对 $t\theta(t)$，应用 $-iD_\omega$，得
+\[
+\boxed{\mathcal F[t\theta(t)]
+=-\operatorname{Pf}\frac1{\omega^2}-i\pi\delta'(\omega)}.
+\]
+（3）因 $\cos t=(e^{it}+e^{-it})/2$，
+\[
+\boxed{\mathcal F[\theta(t)\cos t]
+=\frac\pi2[\delta(\omega-1)+\delta(\omega+1)]
++\frac i2\left[\operatorname{PV}\frac1{\omega-1}
++\operatorname{PV}\frac1{\omega+1}\right]}.
+\]
+（4）用
+$\operatorname{PV}[1/(x(1+x^2))]
+=\operatorname{PV}(1/x)-x/(1+x^2)$ 与
+$\mathcal F[x/(1+x^2)]=i\pi\operatorname{sgn}\omega e^{-|\omega|}$，得
+\[
+\boxed{\mathcal F\left[\operatorname{PV}\frac1{x(1+x^2)}\right]
+=i\pi\operatorname{sgn}\omega(1-e^{-|\omega|})}.
+\]
+（5）由
+$D_\omega\operatorname{PV}(1/\omega)=-\operatorname{Pf}(1/\omega^2)$，
+\[
+\boxed{\mathcal F^{-1}[D_\omega\operatorname{PV}(1/\omega)]
+=\frac{|t|}{2}}.
+\]
+（6）$\omega/(\omega-1)=1+1/(\omega-1)$，
+\[
+\boxed{\mathcal F^{-1}\left[\operatorname{PV}
+\frac{\omega}{\omega-1}\right]
+=\delta(t)-\frac i2e^{-it}\operatorname{sgn}t}.
+\]
+（7）按对 $\omega=0$ 的主值、对 $\omega=-i$ 的普通光滑乘法解释，
+\[
+\frac1{\omega+i}\operatorname{PV}\frac1\omega
+=\frac1i\left(\operatorname{PV}\frac1\omega-\frac1{\omega+i}\right).
+\]
+由 $\mathcal F^{-1}[\operatorname{PV}(1/\omega)]
+=-(i/2)\operatorname{sgn}t$
+与
+$\mathcal F^{-1}[(\omega+i)^{-1}]=-i\theta(t)e^{-t}$ 得
+\[
+\boxed{\mathcal F^{-1}
+\left[\frac{e^{-i\omega}}{\omega+i}\operatorname{PV}\frac1\omega\right]
+=-\frac12\operatorname{sgn}(t+1)
++\theta(t+1)e^{-(t+1)}}.
+\]
+（8）将 $e^{i|t|}=\theta(t)e^{it}+\theta(-t)e^{-it}$ 分解，得
+\[
+\boxed{\mathcal F[e^{i|t|}]
+=\pi[\delta(\omega+1)+\delta(\omega-1)]
++i\operatorname{PV}\frac1{\omega+1}
+-i\operatorname{PV}\frac1{\omega-1}}.
+\]
+（9）对 $\sin|\omega|$ 的反演先加衰减因子，
+\[
+\mathcal F^{-1}[\sin|\omega|](t)
+=\frac1{2\pi}\left(\operatorname{PV}\frac1{1+t}
++\operatorname{PV}\frac1{1-t}\right)
+=\frac1\pi\operatorname{PV}\frac1{1-t^2}.
+\]
+因此
+\[
+\boxed{\mathcal F^{-1}[\omega^2\sin|\omega|]
+=-\frac1\pi D_t^2\operatorname{PV}\frac1{1-t^2}},
+\]
+这已是完整的分布表达式；对 $t=\pm1$ 不可只进行普通函数求导。
+（10）利用部分分式得到
+\[
+\boxed{\begin{aligned}
+\mathcal F^{-1}\left[
+\operatorname{PV}\frac1{\omega(\omega+i)}\right]
+&=-\frac12\operatorname{sgn}t+\theta(t)e^{-t},\\
+\mathcal F^{-1}\left[
+\operatorname{PV}\frac1{\omega(\omega-i)}\right]
+&=\frac12\operatorname{sgn}t+\theta(-t)e^t.
+\end{aligned}}
+\]
+（11）
+$\operatorname{PV}[1/(\omega(\omega-1))]
+=\operatorname{PV}[1/(\omega-1)]-\operatorname{PV}(1/\omega)$，故
+\[
+\boxed{\mathcal F^{-1}
+\left[\operatorname{PV}\frac1{\omega(\omega-1)}\right]
+=-\frac i2(e^{-it}-1)\operatorname{sgn}t}.
+\]
+（12）由于
+$\mathcal F^{-1}[\operatorname{Pf}(1/\omega^2)]
+=-|t|/2$，频域乘以 $e^{i\omega}$ 表示时域延迟 $1$，所以
+\[
+\boxed{\mathcal F^{-1}\left[
+(e^{i\omega}-1)\operatorname{Pf}\frac1{\omega^2}\right]
+=\frac{|t|-|t-1|}{2}}.
+\]
+原书在此处写 $P$，应按先定义 $\operatorname{Pf}(1/\omega^2)$ 再乘光滑函数理解；若另采取未说明的单点重整化，可能额外产生常数/线性项，故需要保留所用分布规范。
+
+\Sol{3.29}
+（1）把
+$f(x)=\operatorname{PV}(1/x)-\cos x\,\operatorname{PV}(1/x)$，
+在本书正变换下
+\[
+\begin{aligned}
+\widehat f(k)
+&=i\pi\operatorname{sgn}k
+-\frac{i\pi}{2}
+[\operatorname{sgn}(k+1)+\operatorname{sgn}(k-1)]\\
+&=\boxed{i\pi\operatorname{sgn}k\,\mathbf1_{(-1,1)}(k)}.
+\end{aligned}
+\]
+另一方面 $x f=1-\cos x$，故
+$-iD_k\widehat f
+=2\pi\delta_0-\pi(\delta_{-1}+\delta_1)$。
+对这条分布导数方程积分，积分常数由 $\widehat f\in L^2$ 唯一固定为零；两法一致。
+（2）由
+$F(x)=(1-\cos x)/x^2$ 的非负、可积及偶性，
+\[
+\boxed{\widehat F(k)=\pi(1-|k|)_+
+=\begin{cases}\pi(1-|k|),&|k|<1,\\0,&|k|\ge1.\end{cases}}
+\]
+检验：$-D_k^2\widehat F
+=2\pi\delta_0-\pi(\delta_{-1}+\delta_1)$，恰是
+$\mathcal F[1-\cos x]$。同样可将 $1/x^2$ 看成
+$-\!D\,\operatorname{PV}(1/x)$ 计算。
+（3）因为 $f=xF$，
+$-iD_k\widehat F=i\pi\operatorname{sgn}k\,\mathbf1_{(-1,1)}=\widehat f$，核验完成。
+
+\Sol{3.30}
+令 $u=x-a$，则
+$\sin x=\sin a\cos u+\cos a\sin u$，从而
+\[
+\operatorname{PV}\frac{\sin x}{x-a}
+=\sin a\,\cos(x-a)\operatorname{PV}\frac1{x-a}
++\cos a\,\frac{\sin(x-a)}{x-a}.
+\]
+利用位移定理，得到（边界频率点的取值按分布忽略）
+\[
+\boxed{\mathcal F\left[
+\operatorname{PV}\frac{\sin x}{x-a}\right](\omega)
+=\pi e^{ia\omega}
+\left[\cos a\,\mathbf1_{(-1,1)}(\omega)
++i\sin a\,\operatorname{sgn}\omega
+\mathbf1_{\{|\omega|>1\}}\right]}.
+\]
+只有当 $\sin a=0$，即 $\boxed{a=k\pi}$、$k\in\mathbb Z$，$x=a$ 才为可去奇点，因此可省略 $P$；此时傅里叶变换支撑为
+$\boxed{[-1,1]}$。若 $\sin a\ne0$，奇点为真实简单极点，必须保留主值规范。
+
+\Sol{3.31}
+（1）Sokhotski--Plemelj 边界值公式（$\mathcal S'$ 意义）为
+\[
+\boxed{\lim_{\varepsilon\downarrow0}
+\frac1{x\pm i\varepsilon}
+=\operatorname{PV}\frac1x\mp i\pi\delta(x)}.
+\]
+对两式取平均及差可得
+\[
+\boxed{\frac{x}{x^2+\varepsilon^2}
+\longrightarrow\operatorname{PV}\frac1x},
+\qquad
+\boxed{\frac{\varepsilon}{x^2+\varepsilon^2}
+\longrightarrow\pi\delta(x)}.
+\]
+（2）令 $\varphi(x)=e^{-x^4}$，它为实偶施瓦茨函数且 $\varphi(0)=1$。按（1）
+\[
+\lim_{\varepsilon\downarrow0}\int_\R
+\frac{e^{-x^4}}{x\pm i\varepsilon}\,dx
+=\operatorname{PV}\int_\R\frac{e^{-x^4}}x\,dx
+\mp i\pi\varphi(0)
+=\boxed{\mp i\pi},
+\]
+其中主值的实部因为奇性为零。
+
+\section*{习题 3.32—3.36 解答}
+\Sol{3.32}
+因为 $u_a(\omega)=\int_0^a e^{i\omega t}\,dt$，
+$\mathcal F^{-1}u_a=\mathbf1_{(0,a)}\to\theta(t)$，故
+$u_a\to\pi\delta+i\operatorname{PV}(1/\omega)$。
+第（2）问作用于偶施瓦茨函数 $\cos\omega e^{-\omega^2}$，极限为 $\pi$。
+第（3）问被原书称为测试函数的 $\omega/(1+\omega^2)$ 不属于施瓦茨空间；直接积分得到
+$i\pi(1-e^{-a})\to i\pi$。第（4）问 $I_a=\pi(e^{-a}-1)\to-\pi$。
+
+\Sol{3.33}
+$u_a(x)=\operatorname{sgn}(x-a)\to-1$，频域变换为
+$\widehat u_a(y)=2i e^{iay}\operatorname{PV}(1/y)\to-2\pi\delta(y)$。
+第（3）问极限为 $i\pi$。第（4）（5）问须注意 $1/(y-2i)$ 不是施瓦茨函数，使用上半平面留数与实轴原点半留数，得
+\[
+\operatorname{PV}\int_{\R}\frac{e^{iay}}{y(y-2i)}\,dy
+=\pi e^{-2a}-\frac\pi2\to-\frac\pi2.
+\]
+
+\Sol{3.34}
+$u_\varepsilon=(x-i\varepsilon)^{-2}$ 的傅里叶变换是
+$-2\pi\omega\theta(\omega)e^{-\varepsilon\omega}$，在 $\mathcal S'$ 中趋向
+$-2\pi\omega\theta(\omega)$。
+由分布求导的连续性，
+\[
+u_\varepsilon\to
+\operatorname{Pf}\frac1{x^2}-i\pi\delta'.
+\]
+分别与 $e^{-x^2}$、$xe^{-x^2}$ 配对，得到两项极限为
+$\boxed{-2\sqrt\pi}$ 与 $\boxed{i\pi}$。
+
+\Sol{3.35}
+主值分布的平移变换给出
+\[
+\widehat T_a(\omega)
+=\frac{i\pi\operatorname{sgn}\omega}{a}(e^{ia\omega}-1)
+\to-\pi|\omega|.
+\]
+故 $T=-D\operatorname{PV}(1/x)=\operatorname{Pf}(1/x^2)$。
+严格取分布 $T=-D\operatorname{PV}(1/x)=\operatorname{Pf}(1/x^2)$。
+第一个配对可写成
+\[
+\begin{aligned}
+\langle T,e^{-x^2}\rangle
+&=\left\langle\operatorname{PV}\frac1x,
+-2xe^{-x^2}\right\rangle\\
+&=-2\int_{\mathbb R}e^{-x^2}\,dx
+=\boxed{-2\sqrt\pi}.
+\end{aligned}
+\]
+第二个测试函数 $\varphi(x)=\sin x\,e^{-x^4}$ 为
+\emph{奇函数}，而 $T=\operatorname{Pf}(1/x^2)$ 为
+\emph{偶分布}，故必有
+\[
+\boxed{\langle T,\sin x\,e^{-x^4}\rangle=0}.
+\]
+也可直接用分布导数定义交叉检验：
+\[
+\begin{aligned}
+\langle T,\varphi\rangle
+&=\left\langle\operatorname{PV}\frac1x,\varphi'\right\rangle\\
+&=\operatorname{PV}\int_{\mathbb R}
+\frac{e^{-x^4}\cos x-4x^4e^{-x^4}\sin x}{x}\,dx=0,
+\end{aligned}
+\]
+因为分子为偶函数，除以 $x$ 后是奇函数，
+对称主值为零。
+
+\Sol{3.36}
+$\delta'*(x\theta(x))=D(x\theta(x))=\theta(x)$。
+对任意 $n\ge1$ 与 $T\in\mathcal S'$，
+$\boxed{\delta^{(n)}*T=D^nT}$。
+因为 $\delta^{(n)}$ 具有紧支集，卷积与分布求导均有定义，傅里叶变换两边的乘子同为 $(-i\omega)^n\widehat T$。
+
+\section*{第 3.2 节：习题 3.37—3.42 的解答}
+\Sol{3.37}
+卷积核 $K(x)=e^{-|x|}\operatorname{sgn}x$ 的傅里叶乘子为
+$m(\omega)=2i\omega/(1+\omega^2)$。
+（a）$m\widehat f=1$ 的缓增分布通解：
+\[
+\widehat f=\frac{1+\omega^2}{2i}\operatorname{PV}\frac1\omega+A\delta,
+\qquad
+\boxed{f=\frac12\delta'-\frac14\operatorname{sgn}x+C}.
+\]
+（b）$\mathcal F[xe^{-x^2}]
+=i\sqrt\pi\,\omega e^{-\omega^2/4}/2$，
+所以
+\[
+\boxed{f=(3-4x^2)e^{-x^2}/4+C}.
+\]
+若要求 $f\in L^2$，必须 $C=0$。
+（c）方程 $m=i/2$ 等价于
+$\omega^2-4\omega+1=0$，
+特征分布为
+$\boxed{f=Ae^{-i(2+\sqrt3)x}+Be^{-i(2-\sqrt3)x}}$，
+而 $L^2$ 中仅有零解。
+（d）$m=2i$ 要求 $\omega^2-\omega+1=0$，无实根，故缓增分布解只有零。
+
+\Sol{3.38}
+$\widehat h_a=\mathbf1_{(-a,a)}$。
+（1）若 $f\in L^2$，则 $g_a$ 的傅里叶支撑于 $[-a,a]$，故 $g_a\in L^2\cap C^\infty$，且由普朗歇雷尔与控制收敛知 $g_a\to f$ 于 $L^2$。
+（2）对 $f=\operatorname{PV}(1/x)$：
+\[
+\widehat g_a=i\pi\operatorname{sgn}\omega\,\mathbf1_{(-a,a)},
+\quad
+g_a(x)=\frac{1-\cos(ax)}x\longrightarrow\operatorname{PV}\frac1x
+\]
+于 $\mathcal S'$。
+（3）对 $f=\delta'$：
+\[
+\widehat g_a=-i\omega\mathbf1_{(-a,a)},
+\quad
+g_a=h_a'=\frac{ax\cos(ax)-\sin(ax)}{\pi x^2}
+\longrightarrow\delta'
+\]
+于 $\mathcal S'$。两个分布卷积均由带限傅里叶乘子定义。
+\Sol{3.39}
+当 $x\ne0$，由部分分式及实轴主值公式，
+\[
+I_a(x)=\frac{i\pi}{x}(e^{iax}-1).
+\]
+当 $x=0$，原式需二阶有限部分，值为 $-\pi a$。
+由
+$\widehat F_a=i\pi\operatorname{sgn}\omega\,\mathbf1_{(-a,a)}$
+得
+\[
+F_a(x)=\frac{1-\cos ax}{x}
+=-\frac1\pi\operatorname{Im}I_a(x).
+\]
+它有界、实解析、属于 $L^2$ 但不属于 $L^1$。
+当 $a\to\infty$ 时
+$F_a\to\operatorname{PV}(1/x)$ 于缓增分布空间。
+
+\Sol{3.40}
+由部分分式
+\[
+\frac1{(\omega+i\varepsilon)(\omega-i)}
+=\frac1{i(1+\varepsilon)}
+\left[\frac1{\omega-i}-\frac1{\omega+i\varepsilon}\right]
+\]
+及本书正号傅里叶约定，逆变换为
+\[
+f_\varepsilon(t)=
+\frac{\theta(-t)e^t+\theta(t)e^{-\varepsilon t}}{1+\varepsilon}.
+\]
+因此其分布极限是
+$\boxed{\theta(-t)e^t+\theta(t)}$。
+先用
+$(\omega+i\varepsilon)^{-1}\to\operatorname{PV}(1/\omega)-i\pi\delta$
+再乘 $(\omega-i)^{-1}$ 和逆变换也得到相同结果；傅里叶变换在 $\mathcal S'$ 上连续。
+
+\Sol{3.41}
+两种逆变换为 $\theta(t)e^{-\varepsilon t}\sin t$ 与 $-\theta(-t)e^{\varepsilon t}\sin t$。故极限为 $\theta(t)\sin t$ 和 $-\theta(-t)\sin t$，分别因果与反因果。频域先取极限再逆变换也一致。
+\Sol{3.42}
+令 $a_\pm=1\pm i\varepsilon$，逆变换为 $e^{ia_+|t|}/(2ia_+)$ 和 $-e^{-ia_-|t|}/(2ia_-)$。因此极限分别为 $e^{i|t|}/(2i)$ 和 $-e^{-i|t|}/(2i)$。它们不同于 3.41 的单侧格林函数。
+
+\section*{第 3.2 节：习题 3.43—3.49 解答}
+\Sol{3.43}
+（1）在本书正号约定下，
+\[
+\widehat f_n(\omega)=\frac{n}{n-i\omega},
+\qquad
+\widehat F_n(\omega)=
+\pi\delta(\omega)+i\operatorname{PV}\frac1\omega
+-\frac1{n-i\omega}.
+\]
+（2）$F_n$ 在原点连续且 $F_n(0)=0$，所以分布求导不会产生跳跃 $\delta$ 项，
+$DF_n=n\theta(x)e^{-nx}=f_n$。又
+$-i\omega\widehat F_n=1+i\omega/(n-i\omega)
+=n/(n-i\omega)$，核对无误。
+（3）对每个施瓦茨函数 $\varphi$，
+$\langle f_n,\varphi\rangle=\int_0^\infty e^{-u}\varphi(u/n)\,du\to\varphi(0)$；
+而 $F_n\to\theta$ 由控制收敛得到。因此
+\[
+\boxed{f_n\to\delta,\quad F_n\to\theta,\quad
+D(\lim F_n)=\delta=\lim DF_n}
+\]
+均在 $\mathcal S'$ 中成立。傅里叶极限分别为 $1$ 与
+$\pi\delta+i\operatorname{PV}(1/\omega)$。
+
+\Sol{3.44}
+（1）泰勒 展开给出
+$\widehat f_a(\omega)\to-i\omega$ 对所有固定 $\omega$，在 $\omega=0$ 按连续延拓取零；作为缓增分布也收敛到 $-i\omega$，但\emph{不}在 $L^2$ 中收敛。
+（2）由 $\mathcal F^{-1}[\operatorname{PV}(1/\omega)]
+=-i\operatorname{sgn}x/2$ 和延迟规则，
+\[
+f_a(x)=\frac{\operatorname{sgn}(x-a)+
+\operatorname{sgn}(x+a)-2\operatorname{sgn}x}{2a^2}
+=\begin{cases}
+a^{-2},&-a<x<0,\\
+-a^{-2},&0<x<a,\\
+0,&|x|>a.
+\end{cases}
+\]
+频域分子在零点为 $O(\omega^2)$，除以 $\omega$ 后是连续函数，所以不需要 $P$。
+（3）固定 $x\ne0$ 时 $f_a(x)$ 最终为零；作为分布
+\[
+\langle f_a,\varphi\rangle
+=a^{-2}\int_0^a[\varphi(-u)-\varphi(u)]\,du
+\longrightarrow-\varphi'(0)
+=\langle\delta',\varphi\rangle.
+\]
+故 $\boxed{f_a\to\delta'}$，尽管其逐点极限为零；$\|f_a\|_2^2=2a^{-3}$ 发散。
+（4）对 $\varphi(x)=xe^{-x^2}$，
+\[
+\boxed{\langle f_a,\varphi\rangle=
+-\frac{2}{a^2}\int_0^a u e^{-u^2}\,du
+=-\frac{1-e^{-a^2}}{a^2}\to-1
+=\langle\delta',\varphi\rangle}.
+\]
+
+\Sol{3.45}
+（1）因 $DF_L=\mathbf1_{(-L,L)}$，$\widehat{DF_L}=2\sin(L\omega)/\omega$，且
+$F_L$ 是奇的有界函数，$\widehat F_L$ 是奇的纯虚分布。由
+$-i\omega\widehat F_L=2\sin(L\omega)/\omega$，
+\[
+\boxed{\widehat F_L(\omega)=
+2i\,\operatorname{PV}\frac{\sin(L\omega)}{\omega^2}}.
+\]
+这里在零点的奇型 $L/\omega$ 取主值；方程可能额外允许 $A\delta$，但奇性排除该项。
+（2）$f_L=\mathbf1_{(-L,L)}$，故
+$\widehat f_L=2\sin(L\omega)/\omega$，与上述乘子身份一致。
+（3）$F_L(x)\to x$ 且 $|F_L(x)|\le|x|$，以施瓦茨函数控制收敛得
+$F_L\to x$ 于 $\mathcal S'$。于是
+\[
+\boxed{\widehat F_L\longrightarrow\mathcal F[x]
+=-2\pi i\,\delta'(\omega)}.
+\]
+
+\Sol{3.46}
+（1）$DF=f$ 变换后为
+$-i\omega G=g$。若 $G_0$ 是一个解，则其他解为 $G_0+C\delta(\omega)$：
+因为 $\omega H=0$ 的缓增分布通解为 $C\delta$。这对应于原函数可加任意常数。
+（2）设 $u=\mathbf1_{(0,1)}$，$F=xu$。在 $x=1$ 的跳跃为 $-1$，所以
+\[
+f=DF=u-\delta(x-1),\qquad
+g=\frac{e^{i\omega}-1}{i\omega}-e^{i\omega}.
+\]
+直接积分得到
+\[
+\boxed{G(\omega)=\int_0^1xe^{i\omega x}\,dx
+=\frac{e^{i\omega}}{i\omega}
++\frac{e^{i\omega}-1}{\omega^2},\quad G(0)=\frac12.}
+\]
+表面上的极点都可去。由于 $F$ 紧支可积，$G$ 在整个复平面为整函数；它不含额外的 $\delta$ 项。
+（3）$\widehat u=(e^{i\omega}-1)/(i\omega)$，利用
+$\mathcal F[xu]=-iD_\omega\widehat u$ 微分，恰得上述 $G$。
+（4）$F_1=F+\theta(x-1)$，故
+\[
+\boxed{\widehat F_1=
+G+e^{i\omega}\left(\pi\delta(\omega)
++i\operatorname{PV}\frac1\omega\right)}.
+\]
+另一方面 $DF_1=u$（在 $x=1$ 连续），故
+$-i\omega\widehat F_1=\widehat u$；两法一致。
+
+\Sol{3.47}
+（1）由 $D(\arctan x)=1/(1+x^2)$ 和
+$\mathcal F[(1+x^2)^{-1}]=\pi e^{-|\omega|}$，
+\[
+-i\omega\,\widehat{\arctan}=\pi e^{-|\omega|},
+\qquad
+\boxed{\widehat{\arctan x}
+=i\pi e^{-|\omega|}\operatorname{PV}\frac1\omega}.
+\]
+乘以 $\omega$ 的方程本可再加 $C\delta$，但 $\arctan x$ 是奇函数，其傅里叶变换为奇分布，$\delta$ 为偶分布，所以 $C=0$。
+（2）$\arctan(nx)\to(\pi/2)\operatorname{sgn}x$ 几乎处处，且绝对值被 $\pi/2$ 控制，故在 $\mathcal S'$ 中也成立。由傅里叶连续性，
+\[
+\boxed{\mathcal F[\arctan(nx)]
+=i\pi e^{-|\omega|/n}\operatorname{PV}\frac1\omega
+\longrightarrow i\pi\operatorname{PV}\frac1\omega}.
+\]
+一般\emph{不}有全实轴 $L^2$ 极限，因为这些函数本来就不在 $L^2$ 中。
+
+\Sol{3.48}
+（1）系统的冲激输入 $a=\delta$ 产生输出
+$G(t)=\int_{-\infty}^t\delta(s)\,ds=\theta(t)$，因此
+$\boxed{G=\theta}$，$\widehat G=\pi\delta+i\operatorname{PV}(1/\omega)$。
+（2）该书的 $\operatorname{erf}(t)$ 是未归一化的左侧累积积分，满足
+$\operatorname{erf}=\theta*e^{-t^2}$。
+由 $\mathcal F[e^{-t^2}]=\sqrt\pi e^{-\omega^2/4}$ 和分布与光滑函数相乘的规则，
+\[
+\boxed{\mathcal F[\operatorname{erf}(t)]
+=\pi\sqrt\pi\,\delta(\omega)
++i\sqrt\pi\,e^{-\omega^2/4}
+\operatorname{PV}\frac1\omega}.
+\]
+此处 $e^{-\omega^2/4}$ 在零点取值 $1$。
+（3）同法，$\theta*(1+t^2)^{-1}=\pi/2+\arctan t$；
+由于 $\widehat a=\pi e^{-|\omega|}$，得
+$\mathcal F[\pi/2+\arctan t]
+=\pi^2\delta+i\pi e^{-|\omega|}\operatorname{PV}(1/\omega)$。
+扣除 $\mathcal F[\pi/2]=\pi^2\delta$，恢复上一题
+$\boxed{\mathcal F[\arctan t]=i\pi e^{-|\omega|}\operatorname{PV}(1/\omega)}$。
+虽然 $e^{-|\omega|}$ 在零点不光滑，乘主值可按
+$\operatorname{PV}(e^{-|\omega|}/\omega)$ 的奇函数局部可积差来定义；不能把它误说成与任意不光滑因子相乘都合法。
+
+\Sol{3.49}
+（1）由时间平移定理，
+\[
+F_\varepsilon(t)=\sum_{n=0}^\infty
+e^{-n\varepsilon}\mathbf1_{(n,n+1)}(t).
+\]
+这是一列从 $t=0$ 开始的高度为 $1,e^{-\varepsilon},e^{-2\varepsilon},\ldots$ 的阶梯。
+（2）公比 $e^{-\varepsilon+i\omega}$ 的模严格小于 $1$，故
+\[
+\boxed{\widehat F_\varepsilon(\omega)=
+\frac{e^{i\omega}-1}
+{i\omega(1-e^{-\varepsilon+i\omega})}},
+\]
+在 $\omega=0$ 以及其他可去点按连续延拓取值。
+（3）阶梯在不同单位区间支撑互不重叠，因此
+\[
+\boxed{\|F_\varepsilon\|_2^2
+=\sum_{n=0}^\infty e^{-2n\varepsilon}
+=\frac1{1-e^{-2\varepsilon}}<\infty}.
+\]
+（4）对每个固定 $t>0$（避开整数边界），
+$F_\varepsilon(t)\to1$，对 $t<0$ 恒零，且
+$0\le F_\varepsilon\le1$，故由控制收敛
+$F_\varepsilon\to\theta$ 于 $\mathcal S'$。
+傅里叶变换在该空间连续，因此
+\[
+\boxed{\widehat F_\varepsilon
+\longrightarrow\pi\delta(\omega)
++i\operatorname{PV}\frac1\omega}.
+\]
+不能以频域公式逐点取极限代替该分布结论；靠近 $2\pi\mathbb Z$ 的行为需要分布意义统一处理。
+
+\Sol{3.50}
+（1）$u_\varepsilon\to\delta$ 于 $\mathcal S'$，但
+\[
+\langle u_\varepsilon^2,\varphi\rangle
+=\frac1{4\varepsilon^2}\int_{-\varepsilon}^{\varepsilon}
+\varphi(x)\,dx
+=\frac{\varphi(0)}{2\varepsilon}+O(\varepsilon).
+\]
+取 $\varphi(0)>0$ 时配对值发散到 $+\infty$，故 $u_\varepsilon^2$
+不存在有限分布极限。其他归一化非负近似恒等核也通常具有随尺度发散的平方积分，不能据此把 $\delta^2$ 定义为普通分布。
+（2）每个 $u_\varepsilon$ 在原点附近是光滑常函数，因而
+$u_\varepsilon\delta=u_\varepsilon(0)\delta
+=(2\varepsilon)^{-1}\delta$，仍发散。若改用
+$\varepsilon^{-1}\rho(x/\varepsilon)$（$\rho\in C_c^\infty$，$\int\rho=1$），那么 $u_\varepsilon\delta=\rho(0)\delta/\varepsilon$；选择 $\rho(0)=0$ 可得恒零，选择 $\rho(0)>0$ 则发散。近似列不同导致不相容结果，说明没有由此自然定义的 $\delta^2$。
+
+\Sol{3.51}
+$\mathcal F[\sin x]=i\pi[\delta(\omega-1)-\delta(\omega+1)]$，
+$\mathcal F[\sin(ax)/x]=\pi\mathbf1_{(-a,a)}(\omega)$。
+若 $a<1$，两个狄拉克支撑点位于阶跃支集之外，乘积为零，因此卷积（按相应振荡积分）为 $0$；若 $a>1$，乘子在两支撑点邻域等于 $\pi$，卷积为 $\boxed{\pi\sin x}$。
+当 $a=1$，指标函数恰在 $\omega=\pm1$ 跳跃，普通分布乘积 $\delta\cdot\mathbf1_{(-1,1)}$ 没有规范定义。
+直接将实积分拆成
+$\sin x\int\cos y\,\sin(ay)/y\,dy-
+\cos x\int\sin y\,\sin(ay)/y\,dy$：
+当 $a=1$，后一项在正、负半轴各自呈对数发散，故两侧普通反常积分不成立；但对称主值消去该奇函数项，前一项按狄利克雷积分给出
+$\boxed{(\pi/2)\sin x}$。
+\textbf{区别：}此半值是额外规定对称主值之后的结果，不是未经指定就有的分布卷积。
+
+\Sol{3.52}
+（1）$\widehat u_\varepsilon(\omega)
+=2\varepsilon/(\varepsilon^2+\omega^2)$，
+$\mathcal F[\operatorname{sgn}x]
+=2i\operatorname{PV}(1/\omega)$。
+由于第一因子在每个 $\varepsilon>0$ 时光滑，可相乘，故
+\[
+\widehat v_\varepsilon(\omega)
+=\frac{4i\varepsilon}{\varepsilon^2+\omega^2}
+\operatorname{PV}\frac1\omega.
+\]
+直接卷积或逆变换得到
+\[
+\boxed{v_\varepsilon(x)
+=\frac2\varepsilon\operatorname{sgn}x
+(1-e^{-\varepsilon|x|})}.
+\]
+（2）$u_\varepsilon\to1$，且
+$v_\varepsilon\to2x$ 于 $\mathcal S'$（每个紧集上一致，增长受多项式控制）。
+（3）若用不对称核，令 $A=\varepsilon_1^{-1}-\varepsilon_2^{-1}$，
+\[
+v_{\varepsilon_1,\varepsilon_2}(x)=
+\begin{cases}
+A+2(e^{\varepsilon_1x}-1)/\varepsilon_1,&x<0,\\
+A+2(1-e^{-\varepsilon_2x})/\varepsilon_2,&x>0.
+\end{cases}
+\]
+两族 $u_{\varepsilon_1,\varepsilon_2}$ 都趋于 $1$，但若
+$\varepsilon_1=\varepsilon_2=\varepsilon$，则卷积极限是 $2x$；
+若 $\varepsilon_1=\varepsilon+\varepsilon^2$、$\varepsilon_2=\varepsilon$，
+则 $A=-1/(1+\varepsilon)\to-1$，卷积极限变成 $2x-1$。
+故卷积极限依赖逼近方式，不能用来无歧义定义
+$1*\operatorname{sgn}x$，相应频域的 $\delta\operatorname{PV}(1/\omega)$ 也不能无条件定义。
+
+\Sol{3.53}
+（1）按 $\langle\delta^{(n)},\varphi\rangle=(-1)^n\varphi^{(n)}(0)$，
+$x\delta=0$，$x\delta'=-\delta$。再乘 $x$，
+$x^2\delta=x^2\delta'=0$；
+同时 $x\delta''=-2\delta'$，所以
+$\boxed{x^2\delta''=2\delta}$。
+傅里叶变换后，用
+$\mathcal F[xT]=-iD_\omega\widehat T$、
+$\mathcal F[\delta^{(n)}]=(-i\omega)^n$ 可逐式验证。
+（2）再用 $x\delta'''=-3\delta''$，得到
+$\boxed{x^2\delta'''=6\delta'}$。一般地，对非负整数 $m,n$，
+\[
+\boxed{x^m\delta^{(n)}
+=\begin{cases}
+(-1)^m\dfrac{n!}{(n-m)!}\delta^{(n-m)},&m\le n,\\
+0,&m>n.
+\end{cases}}
+\]
+（3a）对任何连续的 $h$，$\langle h\delta_{x_0},\varphi\rangle
+=h(x_0)\varphi(x_0)$，故 $h\delta_{x_0}=h(x_0)\delta_{x_0}$。
+（3b）若 $h$ 在 $x_0$ 可微，
+\[
+\boxed{h(x)\delta'(x-x_0)
+=h(x_0)\delta'(x-x_0)-h'(x_0)\delta(x-x_0)}.
+\]
+（3c）直接线性变换给出
+$\mathcal F[x-1]=-2\pi i\delta'(\omega)-2\pi\delta(\omega)$。
+而平移定理给出
+$e^{i\omega}\mathcal F[x]
+=-2\pi i\,e^{i\omega}\delta'$；
+由 $e^{i\omega}\delta'=\delta'-i\delta$，
+两式相等。
+
+\section*{习题 3.54—3.57：分布方程解答}
+\noindent 记 $\delta_a=\delta(y-a)$，
+$\operatorname{Pf}(1/y^k)
+=\frac{(-1)^{k-1}}{(k-1)!}D^{k-1}\operatorname{PV}(1/y)$。
+用 $y\delta^{(n)}=-n\delta^{(n-1)}$，故 $y^m T=0$ 的分布解必须支撑于 $\{0\}$，且只能含至多 $m-1$ 阶的 $\delta$ 导数。
+
+\Sol{3.54}
+（1）以下各式中的 $c_j$ 均为任意常数：
+\[
+\begin{array}{ll}
+\mathrm{(a)}& T=c_0\delta,\\
+\mathrm{(b)}& T=\operatorname{PV}(1/y)+c_0\delta,\\
+\mathrm{(c)}& T=c_0\delta+c_1\delta',\\
+\mathrm{(d)}& T=\operatorname{Pf}(1/y^2)+c_0\delta+c_1\delta',\\
+\mathrm{(e)}& T=c_0\delta+c_1\delta'+c_2\delta'',\\
+\mathrm{(f)}& T=\operatorname{Pf}(1/y^3)+c_0\delta+c_1\delta'+c_2\delta'',\\
+\mathrm{(g)}& T=(\sin y)/y+c_0\delta,\\
+\mathrm{(h)}& T=\cos y\,\operatorname{PV}(1/y)+c_0\delta.
+\end{array}
+\]
+前六式可由 $y^m\operatorname{Pf}(1/y^m)=1$ 验证；（g）中 $\sin y/y$ 在零点按连续值 $1$ 延拓。
+（2）齐次方程（a）、（c）、（e）的唯一 $L^2$ 解是零函数；（b）、（d）、（f）、（h）的右端在零点要求不可平方可积的 $1/y^m$ 型行为，\emph{没有} $L^2$ 解；（g）取 $c_0=0$ 时
+$\sin y/y\in L^2(\R)$，且为唯一 $L^2$ 解。
+这些结论不能因为某个含 $\delta$ 的分布是通解就将它误判为 $L^2$ 函数。
+
+\Sol{3.55}
+（a）$T=c\delta_1$。
+（b）$T=\operatorname{PV}(1/(y-1))+c\delta_1$。
+（c）因 $y\pm i$ 在实轴不为零，$T=0$。
+（d）唯一解为 $T(y)=1/(y\pm i)$，它属于 $L^2(\R)$。
+（e）（f）当 $\alpha=a+ib$ 且 $b\ne0$，乘子在实轴处处非零，故（e）只有 $T=0$，（f）唯一解
+$\boxed{T=1/(y-\alpha)}$，且属于 $L^2(\R)$。
+若放宽原题条件使 $b=0$，则两者分别为
+$c\delta_a$ 和 $\operatorname{PV}(1/(y-a))+c\delta_a$，后者无 $L^2$ 解。
+（a）、（b）仅零解属于 $L^2$（（b）本身无 $L^2$ 解）。这里用非零复虚部与实根的位置区别，而不是只看分母形式。
+
+\Sol{3.56}
+使用事实：若多项式 $p$ 在实轴只有简单零点 $a_1,\dots,a_r$，则
+$pT=0$ 的通解为 $\sum_j c_j\delta_{a_j}$；
+$pT=1$ 的通解可取由部分分式逐项主值确定的
+$\operatorname{PV}(1/p)+\sum_jc_j\delta_{a_j}$。
+如果在实轴没有零点，则乘法可逆，$pT=1$ 的唯一解是普通函数 $1/p$。
+逐项列出（正负号 $\pm$ 各独立取其中一个）：
+\[
+\begin{array}{ll}
+\mathrm{(a)}&
+T=c_0\delta_0+c_1\delta_1;\\
+\mathrm{(b)}&
+T=\operatorname{PV}\dfrac1{y(y-1)}
++c_0\delta_0+c_1\delta_1;\\
+\mathrm{(c)}&
+T=c_+\delta_1+c_-\delta_{-1};\\
+\mathrm{(d)}&
+T=\operatorname{PV}\dfrac1{y^2-1}
++c_+\delta_1+c_-\delta_{-1};\\
+\mathrm{(e)}&
+T=c_0\delta_0;\\
+\mathrm{(f)}&
+T=\dfrac1{\pm i}\left(\operatorname{PV}\dfrac1y-
+\dfrac1{y\pm i}\right)+c_0\delta_0;\\
+\mathrm{(g)}&
+T=0;\\
+\mathrm{(h)}&
+T=\dfrac1{1+y^2}.
+\end{array}
+\]
+其中
+$\operatorname{PV}[1/(y(y-1))]
+=\operatorname{PV}[1/(y-1)]-\operatorname{PV}(1/y)$，
+$\operatorname{PV}[1/(y^2-1)]
+=\frac12[\operatorname{PV}(1/(y-1))-
+\operatorname{PV}(1/(y+1))]$。
+可直接乘回原多项式核对全部通解。
+对于齐次题（a）、（c）、（e）、（g），唯一 $L^2$ 解是 $T=0$；
+对于非齐次题（b）、（d）、（f），因为实轴零点处右端不为零，解必带不可消去的主值奇性，\emph{没有} $L^2$ 解；
+（h）唯一解 $(1+y^2)^{-1}$ 属于 $L^2(\R)$。
+
+\Sol{3.57}
+先用局部零点阶数确定分布可有的 $\delta$ 导数阶数，再对离散无限零点要求系数增长足够慢，使总和属于 $\mathcal S'$。
+（a）$\sin y$ 在 $y=k\pi$（$k\in\mathbb Z$）均有简单零点，因此
+\[
+\boxed{T=\sum_{k\in\mathbb Z}c_k\delta(y-k\pi)}.
+\]
+为使其为缓增分布，系数序列取至多多项式增长；不存在非零 $L^2$ 解。
+（b）$1+e^{iy}$ 的实零点是 $y=(2k+1)\pi$，均为简单零点，故
+\[
+\boxed{T=\sum_{k\in\mathbb Z}d_k\delta(y-(2k+1)\pi)}.
+\]
+系数同样要求符合缓增性，唯一的 $L^2$ 解仍为零。
+（c）$1-\cos y$ 在 $y=2k\pi$ 是二阶零点，因而可以支撑 $\delta$ 与一阶导数：
+\[
+\boxed{T=\sum_{k\in\mathbb Z}
+\left[a_k\delta(y-2k\pi)+
+b_k\delta'(y-2k\pi)\right]}.
+\]
+具有多项式增长的系数保证缓增；这里不能加入 $\delta''$，因为二阶零点与 $\delta''$ 的乘积不为零。
+（d）对 $y\ne0$ 有 $|\,\sin y\,|<|y|$，故 $y-\sin y$ 的唯一实零点为 $0$；且
+$y-\sin y=y^3/6+O(y^5)$，是三阶零点，于是
+\[
+\boxed{T=c_0\delta+c_1\delta'+c_2\delta''}.
+\]
+（e）将 $e^{-1/y^2}$ 在 $y=0$ 连续延拓为零，它事实上是 $C^\infty$ 且在该点所有阶导数均为零。它在其他实数点不为零，所以任何解均支撑在 $\{0\}$。支撑于单点的分布必为\emph{有限}阶的狄拉克导数组合，而乘子无限阶平坦，因而对所有有限阶导数均作用为零。因此
+\[
+\boxed{T=\sum_{j=0}^{N}c_j\delta^{(j)}(y),
+\qquad N<\infty\text{ 可任意选取}}.
+\]
+（a）—（e）每个非零分布解均集中在零测度的点集，不可能由非零 $L^2$ 函数表示，所以所有这些齐次方程的唯一 $L^2$ 解都是零函数。
+
+\section*{习题 3.58—3.62：解答}
+\noindent\textbf{约定}\quad 以下讨论缓增分布 $\mathcal S'(\R)$；若另要求 $u\in L^2(\R)$，所有只含离散傅里叶点谱的齐次解均只能取零。正变换取 $\widehat u(\omega)=\int_\R u(x)e^{i\omega x}\,dx$。
+
+\Sol{3.58}
+由 $\mathcal F[u']=-i\omega\widehat u$ 与
+$\mathcal F[u(\,\cdot-a)]=e^{ia\omega}\widehat u$。
+（a）乘子为 $m_a(\omega)=-i\omega+e^{i\pi\omega/2}$。若它在实频轴为零，取模得 $|\omega|=1$，且 $\omega=\pm1$ 均满足，两个零点都为简单零点。故
+\[
+\widehat u=A\delta(\omega-1)+B\delta(\omega+1),\qquad
+\boxed{u(x)=C e^{-ix}+D e^{ix}}.
+\]
+（b）乘子
+$m_b(\omega)=1-\omega^2-2\cos(\pi\omega)$。
+它为偶函数，且 $m_b(0)=-1$、$m_b(1/2)=3/4$、
+$m_b(1)=2$、$m_b(3/2)=-5/4$。在 $(0,1/2)$ 上
+$m_b'=-2\omega+2\pi\sin(\pi\omega)>0$；
+在 $(1,3/2)$ 上 $m_b'<0$。在 $(1/2,1)$ 上 $\cos\pi\omega<0$ 且 $1-\omega^2>0$，所以 $m_b>0$；在 $(3/2,\sqrt3)$ 上两个项均非正，而 $|\omega|\ge\sqrt3$ 时 $m_b\le3-\omega^2\le0$，等号也不发生。故有且仅有两个正实零点 $r_1\in(0,1/2)$、
+$r_2\in(1,3/2)$，及其负值；均为简单零点。
+\[
+\boxed{u(x)=\sum_{j=1}^2
+\left(A_j e^{ir_jx}+B_j e^{-ir_jx}\right)}.
+\]
+这里 $r_j$ 由 $1-r_j^2-2\cos(\pi r_j)=0$ 唯一确定，不能假造初等闭式。
+（c）乘子 $m_c=e^{ia\omega}+2e^{-2ia\omega}-3$。由三角不等式，等于零须两项同向且都为正实数；于是
+$\omega_k=2\pi k/a$（$k\in\mathbb Z$）。此处
+$m_c'(\omega_k)=-3ia\ne0$，故
+\[
+\widehat u=\sum_{k\in\mathbb Z}c_k\delta(\omega-2\pi k/a),
+\quad
+\boxed{u(x)=\sum_{k\in\mathbb Z}b_k e^{2\pi ikx/a}}.
+\]
+系数须具有至多多项式增长，级数按周期缓增分布理解：即通解为任意周期 $a$ 的分布。
+（d）乘子为 $2i(\sin\omega-\omega)$。实数上
+$\sin\omega=\omega$ 仅在零点成立，并且
+$\sin\omega-\omega=-\omega^3/6+O(\omega^5)$，为三阶零点。因此
+$\widehat u=A\delta+B\delta'+C\delta''$，其逆变换是
+$\boxed{u(x)=a+bx+cx^2}$。直接求导及 泰勒 多项式恒等式可复验。
+以上各题的非零通解均不在整条实轴 $L^2$ 内。
+
+\Sol{3.59}
+由 $\mathcal F[xT]=-iD_\omega\widehat T$，结合
+$x\delta'=-\delta$、$x^2\delta''=2\delta$，得到
+\[
+\boxed{\begin{aligned}
+\text{(a)}\quad T&=-\delta'+c\delta,\\
+\text{(b)}\quad T&=-\delta+c\delta(x-1),\\
+\text{(c)}\quad T&=\tfrac12\delta''+c_0\delta+c_1\delta'.
+\end{aligned}}
+\]
+（b）因为 $(x-1)\delta=-\delta$ 而
+$(x-1)\delta(x-1)=0$。各式右端均可乘回验证；核空间仅由相应零点上的狄拉克导数张成，所以没有遗漏其它缓增分布解。
+
+\Sol{3.60}
+利用分布 Leibniz 公式 $D(xT)=x\,DT+T$，原方程等价于
+$D(xT)=0$。导数为零的分布必须为常数分布，故
+$xT=c$。由 $x\operatorname{PV}(1/x)=1$ 和
+$x\delta=0$，通解为
+\[
+\boxed{T=c\,\operatorname{PV}\frac1x+d\delta}.
+\]
+其傅里叶变换是
+$i\pi c\,\operatorname{sgn}\omega+d$，代入变换后的方程
+$\omega D_\omega\widehat T=0$ 可再验证。
+
+\Sol{3.61}
+（1）周期傅里叶系数
+$c_n=(2\pi)^{-1}\int_{-\pi}^{\pi}f_\varepsilon(x)e^{-inx}\,dx$，
+因此
+\[
+\boxed{c_0=\frac1{2\pi},\qquad
+c_n=\frac{\sin(n\varepsilon)}{2\pi n\varepsilon}\ (n\ne0)}.
+\]
+在 $L^2(-\pi,\pi)$ 中其展开为
+$f_\varepsilon=\sum_{n\in\mathbb Z}c_ne^{inx}$。
+（2）对任意 $\varphi\in\mathcal S(\R)$，
+\[
+\langle\widetilde f_\varepsilon,\varphi\rangle
+=\sum_{m\in\mathbb Z}\frac1{2\varepsilon}
+\int_{2\pi m-\varepsilon}^{2\pi m+\varepsilon}\varphi(x)\,dx
+\longrightarrow\sum_{m\in\mathbb Z}\varphi(2\pi m).
+\]
+施瓦茨衰减保证求和与极限受控。对每个固定 $n$，
+$c_n\to1/(2\pi)$；且 $|c_n|\le1/(2\pi)$，对于周期光滑测试函数，其傅里叶系数比任何多项式更快衰减，所以可逐项取极限，得到
+\[
+\boxed{\sum_{m\in\mathbb Z}\delta(x-2\pi m)
+=\frac1{2\pi}\sum_{n\in\mathbb Z}e^{inx}}
+\]
+在周期分布（因而亦在 $\mathcal S'$）意义下成立。此极限不是 $L^2$ 范数收敛，因为
+$\|f_\varepsilon\|_{L^2(-\pi,\pi)}^2=1/(2\varepsilon)\to\infty$。
+
+\Sol{3.62}
+（1）由奇性和正弦系数积分，
+\[
+\widetilde f(x)=\frac4\pi\sum_{k=0}^\infty
+\frac{\sin((2k+1)x)}{2k+1}
+\quad\text{（周期分布及通常的适当点值意义）}.
+\]
+周期延拓在 $x=2m\pi$ 的跃变为 $+2$，在
+$x=(2m+1)\pi$ 的跃变为 $-2$，所以
+\[
+D\widetilde f
+=2\sum_m\delta(x-2m\pi)-
+2\sum_m\delta(x-(2m+1)\pi)
+=\frac2\pi\sum_{n\in\mathbb Z}\cos((2n+1)x).
+\]
+\textbf{原印校勘：}若按原书印出的
+$\frac2\pi\sum_{n\in\mathbb Z}\cos((2n+1)x)$
+等于\emph{未乘 2 的}上述两个狄拉克梳状函数之差，则两边相差因子 $2$。
+正确等式为
+\[
+\boxed{\frac1\pi\sum_{n\in\mathbb Z}\cos((2n+1)x)
+=\sum_m\delta(x-2m\pi)-
+\sum_m\delta(x-(2m+1)\pi)}.
+\]
+该系数差应作为原著疑点保留，而不能静默更改题面。
+（2）对 $x-\pi\operatorname{sgn}x$（$-\pi<x<\pi$）求系数得
+\[
+\widetilde f(x)=-2\sum_{n=1}^\infty\frac{\sin(nx)}n.
+\]
+在非零整数倍 $2\pi$ 以外其普通导数是 $1$，
+在 $x=2m\pi$ 的跃变为 $-2\pi$，所以
+\[
+D\widetilde f=1-2\pi\sum_m\delta(x-2m\pi)
+=-2\sum_{n=1}^\infty\cos(nx).
+\]
+将等式整理，恢复习题 3.61 的
+$\sum_m\delta(x-2m\pi)=(2\pi)^{-1}\sum_{n\in\mathbb Z}e^{inx}$。

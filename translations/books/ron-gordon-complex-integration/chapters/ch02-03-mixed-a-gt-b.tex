@@ -1,0 +1,138 @@
+% 原 PDF 第 55--57 页；原书第 39--41 页，式 (2.37)--(2.50)。
+\section{极点与支点}
+
+偶尔会出现这样的情况：为了计算一个实定积分，我们构造的复被积函数同时具有极点和支点。两者彼此分开时，分析通常并不困难；若极点与支点恰好出现在同一个位置，就将出现一种值得仔细研究的现象。
+
+先仿照上一节，求
+\begin{equation}
+ I(a,b)=\int_{-\infty}^{\infty}
+ \frac{\log(a^2+x^2)}{b^2+x^2}\,\dd x .
+ \tag{2.37}\label{eq:2.37}
+\end{equation}
+考虑相应的复围道积分
+\begin{equation}
+ \oint_C\frac{\log(a^2+z^2)}{b^2+z^2}\,\dd z .
+ \tag{2.38}\label{eq:2.38}
+\end{equation}
+这里 $z=\pm ia$ 为支点，$z=\pm ib$ 为极点。图~\ref{fig:gordon-mixed-contour} 给出了同时绕过两种奇性的围道示意。究竟哪一个奇点在上面？取决于 $a<b$、$a=b$ 还是 $a>b$。下面逐一讨论。
+\input{figures/mixed-contour.tex}
+
+从这一节开始，我们不再每次都像表 2.1 那样列出所有围道参数表，而把注意力更多放在寻找能产生目标实积分的围道这一能力上。必要时仍会写出各段的积分。
+
+\subsection*{$a>b$：极点位于支点下方}
+
+这里假设 $a>b>0$。为确保第 2.2 节的六段围道在有限参数下有效，还须选择
+$0<\varepsilon_A<\varepsilon_R<a-b$、$R>a+\varepsilon_R$；
+前一个条件保证围绕支点 $ia$ 的小圆不触及极点 $ib$，
+后一个条件保证小圆处于外半圆之内。
+沿虚轴上行，先遇到极点 $ib$，再到达支点 $ia$；如果试图对这两种奇性同时设置绕行路径，就必须仔细追踪越过极点时对数的辐角。但我们有一条捷径：留数定理。
+
+因此改用图 2.2 中的围道，仅避开从 $ia$ 向上的支割线，并把极点 $ib$ 留在围道内部。令复被积函数为
+\[
+ F(z)=\frac{\log(a^2+z^2)}{b^2+z^2}.
+\]
+各段积分可以写成下列形式。为了保证\emph{有限}围道各段真正首尾衔接，式~\eqref{eq:2.40}、(2.44) 的外圆角度端点应保留 $\arcsin(\varepsilon_A/R)$；式~\eqref{eq:2.41}、(2.43) 的竖直段上端应取 $\sqrt{R^2-\varepsilon_A^2}$ 而不是原印的 $R$。这些改动在 $R\to\infty$ 以及 $\varepsilon_A\to0$ 的最后结果中没有影响：
+\begin{equation}
+ \int_{\gamma_1}F(z)\,\dd z
+ =\int_{-R}^{R}\frac{\log(a^2+x^2)}{b^2+x^2}\,\dd x ;
+ \tag{2.39}\label{eq:2.39}
+\end{equation}
+\begin{equation}
+ \int_{\gamma_2}F(z)\,\dd z
+ =iR\int_0^{\pi/2-\arcsin(\varepsilon_A/R)}
+ \frac{\e^{i\theta}\log(a^2+R^2\e^{2i\theta})}
+ {b^2+R^2\e^{2i\theta}}\,\dd\theta ;
+ \tag{2.40}\label{eq:2.40}
+\end{equation}
+\begin{equation}
+ \int_{\gamma_3}F(z)\,\dd z
+ =i\int_{\sqrt{R^2-\varepsilon_A^2}}^{a+\sqrt{\varepsilon_R^2-\varepsilon_A^2}}
+ \frac{\log[a^2+(\varepsilon_A+iy)^2]}
+ {b^2+(\varepsilon_A+iy)^2}\,\dd y ;
+ \tag{2.41}\label{eq:2.41}
+\end{equation}
+\begin{equation}
+ \int_{\gamma_4}F(z)\,\dd z
+ =i\varepsilon_R\int_{\pi/2-\arcsin(\varepsilon_A/\varepsilon_R)}
+ ^{-3\pi/2+\arcsin(\varepsilon_A/\varepsilon_R)}
+ \frac{\e^{i\phi}\log[a^2+(ia+\varepsilon_R\e^{i\phi})^2]}
+ {b^2+(ia+\varepsilon_R\e^{i\phi})^2}\,\dd\phi ;
+ \tag{2.42}\label{eq:2.42}
+\end{equation}
+\begin{equation}
+ \int_{\gamma_5}F(z)\,\dd z
+ =i\int_{a+\sqrt{\varepsilon_R^2-\varepsilon_A^2}}^{\sqrt{R^2-\varepsilon_A^2}}
+ \frac{\log[a^2+(-\varepsilon_A+iy)^2]}
+ {b^2+(-\varepsilon_A+iy)^2}\,\dd y ;
+ \tag{2.43}\label{eq:2.43}
+\end{equation}
+\begin{equation}
+ \int_{\gamma_6}F(z)\,\dd z
+ =iR\int_{\pi/2+\arcsin(\varepsilon_A/R)}^{\pi}
+ \frac{\e^{i\theta}\log(a^2+R^2\e^{2i\theta})}
+ {b^2+R^2\e^{2i\theta}}\,\dd\theta .
+ \tag{2.44}\label{eq:2.44}
+\end{equation}
+
+先固定 $\varepsilon_A,\varepsilon_R$ 令 $R\to\infty$，再固定 $\varepsilon_R$ 令
+$\varepsilon_A\to0^+$；两段大圆弧的积分为 $O(\log R/R)$，趋于零。
+以下 (2.45) 左端应理解为这两个极限之后的绕行积分；
+有限 $R$、有限 $\varepsilon_A$ 下右端不与其逐点相等。
+沿支割线两侧的积分相加，产生
+\begin{equation}
+\begin{split}
+ \int_{\gamma_3+\gamma_5}F(z)\,\dd z
+ &=i\int_{a+\varepsilon_R}^{\infty}
+ \frac{\log(y^2-a^2)+i\pi-\log(y^2-a^2)+i\pi}
+ {y^2-b^2}\,\dd y\\
+ &=-2\pi\int_{a+\varepsilon_R}^{\infty}
+ \frac{\dd y}{y^2-b^2}.
+\end{split}
+\tag{2.45}\label{eq:2.45}
+\end{equation}
+接着令 $\varepsilon_R\to0$。绕支点的 $\gamma_4$ 的积分具有
+$\varepsilon_R\log\varepsilon_R$ 量级，因而趋于零。于是
+\begin{equation}
+\begin{aligned}
+ &\lim_{\varepsilon_R\to0^+}\lim_{\varepsilon_A\to0^+}
+   \lim_{R\to\infty}
+   \oint_{C_{R,\varepsilon_A,\varepsilon_R}}F(z)\,\dd z\\
+ &\qquad=I(a,b)-2\pi\int_a^\infty\frac{\dd y}{y^2-b^2}.
+\end{aligned}
+ \tag{2.46}\label{eq:2.46}
+\end{equation}
+这里 $C_{R,\varepsilon_A,\varepsilon_R}$ 是上述避开支割线、但把 $ib$ 留在内部的六段正向围道。
+右侧第二项可以直接积分；左侧在每组满足所列条件的有限参数下，
+均由极点 $ib$ 的留数定理确定：
+\begin{equation}
+ I(a,b)-\frac{\pi}{b}\log\frac{a+b}{a-b}
+ =2\pi i\operatorname{Res}_{z=ib}
+ \frac{\log(a^2+z^2)}{b^2+z^2}.
+ \tag{2.47}\label{eq:2.47}
+\end{equation}
+由于 $ib$ 是简单极点，
+\begin{equation}
+ \operatorname{Res}_{z=ib}
+ \frac{\log(a^2+z^2)}{b^2+z^2}
+ =\frac{1}{2ib}\log(a^2-b^2).
+ \tag{2.48}\label{eq:2.48}
+\end{equation}
+将 (2.48) 代回 (2.47)，就得到
+\begin{equation}
+ \boxed{\displaystyle I(a,b)=\frac{2\pi}{b}\log(a+b)},
+ \qquad a>b>0.
+ \tag{2.49}\label{eq:2.49}
+\end{equation}
+
+注意，这个结果最初只在 $a>b>0$ 的条件下推出。由于被积函数中的 $a,b$ 均以平方出现，
+允许改变参数的符号而不改变积分，因此在 $|a|>|b|>0$ 的范围内可以写为
+\begin{equation}
+ \boxed{\displaystyle
+ \int_{-\infty}^{\infty}
+ \frac{\log(a^2+x^2)}{b^2+x^2}\,\dd x
+ =\frac{2\pi}{|b|}\log(|a|+|b|)}
+ \tag{2.50}\label{eq:2.50}
+\end{equation}
+（这里仍应保留本次证明适用的 $|a|>|b|>0$ 范围；其他范围将在下文分别证明）。
+
+接下来的两种情况虽然得到相同的最终表达式，却各自揭示了不同的围道机制。

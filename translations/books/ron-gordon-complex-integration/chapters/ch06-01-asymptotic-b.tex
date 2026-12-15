@@ -1,0 +1,145 @@
+% Source PDF pp.228–232, §6.1 continuation, equation (6.27)–(6.44).
+图~\ref{fig:gordon-ch6-bessel-error} 的双对数误差斜率为 $-9/2$，与式~\eqref{eq:6.26} 的下一项一致。
+\input{figures/ch06-bessel-error.tex}
+要从贝塞尔闭式直接验证该结果，需要用到 $z\to+\infty$ 时的展开
+\begin{equation}
+I_1(z)=\frac{e^z}{\sqrt{2\pi z}}
+\left(1-\frac{3}{8z}-\frac{15}{128z^2}+O(z^{-3})\right).
+\tag{6.27}\label{eq:6.27}
+\end{equation}
+把 $z=\tfrac12\sqrt{t^2-1}$ 代入并统一展开阶数，便重得 (6.26)。作者将复杂的整理留给习题。
+
+\subsection*{拉普拉斯方法}
+如何推导上述贝塞尔函数的渐近展开？从积分表示
+\begin{equation}
+I_1(z)=\frac1{2\pi}\int_{-\pi}^{\pi}
+\cos\theta\,e^{z\cos\theta}\,\dd\theta
+\tag{6.28}\label{eq:6.28}
+\end{equation}
+入手。对正的大参数 $z$，指数因子在 $\theta=0$ 取得最大值 $e^z$。图~\ref{fig:gordon-ch6-bessel-peak} 表示 $z=1,10,100$ 时 $e^{z(\cos\theta-1)}$ 的集中现象。
+\input{figures/ch06-bessel-peak.tex}
+当 $z$ 很大时，主要贡献集中在长度约 $z^{-1/2}$ 的小区间内。把振幅 $\cos\theta$ 取在极大点的值，把指数里的 $\cos\theta$ 展开到二次：
+\begin{equation}
+I_1(z)=\frac{e^z}{2\pi}\int_{-\epsilon}^{\epsilon}
+[1+O(\theta^2)]e^{-z\theta^2/2+O(z\theta^4)}\,\dd\theta .
+\tag{6.29}\label{eq:6.29}
+\end{equation}
+这里 $\epsilon$ 应随 $z$ 缩小，同时满足
+$z\epsilon^2\to\infty$ 与 $z\epsilon^4\to0$。
+例如明确取 $\epsilon=z^{-2/5}$：
+此时 $z\epsilon^2=z^{1/5}\to\infty$，而
+$z\epsilon^4=z^{-3/5}\to0$。
+在 $|\theta|\ge\epsilon$ 且远离端点的区域，
+$\cos\theta\le1-c\epsilon^2$，故该区对原积分的贡献
+至多为 $O(e^z e^{-c z^{1/5}})$；
+在 $|\theta|\le\epsilon$ 内则可统一使用局部泰勒展开，
+并把\emph{高斯近似}的积分范围延伸到实轴。
+这样才是从 (6.29) 合法推出 (6.30) 的渐近论证；
+原书所谓「将 $\epsilon$ 延至无穷」并非让局部泰勒公式
+在全实轴成立。
+\begin{equation}
+I_1(z)=\frac{e^z}{\sqrt{2\pi z}}\bigl[1+O(z^{-1})\bigr].
+\tag{6.30}\label{eq:6.30}
+\end{equation}
+要进一步得到 $1/z$ 的修正项，需同时展开指数和振幅：
+\begin{equation}
+I_1(z)=\frac{e^z}{2\pi}\int_{-\epsilon}^{\epsilon}
+\left(1-\frac{\theta^2}{2}+O(\theta^4)\right)
+e^{-z\theta^2/2+z\theta^4/24+O(z\theta^6)}\,\dd\theta;
+\tag{6.31}\label{eq:6.31}
+\end{equation}
+\begin{equation}
+I_1(z)=\frac{e^z}{2\pi}\int_{-\epsilon}^{\epsilon}
+\left(1-\frac{\theta^2}{2}+O(\theta^4)\right)
+e^{-z\theta^2/2}
+\left(1+\frac{z\theta^4}{24}+O(z\theta^6+z^2\theta^8)\right)\dd\theta.
+\tag{6.32}\label{eq:6.32}
+\end{equation}
+用标准高斯矩积分
+\begin{equation}
+\int_{-\infty}^{\infty}\theta^2e^{-z\theta^2/2}\,\dd\theta
+=\frac{\sqrt{2\pi}}{z^{3/2}};
+\tag{6.33}\label{eq:6.33}
+\end{equation}
+\begin{equation}
+\int_{-\infty}^{\infty}\theta^4e^{-z\theta^2/2}\,\dd\theta
+=\frac{3\sqrt{2\pi}}{z^{5/2}},
+\tag{6.34}\label{eq:6.34}
+\end{equation}
+得到
+\begin{equation}
+I_1(z)=\frac{e^z}{\sqrt{2\pi z}}
+\left(1-\frac{3}{8z}+O(z^{-2})\right).
+\tag{6.35}\label{eq:6.35}
+\end{equation}
+更高项只需将两个泰勒展开推进到相应阶数，习题将讨论下一阶。
+
+下面将拉普拉斯方法用于没有显式指数的积分。当 $n\to\infty$，求
+\begin{equation}
+I_n=\int_0^{\pi/4}\tan^nx\,\dd x.
+\tag{6.36}\label{eq:6.36}
+\end{equation}
+被积函数在右端点 $\pi/4$ 达到最大值。用 $x\mapsto\pi/4-x$ 把最大值移至原点：
+\begin{equation}
+I_n=\int_0^{\pi/4}
+e^{n\log\tan(\pi/4-x)}\,\dd x
+=\int_0^{\pi/4}
+e^{n\log[(1-\tan x)/(1+\tan x)]}\,\dd x.
+\tag{6.37}\label{eq:6.37}
+\end{equation}
+在 $x=0$ 附近：
+\begin{equation}
+\log\frac{1-\tan x}{1+\tan x}
+=-2x-\frac43x^3+O(x^5).
+\tag{6.38}\label{eq:6.38}
+\end{equation}
+因此
+\begin{equation}
+I_n=\int_0^\epsilon e^{-2nx}
+\left(1-\frac43nx^3+O(nx^5+n^2x^6)\right)\dd x
++O(e^{-cn\epsilon}),
+\tag{6.39}\label{eq:6.39}
+\end{equation}
+其中固定的 $\epsilon>0$ 足够小，$c>0$。原书将高阶余项简写为 $O(x^4)$，这里把指数中的 $n$ 依赖明确指出。把近似积分限延至 $\infty$：
+\begin{equation}
+\begin{aligned}
+I_n&=\int_0^\infty e^{-2nx}\,\dd x
+-\frac43n\int_0^\infty x^3e^{-2nx}\,\dd x+O(n^{-4})\\
+&=\frac1{2n}-\frac1{2n^3}+O(n^{-4}).
+\end{aligned}
+\tag{6.40}\label{eq:6.40}
+\end{equation}
+\noindent{\footnotesize\textbf{余项的精化：}原印 $O(n^{-4})$ 是成立但偏弱的余项估计。由 $\log\tan(\pi/4-x)=-2x-\tfrac43x^3-\tfrac43x^5+O(x^7)$，取 $x=u/n$ 后逐项积分，可进一步得到 $I_n=\tfrac1{2n}-\tfrac1{2n^3}+\tfrac5{2n^5}+O(n^{-7})$，因而图 6.6 所述的误差斜率 $-5$ 是正确的。对 $n=80,160$ 数值核验 $n^5[I_n-\tfrac1{2n}+\tfrac1{2n^3}]\to 2.5$。\par}
+图~\ref{fig:gordon-ch6-tangent-error} 把原积分与这两项渐近近似比较；由于三次项已减去，余项曲线斜率可进一步检验。
+\input{figures/ch06-tangent-error.tex}
+
+最后一个例子更复杂。令 $s>0$，大参数 $M\to\infty$，考察
+\begin{equation}
+J(M)=\int_0^\infty t\sin(st)
+\left(\frac{\operatorname{erf}t}{t}\right)^M\,\dd t.
+\tag{6.41}\label{eq:6.41}
+\end{equation}
+把幂写为指数：
+\begin{equation}
+J(M)=\int_0^\infty t\sin(st)
+\exp\!\left[M\log\!\left(\frac{\operatorname{erf}t}{t}\right)\right]\dd t.
+\tag{6.42}\label{eq:6.42}
+\end{equation}
+由于 $\operatorname{erf}t/t$ 在 $t=0$ 附近有最大值 $2/\sqrt\pi$，并且
+$\log(\operatorname{erf}t/t)=\log(2/\sqrt\pi)-t^2/3+O(t^4)$，
+再用 $t\sin(st)=st^2+O(t^4)$，得
+\begin{equation}
+J(M)=s\left(\frac2{\sqrt\pi}\right)^M
+\int_0^\epsilon t^2e^{-Mt^2/3+O(Mt^4)}\,\dd t.
+\tag{6.43}\label{eq:6.43}
+\end{equation}
+将积分换成高斯矩，可得
+\begin{equation}
+\boxed{\displaystyle
+J(M)=\frac{s}{2}\left(\frac2{\sqrt\pi}\right)^{M-1}
+\left[\left(\frac{M}{3}\right)^{-3/2}+O(M^{-5/2})\right]}.
+\tag{6.44}\label{eq:6.44}
+\end{equation}
+\noindent{\footnotesize\textbf{高斯矩系数：}高斯矩 $\int_0^\infty t^2e^{-Mt^2/3}\,\dd t=\frac{\sqrt\pi}{4}(3/M)^{3/2}$。因此 $(2/\sqrt\pi)^M\frac{\sqrt\pi}{4}(3/M)^{3/2}=\frac12(2/\sqrt\pi)^{M-1}(M/3)^{-3/2}$，与原印 (6.44) 的主项\emph{完全相同}。这与渐近展开的归一化约定一致。\par}
+图~\ref{fig:gordon-ch6-erf-error} 使用 $s=1$ 比较了这一预测与原积分。拉普拉斯方法适用于包含指数型大参数、局部由极大值主导的情形；但对没有这种指数集中的积分，还需要下一节介绍的其他工具。
+\input{figures/ch06-erf-error.tex}

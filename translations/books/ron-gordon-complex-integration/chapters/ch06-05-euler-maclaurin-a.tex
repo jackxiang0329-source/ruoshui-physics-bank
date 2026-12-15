@@ -1,0 +1,203 @@
+% Source PDF pp.247–250, §6.3 Euler–Maclaurin, formulas (6.98)–(6.119).
+\section{欧拉--麦克劳林求和}
+
+此前我们研究积分的渐近行为。现在考虑当求和上限趋于无穷时，\emph{和}与\emph{积分}有怎样的渐近关系。欧拉--麦克劳林公式由伯努利数和端点导数表示这种差异；它既能估计级数，也能从渐近信息中提取精确值。
+
+对可微的 $f$，先观察恒等式：
+\begin{equation}
+\int_n^{n+1}\left(x-n-\frac12\right)f'(x)\,\dd x
+=\frac12[f(n)+f(n+1)]-\int_n^{n+1}f(x)\,\dd x.
+\tag{6.98}\label{eq:6.98}
+\end{equation}
+从 $n=M$ 到 $N-1$ 求和并整理，可得
+\begin{equation}
+\sum_{n=M}^{N}f(n)-\int_M^N f(x)\,\dd x
+=\frac12[f(M)+f(N)]
++\int_M^N\left(x-\lfloor x\rfloor-\frac12\right)f'(x)\,\dd x.
+\tag{6.99}\label{eq:6.99}
+\end{equation}
+这里 $\lfloor x\rfloor$ 为不超过 $x$ 的最大整数。进一步分部积分并使用周期伯努利多项式：
+\begin{equation}
+\begin{aligned}
+\sum_{n=M}^{N}f(n)-\int_M^N f(x)\,\dd x
+={}&\frac12[f(M)+f(N)]\\
+&+\sum_{k=1}^{p}\frac{B_{2k}}{(2k)!}
+[f^{(2k-1)}(N)-f^{(2k-1)}(M)]+R_p.
+\end{aligned}
+\tag{6.100}\label{eq:6.100}
+\end{equation}
+其中 $B_{2k}$ 为第 $2k$ 个伯努利数，$R_p$ 是余项。等价形式是
+\begin{equation}
+\begin{aligned}
+\sum_{n=M+1}^{N}f(n)-\int_M^N f(x)\,\dd x
+={}&\frac12[f(N)-f(M)]\\
+&+\sum_{k=1}^{p}\frac{B_{2k}}{(2k)!}
+[f^{(2k-1)}(N)-f^{(2k-1)}(M)]+R_p.
+\end{aligned}
+\tag{6.101}\label{eq:6.101}
+\end{equation}
+这些公式既可以是具有明确余项的有限阶恒等式，也可以用于构造渐近展开；不能一概把伯努利项无限求和当作收敛级数。
+
+\subsection*{两个熟悉的双曲函数级数}
+回顾第三章得出的精确求和：
+\begin{equation}
+\sum_{n=1}^{\infty}\frac1{n^2+a^2}
+=\frac{\pi}{2a}\coth(\pi a)-\frac1{2a^2}.
+\tag{6.102}\label{eq:6.102}
+\end{equation}
+目标是在\emph{不知道}精确式的情况下，推出 $a\to\infty$ 的渐近行为。取 $f(x)=(x^2+a^2)^{-1}$，按 (6.100) 处理无穷和：
+\begin{equation}
+\sum_{n=1}^{\infty}\frac1{n^2+a^2}
+=\int_1^\infty\frac{\dd x}{x^2+a^2}
++\frac1{2(1+a^2)}+R_1(a).
+\tag{6.103}\label{eq:6.103}
+\end{equation}
+其中 $R_1(a)$ 是由 (6.99) 给出的周期伯努利余项，
+\[
+R_1(a)=\int_1^\infty
+\left(x-\lfloor x\rfloor-\frac12\right)
+\frac{-2x}{(x^2+a^2)^2}\,\dd x.
+\]
+(6.103) 的端点项必须是 $f(1)/2$；原印写成
+$1/(2a^2)$，只在渐近意义下相同，不能出现在有限 $a$ 的精确等式中。
+利用周期伯努利多项式 $B_2,B_3$ 两次分部积分，可将
+$R_1(a)$ 表为 $-f'(1)/12$ 与一个有界周期函数乘
+$f'''(x)$ 的积分，因此当 $a\to+\infty$ 时
+\begin{equation}
+R_1(a)=O(a^{-4}).
+\tag{6.104}\label{eq:6.104}
+\end{equation}
+另一个部分直接积分：
+\begin{equation}
+\int_1^\infty\frac{\dd x}{x^2+a^2}
+=\left[\frac1a\arctan\left(\frac xa\right)\right]_1^\infty
+=\frac{\pi}{2a}-\frac1a\arctan\frac1a.
+\tag{6.105}\label{eq:6.105}
+\end{equation}
+所以
+\begin{equation}
+\boxed{\displaystyle
+\sum_{n=1}^{\infty}\frac1{n^2+a^2}
+=\frac{\pi}{2a}-\frac1{2a^2}+O(a^{-4}).}
+\tag{6.106}\label{eq:6.106}
+\end{equation}
+它与直接展开 (6.102) 所得结果一致。
+
+交错级数的精确和是
+\begin{equation}
+\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n^2+a^2}
+=\frac1{2a^2}-\frac{\pi}{2a}\operatorname{csch}(\pi a).
+\tag{6.107}\label{eq:6.107}
+\end{equation}
+若直接套用欧拉--麦克劳林公式，交错因子使情况复杂。更好的做法是减去两倍的偶数项：
+\begin{equation}
+\begin{aligned}
+\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n^2+a^2}
+&=\sum_{n=1}^{\infty}\frac1{n^2+a^2}
+-2\sum_{n=1}^{\infty}\frac1{4n^2+a^2}\\
+&=\sum_{n=1}^{\infty}\frac1{n^2+a^2}
+-\frac12\sum_{n=1}^{\infty}\frac1{n^2+(a/2)^2}.
+\end{aligned}
+\tag{6.108}\label{eq:6.108}
+\end{equation}
+代入 (6.106) 即得
+\begin{equation}
+\boxed{\displaystyle
+\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n^2+a^2}
+=\frac1{2a^2}+O(a^{-4}).}
+\tag{6.109}\label{eq:6.109}
+\end{equation}
+实际上，精确式~\eqref{eq:6.107} 表明余项甚至是指数小量。这里再次说明，即使没有精确解，也能仅用渐近方法抓住主要行为。
+
+\subsection*{阶乘乘积}
+研究大 $n$ 时的乘积
+\begin{equation}
+P_n=0!\,1!\,2!\cdots(n-1)!\,n!.
+\tag{6.110}\label{eq:6.110}
+\end{equation}
+取对数，将乘积化为求和：
+\begin{equation}
+\log P_n=\sum_{k=0}^{n}\log(k!)
+=\sum_{k=1}^{n+1}\log\Gamma(k).
+\tag{6.111}\label{eq:6.111}
+\end{equation}
+用欧拉--麦克劳林公式：
+\begin{equation}
+\sum_{k=1}^{n+1}\log\Gamma(k)
+=\int_0^{n+1}\log\Gamma(x)\,\dd x
++\frac12[\log\Gamma(n+1)-\log\Gamma(1)]+R_1.
+\tag{6.112}\label{eq:6.112}
+\end{equation}
+\noindent{\footnotesize\textbf{端点修正与余项的精确定义：}为使原书 (6.112) 的等式具有明确数学含义，设 $g(x)=\log\Gamma(x)$、$\psi(x)=g'(x)$，并令
+\[
+R_1^{\mathrm{EM}}(n)=
+\int_1^{n+1}
+\left(x-\lfloor x\rfloor-\frac12\right)\psi(x)\,\dd x.
+\]
+由 (6.99) 在区间 $[1,n+1]$ 上直接得
+\[
+\sum_{k=1}^{n+1}g(k)=
+\int_0^{n+1}g(x)\,\dd x
++\frac12\bigl[g(n+1)+g(1)\bigr]
++\underbrace{R_1^{\mathrm{EM}}(n)-\frac12\log(2\pi)}_{R_1\text{（原书(6.112)的余项）}}.
+\]
+这里使用了 (6.117) 的 $\int_0^1g(x)\,\dd x=\tfrac12\log(2\pi)$ 及 $g(1)=0$。因此若把 (6.112) 的 $R_1$ 直接解释成 (6.99) 的周期伯努利积分，将\emph{遗漏} $-\tfrac12\log(2\pi)$ 的常数；若采用上面已明确定义的 $R_1$，则 (6.112) 和随后的 (6.119) 作为有限 $n$ 的等式均成立。这个区别不影响主导渐近项，却会影响常数项的印前求证。由于 $\log\Gamma(1)=0$，上述端点常数是两种积分下限间的唯一差额。\par}
+接下来求\emph{拉贝积分}（Raabe's integral）。原书将以下恒等式留给习题：
+\begin{equation}
+\int_k^{k+1}\log\Gamma(x)\,\dd x
+=\int_0^1\log\Gamma(x)\,\dd x+k\log k-k.
+\tag{6.113}\label{eq:6.113}
+\end{equation}
+利用勒让德倍增公式
+\begin{equation}
+\Gamma(x/2)\Gamma((x+1)/2)
+=2^{1-x}\sqrt\pi\,\Gamma(x),
+\tag{6.114}\label{eq:6.114}
+\end{equation}
+取对数：
+\begin{equation}
+\begin{aligned}
+\log\Gamma(x)
+={}&-\frac12\log\pi-\log2
++\log\Gamma(x/2)\\
+&+\log\Gamma((x+1)/2)+x\log2.
+\end{aligned}
+\tag{6.115}\label{eq:6.115}
+\end{equation}
+在 $0<x<1$ 上积分，并对两个缩放后的 Gamma 积分换元：
+\begin{equation}
+\begin{aligned}
+\int_0^1\log\Gamma(x)\,\dd x
+&=-\frac12\log(2\pi)
++\int_0^1\log\Gamma(x/2)\,\dd x
++\int_0^1\log\Gamma((x+1)/2)\,\dd x\\
+&=-\frac12\log(2\pi)+2\int_0^1\log\Gamma(x)\,\dd x.
+\end{aligned}
+\tag{6.116}\label{eq:6.116}
+\end{equation}
+故
+\begin{equation}
+\boxed{\displaystyle
+\int_0^1\log\Gamma(x)\,\dd x=\frac12\log(2\pi).}
+\tag{6.117}\label{eq:6.117}
+\end{equation}
+通过将积分区间拆成单位长度小区间，并反复使用 (6.113)，得到
+\begin{equation}
+\begin{aligned}
+\int_0^{n+1}\log\Gamma(x)\,\dd x
+&=\sum_{k=0}^n\int_k^{k+1}\log\Gamma(x)\,\dd x\\
+&=\frac{n+1}{2}\log(2\pi)-\frac{n(n+1)}2
++\sum_{k=1}^n k\log k\\
+&=\frac{n+1}{2}\log(2\pi)-\frac{n(n+1)}2
++n\log(n!)-\sum_{k=1}^{n-1}\log(k!).
+\end{aligned}
+\tag{6.118}\label{eq:6.118}
+\end{equation}
+回代欧拉--麦克劳林公式，得到
+\begin{equation}
+2\sum_{k=1}^{n}\log(k!)
+=\frac{n+1}{2}\log(2\pi)-\frac{n(n+1)}2
++n\log(n!)+\frac32\log(n!)+R_1.
+\tag{6.119}\label{eq:6.119}
+\end{equation}
+原书指出，由此再结合斯特林公式可以提取 $P_n$ 的主导渐近行为。若要得到精确的常数项，则应单独处理欧拉--麦克劳林余项与 Gamma 端点选取。

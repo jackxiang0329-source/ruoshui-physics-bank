@@ -1,0 +1,411 @@
+% 原PDF第138–148页：§6.6.1–6.6.18；按原书定理/证明/例题/练习编号初译。
+\section{沿围道积分}
+回顾：光滑路径可导，且导函数连续。分段光滑路径（围道）允许在有限个点（尖角、尖点等）失去这种性质；在这些点分割后，每一段都是光滑的。因此，任意围道都可以看作有限条光滑路径的拼接。正是这一点把下面定义的两部分及其后续理论联系起来。
+
+\subsection{定义：围道积分}
+设复函数 $f$ 在区域 $G$ 上连续，$\gamma:[a,b]\to G$ 是 $G$ 内的一条路径。
+\begin{enumerate}
+\item 若 $\gamma$ 光滑，定义 $f$ 沿 $\gamma$ 的积分为
+\[
+ \boxed{\int_\gamma f(z)\,dz=\int_a^b f(\gamma(t))\gamma'(t)\,dt.}
+\]
+\item 若 $\gamma$ 仅分段光滑，则定义 $f$ 沿 $\gamma$ 的积分为沿 $\gamma$ 各光滑组成段的积分之和。
+\end{enumerate}
+
+\subsection{说明}
+\begin{itemize}
+\item 这个定义的自然性或许并非一眼可见。要沿 $\gamma$ 积分 $f(z)$，只有轨迹上的函数值应当起作用，因此以 $z=\gamma(t)$ 换元，把 $f(z)$ 改为 $f(\gamma(t))$。变量从 $z$ 变为 $t$ 后，链式法则提示还须将 $dz$ 换成 $(dz/dt)\,dt=\gamma'(t)\,dt$。最后让 $t$ 从 $a$ 变化到 $b$，便得到 $\int_a^b f(\gamma(t))\gamma'(t)\,dt$。
+\item 这当然不是对定义的“证明”——定义并不需要这种证明。其合理性将由它所支持的可靠而有启发性的理论、例题与应用体现出来。
+\item 光滑性的定义恰好保证积分有意义：$f$、$\gamma$ 都连续，所以复合函数 $f\circ\gamma$ 连续；$\gamma'$ 连续进一步保证 $f(\gamma(t))\gamma'(t)$ 连续，因而可积分。
+\item 从光滑推广到分段光滑，最自然的做法就是在尖角、尖点处把路径拆成光滑小段，分别积分后相加。
+\end{itemize}
+
+\subsection{例题：圆周上的两个积分}
+令 $\gamma(t)=a+re^{2\pi it}$（$0\le t\le1$），即从 $a+r$ 出发逆时针绕以 $a$ 为圆心、半径 $r$ 的圆一周。分别计算
+\[
+ f(z)=\frac1{z-a},\qquad g(z)=\frac1{(z-a)^2}
+\]
+沿 $\gamma$ 的积分。
+
+\noindent\textbf{解}\quad $\gamma$ 光滑，$\gamma'(t)=2\pi ir e^{2\pi it}$。于是
+\[
+ \begin{aligned}
+ \int_\gamma f(z)\,dz
+ &=\int_0^1\frac{2\pi ir e^{2\pi it}}{re^{2\pi it}}\,dt\\
+ &=\int_0^1 2\pi i\,dt=2\pi i[t]_0^1=2\pi i.
+ \end{aligned}
+\]
+第二个积分为
+\[
+ \begin{aligned}
+ \int_\gamma g(z)\,dz
+ &=\int_0^1\frac{2\pi ir e^{2\pi it}}{r^2e^{4\pi it}}\,dt
+ =\int_0^1\frac{2\pi i}{r}e^{-2\pi it}\,dt\\
+ &=\left[-\frac1r e^{-2\pi it}\right]_0^1
+ =\frac1r(-1-(-1))=0.
+ \end{aligned}
+\]
+
+\subsection{练习}
+验证 6.1 节中的断言：沿从 $2i$ 到 $1-\sqrt3\,i$ 的较短圆弧积分 $1/z$，其值约为 $-2.618i$。
+
+\subsection{例题：三段折线上的积分}
+设 $\gamma=[0,1]\oplus[1,1+i]\oplus[1+i,i]$，按所列顺序依次行走。计算
+\[
+ \int_\gamma z^2\,dz.
+\]
+\begin{center}
+\begin{tikzpicture}[x=2.0cm,y=2.0cm,>=stealth]
+% 原PDF第139页三段折线：红色依次右、上、左，与原图完整灰框对应。
+\draw[gray!50,thin](-.47,-.30)rectangle(1.45,1.41);
+\draw[->,gray!75](-.25,0)--(1.36,0);
+\draw[->,gray!75](0,-.20)--(0,1.32);
+\draw[very thick,red!80!black,->](0,0)--(1,0);
+\draw[very thick,red!80!black,->](1,0)--(1,1);
+\draw[very thick,red!80!black,->](1,1)--(0,1);
+\node[below left,font=\scriptsize]at(0,0){起点};
+\node[above right,font=\scriptsize]at(0,1){终点};
+\node[above right,font=\scriptsize]at(1,1){$1+i$};
+\end{tikzpicture}
+\end{center}
+\noindent\textbf{解}\quad 可以给质点写出运动方程：
+\[
+ \gamma(t)=
+ \begin{cases}
+ t,&0\le t\le1,\\
+ 1+(t-1)i,&1\le t\le2,\\
+ (3-t)+i,&2\le t\le3.
+ \end{cases}
+\]
+由于 $\gamma$ 仅分段光滑，必须沿三条光滑线段分别计算，再将结果相加。
+\begin{enumerate}
+\item $0\le t\le1$ 时：
+\[
+ \int_0^1(t)^2(t)'\,dt
+ =\int_0^1t^2\,dt=\left[\frac{t^3}{3}\right]_0^1=\frac13.
+\]
+\item $1\le t\le2$ 时：
+\[
+ \begin{aligned}
+ &\int_1^2(1+(t-1)i)^2(1+(t-1)i)'\,dt\\
+ &=\int_1^2(2t-t^2+2(t-1)i)i\,dt\\
+ &=\int_1^2\bigl((2-2t)+i(2t-t^2)\bigr)\,dt\\
+ &=\left[(2t-t^2)+i\left(t^2-\frac{t^3}{3}\right)\right]_1^2
+ =-1+\frac{2i}{3}.
+ \end{aligned}
+\]
+\item $2\le t\le3$ 时：
+\[
+ \begin{aligned}
+ &\int_2^3((3-t)+i)^2((3-t)+i)'\,dt\\
+ &=\int_2^3\bigl((8-6t+t^2)+i(6-2t)\bigr)(-1)\,dt\\
+ &=\int_2^3\bigl(-8+6t-t^2+i(2t-6)\bigr)\,dt\\
+ &=\left[-8t+3t^2-\frac{t^3}{3}+i(t^2-6t)\right]_2^3\\
+ &=\left(-6-9i\right)-\left(-\frac{20}{3}-8i\right)
+ =\frac23-i.
+ \end{aligned}
+\]
+\end{enumerate}
+相加得到
+\[
+ \int_\gamma z^2\,dz=\frac13+\left(-1+\frac{2i}{3}\right)
+ +\left(\frac23-i\right)=-\frac{i}{3}.
+\]
+这个如此简单的函数沿如此简单的路径积分，计算竟如此费力，实在有些令人失望。这说明围道积分的定义更适于建立一般理论，而不一定是直接计算的最佳工具。下面开始建立那些能使积分更容易、更快捷的结果。
+
+\subsection{定理：复积分的微积分基本定理}
+设 $F$ 在区域 $G$ 上可导，$\gamma$ 是 $G$ 内从 $z_0$ 到 $z_1$ 的围道，则
+\[
+ \boxed{\int_\gamma F'(z)\,dz=F(z_1)-F(z_0).}
+\]
+也就是说，实微积分的基本定理在这里同样适用。
+
+\noindent\textbf{证明}\quad \textbf{情形一：$\gamma$ 光滑。}设 $\gamma:[a,b]\to G$。由定义及链式法则，
+\[
+ \int_\gamma F'(z)\,dz
+ =\int_a^bF'(\gamma(t))\gamma'(t)\,dt
+ =\int_a^b\frac{d}{dt}F(\gamma(t))\,dt.
+\]
+按 6.2.6 和 6.2.4，将其分成实部与虚部：
+\[
+ \begin{aligned}
+ &=\int_a^b\operatorname{Re}\left(\frac{d}{dt}F(\gamma(t))\right)\,dt
+ +i\int_a^b\operatorname{Im}\left(\frac{d}{dt}F(\gamma(t))\right)\,dt\\
+ &=\int_a^b\frac{d}{dt}\operatorname{Re}F(\gamma(t))\,dt
+ +i\int_a^b\frac{d}{dt}\operatorname{Im}F(\gamma(t))\,dt\\
+ &=[\operatorname{Re}F(\gamma(t))]_a^b
+ +i[\operatorname{Im}F(\gamma(t))]_a^b\\
+ &=F(\gamma(b))-F(\gamma(a))=F(z_1)-F(z_0).
+ \end{aligned}
+\]
+\textbf{情形二：$\gamma$ 仅分段光滑。}设在 $a<t_1<\cdots<t_n<b$ 处分割。对每一光滑段使用情形一，得到
+\[
+ \begin{aligned}
+ \int_\gamma F'(z)\,dz
+ &=F(\gamma(t_1))-F(\gamma(a))\\
+ &\quad+F(\gamma(t_2))-F(\gamma(t_1))+\cdots\\
+ &\quad+F(\gamma(b))-F(\gamma(t_n)).
+ \end{aligned}
+\]
+中间项全部抵消，仍为 $F(\gamma(b))-F(\gamma(a))=F(z_1)-F(z_0)$。证毕。
+
+\subsection{例题：重做 6.6.5}
+仍取 $\gamma=[0,1]\oplus[1,1+i]\oplus[1+i,i]$，求 $\int_\gamma z^2\,dz$。
+
+\noindent\textbf{解}\quad 这条围道在 $\C$ 内从 $0$ 到 $i$，而 $z^2$ 在整个复平面上都是 $F(z)=z^3/3$ 的导数。由定理 6.6.6，
+\[
+ \int_\gamma z^2\,dz=F(i)-F(0)=\frac{i^3}{3}-0=-\frac i3,
+\]
+与前面费力计算得到的答案一致。
+
+\subsection{定理：线性性}
+若 $f,g$ 在区域 $G$ 上连续，$\gamma$ 为 $G$ 内的围道，$K$ 为实或复常数，则
+\[
+ \int_\gamma(f(z)+g(z))\,dz
+ =\int_\gamma f(z)\,dz+\int_\gamma g(z)\,dz,
+ \qquad
+ \int_\gamma Kf(z)\,dz=K\int_\gamma f(z)\,dz.
+\]
+围道积分的线性性可直接由定义推出。更有意思的是修改或拼接路径对积分的影响。
+
+\subsection{定理：反向路径}
+若 $f$ 在区域 $G$ 上连续，$\gamma$ 是 $G$ 内的围道，则
+\[
+ \boxed{\int_{\ominus\gamma}f(z)\,dz=-\int_\gamma f(z)\,dz.}
+\]
+这与实积分的 $\int_b^af(x)\,dx=-\int_a^bf(x)\,dx$ 类似。
+
+\noindent\textbf{证明}\quad \textbf{情形一：$\gamma$ 光滑。}设 $\gamma:[a,b]\to G$，则
+\[
+ (\ominus\gamma)(t)=\gamma(-t),\qquad -b\le t\le-a.
+\]
+因此
+\[
+ \begin{aligned}
+ \int_{\ominus\gamma}f(z)\,dz
+ &=\int_{-b}^{-a}f((\ominus\gamma)(t))(\ominus\gamma)'(t)\,dt\\
+ &=\int_{-b}^{-a}f(\gamma(-t))(-\gamma'(-t))\,dt.
+ \end{aligned}
+\]
+换元 $u=-t$，得到
+\[
+ \int_{\ominus\gamma}f(z)\,dz
+ =\int_b^af(\gamma(u))\gamma'(u)\,du
+ =-\int_a^bf(\gamma(u))\gamma'(u)\,du
+ =-\int_\gamma f(z)\,dz.
+\]
+其中交换积分限改变实部与虚部的符号。
+
+\textbf{情形二：$\gamma$ 仅分段光滑。}反向路径的各光滑段就是原路径的各光滑段反向、并按相反次序拼接而成。情形一说明每段积分都变号，因此总和也变号。证毕。
+
+\subsection{定理：拼接路径}
+设 $f$ 在区域 $G$ 上连续，$\gamma,\beta$ 是 $G$ 内的两条围道，且 $\gamma$ 的终点等于 $\beta$ 的起点，则
+\[
+ \boxed{\int_{\gamma\oplus\beta}f(z)\,dz
+ =\int_\gamma f(z)\,dz+\int_\beta f(z)\,dz.}
+\]
+这与实积分的 $\int_a^bf+\int_b^cf=\int_a^cf$ 对应。
+
+\noindent\textbf{证明}\quad 先设 $\gamma:[a,b]\to G$、$\beta:[c,d]\to G$ 都光滑。即使拼接处有尖角，按定义也应分别处理光滑段。由
+\[
+ (\gamma\oplus\beta)(t)=
+ \begin{cases}
+ \gamma(t),&a\le t\le b,\\
+ \beta(t-b+c),&b\le t\le b+d-c
+ \end{cases}
+\]
+可得
+\[
+ \begin{aligned}
+ \int_{\gamma\oplus\beta}f(z)\,dz
+ &=\int_a^bf(\gamma(t))\gamma'(t)\,dt\\
+ &\quad+\int_b^{b+d-c}f(\beta(t-b+c))\beta'(t-b+c)\,dt.
+ \end{aligned}
+\]
+第二项令 $u=t-b+c$，便变为
+\[
+ \int_a^bf(\gamma(t))\gamma'(t)\,dt
+ +\int_c^df(\beta(u))\beta'(u)\,du
+ =\int_\gamma f(z)\,dz+\int_\beta f(z)\,dz.
+\]
+即使拼接处没有尖角，上述计算仍有效，因此计算围道积分时，允许为了方便而增加分割点（参见本章习题13）。用归纳法可将结果推广到有限条光滑路径的拼接。
+
+一般情形下，$\gamma,\beta$ 可以分别只是分段光滑。将两者各自的光滑段依次拼接，所得积分显然是同一批光滑段积分之和。\footnote{严格说来，若两条路径在连接处恰好沿同一方向运动，则拼接路径的一条最大光滑段可能同时包含 $\gamma$ 的末段和 $\beta$ 的首段。不过只须在连接处人为增加一个分割点，论证便恢复成立。}证毕。
+
+\subsection{例题：较长圆弧}
+用刚建立的定理，计算 6.1 节所述另一条圆弧——从 $2i$ 到 $1-\sqrt3\,i$ 的\emph{较长圆弧}——上的积分 $\int dz/z$。
+
+\noindent\textbf{解}\quad \begin{center}
+\begin{tikzpicture}[x=.72cm,y=.72cm,>=stealth]
+% 原PDF第144页分别有两幅灰框图：右短顺时针与左长逆时针弧。
+\begin{scope}
+\draw[gray!50,thin](-2.35,-2.25)rectangle(2.62,2.38);
+\draw[->,gray!75](-2.15,0)--(2.47,0);
+\draw[->,gray!75](0,-2.08)--(0,2.26);
+\draw[very thick] (90:2)arc(90:-60:2);
+\draw[red!75!black,very thick,->] (58:2)arc(58:29:2);
+\node[above left,font=\small]at(0,2){$2i$};
+\node[below,font=\scriptsize]at(.85,-1.77){$1-\sqrt3\,i$};
+\node[red!75!black,font=\scriptsize]at(1.20,.70){$\gamma_1$};
+\end{scope}
+\begin{scope}[xshift=5.7cm]
+\draw[gray!50,thin](-2.35,-2.25)rectangle(2.62,2.38);
+\draw[->,gray!75](-2.15,0)--(2.47,0);
+\draw[->,gray!75](0,-2.08)--(0,2.26);
+\draw[very thick] (90:2)arc(90:300:2);
+\draw[red!75!black,very thick,->] (133:2)arc(133:158:2);
+\node[above right,font=\small]at(0,2){$2i$};
+\node[below,font=\scriptsize]at(.85,-1.77){$1-\sqrt3\,i$};
+\node[red!75!black,font=\scriptsize]at(-.90,.67){$\gamma_2$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+记连接两端点的短圆弧为 $\gamma_1$，长圆弧为 $\gamma_2$。$\gamma_1$ 顺时针，$\gamma_2$ 逆时针；$\ominus\gamma_1$ 逆时针。因此 $\gamma_2\oplus(\ominus\gamma_1)$ 是以 $2i$ 为起点逆时针绕行一周的圆 $C(0,2)$。练习 6.6.4 应已确认
+\[
+ \int_{\gamma_1}\frac{dz}{z}\approx-2.618i.
+\]
+与 6.6.3 第一个积分相同的论证给出
+\[
+ \int_{\gamma_2\oplus(\ominus\gamma_1)}\frac{dz}{z}=2\pi i.
+\]
+由定理 6.6.9 与 6.6.10，
+\[
+ \begin{aligned}
+ 2\pi i
+ &=\int_{\gamma_2\oplus(\ominus\gamma_1)}\frac{dz}{z}\\
+ &=\int_{\gamma_2}\frac{dz}{z}+\int_{\ominus\gamma_1}\frac{dz}{z}\\
+ &=\int_{\gamma_2}\frac{dz}{z}-\int_{\gamma_1}\frac{dz}{z}
+ \approx\int_{\gamma_2}\frac{dz}{z}+2.618i.
+ \end{aligned}
+\]
+故
+\[
+ \int_{\gamma_2}\frac{dz}{z}\approx2\pi i-2.618i=3.665i.
+\]
+
+\subsection{定理：线性重参数化不改变积分}
+设 $f$ 在区域 $G$ 上连续，$\gamma:[a,b]\to G$ 是围道，定义
+\[
+ \gamma^*:[0,1]\to G,\qquad
+ \gamma^*(t)=\gamma(a+(b-a)t).
+\]
+也就是说，把 $\gamma$ 的行程加速或减速到恰好用一秒完成。则
+\[
+ \boxed{\int_\gamma f(z)\,dz=\int_{\gamma^*}f(z)\,dz.}
+\]
+
+\noindent\textbf{证明}\quad 若 $\gamma$（从而 $\gamma^*$）光滑，由链式法则
+\[
+ \int_{\gamma^*}f(z)\,dz
+ =\int_0^1 f(\gamma(a+(b-a)t))\gamma'(a+(b-a)t)(b-a)\,dt.
+\]
+令 $u=a+(b-a)t$，便有
+\[
+ \int_{\gamma^*}f(z)\,dz
+ =\int_a^bf(\gamma(u))\gamma'(u)\,du
+ =\int_\gamma f(z)\,dz.
+\]
+若仅分段光滑，对每个光滑段应用同样的结论再求和即可。证毕。
+
+\subsection{练习：闭围道起点的改变}
+设 $\gamma:[a,b]\to G$ 是闭围道（$\gamma(a)=\gamma(b)$），且 $a<c<b$。定义另一条闭围道
+\[
+ \Gamma:[c,c-a+b]\to G,\qquad
+ \Gamma(t)=
+ \begin{cases}
+ \gamma(t),&c\le t\le b,\\
+ \gamma(t-b+a),&b\le t\le c-a+b.
+ \end{cases}
+\]
+这实际上是同一条围道，只不过不再从 $\gamma(a)$ 出发并回到该点，而是从 $\gamma(c)$ 出发并回到 $\gamma(c)$。例如 $\gamma(t)=e^{it}$（$0\le t\le2\pi$）描述从 $1$ 出发逆时针绕单位圆一周；若 $c=\pi/2$，则 $\Gamma$ 从 $i$ 出发绕同一圆一周。证明：对任意在 $G$ 上连续的 $f$，
+\[
+ \int_\gamma f(z)\,dz=\int_\Gamma f(z)\,dz.
+\]
+
+实积分中一个非常有用的估计说：若 $a\le x\le b$ 时 $|f(x)|\le K$，则
+\[
+ \left|\int_a^bf(x)\,dx\right|\le K(b-a).
+\]
+复积分的对应结论是：若围道轨迹上处处 $|f|\le K$，则积分的模不超过 $K$ 乘以围道的长度。首先须严格定义长度。
+
+\subsection{定义：路径长度}
+光滑路径 $\gamma:[a,b]\to\C$ 的长度定义为
+\[
+ \boxed{L(\gamma)=\int_a^b|\gamma'(t)|\,dt.}
+\]
+围道的长度定义为各光滑组成段长度之和。我们可用直线段和圆弧来说明，这一定义与通常的几何长度一致；事实上，本领域大多数例题所用的围道正由这些基本图形拼成。
+
+\subsection{例题：直线段与圆弧长度}
+按 6.6.14 的定义，
+\begin{enumerate}
+\item 复平面中的线段 $[a,b]$ 的长度为 $|a-b|$；
+\item 半径为 $r$、对应圆心角为 $\theta$（弧度）的圆弧长度为 $r\theta$。
+\end{enumerate}
+\noindent\textbf{解}\quad 1. 令 $\gamma(t)=(1-t)a+tb$，$0\le t\le1$，则 $\gamma'(t)=b-a$，从而
+\[
+ L(\gamma)=\int_0^1|b-a|\,dt=|a-b|.
+\]
+2. 设圆弧属于 $C(a,r)$，从 $a+re^{i\phi}$ 出发逆时针转过 $\theta$ 弧度。取
+\[
+ \beta(t)=a+re^{it},\qquad \phi\le t\le\phi+\theta.
+\]
+由于 $\beta'(t)=ire^{it}$，故
+\[
+ L(\beta)=\int_\phi^{\phi+\theta}|ire^{it}|\,dt
+ =\int_\phi^{\phi+\theta}r\,dt
+ =[rt]_\phi^{\phi+\theta}=r\theta.
+\]
+两者都符合几何直觉。
+
+\subsection{定理：围道积分的估计}
+设 $f$ 在包含围道 $\gamma$ 轨迹的区域上连续，并且沿轨迹处处满足 $|f(z)|\le K$，其中 $K$ 为常数，则
+\[
+ \boxed{\left|\int_\gamma f(z)\,dz\right|\le K L(\gamma).}
+\]
+\noindent\textbf{证明}\quad 记住对任意复数 $z$ 有 $\operatorname{Re}z\le|z|$，而实积分保持逐点不等式。先设 $\gamma:[a,b]\to\C$ 光滑；一般围道的情形可由各光滑段相加得到。
+
+将积分写成模—辐角形式：
+\[
+ \int_\gamma f(z)\,dz=re^{i\theta},\qquad r\ge0.
+\]
+我们要估计实数 $r$。有
+\[
+ r=e^{-i\theta}\int_\gamma f(z)\,dz
+ =\int_\gamma e^{-i\theta}f(z)\,dz
+ =\int_a^be^{-i\theta}f(\gamma(t))\gamma'(t)\,dt.
+\]
+所以\footnote{此处从复积分取实部并移入实积分，依据 6.2.6。}
+\[
+ \begin{aligned}
+ r&=\operatorname{Re}\left(\int_a^be^{-i\theta}f(\gamma(t))\gamma'(t)\,dt\right)\\
+ &=\int_a^b\operatorname{Re}\bigl(e^{-i\theta}f(\gamma(t))\gamma'(t)\bigr)\,dt\\
+ &\le\int_a^b\left|e^{-i\theta}f(\gamma(t))\gamma'(t)\right|\,dt\\
+ &=\int_a^b|f(\gamma(t))|\,|\gamma'(t)|\,dt\\
+ &\le\int_a^bK|\gamma'(t)|\,dt
+ =K\int_a^b|\gamma'(t)|\,dt=KL(\gamma).
+ \end{aligned}
+\]
+证毕。
+
+\subsection{评注}
+定理 6.6.16 的上界常常大得离谱。例如，对 $f(z)=z^{12}$ 沿 $C(0,10)$ 的积分，它只保证
+\[
+ \left|\int_{C(0,10)}z^{12}\,dz\right|
+ \le20\,000\,000\,000\,000\,\pi.
+\]
+这确实正确，但积分的精确值其实是 $0$。
+
+\subsection{小结}
+围道积分的正式定义是代数性的：光滑路径使用
+\[
+ \int_a^b f(\gamma(t))\gamma'(t)\,dt,
+\]
+分段光滑路径则拆分并求和。但在大多数实际问题中，积分也可以由几何信息来确定：轨迹的形状、起点与终点、行进方向，以及必要时绕行多少圈。支持这种几何处理方式的理由包括：
+\begin{itemize}
+\item 积分与行进速度无关（见 6.6.12）；\footnote{事实上，虽然此处未证明，行进过程中速度变化也不影响积分值，即积分具有“参数化无关性”。}
+\item 闭围道积分与从轨迹上哪一点出发无关（见 6.6.13）；
+\item 画出适当围道通常比写出完整的参数方程更快、更容易；
+\item 从图形上容易看出路径如何经 $\oplus$ 拼接，或经 $\ominus$ 反向；
+\item 有 $\int_{\gamma\oplus\beta}=\int_\gamma+\int_\beta$（6.6.10）及 $\int_{\ominus\gamma}=-\int_\gamma$（6.6.9）；
+\item 实际使用的多数围道，其长度仅凭初等几何就能读出（见 6.6.15）。
+\end{itemize}

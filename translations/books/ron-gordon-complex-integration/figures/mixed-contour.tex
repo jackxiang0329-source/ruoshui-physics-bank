@@ -1,0 +1,48 @@
+% Fig. 2.3: source-checked against original PDF p.55 (book p.39).
+% Ten segments, exactly two singularity detours: gamma4+gamma8 around ib,
+% gamma6 around ia. Geometry schematic: 0<a<b, epsilon_A<epsilon_R.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=1.05,>=Stealth,line cap=round]
+\pgfmathsetmacro{\dx}{0.18}
+\pgfmathsetmacro{\rad}{0.24}
+\pgfmathsetmacro{\dy}{sqrt(\rad*\rad-\dx*\dx)}
+\pgfmathsetmacro{\ang}{acos(\dx/\rad)}
+\pgfmathsetmacro{\bigR}{3}
+\pgfmathsetmacro{\outerang}{acos(\dx/\bigR)}
+\pgfmathsetmacro{\outerY}{sqrt(\bigR*\bigR-\dx*\dx)}
+\pgfmathsetmacro{\lower}{1.00}
+\pgfmathsetmacro{\upper}{2.15}
+\draw[gray] (-3.25,0)--(3.25,0);
+\draw[gray,dashed] (0,\lower)--(0,3.15);
+\draw[thick] (-3,0)--(3,0) node[pos=.25,below] {$\gamma_1$};
+\draw[thick] (3,0) arc[start angle=0,end angle=\outerang,radius=\bigR];
+\draw[thick] (\dx,\outerY)--(\dx,{(\upper+\dy)});
+\draw[thick] (\dx,{(\upper+\dy)})
+ arc[start angle=\ang,end angle={-\ang},radius=\rad];
+\draw[thick] (\dx,{(\upper-\dy)})--(\dx,{(\lower+\dy)});
+\draw[thick] (\dx,{(\lower+\dy)})
+ arc[start angle=\ang,end angle={-180-\ang},radius=\rad];
+\draw[thick] (-\dx,{(\lower+\dy)})--(-\dx,{(\upper-\dy)});
+\draw[thick] (-\dx,{(\upper-\dy)})
+ arc[start angle={-180+\ang},end angle={-180-\ang},radius=\rad];
+\draw[thick] (-\dx,{(\upper+\dy)})--(-\dx,\outerY);
+\draw[thick] (-\dx,\outerY)
+ arc[start angle={180-\outerang},end angle=180,radius=\bigR];
+\node at (2.15,2.36) {$\gamma_2$};
+\node at (.53,2.73) {$\gamma_3$};
+\node at (.55,2.14) {$\gamma_4$};
+\node at (.53,1.66) {$\gamma_5$};
+\node at (.50,.79) {$\gamma_6$};
+\node at (-.53,1.66) {$\gamma_7$};
+\node at (-.55,2.14) {$\gamma_8$};
+\node at (-.53,2.73) {$\gamma_9$};
+\node at (-2.15,2.36) {$\gamma_{10}$};
+\fill (0,\lower) circle (1.2pt);
+\fill (0,\upper) circle (1.2pt);
+\node[right] at (.78,1.02) {$ia$};
+\node[right] at (.78,2.13) {$ib$};
+\node at (1.5,1.48) {$R$};
+\end{tikzpicture}
+\caption{极点 $ib$ 与支点 $ia$ 分离时的十段围道；上、下两处凹入弧分别绕开极点和支点。图示采用 $0<a<b$ 的相对高度。}
+\label{fig:gordon-mixed-contour}
+\end{figure}

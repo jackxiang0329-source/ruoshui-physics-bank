@@ -1,0 +1,132 @@
+% 原 PDF 91 页后半—97 页；原书 §4.4–4.5。中文初译，尚未逐式终审。
+\section{令人惊讶的事情！}
+迄今第4章一直强调：复函数的分析概念，要么与实分析中相应概念大体相同，要么可化归为实分析的内容（例如柯西—黎曼方程）。若这总是成立，研究复分析便失去意义。因此，现在该指出本章第二个主题：那些我们自以为已在实数情形下彻底理解的微积分概念，一旦基础数系换成复数，有时会表现得惊人地不同。本节的大部分证明要留待后文发展适当工具之后；这里先比较实分析给人的预期与复分析带来的意外。
+
+\subsection{说明}
+容易找到处处连续但并非处处可导的实函数，例如 $|x|$ 在 $\R$ 上连续却在 $0$ 处不可导。令
+\[
+ f_1(x)=\begin{cases}-\frac12x^2,&x\le0,\\ \frac12x^2,&x>0,\end{cases}
+\]
+仔细检查 $x=0$ 便知 $f_1'(x)=|x|$ 对所有实数成立。这给出了处处可导一次、却并非处处可导两次的实函数。再令
+\[
+ f_2(x)=\begin{cases}-\frac16x^3,&x\le0,\\ \frac16x^3,&x>0,\end{cases}
+\quad
+ f_3(x)=\begin{cases}-\frac1{24}x^4,&x\le0,\\ \frac1{24}x^4,&x>0.\end{cases}
+\]
+同样注意原点，可见 $f_2'=f_1$，故 $f_2$ 可导两次而不能处处可导三次；$f_3$ 则可导三次但不能处处可导四次。归纳地，对任意正整数 $n$，都有在整个实轴上处处可导 $n$ 次、却不能处处可导 $n+1$ 次的实函数。
+
+人们或许以为更复杂的复数系统会容许更奇异的行为；事实却恰恰相反。
+
+\subsection{定理}
+若一个复函数在开集 $G$ 的每一点都可导一次，那么它在 $G$ 的每一点可以求任意阶导数。
+
+\noindent\textbf{证明}\quad 参见第8章 8.2.3 和 8.2.2。
+
+\subsection{说明}
+实微积分最有力的应用之一是泰勒定理：在许多情况下，诸如 $\cos x$、$e^x$、$(1+x)^{3/4}$ 等看似复杂的函数，可以由幂级数完全表示\footnote{在 1.4.9 中已指出若干此类表示。}，并因此更易处理。常见的展开包括
+\[
+ \sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\frac{x^7}{7!}+\cdots,
+\]
+\[
+ e^x=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\frac{x^4}{4!}+\frac{x^5}{5!}+\cdots,
+ \qquad
+ \arctan x=x-\frac{x^3}{3}+\frac{x^5}{5}-\frac{x^7}{7}+\cdots.
+\]
+不过，“在许多情况下”这个限制不可删去：确有相当自然的实函数无法用泰勒近似过程\footnote{第8章将更仔细地讨论这一过程；此处要强调的是它在 $\C$ 中比在 $\R$ 中运作得更顺利。}来表示。例如
+\[
+ f(x)=\begin{cases}\exp(-1/x^2),&x\ne0,\\0,&x=0.\end{cases}
+\]
+虽然求出全部高阶导数并不容易，但其在 $0$ 处的泰勒级数竟是
+\[
+ 0+0+0+0+\cdots,
+\]
+完全无法反映 $f(x)$ 随 $x$ 的变化。若以为复函数会出现更严重的失败，那又错了。
+
+\subsection{定理}
+对于在某开圆盘上有定义且处处可导的任意复函数 $f$，按与实函数完全相同的方法计算出的泰勒级数，在该圆盘每一点 $z$ 都收敛到 $f(z)$。
+
+\noindent\textbf{证明}\quad 参见第8章 8.2.3。
+
+\subsection{说明}
+最后，设实函数在整个 $\R$ 上可导且有界。我们几乎无法据此断言更多性质：$a\sin(bx+c)$（$a,b,c$ 任意）、$1/(1+x^2)$、$\arctan x$ 以及这些函数的各种组合，都说明这样的函数极其多样。复函数是否更为多样呢？答案仍是否定的。
+
+\subsection{刘维尔定理}
+在整个复平面上处处可导且有界的复函数只能是常值函数。
+
+\noindent\textbf{证明}\quad 参见第8章 8.2.5。
+
+即使是有经验的数学家也会感到奇妙：实函数与复函数的可导性定义逐符号看来完全相同，但它对复函数的约束却强得多。正因如此，复分析在许多方面反而比实分析更简单、清晰而优美。4.4.2、4.4.4、4.4.6 展示了这种“复杂性中的惊人简单”。
+
+\section{习题}
+除非另有说明，$u,v$ 表示所讨论复函数的实部、虚部，$x,y$ 表示一般复数 $z$ 的实部、虚部。必要时可使用第2章习题13中的双曲函数。
+\begin{enumerate}
+\item 求 $\sin z$ 和 $\cos z$ 的实部、虚部（$z=x+iy$）。
+\item 证明存在余弦为 $2$ 的复数；也存在正弦为 $4i$ 的复数。
+\item 求 $\C$ 中方程 $\sin z=0$ 与 $\cos z=0$ 的全部解。
+\item 证明 $\bar z$ 在 $\C$ 中处处不可导。更一般地，求实常数 $a,b$ 满足什么条件，才能使
+\[
+ f(z)=a\operatorname{Re}(z)+ib\operatorname{Im}(z),\quad z\in\C
+\]
+的实部与虚部满足柯西—黎曼方程。
+\item 判定复函数 $f(z)=z e^{\overline{i\bar z}}$（$z\in\C$）的实部与虚部是否在整个 $\C$ 上满足柯西—黎曼方程。\footnote{译者注：原书PDF第94页指数上有外层与内层两道共轭横线，故 $\overline{i\bar z}=-iz$；不可漏掉外层横线而误抄成 $i\bar z$，这会改变本题结论。}
+\item $\cos(i\bar z)$（$z\in\C$）的实部、虚部能否在 $\C$ 的某个\emph{非空}开子集上处处满足柯西—黎曼方程？\footnote{译者说明：原书写 an open subset；因本书现按标准定义把空集视为开集，须补明非空才能避免在空集上空真造成题目失去内容。本处限定并未改变原题所问的有意义情形。}
+\item 给定实常数 $a,b$，找一个在 $\C$ 上处处可导的复函数，使其在 $z=x+iy$ 处的虚部为 $a(x^2-y^2)+b$。
+\item 给定 $z_0\ne0$，证明 $|z|$ 在 $z_0$ 处不可导。
+\item 判定 $|z|^2$ 在复平面中是否存在可导点；再判定 $|z|$ 在 $0$ 处是否可导。
+\item 找一个在 $\C$ 上处处可导、在 $z=x+iy$ 处实部为 $x^3-3xy^2+e^x\cos y$ 的复函数。
+\item 证明 $\C$ 中两个开集的并集与交集仍是开集，并推广到任意有限个开集。
+\item 证明 $\C$ 中两个闭集的并集与交集仍是闭集，并推广到任意有限个闭集。
+\item 对以无限集合 $A$ 为指标集的开集族 $\{G_\alpha:\alpha\in A\}$，证明
+\[
+ G=\bigcup_{\alpha\in A}G_\alpha
+ =\{z\in\C:\text{至少存在一个 }\alpha\in A\text{ 使 }z\in G_\alpha\}
+\]
+仍是开集。
+\item 对以无限集合 $A$ 为指标集的闭集族 $\{K_\alpha:\alpha\in A\}$，证明
+\[
+ K=\bigcap_{\alpha\in A}K_\alpha
+ =\{z\in\C:\text{对每个 }\alpha\in A,\ z\in K_\alpha\}
+\]
+仍是闭集。
+\item 举出一个（必然无限的）开集族，其交集不是开集；再举出一个（必然无限的）闭集族，其并集不是闭集。
+\item \begin{enumerate}
+\item 假设定理4.4.2成立。若 $f$ 在开集 $G$ 上正则，证明其虚部与实部都是调和函数（参见第3章习题5）。提示：对 $f$ 和 $f'$ 分别应用柯西—黎曼方程。
+\item 一个函数能否在某开圆盘上处处可导，同时在每个 $z=x+iy$ 处具有实部 $x^5+ax^3y^2+bxy^4$？
+\end{enumerate}
+\item 为进一步理解4.2.19：
+\begin{enumerate}
+\item 构造非空有界开集的递减序列 $K_1\supseteq K_2\supseteq\cdots$，使其交集为空。
+\item 构造非空无界闭集的递减序列 $K_1\supseteq K_2\supseteq\cdots$，使其交集为空。
+\end{enumerate}
+\item 对函数
+\[
+ f(z)=\begin{cases}z^5/|z|^4,&z\ne0,\\0,&z=0,\end{cases}
+\]
+验证其实部、虚部在 $0$ 处满足柯西—黎曼方程，但 $f$ 在 $0$ 处不可导。
+\item 利用数列方法求
+\[
+ \lim_{z\to3}\frac{z^4-81}{z^5-243},\qquad
+ \lim_{z\to i}\frac{z^6+1}{z^4-1}.
+\]
+\item 利用 $\varepsilon$--$\delta$ 论证验证
+\[
+ \lim_{z\to2+3i}(z^2+4\bar z)=3,\qquad
+ \lim_{z\to1+i}\frac{\operatorname{Re}z}{\operatorname{Im}z}=1.
+\]
+\item 验证当 $|z|\to\infty$ 时，
+\[
+ \frac{(\operatorname{Re}z+\operatorname{Im}z)^2}{|z|^3}\to0,\qquad
+ \frac{3z^2}{z^2+5z+29}\to3.
+\]
+\item \textbf{复对数初步。}
+\begin{enumerate}
+\item 对每个 $z\ne0$，验证方程 $e^w=z$ 在 $\C$ 中的全部解恰为 $\log|z|+i\arg z$，其中 $\arg z$ 可取 $z$ 的任一辐角，$\log$ 是实自然对数。这些解称为 $z$ 的（复）对数。
+\item 去掉非正实轴的复平面 $\C\setminus(-\infty,0]$ 称为\emph{割平面}。在此集合上，主辐角 $\operatorname{Arg}z\in(-\pi,\pi)$。证明 $\operatorname{Arg}z$ 在割平面上连续。
+\item 定义 $\operatorname{Log}:\C\setminus(-\infty,0]\to\C$：
+\[
+ \operatorname{Log}z=\log|z|+i\operatorname{Arg}z.
+\]
+简述它为何在割平面上连续。这里的 $\operatorname{Log}z$ 称为 $\log z$ 的主值，或 $z$ 的主对数。
+\item 证明 $\operatorname{Log}z$ 在割平面上可导，且导数为 $1/z$。
+\end{enumerate}
+\end{enumerate}

@@ -1,0 +1,81 @@
+\section*{第 1.2 节：解答，习题 1.42—1.51}
+\Sol{1.42}
+采用对角算子的自然最大定义域
+$D(T)=\{x=\sum a_ne_n:\sum|c_na_n|^2<\infty\}$；其值域是所有系数可写成 $b_n=c_na_n$、其中 $(a_n)\in\ell^2$ 的向量。对角算子有界的充要条件是 $\sup_n|c_n|<\infty$，此时 $\norm T=\sup_n|c_n|$。分别计算：
+\begin{enumerate}[label=(\arabic*)]
+\item $c_n=n$（$n\ge1$）：特征值两两不同、重数 $1$；无界，$D(T)=\{\sum a_ne_n:\sum n^2|a_n|^2<\infty\}$，值域恰为 $\Hil$（因 $T^{-1}e_n=n^{-1}e_n$ 有界）。
+\item $c_n=1/n$（$n\ge1$）：各特征值非简并，$\norm T=1$ 且在 $e_1$ 达到；$D(T)=\Hil$，值域 $\{\sum b_ne_n:\sum n^2|b_n|^2<\infty\}$ 稠密但不闭，非全空间。
+\item $c_n=e^{in\pi/7}$（$n\in\mathbb Z$）：按模 $14$ 周期重复，恰有 $14$ 个特征值且各无限简并；$\norm T=1$，每个非零向量均达到范数；定义域与值域都是 $\Hil$。
+\item $c_n=e^{in}$（$n\in\mathbb Z$）：因 $1/(2\pi)$ 无理，特征值两两不同，模为 $1$；$\norm T=1$，定义域和值域均为 $\Hil$。
+\item $c_n=(n-i)/(n+i)$（$n\in\mathbb Z$）：模为 $1$，互异（分式变换单射）；定义域、值域均为 $\Hil$，$\norm T=1$。
+\item $c_n=n^2/(n^2+1)$（$n\in\mathbb Z$）：$0$ 为简单特征值；$n\ge1$ 的每个特征值有二重简并（对应 $\pm n$）。$\norm T=1$ 但没有非零向量达到；$D(T)=\Hil$，值域为 $e_0^\perp$，是闭子空间且非全空间（非零特征值均不小于 $1/2$）。
+\end{enumerate}
+注意有界算子的“范数达到”与仅有 $\sup|c_n|$ 是两件不同的事。
+
+\Sol{1.43}
+（1）$T_N=\sum_{|n|\le N}P_{e_n}$，所以 $T_N^2=T_N=T_N^*$；有限秩 $2N+1$，故紧。
+（2）若 $x=\sum a_ne_n$，则
+$\norm{(I-T_N)x}^2=\sum_{|n|>N}|a_n|^2\to0$，故强收敛于 $I$，也弱算子收敛；但 $\norm{I-T_N}=1$ 对每个 $N$ 成立，故不范数收敛。
+
+\Sol{1.44}
+（1）$e_0$ 是特征值 $1$ 的特征向量；每对 $e_n,e_{-n}$（$1\le n\le N$）分别形成特征向量
+$(e_n+e_{-n})/\sqrt2$（特征值 $1$）与 $(e_n-e_{-n})/\sqrt2$（特征值 $-1$）。其余 $|n|>N$ 对应特征值 $0$（无限简并）。故 $+1$ 的重数为 $N+1$，$-1$ 的重数为 $N$；$S_N$ 有限秩，紧。
+（2）$S_\infty$ 是将每个双侧傅里叶系数 $a_n$ 映到 $a_{-n}$ 的酉对合；$\norm{(S_\infty-S_N)x}^2=\sum_{|n|>N}|a_n|^2\to0$，故强及弱收敛，但 $\norm{S_\infty-S_N}=1$，不范数收敛。
+（3）$\sum a_ne^{-inx}/\sqrt{2\pi}=f(-x)$，因此
+$S_\infty f(x)=f(-x)$（几乎处处意义下）。
+
+\Sol{1.45}
+（1）$v_n$ 的支集互不相交且各自模为 $1$，所以标准正交。但
+$u_n=(e_{2n-1}-e_{2n})/\sqrt2\ne0$ 与所有 $v_m$ 正交，故不完备。
+（2a）对有限线性组合及其连续延拓，有
+$\ip{Tx}{Ty}=\ip{x}{y}$；但 $T$ 不是满射，故非酉。
+（2b）$\operatorname{Ran}T=\overline{\operatorname{span}}\{v_n\}$，它闭且与 $\overline{\operatorname{span}}\{u_n\}$ 正交互补，后者维数为无穷。
+（2c）$T$ 等距，所以 $\ker T=\{0\}$；若 $Tx=\lambda x\ne0$，则 $|\lambda|=1$。由坐标关系
+$\lambda a_{2n-1}=\lambda a_{2n}=a_n/\sqrt2$；取 $n=1$ 迫使 $a_1=0$，继而 $a_2=0$，再归纳所有 $a_n=0$，故没有特征向量。
+
+\Sol{1.46}
+（1）$T(a_1,a_2,\ldots)=(0,a_1,a_2,\ldots)$，
+$S(a_1,a_2,\ldots)=(a_2,a_3,\ldots)$，两者的输出均平方可和。
+（2）$T$ 单射、非满射（值域 $e_1^\perp$）；$S$ 满射、非单射（核为 $\operatorname{span}\{e_1\}$）。
+（3）$\norm T=\norm S=1$。（4）对基向量核对内积，$S=T^*$。
+（5）$T^*T=I$，$TT^*=I-P_{e_1}$，后者是到 $e_1^\perp$ 的正交投影；$T$ 等距但不酉。
+（6）若 $Tx=\lambda x$，首坐标为 $\lambda a_1=0$，再由递推迫使全部为零（$\lambda=0$ 时同样由单射性排除）；故 $T$ 没有特征向量。若 $|\lambda|<1$，
+$x_\lambda=\sum_{n\ge1}\lambda^{n-1}e_n\in\Hil$ 且
+$Sx_\lambda=\lambda x_\lambda$；因此 $S$ 的整个开单位圆都是点谱。
+（7）标准正交序列 $(Te_n)$ 和 $(Se_{n+1})$ 都没有范数收敛子列，故二者都非紧算子。
+
+\Sol{1.47}
+（1）双侧移位 $Te_n=e_{n+1}$ 的伴随为 $T^*e_n=e_{n-1}$，满足 $TT^*=T^*T=I$，故酉、范数为 $1$、单射且满射；两者都无非零特征向量，也非紧算子。
+（2）具体地，$Tf=e^{ix}f$，$T^*f=e^{-ix}f$，均保持模和范数；若 $e^{ix}f=\lambda f$，则 $f$ 必支撑在集合 $\{x:e^{ix}=\lambda\}$ 上，该集合测度为零，因此 $f=0$。本例同时直观证明不存在特征向量。
+
+\Sol{1.48}
+（1）右平移并在 $(0,1)$ 补零时，$\norm{Tf}=\norm f$，$\operatorname{Ran}T=\{g:g=0\text{ a.e. on }(0,1)\}$；$S=T^*$、$\ker S=L^2(0,1)$（在 $(1,\infty)$ 上零延拓），且 $S$ 满射。于是 $T^*T=I$、$TT^*$ 是到该值域的投影；$\norm T=\norm S=1$。$T$ 无特征向量；对 $\alpha>0$，
+$S(e^{-\alpha x})=e^{-\alpha}e^{-\alpha x}$，故 $S$ 有许多特征向量。两者均非紧。
+（2）在整个 $\R$ 上，平移 $Tf(x)=f(x-1)$ 是酉算子，伴随为 $T^*f(x)=f(x+1)$；二者无 $L^2(\R)$ 非零特征向量，范数均为 $1$，且非紧。
+
+\Sol{1.49}
+$T(a_1,a_2,\ldots)=(0,a_1,0,a_2,0,a_3,\ldots)$，而 $S$ 取出偶数坐标。$T$ 等距、单射、非满射，值域为偶坐标子空间；$S=T^*$，满射、非单射，核为奇坐标子空间。$\norm T=\norm S=1$，$T^*T=I$、$TT^*$ 为投影到偶坐标空间；两者均非紧。若 $Tx=\lambda x$，由第一个非零坐标递推得矛盾，故 $T$ 无特征向量。
+对任意 $|\lambda|<1$ 与奇数 $m$，取
+$x_{\lambda,m}=\sum_{k\ge0}\lambda^k e_{2^km}$，则
+$Sx_{\lambda,m}=\lambda x_{\lambda,m}$。每个这样的 $\lambda$ 都有无限多个线性独立特征向量；$\lambda=0$ 时取 $e_m$（$m$ 奇）。
+
+\Sol{1.50}
+（2）$T$ 单射但非满射（值域为支撑于 $(0,1/2)$ 的函数）；$S$ 满射但非单射（核为支撑于 $(1/2,1)$ 的函数）。
+（3）用 $t=2x$ 换元，$\norm{Tf}^2=\norm f^2/2$；而
+$\norm{Sf}^2=\frac12\int_0^{1/2}|f(t)|^2dt\le\norm f^2/2$，故
+$\norm T=\norm S=1/\sqrt2$。
+（4）同样换元得 $T^*=S$。
+（5）$T^*T=\frac12 I$，$TT^*=\frac12P_{(0,1/2)}$，所以 $T$ 并非等距算子，且 $TT^*$ 本身不是投影，只有 $2TT^*$ 才是。
+（6）$T$ 无非零特征向量：若 $Tf=\lambda f$ 且 $\lambda\ne0$，$f$ 先必须在 $(1/2,1)$ 上为零，递推迫使支集缩至零；$\lambda=0$ 时单射性排除。对复数 $\alpha$ 使 $\operatorname{Re}\alpha>-1/2$，函数 $f(x)=x^\alpha$ 属于 $L^2(0,1)$ 且
+$Sf(x)=2^{-\alpha-1}f(x)$，特征值模 $2^{-\operatorname{Re}\alpha-1}<1/\sqrt2$；此外 $S$ 有零特征值。
+（7）$\sqrt2T$ 是无限维等距算子，故 $T$ 非紧；$S=T^*$ 同样非紧。
+
+\Sol{1.51}
+记 $\rightharpoonup0$ 为弱算子意义的收敛。
+（1）半直线上，左移 $S^Nf(x)=f(x+N)$ 满足
+$\norm{S^Nf}^2=\int_N^\infty|f(t)|^2dt\to0$，故强而不范数收敛；右移 $T^N$ 保持范数，不强收敛，但对任意 $g$，其与 $T^Nf$ 的内积由 $g$ 在 $(N,\infty)$ 的尾部范数控制，趋于 $0$，故弱算子收敛。
+（2）整条实线上的左右平移均酉且不强收敛；它们弱算子收敛到 $0$，例如在傅里叶表示下用黎曼—勒贝格引理处理 $\overline{\widehat g}\widehat f\in L^1$。
+（3）单侧序列的后移 $S^N$ 强收敛到零，前移 $T^N$ 只弱算子收敛到零，理由与（1）的平方可和尾部相同。
+（4）$T^Nf=e^{iNx}f$，对任意 $g$，
+$\langle g,T^Nf\rangle=\int_0^{2\pi}\overline g f\,e^{iNx}\to0$（黎曼—勒贝格），而 $\norm{T^Nf}=\norm f$，故仅弱算子收敛。
+（5）双侧 $\ell^2(\mathbb Z)$ 的左、右移位幂也只弱算子收敛到零；本例不存在单侧边界，因此不出现强收敛的移位方向。

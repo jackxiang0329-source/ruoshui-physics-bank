@@ -1,0 +1,129 @@
+\subsection{形如 $Tx=v\langle w,x\rangle$ 与 $Tx=\sum_n v_n\langle w_n,x\rangle$ 的算子}
+可以注意到，上一小节中的算子可视为本小节所讨论算子的一种特殊情形。事实上，取 $w_n=e_n$，其中 $\{e_n\}$ 是希尔伯特空间中的标准正交完备系，就恰好得到 $Te_n=v_n$。
+
+\Pb{1.62}
+在有限区间 $(-a,a)$、$a>0$ 上，给定 $h\in L^2(-a,a)$，定义
+\[
+(Tf)(x)=h(x)\int_{-a}^{a}f(t)\,dt.
+\]
+（1）求 $T$ 的定义域、核和值域及其维数。
+（2）求特征向量、特征值与简并度。（3）求 $\norm T$。
+（4）求伴随算子及其谱的特征部分。（5）研究 $T^2$。
+\noindent\textit{源页核注：原书 PDF p.36 明写 $a>0$ 且 $a\ne\infty$，即本题限定有限区间。无穷区间另见习题 1.63。}
+
+\Pb{1.63}
+在 $L^2(\R)$ 中考虑相同形式
+$(Tf)(x)=h(x)\int_{-\infty}^{\infty} f(t)\,dt$。
+（1）研究特征向量和特征值，区别 $h\in L^1\cap L^2$、$h\notin L^2$ 或 $h\notin L^1$ 的情形。
+（2）求定义域与核（参见 1.4）。（3）证明在非平凡情形下此算子不闭。
+（4）讨论“若算子的核稠密，算子便不闭”的说法（参见 1.55）；注意零算子是必须单独处理的例外。
+
+\Pb{1.64}
+（1）在区间 $I\subseteq\R$，给定 $h,g\in L^2(I)$，定义
+\[
+(Tf)(x)=h(x)\int_Ig(t)f(t)\,dt.
+\]
+重复习题 1.62 的（1）—（5）。
+（2）推广到抽象希尔伯特空间
+$Tx=v\langle w,x\rangle$：（a）重复上题全部问题；
+（b）$v,w$ 怎样取才能使 $T$ 为投影？
+（c）能否使 $T^2=0$ 而 $T\ne0$？
+
+\Pb{1.65}
+（1）在 $L^2(0,2\pi)$ 中考察
+\[
+T_Nf(x)=\frac1{2\pi}\sum_{n=-N}^{N}e^{inx}
+\int_0^{2\pi}e^{-iny}f(y)\,dy.
+\]
+辨认其基本性质，并研究 $T_N$ 随 $N\to\infty$ 的收敛。
+（2）更一般地，设
+\[
+Cf(x)=\frac1{2\pi}\sum_{n\in\mathbb Z}
+c_n\int_0^{2\pi}e^{in(x-y)}f(y)\,dy.
+\]
+（a）若 $c_n=1$，$C$ 是什么算子？（b）若 $c_n=in$，它是什么算子（须注意定义域）？
+（c）若 $c_n=2^{-|n|}$，证明值域中的函数具有特殊的连续可微性质。
+
+\Pb{1.66}
+在 $L^2(0,2\pi)$ 上定义下列算子（$n\in\mathbb Z$ 对 $A$ 成立，$n\ge1$ 对 $B,C$ 成立）：
+\[
+\begin{aligned}
+A_n^{(\pm)}f(x)&=\frac1{2\pi}\int_0^{2\pi}e^{in(x\pm y)}f(y)\,dy,\\
+B_n^{(\pm)}f(x)&=\frac1{\pi}\int_0^{2\pi}\sin(n(x\pm y))f(y)\,dy,\\
+C_n^{(\pm)}f(x)&=\frac1{\pi}\int_0^{2\pi}\cos(n(x\pm y))f(y)\,dy.
+\end{aligned}
+\]
+（1）哪些是投影？投影到什么子空间？
+（2）求其特征向量和特征值、简并度。
+（3）研究 $n\to\infty$ 时这些算子的收敛。
+
+\Pb{1.67}
+在 $L^2(-\pi,\pi)$ 上定义
+\[
+T_Nf(x)=\sum_{n=1}^{N}\frac{\sin nx}{\pi}
+\int_{-\pi}^{\pi}\sin ny\,f(y)\,dy.
+\]
+（1）证明是投影，求特征向量、特征值和简并度。
+（2）研究 $T_N$ 的收敛及极限算子 $T_\infty$ 是否仍为投影。
+（3）$T_N$ 和 $T_\infty$ 是否紧？
+（4）在双侧标准正交完备系 $\{e_n:n\in\mathbb Z\}$ 上取
+$T_Nx=\sum_{n=-N}^{N}e_n\langle e_n,x\rangle$，重复（1）—（3），说明极限并与 1.43 比较。
+
+\Pb{1.68}
+设 $\Hil=L^2(-1,1)$，定义
+\[
+T_Nf(x)=\sum_{k=0}^{N}x^k\int_{-1}^{1}y^kf(y)\,dy.
+\]
+（1）求值域、核及其维数。（2）当 $N=2$，$1,x,x^2,x^3$ 中哪些是特征函数？
+（3）$T_2$ 或一般 $T_N$ 是否投影？
+（4）求 $T_2$ 的特征向量、特征值。
+
+\Pb{1.69}
+设 $\chi_N=\mathbf1_{(-N,N)}$，在 $L^2(\R)$ 中取
+$T_Nf(x)=\chi_N(x)\int_{-N}^{N}f(y)\,dy$。
+（1）求 $T_N^2$，说明 $T_N$ 经适当常数归一化后是投影。
+（2）当 $M\ne N$，比较 $T_MT_N$ 与 $T_NT_M$，判断是否交换。
+（3）求 $T_1T_N$ 和 $T_NT_1$ 的特征向量与特征值（含简并度）。
+（4）是否存在非零偶函数 $f\in L^2(\R)$ 满足 $T_Nf=0$ 对所有正整数 $N$ 成立？
+
+\Pb{1.70}
+在 $L^2(0,\infty)$ 中设 $\chi_n=\mathbf1_{(n-1,n)}$。
+（1）证明对任意 $f\in L^2(0,\infty)$，$c_n=\int_0^\infty \chi_n(y)f(y)\,dy$ 属于 $\ell^2$。
+（2）令 $T_Nf=\sum_{n=1}^{N}\chi_n\int_0^\infty\chi_n(y)f(y)\,dy$，求特征值、特征向量及简并度。
+（3）令 $T_\infty$ 为相应的无穷级数。判断定义域是否为全空间，求范数及紧性。
+（4）研究 $T_N\to T_\infty$ 的收敛。
+（5）令 $S_Nf=\sum_{n=1}^{N}n^{-1}\chi_n\int_0^\infty\chi_n(y)f(y)\,dy$，研究 $S_N\to S_\infty$，并判断 $S_\infty$ 是否紧。
+
+\Pb{1.71}
+在 $L^2(-\pi,\pi)$ 中定义
+\[
+Tf(x)=\sum_{n\ge1}\frac{a_n}{n}\sin nx,
+\qquad
+a_n=\frac1\pi\int_{-\pi}^{\pi}f(y)\sin ny\,dy.
+\]
+（1）求 $T(e^{2ix})$。
+（2）求特征向量、特征值和简并度，判断紧性。
+（3）能否写成离散谱分解 $T=\sum_n\lambda_nP_n$？
+（4）研究 $\operatorname{Ran}T$：它是否等于奇函数子空间，或者至少在其中稠密？值域中的每个函数是否连续？反过来，每个连续奇函数都在值域中吗？
+
+\Pb{1.72}
+在 $L^2(-\pi,\pi)$ 中令
+\[
+Tf(x)=\sum_{n\ge1}\frac{\cos nx}{n\pi}
+\int_{-\pi}^{\pi}\sin ny\,f(y)\,dy.
+\]
+（1）求 $\norm T$，有无范数达到向量？
+（2）求特征值和特征向量、简并度。
+（3）对任意 $f$，$g=Tf$ 是否连续？$g'$ 是否连续、是否在 $L^2$？算子 $\frac d{dx}T$ 是否有界？
+（4）方程 $Tf=\alpha+\beta x^3+|x|$ 对哪些常数 $\alpha,\beta$ 有解？不要求具体求 $f$。
+
+\Pb{1.73}
+在 $L^2(0,\pi)$ 中对每个 $n\ge1$ 定义秩一算子
+\[
+T_nf(x)=\cos nx\int_0^\pi\left(\cos ny-\frac1{\sqrt2}\right)f(y)\,dy.
+\]
+（1）求 $\norm{T_n}$。
+（2）求 $\ker T_n$ 与 $\operatorname{Ran}T_n$，判断是否正交。
+（3）求特征值与特征向量，比较 $\norm{T_n}$ 与特征值绝对值的上确界。
+（4）是否存在非零 $f$ 对全部 $n$ 满足 $T_nf=0$？
+（5）研究 $T_n$ 当 $n\to\infty$ 时的收敛方式。

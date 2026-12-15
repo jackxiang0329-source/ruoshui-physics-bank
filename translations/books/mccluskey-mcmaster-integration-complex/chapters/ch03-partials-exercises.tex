@@ -1,0 +1,198 @@
+% 对照原 PDF 70--74 页（印刷页 57--61），第 3.5--3.6 节。
+\section{偏微分简介}
+当某个量 $u$ 不仅依赖一个实变量，而是依赖两个或更多实变量时，可以用若干不同方式考虑它的微分。幸运的是，初等复分析中最直接有用的多元微分形式恰恰是最简单的：暂时把除一个变量以外的其他变量都视为常数，然后只让剩下的那个变量变化，像平常一样求导。
+
+举个简单的例子。假设
+\[
+ u=u(x,y)
+\]
+表示 $u$ 是两个实变量 $x,y$ 的函数。为了使讨论具体化，取
+\[
+ u(x,y)=e^{xy^3}\sin(x^2+y^2).
+\]
+\begin{itemize}
+\item 暂时把 $y$ 视为常数，$u$ 就成为只关于 $x$ 的函数。使用链式法则与乘积法则，对 $x$ 求导得
+\[
+ \begin{aligned}
+ &e^{xy^3}\cos(x^2+y^2)\,(2x)
+ +e^{xy^3}y^3\sin(x^2+y^2)\\
+ &\qquad=e^{xy^3}\bigl(2x\cos(x^2+y^2)+y^3\sin(x^2+y^2)\bigr).
+ \end{aligned}
+\]
+\item 这次暂时把 $x$ 视为常数，$u$ 便只关于 $y$ 变化。对 $y$ 求导得
+\[
+ \begin{aligned}
+ &e^{xy^3}\cos(x^2+y^2)\,(2y)
+ +e^{xy^3}(3xy^2)\sin(x^2+y^2)\\
+ &\qquad=ye^{xy^3}\bigl(2\cos(x^2+y^2)+3xy\sin(x^2+y^2)\bigr).
+ \end{aligned}
+\]
+\end{itemize}
+这种一次只对一个变量求导所得的导数，称为\emph{偏导数}。目前我们只需了解它们的严格定义、上面演示的逐变量求导方法，以及表示它们的标准符号。
+
+\subsection{定义}
+设 $u=u(x,y)$ 是两个实变量 $x,y$ 的实值函数，且定义域包含坐标平面中以 $(p,q)$ 为圆心的某个圆盘。在以下极限存在时，定义
+\[
+ \frac{\partial u}{\partial x}(p,q)
+ =\lim_{h\to0}\frac{u(p+h,q)-u(p,q)}h,
+\]
+称为 $u$ 在 $(p,q)$ 处\emph{关于 $x$ 的偏导数}，也记为 $u_x(p,q)$；以及
+\[
+ \frac{\partial u}{\partial y}(p,q)
+ =\lim_{h\to0}\frac{u(p,q+h)-u(p,q)}h,
+\]
+称为 $u$ 在 $(p,q)$ 处\emph{关于 $y$ 的偏导数}，也记为 $u_y(p,q)$。
+
+如果这些偏导数（如通常所见）在坐标平面某个区域的每一点都存在，那么它们本身就是以该区域为定义域的 $x,y$ 的函数。此时可以继续求偏导，寻找（在存在的地方的）高阶偏导数。请注意以下两套标准记法：
+\[
+ \begin{aligned}
+ \frac{\partial}{\partial x}\left(\frac{\partial u}{\partial x}\right)
+ &=\frac{\partial^2u}{\partial x^2}=u_{xx},\\
+ \frac{\partial}{\partial y}\left(\frac{\partial u}{\partial x}\right)
+ &=\frac{\partial^2u}{\partial y\,\partial x}=u_{xy},\\
+ \frac{\partial}{\partial x}\left(\frac{\partial u}{\partial y}\right)
+ &=\frac{\partial^2u}{\partial x\,\partial y}=u_{yx},\\
+ \frac{\partial}{\partial y}\left(\frac{\partial u}{\partial y}\right)
+ &=\frac{\partial^2u}{\partial y^2}=u_{yy}.
+ \end{aligned}
+\]
+% 注意：这里下标 u_{xy},u_{yx} 按原书的“先对 x 后对 y”约定保留；
+% 不要在校勘中擅自换成其他教材的下标顺序。
+
+\subsection{例题}
+求函数 $u(x,y)=e^{2x}\sin(3y)$ 的两个一阶偏导数和四个二阶偏导数。
+
+\noindent\textbf{解}\quad
+\begin{enumerate}
+\item 一阶偏导数：
+\[
+ \frac{\partial u}{\partial x}=2e^{2x}\sin(3y),\qquad
+ \frac{\partial u}{\partial y}=3e^{2x}\cos(3y).
+\]
+\item 二阶偏导数：
+\[
+ \begin{aligned}
+ \frac{\partial^2u}{\partial x^2}
+ &=\frac{\partial}{\partial x}\left(\frac{\partial u}{\partial x}\right)
+ =4e^{2x}\sin(3y),\\
+ \frac{\partial^2u}{\partial y\,\partial x}
+ &=\frac{\partial}{\partial y}\left(\frac{\partial u}{\partial x}\right)
+ =6e^{2x}\cos(3y),\\
+ \frac{\partial^2u}{\partial y^2}
+ &=\frac{\partial}{\partial y}\left(\frac{\partial u}{\partial y}\right)
+ =-9e^{2x}\sin(3y),\\
+ \frac{\partial^2u}{\partial x\,\partial y}
+ &=\frac{\partial}{\partial x}\left(\frac{\partial u}{\partial y}\right)
+ =6e^{2x}\cos(3y).
+ \end{aligned}
+\]
+\end{enumerate}
+
+\subsection{例题}
+求函数
+\[
+ u(x,y)=x^2y\cos(x^3+e^y)
+\]
+的四个二阶偏导数。
+
+\noindent\textbf{解}\quad
+\begin{enumerate}
+\item 先求关于 $x$ 的一阶偏导：
+\[
+ \frac{\partial u}{\partial x}
+ =2xy\cos(x^3+e^y)-3x^4y\sin(x^3+e^y).
+\]
+\item 因而
+\[
+ \begin{aligned}
+ \frac{\partial^2u}{\partial x^2}
+ &=2y\cos(x^3+e^y)-6x^3y\sin(x^3+e^y)\\
+ &\quad-12x^3y\sin(x^3+e^y)-9x^6y\cos(x^3+e^y)\\
+ &=2y\cos(x^3+e^y)-18x^3y\sin(x^3+e^y)
+   -9x^6y\cos(x^3+e^y).
+ \end{aligned}
+\]
+\item 另外，
+\[
+ \begin{aligned}
+ \frac{\partial^2u}{\partial y\,\partial x}
+ &=2x\cos(x^3+e^y)-2xye^y\sin(x^3+e^y)\\
+ &\quad-3x^4\sin(x^3+e^y)-3x^4ye^y\cos(x^3+e^y)\\
+ &=(2x-3x^4ye^y)\cos(x^3+e^y)
+   -(2xye^y+3x^4)\sin(x^3+e^y).
+ \end{aligned}
+\]
+\item 再求关于 $y$ 的一阶偏导：
+\[
+ \frac{\partial u}{\partial y}
+ =x^2\cos(x^3+e^y)-x^2ye^y\sin(x^3+e^y).
+\]
+\item 所以
+\[
+ \begin{aligned}
+ \frac{\partial^2u}{\partial y^2}
+ &=-x^2e^y\sin(x^3+e^y)
+   -x^2(ye^y+e^y)\sin(x^3+e^y)\\
+ &\quad-x^2ye^{2y}\cos(x^3+e^y)\\
+ &=-x^2e^y(2+y)\sin(x^3+e^y)
+   -x^2ye^{2y}\cos(x^3+e^y).
+ \end{aligned}
+\]
+\item 最后，
+\[
+ \begin{aligned}
+ \frac{\partial^2u}{\partial x\,\partial y}
+ &=2x\cos(x^3+e^y)-3x^4\sin(x^3+e^y)\\
+ &\quad-2xye^y\sin(x^3+e^y)-3x^4ye^y\cos(x^3+e^y)\\
+ &=(2x-3x^4ye^y)\cos(x^3+e^y)
+ -(3x^4+2xye^y)\sin(x^3+e^y).
+ \end{aligned}
+\]
+\end{enumerate}
+
+这类计算往往相当繁琐，但值得注意的是：
+\begin{itemize}
+\item 除了耐心以外，只需始终坚持逐个处理变量：在每一步把其他变量都看作常数，只对一个变量进行求导。
+\item 在例题 3.5.2 与 3.5.3 中观察到的
+\[
+ \frac{\partial^2u}{\partial x\,\partial y}
+ =\frac{\partial^2u}{\partial y\,\partial x}
+\]
+这一现象，在绝大多数情况下都会发生。\footnote{译者注：交换混合偏导数并非无条件成立。一个常用的充分条件是两个二阶混合偏导数在所讨论点的某个邻域内存在且连续（例如函数属于 $C^2$）。仅知道两个混合偏导数在该点存在，不能保证它们相等。}
+\end{itemize}
+
+\section{习题}
+\noindent\emph{提示：}只要有用，可以自由使用双曲函数（见第 2.5 节习题 13）。
+
+\begin{enumerate}
+\item 求函数 $u(x,y)=e^{ax}\cos(by)$（$a,b$ 为实常数）的两个一阶偏导数和四个二阶偏导数。进一步：(i) 检查 $\frac{\partial^2u}{\partial x\,\partial y}$ 与 $\frac{\partial^2u}{\partial y\,\partial x}$ 是否相同；(ii) 判断是否可在适当限制 $a,b$ 的条件下，使
+\[
+ \frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}=0.
+\]
+\item 求函数 $u(x,y)=\sin(ax)\sinh(by)$（$a,b$ 为实常数）的两个一阶偏导数和四个二阶偏导数。进一步：(i) 检查两个混合二阶偏导数是否相同；(ii) 判断是否可在适当限制 $a,b$ 的条件下，使
+\[
+ \frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}=0.
+\]
+\item 求函数 $u(x,y)=(x+y)\cos(xy)$ 的四个二阶偏导数，并判断两个混合二阶偏导数是否相同。
+\item 对下列每个函数 $u=u(x,y)$，求两个一阶偏导数和四个二阶偏导数，并判断：(i) 两个混合二阶偏导数是否相同；(ii) 在必要时对常数 $a,b,c,d$ 施加适当条件，能否使二阶偏导数之和 $\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}$ 为零？
+\begin{enumerate}[label=(\roman*)]
+\item $ax^3+bx^2y+cxy^2+dy^3$；
+\item $x^3+y^3+ax^2+bxy+cy^2$。
+\end{enumerate}
+\item 若实函数 $f=f(x,y)$ 在整个 $\R^2$ 上满足
+\[
+ \frac{\partial^2f}{\partial x^2}
+ +\frac{\partial^2f}{\partial y^2}=0,
+\]
+就称它（在 $\R^2$ 上）为\emph{调和函数}。已知函数
+\[
+ f(x,y)=ax^4+bx^2y+cxy^2+dy^4
+\]
+（其中 $a,b,c,d$ 为实常数）在整个平面上调和，求 $a,b,c,d$ 的值。
+\item 求函数
+\[
+ u=e^y(x\cos x+y\sin x),\qquad
+ v=e^y(y\cos x-x\sin x)
+\]
+的一阶偏导数，并留意其中是否出现巧合。
+\end{enumerate}

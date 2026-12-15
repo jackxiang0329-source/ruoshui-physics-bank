@@ -1,0 +1,194 @@
+% Source PDF pp.241–246, eqs (6.77)–(6.97), continuation of §6.2.
+\subsection*{经典积分的新解法}
+
+第二个例子是
+\begin{equation}
+I=\int_0^1\log x\,\log(1-x)\,\dd x.
+\tag{6.77}\label{eq:6.77}
+\end{equation}
+它可以用实变量方法求得，但作者要演示与上一例相同的复积分--渐近混合法。取
+\begin{equation}
+\oint_C\log z\,\log^2(z-1)\,\dd z,
+\tag{6.78}\label{eq:6.78}
+\end{equation}
+其中 $C$ 与图~\ref{fig:gordon-ch6-dogbone} 相同：沿两条支割线的上下侧积分，绕过支点 $0,1$，在半径 $R$ 处闭合。由于复对数具有分支跳跃，不能只计算目标区间 $(0,1)$，还需要负实轴和远处大圆的贡献。
+
+将原书的八段路径按顺序写为（$\varepsilon_R$ 为端点小圆半径）：
+\begin{equation}
+\begin{aligned}
+\oint_C\log z\log^2(z-1)\,\dd z
+={}&-e^{i\pi}\int_{\varepsilon_R}^{R}
+(\log x+i\pi)[\log(x+1)+i\pi]^2\,\dd x\\
+&+i\varepsilon_R\int_\pi^0 e^{i\phi}
+\log(\varepsilon_Re^{i\phi})\log^2(\varepsilon_Re^{i\phi}-1)\,\dd\phi\\
+&+\int_{\varepsilon_R}^{1-\varepsilon_R}
+\log x[\log(1-x)+i\pi]^2\,\dd x\\
+&+i\varepsilon_R\int_{-\pi}^{\pi}e^{i\phi}
+\log(1+\varepsilon_Re^{i\phi})
+\log^2(\varepsilon_Re^{i\phi})\,\dd\phi\\
+&-\int_{\varepsilon_R}^{1-\varepsilon_R}
+\log x[\log(1-x)-i\pi]^2\,\dd x\\
+&+i\varepsilon_R\int_{2\pi}^{\pi}e^{i\phi}
+\log(\varepsilon_Re^{i\phi})
+\log^2(\varepsilon_Re^{i\phi}-1)\,\dd\phi\\
+&+e^{-i\pi}\int_{\varepsilon_R}^{R}
+(\log x-i\pi)[\log(x+1)-i\pi]^2\,\dd x\\
+&+iR\int_{-\pi}^{\pi}e^{i\theta}
+\log(Re^{i\theta})\log^2(Re^{i\theta}-1)\,\dd\theta .
+\end{aligned}
+\tag{6.79}\label{eq:6.79}
+\end{equation}
+原书将路径的局部绕行半径都取趋零极限；这些局部圆弧最后消失。于是
+\begin{equation}
+\begin{aligned}
+\oint_C\log z\log^2(z-1)\,\dd z
+={}&\int_0^R\!\!\left\{(\log x+i\pi)[\log(1+x)+i\pi]^2\right.\\
+&\qquad\left.-(\log x-i\pi)[\log(1+x)-i\pi]^2\right\}\dd x\\
+&+\int_0^1\log x
+\left\{[\log(1-x)+i\pi]^2-[\log(1-x)-i\pi]^2\right\}\dd x\\
+&+iR\int_{-\pi}^{\pi}e^{i\theta}
+\log(Re^{i\theta})\log^2(Re^{i\theta}-1)\,\dd\theta .
+\end{aligned}
+\tag{6.80}\label{eq:6.80}
+\end{equation}
+代数展开后：
+\begin{equation}
+\begin{aligned}
+\oint_C\log z\log^2(z-1)\,\dd z
+={}&4\pi i\int_0^R\log x\log(1+x)\,\dd x
++2\pi i\int_0^R\log^2(1+x)\,\dd x\\
+&-2\pi^3 iR+4\pi i\int_0^1\log x\log(1-x)\,\dd x\\
+&+iR\int_{-\pi}^{\pi}e^{i\theta}
+\log(Re^{i\theta})\log^2(Re^{i\theta}-1)\,\dd\theta.
+\end{aligned}
+\tag{6.81}\label{eq:6.81}
+\end{equation}
+要分析前两项的远端渐近性，缩放 $x=Ru$：
+\begin{equation}
+\int_0^R\log x\log(1+x)\,\dd x
+=R\log R\int_0^1\log(1+Ru)\,\dd u
++R\int_0^1\log u\log(1+Ru)\,\dd u;
+\tag{6.82}\label{eq:6.82}
+\end{equation}
+\begin{equation}
+\int_0^R\log^2(1+x)\,\dd x
+=R\int_0^1\log^2(1+Ru)\,\dd u.
+\tag{6.83}\label{eq:6.83}
+\end{equation}
+这里正好出现三个 $h$ 变换。振幅分别为
+$\Theta(u)\Theta(1-u)$、
+$\Theta(u)\Theta(1-u)\log u$、
+$\Theta(u)\Theta(1-u)$；核分别为 $\log(1+u)$、$\log(1+u)$、$\log^2(1+u)$。
+梅林变换用前一章的公式：
+\[
+F_1(1-s)=\frac1{1-s},\quad
+F_2(1-s)=-\frac1{(1-s)^2},\quad
+H_1(s)=\frac{\pi}{s\sin\pi s},\quad
+H_2(s)=-\frac{2\pi(\gamma+\psi(-s))}{s\sin\pi s}.
+\]
+为获得常数项，不能只取最领先的 $s=0$ 极点；还需要 $s=1$ 的留数。原书依次算出：
+\begin{equation}
+-\operatorname{Res}_{s=0}
+\frac{\pi R^{-s}}{s(1-s)\sin\pi s}
+=\log R-1;
+\tag{6.84}\label{eq:6.84}
+\end{equation}
+\begin{equation}
+-\operatorname{Res}_{s=1}
+\frac{\pi R^{-s}}{s(1-s)\sin\pi s}
+=\frac{\log R+1}{R};
+\tag{6.85}\label{eq:6.85}
+\end{equation}
+\begin{equation}
+-\operatorname{Res}_{s=0}
+\left[-\frac{2\pi R^{-s}(\gamma+\psi(-s))}
+{s(1-s)\sin\pi s}\right]
+=\log^2R-2\log R+2;
+\tag{6.86}\label{eq:6.86}
+\end{equation}
+\begin{equation}
+-\operatorname{Res}_{s=1}
+\left[-\frac{2\pi R^{-s}(\gamma+\psi(-s))}
+{s(1-s)\sin\pi s}\right]
+=\frac{\log^2R-2}{R};
+\tag{6.87}\label{eq:6.87}
+\end{equation}
+\begin{equation}
+-\operatorname{Res}_{s=0}
+\left[-\frac{\pi R^{-s}}{s(1-s)^2\sin\pi s}\right]
+=-\log R+2;
+\tag{6.88}\label{eq:6.88}
+\end{equation}
+\begin{equation}
+-\operatorname{Res}_{s=1}
+\left[-\frac{\pi R^{-s}}{s(1-s)^2\sin\pi s}\right]
+=-\frac{1}{R}\left(\frac12\log^2R+\log R+\frac{\pi^2}{6}+1\right).
+\tag{6.89}\label{eq:6.89}
+\end{equation}
+将这些留数带回原来的三项 $h$ 变换，保留最终仍可能产生常数的阶：
+\begin{equation}
+\begin{aligned}
+&4\pi iR\log R\int_0^1\log(1+Ru)\,\dd u
++4\pi iR\int_0^1\log u\log(1+Ru)\,\dd u\\
+&\qquad+2\pi iR\int_0^1\log^2(1+Ru)\,\dd u-2\pi^3iR\\
+&=6\pi iR\log^2R-12\pi iR\log R
+-2\pi i(\pi^2-6)R+4\pi i\log^2R\\
+&\qquad-4\pi i\left(2+\frac{\pi^2}{6}\right)
++O\!\left(\frac{\log R}{R}\right).
+\end{aligned}
+\tag{6.90}\label{eq:6.90}
+\end{equation}
+还须分析远处大圆的贡献。利用
+$\log(Re^{i\theta}-1)=\log(Re^{i\theta})
++\log(1-e^{-i\theta}/R)$，可展开为
+\begin{equation}
+\begin{aligned}
+&iR\int_{-\pi}^{\pi}e^{i\theta}
+\log(Re^{i\theta})\log^2(Re^{i\theta}-1)\,\dd\theta\\
+&=iR\int_{-\pi}^{\pi}e^{i\theta}
+(\log R+i\theta)^3\,\dd\theta\\
+&\qquad-2i\int_{-\pi}^{\pi}(\log R+i\theta)^2\,\dd\theta
++O\!\left(\frac{\log R}{R}\right).
+\end{aligned}
+\tag{6.91}\label{eq:6.91}
+\end{equation}
+其中需要三个简单角积分：
+\begin{equation}
+\int_{-\pi}^{\pi}\theta e^{i\theta}\,\dd\theta=2\pi i;
+\tag{6.92}\label{eq:6.92}
+\end{equation}
+\begin{equation}
+\int_{-\pi}^{\pi}\theta^2 e^{i\theta}\,\dd\theta=-4\pi;
+\tag{6.93}\label{eq:6.93}
+\end{equation}
+\begin{equation}
+\int_{-\pi}^{\pi}\theta^3 e^{i\theta}\,\dd\theta
+=2\pi i(\pi^2-6).
+\tag{6.94}\label{eq:6.94}
+\end{equation}
+将其带回大圆积分，得到
+\begin{equation}
+\begin{aligned}
+&iR\int_{-\pi}^{\pi}e^{i\theta}
+\log(Re^{i\theta})\log^2(Re^{i\theta}-1)\,\dd\theta\\
+&=-6\pi iR\log^2R+12\pi iR\log R
++2\pi i(\pi^2-6)R-4\pi i\log^2R\\
+&\quad+\frac{4\pi^3i}{3}+O\!\left(\frac{\log R}{R}\right).
+\end{aligned}
+\tag{6.95}\label{eq:6.95}
+\end{equation}
+注意：(6.95) 的 $R\log^2R$、$R\log R$、$R$ 及 $\log^2R$ 项恰好与 (6.90) 对应项抵消。这些逐阶抵消为最终常数项提供了独立的代数一致性检验。总围道积分只余常数：
+\begin{equation}
+\oint_C\log z\log^2(z-1)\,\dd z
+=4\pi i\int_0^1\log x\log(1-x)\,\dd x
+-4\pi i\left(2-\frac{\pi^2}{6}\right).
+\tag{6.96}\label{eq:6.96}
+\end{equation}
+由于围道内部没有极点，柯西定理令左侧为零，故
+\begin{equation}
+\boxed{\displaystyle
+\int_0^1\log x\log(1-x)\,\dd x
+=2-\frac{\pi^2}{6}.}
+\tag{6.97}\label{eq:6.97}
+\end{equation}
+这是一个使用复积分、梅林留数和渐近发散抵消得到精确答案的例子。下一节把同样的渐近思想转向求和。

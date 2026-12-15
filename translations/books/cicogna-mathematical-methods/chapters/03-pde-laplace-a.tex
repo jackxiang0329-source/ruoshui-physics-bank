@@ -1,0 +1,37 @@
+\Pb{3.110}
+在上半平面 $y\ge0$ 求调和方程
+$u_{xx}+u_{yy}=0$，边界 $u(x,0)=f(x)$。
+对 $x$ 作傅里叶变换
+$\widehat u(k,y)=\int_\R u(x,y)e^{ikx}dx$。
+（1）证明它满足关于 $y$ 的 ODE，通解可写为
+$A(k)e^{ky}+B(k)e^{-ky}
+=\widetilde A(k)e^{-|k|y}+\widetilde B(k)e^{|k|y}$。
+（2）在适当有界/不增长条件和边界条件下，写成
+$u=f*G(\cdot,y)$ 并求泊松核 $G$。
+（3）求 $y\downarrow0$ 时 $G$ 的极限并解释。
+
+\Pb{3.111}
+沿用上题记号。
+（1）若 $u(x,0)=f(x)\in L^2$，证明任意 $y>0$ 的解对 $x,y$ 均无限次可微。
+（2）对 $f(x)=1/(1+x^2)$，先求 $\widehat u(k,y)$，再求 $u(x,y)$；与习题 2.45 比较。
+（3）对 $f(x)=x^2/(1+x^2)^2$ 重复。
+
+\Pb{3.112}
+上半平面调和函数零边界条件 $u(x,0)=0$ 可能不保证唯一性（参见习题 2.48）。
+（1）按傅里叶方法证明其一般频域形式可写为
+$\widehat u(k,y)=C(k)(e^{ky}-e^{-ky})$。
+（2）原书声称上述表达式要属于缓增分布空间 $\mathcal S'$ 就必须使 $C$ 支撑于 $k=0$。讨论这一断言所需的增长条件，并以
+$C(k)=\delta'(k),\delta''(k)$ 等计算一些具体的非零解。
+\EditorialNote{若只是要求每一个固定 $y$ 的 $\widehat u(\cdot,y)$ 属于 $\mathcal S'$，原书给出的必要性断言并不成立；须额外限制 $y\to\infty$ 的增长。}
+
+\Pb{3.113}
+（1）求
+$f(x,y,z)=y e^{-|x|}$
+在 $\R^3$ 上的傅里叶变换
+$\widehat f(k_1,k_2,k_3)$。
+（2）在三维球坐标中，求径向函数
+$f_1=1/r^2$ 与 $f_2=e^{-r}$ 的三维傅里叶变换。
+提示使用
+$e^{i\mathbf k\cdot\mathbf x}d^3x
+=e^{ikr\cos\theta}r^2\sin\theta\,dr\,d\theta\,d\phi$，
+先积分 $\phi$ 再积分 $\theta$。

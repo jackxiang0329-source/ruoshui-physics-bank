@@ -1,0 +1,17 @@
+% 图 1.1：原 PDF 第 31 页。格点 k >= ell 的示意图（TikZ 矢量重绘）。
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.75,>=Stealth]
+  \draw[->,gray] (0,0)--(6.7,0) node[right] {$\ell$};
+  \draw[->,gray] (0,0)--(0,6.7) node[above] {$k$};
+  \foreach \ell in {1,...,5}{
+    \foreach \k in {1,...,5}{
+      \ifnum\k<\ell\else
+        \fill[black] (\ell,\k) circle (2.4pt);
+      \fi
+    }
+  }
+\end{tikzpicture}
+\caption{求和所遍历的格点。对 $k\ge\ell$ 的三角形区域，可以按行或按列求和。}
+\label{fig:gordon-lattice}
+\end{figure}

@@ -1,0 +1,19 @@
+% Figure 4.5: sector angle pi/4, real pole with indent.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+\def\R{3.35}
+\draw[gray!65,->] (-.25,0)--(4,0) node[right] {$\Re z$};
+\draw[gray!65,->] (0,-.2)--(0,3.0);
+\draw[very thick] (0,0)--(1.27,0) node[midway,below] {$\gamma_1$};
+\draw[very thick] (1.27,0) arc[start angle=180,end angle=0,radius=.36];
+\draw[very thick] (1.99,0)--(\R,0) node[midway,below] {$\gamma_3$};
+\draw[very thick] (\R,0) arc[start angle=0,end angle=45,radius=\R];
+\draw[very thick] ({\R*cos(45)},{\R*sin(45)})--(0,0);
+\fill (1.63,0) circle (1.7pt) node[below=8pt] {$\omega$};
+\node at (1.62,.58) {$\gamma_2$};
+\node at (3.10,1.05) {$\gamma_4$};
+\node at (1.45,1.77) {$\gamma_5$};
+\node at (.5,.16) {$\pi/4$};
+\end{tikzpicture}
+\caption{夹角 $\pi/4$ 的扇形及实轴极点绕行，用于高斯函数的主值积分。}
+\label{fig:gordon-ch04-gaussian}\end{figure}

@@ -1,0 +1,30 @@
+% Original Fig 6.9, source PDF p237: ONE connected eight-piece dogbone.
+% The two cut-bank paths are connected to the upper/lower large arcs at -R.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\def\R{2.68}
+\draw[gray!65,->](-3.1,0)--(3.2,0) node[right] {$\Re z$};
+\draw[gray!65,->](0,-2.75)--(0,2.75) node[above] {$\Im z$};
+% Geometrically single connected closed contour (not a detached circle).
+\draw[very thick]
+  (\R,0) arc[start angle=0,end angle=180,radius=\R]
+  --(-\R,.10)--(-.22,.10)
+  .. controls (-.15,.32) and (.15,.32) .. (.22,.10)
+  --(.82,.10)
+  arc[start angle=150.945396,end angle=-150.945396,radius=.205912603]
+  --(.22,-.10)
+  .. controls (.15,-.32) and (-.15,-.32) .. (-.22,-.10)
+  --(-\R,-.10)--(-\R,0)
+  arc[start angle=180,end angle=360,radius=\R];
+\draw[->,thick] (\R,0) arc[start angle=0,end angle=21,radius=\R];
+\draw[->,thick] (-2.2,.10)--(-1.75,.10);
+\draw[->,thick] (.22,.10)--(.52,.10);
+\draw[->,thick] (.52,-.10)--(.22,-.10);
+\draw[->,thick] (-1.75,-.10)--(-2.2,-.10);
+\fill (0,0) circle (1.4pt) node[below left] {$0$};
+\fill (1,0) circle (1.4pt) node[below] {$1$};
+\node at (1.8,2.17) {$R$};
+\end{tikzpicture}
+\caption{支点 $z=0,1$ 的完整狗骨形围道：大圆、切口两岸与绕行小弧构成一条连通闭合曲线。}
+\label{fig:gordon-ch6-dogbone}
+\end{figure}

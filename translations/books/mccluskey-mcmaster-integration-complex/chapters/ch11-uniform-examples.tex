@@ -1,0 +1,143 @@
+% 原 PDF 268--271 页：§11.3.1--11.3.7；注意原书 11.3.3 的疑似排印错误。
+\section{交换求和与积分}
+函数列趋于某个极限函数，可以有不止一种有意义的方式。为了充分理解泰勒定理和洛朗定理的证明，我们必须考察其中两种。以下定义既适用于实函数，也适用于复函数；不过我们最关心的仍是复函数的行为。
+
+\subsection{定义}
+设 $(f_n)_{n\in\N}$ 为函数列，$g$ 为函数，集合 $T$ 包含在所有这些函数的定义域中。称
+\begin{enumerate}
+\item $(f_n)$ 在 $T$ 上\emph{逐点收敛}于 $g$，如果对每个固定的 $t\in T$，都有 $f_n(t)\to g(t)$；
+\item $(f_n)$ 在 $T$ 上\emph{一致收敛}于 $g$，如果对每个 $\varepsilon>0$，存在 $n_\varepsilon\in\N$，使得对一切 $t\in T$ 和一切 $n\ge n_\varepsilon$，
+\[
+|f_n(t)-g(t)|<\varepsilon.
+\]
+\end{enumerate}
+如果所有函数的共同定义域恰为 $T$，也可简单地说 $f_n$ 逐点收敛于 $g$ 或一致收敛于 $g$。定义立即说明，一致收敛比逐点收敛更强：一致收敛必推出逐点收敛。两者的区别初看并不容易掌握，下面用若干实函数例子加以说明。
+
+\subsection{例题}
+对每个正整数 $n$，定义 $f_n:[0,3]\to\R$：
+\[
+f_n(x)=
+\begin{cases}
+nx,&0\le x\le1/n,\\
+2-nx,&1/n\le x\le2/n,\\
+0,&2/n\le x\le3.
+\end{cases}
+\]
+再令 $g(x)=0$（$x\in[0,3]$）。
+\begin{center}
+\begin{tikzpicture}[x=.88cm,y=.88cm,>=stealth]
+% 原PDF269 p256：蓝色三角尖峰fn，红色零函数g；灰框、峰顶(1/n,1)及蓝红色文字。
+\draw[gray!50,thin](-.43,-.48)rectangle(5.10,3.55);
+\draw[->,gray!80](-.26,0)--(4.86,0)node[right,font=\scriptsize]{$x$};
+\draw[->,gray!80](0,-.28)--(0,3.34)node[above,font=\scriptsize]{$y$};
+\draw[blue!75!black,very thick](0,0)--(.46,3)--(.92,0)--(4.46,0);
+\draw[red!75!black,thick](0,0)--(4.46,0);
+\node[above right,font=\scriptsize]at(.46,3){$(1/n,1)$};
+\node[blue!70!black,font=\scriptsize]at(2.88,2.59){$f_n$ 的图像（蓝）};
+\node[red!70!black,font=\scriptsize]at(2.88,1.48){$g$ 的图像（红）};
+\end{tikzpicture}
+\end{center}
+容易验证 $f_n$ 逐点收敛于 $g$：若 $x=0$，所有 $f_n(0)$ 均为零；若 $0<x\le3$，当 $n$ 足够大时，图中的尖峰完全移至 $x$ 左侧，于是 $f_n(x)$ 最终恒为零。
+
+另一方面，每个 $f_n$ 的图像都存在高度为 $1$ 的尖峰。无论怎样选取起始指标 $n_1$，对任意更大的 $n$，在尖峰顶点总有
+\[
+|f_n(1/n)-g(1/n)|=1,
+\]
+所以取 $\varepsilon=1$ 时一致收敛的条件无法满足。因此 $f_n$ 并不一致收敛于 $g$。
+
+\subsection{例题}
+对于正整数 $n$，考虑作者意在构造的三角尖峰函数 $f_n:[0,3]\to\R$：
+\[
+f_n(x)=
+\begin{cases}
+n^2x,&0\le x\le1/n,\\
+2n-n^2x,&1/n\le x\le2/n,\\
+0,&2/n\le x\le3.
+\end{cases}
+\]
+式中第二段已依分段连接条件和面积结论校正为 $2n-n^2x$。\footnote{原书 §11.3.3（原 PDF 第269页、印刷页256）印为 $2-n^2x$，缺少因子 $n$。若照原印式计算，则在 $x=1/n$ 处一般不能连续拼接，且 $\int_0^3 f_n(x)\,dx=2/n-1$，与 §11.3.5 所述面积恒为 $1$ 矛盾。这里明确采用经直接积分验证的修正公式。}
+仍设 $g(x)=0$（$x\in[0,3]$）。修正后的 $f_n$ 在 $x=1/n$ 处取最大值 $n$，在 $x=2/n$ 处回到零，因而与例 11.3.2 的图形具有相同的三角形形状，但高度由 $1$ 增至 $n$，底宽从 $2/n$ 收缩。任意固定 $x>0$，当 $n>2/x$ 时就有 $f_n(x)=0$；而 $f_n(0)=0$，故 $f_n$ 逐点收敛到 $g$。然而
+\[
+\sup_{x\in[0,3]}|f_n(x)-g(x)|=f_n(1/n)=n,
+\]
+所以收敛不一致。更重要的是，直接积分可得
+\[
+\begin{aligned}
+\int_0^3 f_n(x)\,dx
+&=\int_0^{1/n}n^2x\,dx
++\int_{1/n}^{2/n}(2n-n^2x)\,dx\\
+&=\frac12+\frac12=1.
+\end{aligned}
+\]
+这与 §11.3.5 的面积结论完全一致，说明校勘修正确实恢复了原例所要表达的数学现象。
+
+\subsection{例题}
+对每个正整数 $n$，定义 $f_n:[0,3]\to\R$：
+\[
+f_n(x)=
+\begin{cases}
+1-nx,&0\le x\le1/n,\\
+0,&1/n\le x\le3.
+\end{cases}
+\]
+定义极限函数
+\[
+g(x)=
+\begin{cases}
+1,&x=0,\\
+0,&0<x\le3.
+\end{cases}
+\]
+则 $f_n$ 逐点收敛于 $g$，但不一致收敛。
+\begin{center}
+\begin{tikzpicture}[x=.87cm,y=.87cm,>=stealth]
+% 原PDF270 p257：蓝斜线从(0,1)到(1/n,0)、红函数0以实心红点(0,1)及空心点(0,0)区别。
+\draw[gray!50,thin](-.43,-.48)rectangle(5.10,3.55);
+\draw[->,gray!80](-.26,0)--(4.86,0)node[right,font=\scriptsize]{$x$};
+\draw[->,gray!80](0,-.28)--(0,3.34)node[above,font=\scriptsize]{$y$};
+\draw[blue!75!black,very thick](0,3)--(.46,0)--(4.46,0);
+\draw[red!75!black,thick](.06,0)--(4.46,0);
+\draw[red!75!black,fill=red!75!black](0,3)circle(1.8pt);
+\draw[red!75!black,fill=white](0,0)circle(1.8pt);
+\node[blue!70!black,font=\scriptsize]at(2.88,2.59){$f_n$ 的图像（蓝）};
+\node[red!70!black,font=\scriptsize]at(2.88,1.48){$g$ 的图像（红）};
+\end{tikzpicture}
+\end{center}
+
+\subsection{注记}
+\begin{itemize}
+\item 在例 11.3.4 中，虽然每个 $f_n$ 都连续，其逐点极限 $g$ 却不连续。
+\item 对例 11.3.3 中\emph{经过明确校勘的}三角尖峰函数，逐项直接计算给出 $\int_0^3f_n(x)\,dx=1$，而极限函数 $g\equiv0$ 满足 $\int_0^3g(x)\,dx=0$。因此即使 $f_n$ 逐点收敛于 $g$，也未必能交换积分与极限。原印式并不满足面积结论，相关区别见前一例的译注。
+\end{itemize}
+这些事实提醒我们：如果要对函数列做涉及连续性或积分的认真分析，逐点收敛往往不足以支撑推理。与之相反，一致收敛可以保持连续性，并且在适当条件下允许交换极限与积分。
+
+\subsection{命题}
+\begin{enumerate}
+\item 设 $a<b$，且每个实函数 $f_n$ 都在 $[a,b]$ 上可积。若 $(f_n)$ 在 $[a,b]$ 上一致收敛于（连续）函数 $g$，则
+\[
+\int_a^b f_n(x)\,dx\longrightarrow\int_a^b g(x)\,dx.
+\]
+\item 设 $\gamma$ 为有限长的分段光滑围道，且每个复函数 $f_n$ 沿 $\gamma$ 可积。若 $(f_n)$ 在 $\gamma$ 的轨迹上一致收敛于（连续）函数 $g$，则
+\[
+\int_\gamma f_n(z)\,dz\longrightarrow\int_\gamma g(z)\,dz.
+\]
+\end{enumerate}
+\noindent\textbf{证明}\quad 对 (1)，给定 $\varepsilon>0$，一致收敛意味着存在 $n_0$，使 $n\ge n_0$ 时对每个 $x\in[a,b]$ 都有
+\[
+|f_n(x)-g(x)|<\frac{\varepsilon}{b-a}.
+\]
+因此
+\[
+\left|\int_a^bf_n(x)\,dx-\int_a^bg(x)\,dx\right|
+\le\int_a^b|f_n(x)-g(x)|\,dx
+\le\int_a^b\frac{\varepsilon}{b-a}\,dx=\varepsilon.
+\]
+(2) 的证明本质相同。记围道长度为 $L_\gamma$；若 $L_\gamma>0$，由一致收敛可使 $|f_n(z)-g(z)|<\varepsilon/L_\gamma$ 在轨迹上处处成立，因而
+\[
+\left|\int_\gamma(f_n(z)-g(z))\,dz\right|
+\le L_\gamma\sup_{z\in\gamma}|f_n(z)-g(z)|<\varepsilon.
+\]
+若 $L_\gamma=0$，则沿 $\gamma$ 的积分为零，结论直接成立。\footnote{应用上述估计需保证积分存在；此处取 $a<b$，并要求所涉函数可积、围道分段光滑（因而长度有限）。这些充分条件在原书 §11.3.6（原 PDF 第270—271页）中未全部写明，故在此一并说明。}
+
+\subsection{练习}
+验证：如果一个连续的实函数列或复函数列一致收敛于某个极限函数，那么该极限函数也连续。

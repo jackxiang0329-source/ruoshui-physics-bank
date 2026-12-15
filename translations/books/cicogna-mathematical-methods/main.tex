@@ -1,0 +1,103 @@
+% !TeX program = xelatex
+% 正式书稿唯一入口；全书统一字体、页面与题解格式在 book-style.tex
+\documentclass[a4paper,twoside,openright,lang=cn,chinesefont=nofont,scheme=chinese,device=normal,color=blue,math=cm,11pt]{elegantbook}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{tikz}
+\usetikzlibrary{calc,decorations.pathmorphing,arrows.meta}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{microtype}
+\usepackage{hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{%
+  \setCJKmainfont[AutoFakeBold=2.0]{Noto Serif CJK SC}
+  \setCJKsansfont{Noto Sans CJK SC}
+}{%
+  \setCJKmainfont[AutoFakeBold=2.0]{FandolSong-Regular}
+  \setCJKsansfont{FandolHei-Regular}
+}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Hil}{\mathcal{H}}
+\newcommand{\Sp}{\mathcal{S}}
+\newcommand{\lone}{\ell^1}
+\newcommand{\ltwo}{\ell^2}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\ip}[2]{\left\langle #1,#2 \right\rangle}
+\newcommand{\BookTitle}{物理数学方法：习题与问题}
+\newcommand{\BookEnglishTitle}{Exercises and Problems in Mathematical Methods of Physics}
+\newcommand{\BookAuthor}{Giampaolo Cicogna}
+\input{book-style.tex}
+\title{\BookTitle}
+\author{\BookAuthor}
+\date{原著出版于 2018 年}
+\begin{document}
+\input{cover-design.tex}
+\frontmatter
+\input{frontmatter/preface.tex}
+\tableofcontents
+\mainmatter
+\input{chapters/01-hilbert-complete.tex}
+\input{chapters/01-hilbert-fourier.tex}
+\input{chapters/01-linear-operators-a.tex}
+\input{chapters/01-linear-operators-b.tex}
+\input{chapters/01-linear-operators-c.tex}
+\input{chapters/01-linear-operators-d.tex}
+\input{chapters/01-linear-operators-f.tex}
+\input{chapters/01-linear-operators-g.tex}
+\input{chapters/01-linear-operators-h.tex}
+\input{chapters/02-complex-analytic.tex}
+\input{chapters/02-complex-integrals.tex}
+\input{chapters/02-complex-conformal.tex}
+\input{chapters/03-fourier-basics.tex}
+\input{chapters/03-fourier-operators.tex}
+\input{chapters/03-distributions.tex}
+\input{chapters/03-operators-cont.tex}
+\input{chapters/03-ode-greens.tex}
+\input{chapters/03-spatial-boundary-a.tex}
+\input{chapters/03-linear-systems.tex}
+\input{chapters/03-pde-heat-a.tex}
+\input{chapters/03-pde-wave-a.tex}
+\input{chapters/03-pde-laplace-a.tex}
+\input{chapters/03-laplace.tex}
+\input{chapters/04-groups-basic.tex}
+\input{chapters/04-lie.tex}
+\input{chapters/04-representations-a.tex}
+\input{chapters/04-physics-symmetry.tex}
+\backmatter
+\input{solutions/01-hilbert-complete.tex}
+\input{solutions/01-hilbert-fourier.tex}
+\input{solutions/01-linear-operators-a.tex}
+\input{solutions/01-linear-operators-b.tex}
+\input{solutions/01-linear-operators-c.tex}
+\input{solutions/01-linear-operators-d.tex}
+\input{solutions/01-linear-operators-e.tex}
+\input{solutions/01-linear-operators-f.tex}
+\input{solutions/01-linear-operators-g.tex}
+\input{solutions/01-linear-operators-h.tex}
+\input{solutions/01-linear-operators-i.tex}
+\input{solutions/02-complex-analytic.tex}
+\input{solutions/02-complex-integrals.tex}
+\input{solutions/02-complex-conformal.tex}
+\input{solutions/03-fourier-basics.tex}
+\input{solutions/03-fourier-operators.tex}
+\input{solutions/03-distributions.tex}
+\input{solutions/03-operators-cont.tex}
+\input{solutions/03-ode-greens.tex}
+\input{solutions/03-spatial-boundary-a.tex}
+\input{solutions/03-linear-systems.tex}
+\input{solutions/03-pde-heat-a.tex}
+\input{solutions/03-pde-wave-a.tex}
+\input{solutions/03-pde-laplace-a.tex}
+\input{solutions/03-laplace.tex}
+\input{solutions/04-groups-basic.tex}
+\input{solutions/04-lie.tex}
+\input{solutions/04-representations-a.tex}
+\input{solutions/04-physics-symmetry.tex}
+\input{appendices/author-answers-ch1.tex}
+\input{appendices/author-answers-ch2.tex}
+\input{appendices/author-answers-ch3.tex}
+\input{appendices/author-answers-ch4.tex}
+\input{appendices/source-bibliography.tex}
+\input{appendices/original-publication-data.tex}
+\end{document}

@@ -1,0 +1,149 @@
+% Ron Gordon (2023), original PDF pp.253–255, printed pp.237–239.
+% Epilogue has no chapter-6 numbered equations. Preserve the original final result.
+\backmatter
+\chapter*{后记}
+\addcontentsline{toc}{chapter}{后记}
+
+回到本书序言中提出的那道积分，我们现在已经掌握了足够的技巧，可以把它化成非常适合用复积分处理的形式：
+\[
+I=8\int_0^\infty
+\frac{(v^2-1)(v^4-6v^2+1)}
+{v^8+4v^6+70v^4+4v^2+1}\,\log v\,\dd v.
+\]
+考虑
+\[
+\oint_C
+\frac{8(z^2-1)(z^4-6z^2+1)}
+{z^8+4z^6+70z^4+4z^2+1}\,\log^2z\,\dd z,
+\]
+其中 $C$ 是沿正实轴开口的钥匙孔围道。它等于
+\[
+\begin{aligned}
+&-4\pi i\int_0^\infty
+\frac{8(v^2-1)(v^4-6v^2+1)}
+{v^8+4v^6+70v^4+4v^2+1}\log v\,\dd v\\
+&\quad+4\pi^2\int_0^\infty
+\frac{8(v^2-1)(v^4-6v^2+1)}
+{v^8+4v^6+70v^4+4v^2+1}\,\dd v .
+\end{aligned}
+\]
+第二个积分由于 $v\mapsto1/v$ 的对称性而为零。因此只需计算复被积函数在围道内部各极点的留数和。
+
+一般八次多项式的根不一定能用简单表达式写出，但此处分母具有很强的对称性：若 $a$ 是根，则 $1/a,-a,\overline a$ 也为根。尤其可以分解为
+\[
+\begin{aligned}
+z^8+4z^6+70z^4+4z^2+1
+={}&(z^4+4z^3+10z^2+4z+1)\\
+&\times(z^4-4z^3+10z^2-4z+1).
+\end{aligned}
+\]
+利用 $a\mapsto-a$ 的对称性，只需先研究其中一个四次因子。设
+\[
+z^4+4z^3+10z^2+4z+1
+=(z-a)(z-\overline a)
+\left(z-\frac1a\right)\left(z-\frac1{\overline a}\right).
+\]
+令 $a=re^{i\theta}$，可得到
+\[
+\left(r+\frac1r\right)\cos\theta=-2,
+\qquad
+\left(r^2+\frac1{r^2}\right)+4\cos^2\theta=10.
+\]
+由此可求得
+\[
+r=\varphi+\sqrt\varphi,\qquad
+\cos\theta=-\frac1\varphi,\qquad
+\varphi=\frac{1+\sqrt5}{2}.
+\]
+这里 $\varphi$ 是黄金比例。由于当前分解的是含 $+4z^3$ 的四次因子，根的实部为负，故应有 $\cos\theta=-1/\varphi$；可取 $\theta=\pi-\arctan\sqrt\varphi$。原书后记第 238 页误印为正号 $+1/\varphi$，那对应另一含 $-4z^3$ 的因子。独立代回四次多项式已核验。结合完整八次多项式的正负对称性，八个极点仍可统一写为
+\[
+z_k=\pm(\varphi\pm\sqrt\varphi)\,
+e^{\pm i\arctan\sqrt\varphi}.
+\]
+注意这些 $\pm$ 应按不同根的选择理解，不是彼此独立产生十六个不同极点。极点的辐角在计算对数分支时尤其重要。
+
+现在求留数和：
+\[
+\begin{aligned}
+&\sum_{k=1}^{8}\operatorname{Res}_{z=z_k}
+\left[
+\frac{8(z^2-1)(z^4-6z^2+1)\log^2z}
+{z^8+4z^6+70z^4+4z^2+1}
+\right]\\
+&\quad=
+\sum_{k=1}^{8}
+\left\{\operatorname{Res}_{z=z_k}
+\left[\frac{8(z^2-1)(z^4-6z^2+1)}
+{z^8+4z^6+70z^4+4z^2+1}\right]\right\}
+\log^2z_k .
+\end{aligned}
+\]
+这里实际上有一条能\emph{完全免去八次方程求根}的代数恒等式。
+记
+\[
+Q_\pm(z)=z^4\pm4z^3+10z^2\pm4z+1,
+\]
+对这两个多项式求对数导数，直接通分可验证
+\[
+\boxed{\displaystyle
+\frac{8(z^2-1)(z^4-6z^2+1)}
+{Q_+(z)Q_-(z)}
+=\frac{Q_-'(z)}{Q_-(z)}
+-\frac{Q_+'(z)}{Q_+(z)}.}
+\]
+由于两四次因子均无重根且彼此无公共根，
+右侧在 $Q_-$ 的每个零点的留数\emph{严格等于 $+1$}，
+在 $Q_+$ 的每个零点的留数\emph{严格等于 $-1$}。
+并且 $Q_-$ 的四个零点均在右半平面，
+$Q_+$ 的四个零点均在左半平面；
+后一个结论也可由 $Q_+(z)=Q_-(-z)$
+和上述根的辐角直接核对。
+
+此式还有另一项独立的整体校验：
+\[
+\int_0^\infty
+\frac{8(v^2-1)(v^4-6v^2+1)}
+{v^8+4v^6+70v^4+4v^2+1}\,\dd v
+=\left[\log\frac{Q_-(v)}{Q_+(v)}\right]_0^\infty=0,
+\]
+其中分子分母在 $v=0$ 均为 $1$，
+且在 $v\to\infty$ 的比值也趋于 $1$。
+这样不仅验证了原著通过 $v\mapsto1/v$ 得到的零积分，
+还给出了留数 $\pm1$ 的\emph{纯代数证明}。
+
+于是，不含对数的有理函数的留数只取 $\pm1$：
+\[
+\operatorname{Res}_{z=z_k}
+\left[\frac{8(z^2-1)(z^4-6z^2+1)}
+{z^8+4z^6+70z^4+4z^2+1}\right]
+=\operatorname{sgn}[\cos(\arg z_k)].
+\]
+即极点位于右半平面时留数为 $+1$，位于左半平面时为 $-1$。
+
+把对数平方展开：
+\[
+\log^2z_k=\log^2|z_k|-(\arg z_k)^2
++2i\log|z_k|\arg z_k.
+\]
+对所有极点求和时，第一项与第三项因对称性相消，只留下辐角平方。这里必须采用分支 $\arg z_k\in[0,2\pi)$，不能随意改为主辐角区间 $(-\pi,\pi]$。
+
+于是得到本书序言中提出的积分的精确答案：
+\[
+\begin{aligned}
+I&=8\int_0^\infty
+\frac{(v^2-1)(v^4-6v^2+1)}
+{v^8+4v^6+70v^4+4v^2+1}\,\log v\,\dd v\\
+&=\frac12\sum_{k=1}^{8}
+\operatorname{sgn}[\cos(\arg z_k)](\arg z_k)^2\\
+&=\frac12\Bigl[
+2(\arctan\sqrt\varphi)^2
++2(2\pi-\arctan\sqrt\varphi)^2\\
+&\hspace{3.4em}
+-2(\pi-\arctan\sqrt\varphi)^2
+-2(\pi+\arctan\sqrt\varphi)^2
+\Bigr]\\
+&=2\pi^2-4\pi\arctan\sqrt\varphi\\
+&=\boxed{4\pi\operatorname{arccot}\sqrt\varphi}.
+\end{aligned}
+\]
+从序言中的一道看似难以处理的实积分，到后记中以对称性、选支、钥匙孔围道及留数定理给出的精确闭式，正好体现了本书的主题：真正重要的不仅是计算留数的技巧，更在于找到一种使困难转化为简单结构的复分析视角。

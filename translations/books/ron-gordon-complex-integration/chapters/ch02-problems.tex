@@ -1,0 +1,396 @@
+% 原 PDF 第 63--64 页；原书第 47--48 页。第 2 章全部章末习题 2.1--2.4。
+\section*{习题}
+\addcontentsline{toc}{section}{习题}
+
+\noindent\textbf{2.1}\quad 计算定积分
+\[
+ \int_{-\infty}^{\infty}
+ \frac{\log(x^2+a^2)}{(a-ix)^2}\,\dd x
+\]
+分别讨论以下情形：
+\begin{enumerate}[label=(\roman*),leftmargin=2.8em]
+\item $a>0$；
+\item $a<0$。
+\end{enumerate}
+两种情形都要求所使用的围道在上半平面闭合。也就是说，其中一种情形的极点与支点应位于同一点。
+
+\par\medskip\noindent\rule{\linewidth}{0.35pt}\par\smallskip
+\noindent\textbf{习题 2.1 两种参数符号的上半平面留数证明（译者独立补充）：}
+令 $b=|a|>0$。对于实数 $x$，
+$\log(x^2+a^2)$ 为实数；复被积函数的虚部是奇函数，
+故积分必为实数。关键是先作一次严格的分部积分，
+把对数及其支点转化为可在上半平面直接取留数的有理函数。
+由于
+\[
+\frac{\dd}{\dd x}\frac1{a-ix}
+=\frac{i}{(a-ix)^2},\qquad
+\frac{\log(x^2+b^2)}{a-ix}\longrightarrow0
+\quad(x\to\pm\infty),
+\]
+有
+\[
+\begin{aligned}
+I(a)&=\int_{-\infty}^\infty
+\frac{\log(x^2+a^2)}{(a-ix)^2}\,\dd x\\
+&=i\int_{-\infty}^\infty
+\frac{2x\,\dd x}{(x^2+b^2)(a-ix)}
+=-2\int_{-\infty}^\infty
+\frac{x\,\dd x}{(x-ib)(x+ib)(x+ia)}.
+\end{aligned}
+\]
+最后一个有理被积函数是 $O(z^{-2})$，
+故上半圆上的积分趋零；下面两种情况\emph{都在上半平面}
+闭合围道。
+
+\textbf{(i) $a=b>0$：}
+复函数
+\[
+R_+(z)=-\frac{2z}{(z-ib)(z+ib)^2}
+\]
+在上半平面只有简单极点 $ib$，其留数为
+\[
+\operatorname{Res}_{z=ib}R_+
+=-\frac{2ib}{(2ib)^2}=\frac{i}{2b}.
+\]
+因此 $I(b)=2\pi i\cdot i/(2b)=-\pi/b$。
+
+\textbf{(ii) $a=-b<0$：}
+原始复被积函数中 $(a-iz)^{-2}$ 的极点
+位于 $z=ib$，恰与
+$\log(z^2+b^2)$ 的上半平面支点重合；
+不能在原始含对数函数上套用普通简单留数公式。
+经上述分部积分后，改为
+\[
+R_-(z)=-\frac{2z}{(z-ib)^2(z+ib)},
+\]
+上半平面只有一个\emph{二阶极点} $ib$，其留数为
+\[
+\operatorname{Res}_{z=ib}R_-
+=\left.\frac{\dd}{\dd z}
+\left(-\frac{2z}{z+ib}\right)\right|_{z=ib}
+=\frac{i}{2b}.
+\]
+所以 $I(-b)=2\pi i\cdot i/(2b)=-\pi/b$。
+综上，两种符号给出同一个实数答案：
+\[
+\boxed{\displaystyle
+\int_{-\infty}^\infty
+\frac{\log(x^2+a^2)}{(a-ix)^2}\,\dd x
+=-\frac{\pi}{|a|},\qquad a\in\mathbb R\setminus\{0\}.}
+\]
+另可独立用偶奇性验证：将复被积函数的实部写成
+$\log(x^2+b^2)(b^2-x^2)/(b^2+x^2)^2$，
+由于
+$\frac{\dd}{\dd x}\frac{x}{b^2+x^2}
+=(b^2-x^2)/(b^2+x^2)^2$，
+分部积分后它恰等于
+$-2\int_{\mathbb R}x^2/(b^2+x^2)^2\,\dd x=-\pi/b$。
+这里并没有把相重合的支点、极点错误地当作孤立
+简单极点；转为有理函数才使上半平面围道合法。\par\medskip
+
+\medskip
+\noindent\textbf{2.2}\quad 验证下列各表中围道分段的参数区间端点是否正确：
+\begin{enumerate}[label=(\roman*),leftmargin=2.8em]
+\item 表 2.1；
+\item 表 2.2。
+\end{enumerate}
+
+\par\medskip\noindent\rule{\linewidth}{0.35pt}\par\smallskip
+\noindent\textbf{习题 2.2 两张围道参数表的逐端点验证（译者独立补充）：}
+令
+\[
+d=\sqrt{\varepsilon_R^2-\varepsilon_A^2},\quad
+H=\sqrt{R^2-\varepsilon_A^2},\quad
+\delta=\arcsin(\varepsilon_A/\varepsilon_R),\quad
+\eta=\arcsin(\varepsilon_A/R).
+\]
+除 $0<\varepsilon_A<\varepsilon_R<1$ 外，
+取 $R>1+\varepsilon_R$。
+这确保 $H>1+d$，且整个以 $i$ 为圆心、
+半径为 $\varepsilon_R$ 的凹入圆弧
+都位于半径为 $R$ 的外侧大圆内。
+如果只要求 $R>1$，表的各段未必构成合法路径。
+
+\textbf{(i) 表 2.1（极点围道）。}
+按照表中正向参数，六段的起点和终点如下。
+为避免数对挤成连续长公式，采用与原参数表相同的逐段对齐形式：
+\begin{center}
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}cll@{}}
+\toprule
+段 & 起点 & 终点\\
+\midrule
+$\gamma_1$ & $(-R,0)$ & $(-\varepsilon_A,0)$\\
+$\gamma_2$ & $(-\varepsilon_A,0)$ & $(-\varepsilon_A,1-d)$\\
+$\gamma_3$ & $(-\varepsilon_A,1-d)$ & $(\varepsilon_A,1-d)$\\
+$\gamma_4$ & $(\varepsilon_A,1-d)$ & $(\varepsilon_A,0)$\\
+$\gamma_5$ & $(\varepsilon_A,0)$ & $(R,0)$\\
+$\gamma_6$ & $(R,0)$ & $(-R,0)$\\
+\bottomrule
+\end{tabular}}
+\end{center}
+具体地，第三段的圆弧参数从
+$\phi=3\pi/2-\delta$ \emph{递减}至
+$\phi=-\pi/2+\delta$。
+由 $\varepsilon_R\sin\delta=\varepsilon_A$、
+$\varepsilon_R\cos\delta=d$，
+圆弧的两端恰为前述两条竖直线的顶部，
+而圆弧方向是顺时针：它从小圆下方绕过上方，
+避开中心的极点 $z=i$。
+每个相邻端点均准确相接。
+
+\textbf{(ii) 表 2.2（支点围道）。}
+同理，支点围道六段的精确端点为：
+\begin{center}
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}cll@{}}
+\toprule
+段 & 起点 & 终点\\
+\midrule
+$\gamma_1$ & $(-R,0)$ & $(R,0)$\\
+$\gamma_2$ & $(R,0)$ & $(\varepsilon_A,H)$\\
+$\gamma_3$ & $(\varepsilon_A,H)$ & $(\varepsilon_A,1+d)$\\
+$\gamma_4$ & $(\varepsilon_A,1+d)$ & $(-\varepsilon_A,1+d)$\\
+$\gamma_5$ & $(-\varepsilon_A,1+d)$ & $(-\varepsilon_A,H)$\\
+$\gamma_6$ & $(-\varepsilon_A,H)$ & $(-R,0)$\\
+\bottomrule
+\end{tabular}}
+\end{center}
+第二、六段与外圆的交点是
+$(\pm\varepsilon_A,H)$，\emph{并不是}
+$(\pm\varepsilon_A,R)$。第四段圆弧的参数
+从 $\pi/2-\delta$ 递减至 $-3\pi/2+\delta$；
+利用前述 $\sin\delta$、$\cos\delta$ 的等式，
+得到端点为 $(\pm\varepsilon_A,1+d)$，
+正好连接左右竖直线，并保持顺时针凹入方向。
+由于 $H>1+d$，第三段确实向下、
+第五段确实向上，围道不会自行交叉。
+
+\textbf{遗漏条件的显式反例。}
+取 $\varepsilon_A=0.1$、$\varepsilon_R=0.5$、
+$R=1.1$，虽满足
+$0<\varepsilon_A<\varepsilon_R<1<R$，但
+\[
+H=\sqrt{1.1^2-0.1^2}\approx1.0954
+<1+\sqrt{0.5^2-0.1^2}\approx1.4899.
+\]
+这时表 2.2 的第三、五段方向会与预设的
+围道几何矛盾，表 2.1 的凹入小圆也会超出外圆。
+故有限围道必须补充外半径的几何要求；
+在最后取 $R\to\infty$ 时当然可以满足它。\par\medskip
+
+\medskip
+\noindent\textbf{2.3}\quad 验证式~\eqref{eq:2.11}。
+
+\par\medskip\noindent\rule{\linewidth}{0.35pt}\par\smallskip
+\noindent\textbf{习题 2.3 式(2.11)反正切恒等式的逐步验证（译者独立补充）：}
+如式~\eqref{eq:2.10}，取
+$0<\varepsilon_A<\varepsilon_R<1$，令
+$d=\sqrt{\varepsilon_R^2-\varepsilon_A^2}$，
+$h=1-d$，则两条竖直段积分之和为
+\[
+I_{\rm vert}=-4\varepsilon_A\int_0^h
+\frac{y\,\dd y}
+{(1+\varepsilon_A^2-y^2)^2+4\varepsilon_A^2y^2}.
+\]
+令 $t=y^2$。分母必须先准确展开：
+\[
+(1+\varepsilon_A^2-t)^2+4\varepsilon_A^2t
+=(t+\varepsilon_A^2-1)^2+(2\varepsilon_A)^2.
+\]
+所以
+\[
+\begin{aligned}
+I_{\rm vert}
+&=-2\varepsilon_A
+\int_0^{h^2}
+\frac{\dd t}
+{(t+\varepsilon_A^2-1)^2+4\varepsilon_A^2}\\
+&=\arctan\frac{\varepsilon_A^2-1}{2\varepsilon_A}
+-\arctan\frac{h^2+\varepsilon_A^2-1}
+{2\varepsilon_A}.
+\end{aligned}
+\]
+这与正文已经按原始围道参数更正的
+式~\eqref{eq:2.11} 完全一致。
+注意分母是严格正的两个平方之和，不能误写
+$-4\varepsilon_A^2y^2$。
+
+当固定 $\varepsilon_R\in(0,1)$ 而
+$\varepsilon_A\to0^+$ 时，
+$h\to1-\varepsilon_R<1$。
+对于足够小的 $\varepsilon_A$，
+$1+\varepsilon_A^2-h^2$ 有正下界；
+原始积分核的分母因而也有统一正下界。
+于是存在只依赖于固定 $\varepsilon_R$ 的常数 $C$，
+使
+\[
+|I_{\rm vert}|\le C\varepsilon_A
+\longrightarrow0.
+\]
+这严格说明两段竖直绕行相消的极限，
+且不依赖错误的先代入零再处理 $0\times\infty$
+的形式操作。反正切的两项始终使用实数主值，
+没有遗漏任何 $\pi$ 的分支跳变。\par\medskip
+
+\medskip
+\noindent\textbf{2.4}\quad 仿照本章详细介绍的围道分析方法，求解以下积分：
+\begin{enumerate}[label=(\roman*),leftmargin=2.8em]
+\item
+\[
+ \int_{-\infty}^{\infty}
+ \frac{\log(x^2+a^2)}{(x^2+b^2)^2}\,\dd x,
+\]
+并分别讨论 (a) $a>b$，(b) $a<b$，(c) $a=b$；
+\item 当 $a>0$ 时，计算
+\[
+ \int_{-\infty}^{\infty}(x^2+a^2)^{-3/2}\,\dd x.
+\]
+\end{enumerate}
+
+
+\par\medskip\noindent\rule{\linewidth}{0.35pt}\par\smallskip
+\noindent\textbf{习题 2.4 两类积分的全参数严格求值（译者独立补充）：}
+\textbf{(i) 平方分母。}
+先取 $a,b>0$；这也是原题讨论 $a>b$、$a<b$、
+$a=b$ 的通常参数域。定义辅助积分
+\[
+K(a,b)=\int_{-\infty}^{\infty}
+\frac{\log(x^2+a^2)}{x^2+b^2}\,\dd x.
+\]
+在 $a,b>0$ 的任一紧子域内，参数微分可由一致可积支配
+保证。对 $a$ 求导并使用部分分式，
+\[
+\begin{aligned}
+\frac{\partial K}{\partial a}
+&=2a\int_{\mathbb R}
+\frac{\dd x}{(x^2+a^2)(x^2+b^2)}
+=\frac{2\pi}{b(a+b)}.
+\end{aligned}
+\]
+这里已用
+$\int_{\mathbb R}(x^2+c^2)^{-1}\dd x=\pi/c$；
+也可将两个简单极点放在上半平面围道中得出。
+由 $x=b\tan t$ 计算特例
+\[
+K(b,b)
+=\frac1b\int_{-\pi/2}^{\pi/2}
+\log(b^2\sec^2t)\,\dd t
+=\frac{2\pi}{b}\log(2b).
+\]
+因此积分常数确定，得到
+\[
+K(a,b)=\frac{2\pi}{b}\log(a+b).
+\]
+再对 $b$ 求导。由于
+$\frac{\partial}{\partial b}(x^2+b^2)^{-1}
+=-2b(x^2+b^2)^{-2}$，
+有
+\[
+\boxed{\displaystyle
+\int_{\mathbb R}
+\frac{\log(x^2+a^2)}{(x^2+b^2)^2}\,\dd x
+=-\frac1{2b}\frac{\partial K}{\partial b}
+=\frac{\pi}{b^3}
+\left[\log(a+b)-\frac{b}{a+b}\right],
+\quad a,b>0.}
+\]
+这\emph{同一个}解析表达式同时覆盖原题的
+(a) $a>b>0$ 与 (b) $0<a<b$，
+跨越 $a=b$ 时没有奇性。特别地，原题
+(c) $a=b>0$ 的答案是
+\[
+\boxed{\displaystyle
+\int_{\mathbb R}
+\frac{\log(x^2+b^2)}{(x^2+b^2)^2}\,\dd x
+=\frac{\pi}{b^3}\left[\log(2b)-\frac12\right].}
+\]
+若还想扩展到任意实数 $a,b$，原被积函数只含平方，
+故在 $b\ne0$ 时可将公式中的
+$a,b$ 替换为 $|a|,|b|$；包括 $a=0$，
+此时 $x=0$ 的对数奇性仍然可积，
+由 $a\downarrow0$ 的极限严格得到结果。
+若 $b=0$，分母为 $x^4$，此时积分\emph{始终}不收敛：
+当 $a\ne0$ 且 $|a|\ne1$ 时分子在零点趋于非零常数；
+当 $|a|=1$ 时 $\log(1+x^2)/x^4\sim1/x^2$；
+当 $a=0$ 时 $\log(x^2)/x^4$ 也不可积。
+因此不同于正文式~\eqref{eq:2.37} 的 $b=0$ 特例，
+本习题平方分母的情形不存在收敛的例外。
+
+\textbf{(ii) 平方根支点：按原题要求作复围道证明。}
+令 $a>0$，并在上半平面删去支割线
+$\{iy:y\ge a\}$。取
+\[
+ F(z)=\exp\!\left(-\frac32\operatorname{Log}(z^2+a^2)\right),
+ \qquad
+ G(z)=\frac{z}{a^2\sqrt{z^2+a^2}},
+\]
+其中 $\operatorname{Log}$ 和平方根均取主支；
+在实轴上 $F(x)=(x^2+a^2)^{-3/2}>0$。
+在上述割开区域内，直接微分得 $G'(z)=F(z)$。
+
+参照图~\ref{fig:gordon-branch-contour}，
+构造上半平面大半圆、支割线两侧的竖直段，
+以及绕过 $ia$ 的顺时针小圆所组成的六段围道。
+先固定小圆半径 $0<\rho<a$，取横向间隙
+$0<\varepsilon_A<\rho$ 以及外半径 $R>a+\rho$；
+再令 $R\to\infty$、$\varepsilon_A\to0^+$。
+由于 $F(z)=O(|z|^{-3})$，外半圆积分模为 $O(R^{-2})$。
+
+令 $y>a+\rho$。支割线右侧与左侧的边界值分别为
+\[
+ F(iy+0)=\frac{i}{(y^2-a^2)^{3/2}},\qquad
+ F(iy-0)=-\frac{i}{(y^2-a^2)^{3/2}}.
+\]
+注意右侧竖直段\emph{向下}、左侧竖直段\emph{向上}，
+而两段的微分均为 $\dd z=i\,\dd y$。
+所以它们的极限贡献是
+\[
+\begin{aligned}
+ I_{\rm cut}(\rho)
+ &=2\int_{a+\rho}^{\infty}
+    \frac{\dd y}{(y^2-a^2)^{3/2}}\\
+ &=\frac{2}{a^2}
+ \left(\frac{a+\rho}{\sqrt{(a+\rho)^2-a^2}}-1\right).
+\end{aligned}
+\]
+最后一步使用
+$\frac{\dd}{\dd y}\bigl(y/\sqrt{y^2-a^2}\bigr)
+ =-a^2(y^2-a^2)^{-3/2}$。
+
+记 $\gamma_\rho$ 为从支割线右侧绕 $ia$ 顺时针转到
+左侧的小圆。虽然 $F$ 在支点附近的模发散，
+但原函数 $G$ 可在\emph{割开的圆弧}上连续延拓。
+在小圆顶部 $z=i(a+\rho)$ 的两侧，平方根分别取
+$\pm i\sqrt{(a+\rho)^2-a^2}$，故由原函数定理精确得到
+\[
+\begin{aligned}
+ I_{\rm arc}(\rho)
+ &=G\bigl(i(a+\rho)-0\bigr)
+   -G\bigl(i(a+\rho)+0\bigr)\\
+ &=-\frac{2(a+\rho)}
+ {a^2\sqrt{(a+\rho)^2-a^2}}.
+\end{aligned}
+\]
+因此两部分在每个固定 $\rho>0$ 下便满足
+\[
+ I_{\rm cut}(\rho)+I_{\rm arc}(\rho)=-\frac2{a^2}.
+\]
+无需把两项分别取 $\rho\to0$：
+它们各自发散，但相加后发散项\emph{严格抵消}。
+由割开区域的柯西定理，完整围道积分为零，
+所以所求实轴积分为
+\[
+\boxed{\displaystyle
+\int_{-\infty}^{\infty}
+ \frac{\dd x}{(x^2+a^2)^{3/2}}=\frac2{a^2},
+\qquad a>0.}
+\]
+这直接完成原题要求的复围道分析；
+作为独立交叉检查，实变量求导也有
+\[
+\frac{\dd}{\dd x}
+\frac{x}{a^2\sqrt{x^2+a^2}}
+=\frac1{(x^2+a^2)^{3/2}},
+\]
+其在无穷端点的差同样为 $2/a^2$。\par\medskip

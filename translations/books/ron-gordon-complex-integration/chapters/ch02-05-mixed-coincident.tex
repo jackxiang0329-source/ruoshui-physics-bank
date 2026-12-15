@@ -1,0 +1,179 @@
+% 原 PDF 第 61--63 页，原书第 45--47 页；式 (2.71)--(2.82)。
+\subsection*{$a=b$：极点与支点重合}
+
+现在设 $a=b>0$，极点与支点都位于 $z=ia$。这是前两种情况没有出现过的现象。
+对于有限参数的六段围道，须取
+$0<\varepsilon_A<\varepsilon_R<a$、$R>a+\varepsilon_R$，
+以保证围绕重合奇点的小圆不碰到实轴、也不碰到外半圆。仍采用图 2.2 中绕开支割线的围道，从而使复被积函数在围道内部解析。各段的参数化写为下列形式。源书 (2.72)–(2.76) 在有限截断处混用了外圆上的极角 $\pi/2$ 和竖线高度 $R$；为了确保拼接点准确，译稿在四个端点补上 $\arcsin(\varepsilon_A/R)$ 和 $\sqrt{R^2-\varepsilon_A^2}$，不改变后续的收缩极限：
+\begin{equation}
+ \int_{\gamma_1}\frac{\log(a^2+z^2)}{a^2+z^2}\,\dd z
+ =\int_{-R}^{R}\frac{\log(a^2+x^2)}{a^2+x^2}\,\dd x.
+ \tag{2.71}\label{eq:2.71}
+\end{equation}
+\begin{equation}
+ \int_{\gamma_2}\frac{\log(a^2+z^2)}{a^2+z^2}\,\dd z
+ =iR\int_0^{\pi/2-\arcsin(\varepsilon_A/R)}
+ \frac{\e^{i\theta}\log(a^2+R^2\e^{2i\theta})}
+ {a^2+R^2\e^{2i\theta}}\,\dd\theta.
+ \tag{2.72}\label{eq:2.72}
+\end{equation}
+\begin{equation}
+ \int_{\gamma_3}\frac{\log(a^2+z^2)}{a^2+z^2}\,\dd z
+ =i\int_{\sqrt{R^2-\varepsilon_A^2}}^{a+\sqrt{\varepsilon_R^2-\varepsilon_A^2}}
+ \frac{\log[a^2+(\varepsilon_A+iy)^2]}
+ {a^2+(\varepsilon_A+iy)^2}\,\dd y.
+ \tag{2.73}\label{eq:2.73}
+\end{equation}
+\begin{equation}
+ \int_{\gamma_4}\frac{\log(a^2+z^2)}{a^2+z^2}\,\dd z
+ =i\varepsilon_R
+ \int_{\pi/2-\arcsin(\varepsilon_A/\varepsilon_R)}
+ ^{-3\pi/2+\arcsin(\varepsilon_A/\varepsilon_R)}
+ \frac{\e^{i\phi}\log[a^2+(ia+\varepsilon_R\e^{i\phi})^2]}
+ {a^2+(ia+\varepsilon_R\e^{i\phi})^2}\,\dd\phi .
+ \tag{2.74}\label{eq:2.74}
+\end{equation}
+\begin{equation}
+ \int_{\gamma_5}\frac{\log(a^2+z^2)}{a^2+z^2}\,\dd z
+ =i\int_{a+\sqrt{\varepsilon_R^2-\varepsilon_A^2}}^{\sqrt{R^2-\varepsilon_A^2}}
+ \frac{\log[a^2+(-\varepsilon_A+iy)^2]}
+ {a^2+(-\varepsilon_A+iy)^2}\,\dd y.
+ \tag{2.75}\label{eq:2.75}
+\end{equation}
+\begin{equation}
+ \int_{\gamma_6}\frac{\log(a^2+z^2)}{a^2+z^2}\,\dd z
+ =iR\int_{\pi/2+\arcsin(\varepsilon_A/R)}^{\pi}
+ \frac{\e^{i\theta}\log(a^2+R^2\e^{2i\theta})}
+ {a^2+R^2\e^{2i\theta}}\,\dd\theta.
+ \tag{2.76}\label{eq:2.76}
+\end{equation}
+
+和以前一样，先固定 $\varepsilon_A,\varepsilon_R$ 令 $R\to\infty$，
+然后固定 $\varepsilon_R$ 令 $\varepsilon_A\to0^+$。
+两段大圆弧 $\gamma_2$、$\gamma_6$ 的积分消失。
+以下式~\eqref{eq:2.77}—\eqref{eq:2.79} 的各段积分应理解为这两个极限后的量，
+\emph{并非有限参数下的逐点等式}。支割线两侧的积分分别为
+\begin{equation}
+ \int_{\gamma_3}\frac{\log(a^2+z^2)}{a^2+z^2}\,\dd z
+ =i\int_{a+\varepsilon_R}^{\infty}
+ \frac{\log(y^2-a^2)+i\pi}{y^2-a^2}\,\dd y;
+ \tag{2.77}\label{eq:2.77}
+\end{equation}
+\begin{equation}
+ \int_{\gamma_5}\frac{\log(a^2+z^2)}{a^2+z^2}\,\dd z
+ =-i\int_{a+\varepsilon_R}^{\infty}
+ \frac{\log(y^2-a^2)-i\pi}{y^2-a^2}\,\dd y.
+ \tag{2.78}\label{eq:2.78}
+\end{equation}
+因此，往返两侧的积分相加，得到
+\begin{equation}
+\begin{split}
+ \int_{\gamma_3+\gamma_5}\frac{\log(a^2+z^2)}{a^2+z^2}\,\dd z
+ &=-2\pi\int_{a+\varepsilon_R}^{\infty}
+ \frac{\dd y}{y^2-a^2}\\
+ &=-\frac{\pi}{a}\log\frac{2a+\varepsilon_R}{\varepsilon_R}.
+\end{split}
+\tag{2.79}\label{eq:2.79}
+\end{equation}
+注意，当 $\varepsilon_R\to0$ 时，这一贡献发散！如果整个围道积分最终要有有限结果，我们只能期待小圆弧 $\gamma_4$ 中出现另一个发散项，把这里的发散抵消掉。
+
+乍看似乎不应在计算中保留发散表达式，但这反而有一个好处：如果所有部分相加之后仍出现不应存在的发散项，就能及时发现推导中有误。接着，在 $\varepsilon_A\to0$ 后计算
+\begin{equation}
+\begin{split}
+ \int_{\gamma_4}\frac{\log(a^2+z^2)}{a^2+z^2}\,\dd z
+ &=i\varepsilon_R\int_{\pi/2}^{-3\pi/2}
+ \frac{\e^{i\phi}\log(2ia\varepsilon_R\e^{i\phi}
+ +\varepsilon_R^2\e^{2i\phi})}
+ {2ia\varepsilon_R\e^{i\phi}
+ +\varepsilon_R^2\e^{2i\phi}}\,\dd\phi\\
+ &\sim\frac1{2a}\int_{\pi/2}^{-3\pi/2}
+ \log(2ia\varepsilon_R\e^{i\phi})\,\dd\phi\\
+ &=\frac1{2a}\int_{\pi/2}^{-3\pi/2}
+ \left(\frac{i\pi}{2}+\log(2a\varepsilon_R)+i\phi\right)\dd\phi\\
+ &=-\frac{\pi}{a}\log(2a\varepsilon_R).
+\end{split}
+\tag{2.80}\label{eq:2.80}
+\end{equation}
+这里需要把式~\eqref{eq:2.80} 最后一行理解为 $\varepsilon_R\to0^+$ 时的\emph{渐近式}，
+而非有限半径下的精确等式。在 $0<\varepsilon_R<a$ 下，
+由小圆上的局部展开
+\[
+ \frac{\log(a^2+z^2)}{a^2+z^2}\,\dd z
+ =\frac{1}{2a}\log(2ia\varepsilon_R\e^{i\phi})\,\dd\phi
+  +O(\varepsilon_R|\log\varepsilon_R|)\,\dd\phi
+\]
+可严格得到
+$\int_{\gamma_4}F(z)\,\dd z
+=-\frac{\pi}{a}\log(2a\varepsilon_R)
+ +O(\varepsilon_R|\log\varepsilon_R|)$（先取 $\varepsilon_A\to0^+$）。
+因而式~\eqref{eq:2.79} 与式~\eqref{eq:2.80} 的主项相加为
+\[
+ -\frac{\pi}{a}\log\frac{2a+\varepsilon_R}{\varepsilon_R}
+ -\frac{\pi}{a}\log(2a\varepsilon_R)
+ =-\frac{\pi}{a}\log\bigl(2a(2a+\varepsilon_R)\bigr)
+ \longrightarrow-\frac{2\pi}{a}\log(2a).
+\]
+这才严格说明两处对数发散项相消。
+在 $a<b$ 的计算中，发散项已经在两侧支割线的积分内部相消；
+这里则必须把小圆弧的贡献一起考虑。
+
+这里 $C_{R,\varepsilon_A,\varepsilon_R}$
+表示参照图 2.2、将支点位置置于 $z=ia$ 后得到的六段正向围道。
+于是整个围道积分的极限为：
+\begin{equation}
+\begin{aligned}
+ &\lim_{\varepsilon_R\to0^+}\lim_{\varepsilon_A\to0^+}
+  \lim_{R\to\infty}\oint_{C_{R,\varepsilon_A,\varepsilon_R}}
+ \frac{\log(a^2+z^2)}{a^2+z^2}\,\dd z\\
+ &\qquad=\int_{-\infty}^{\infty}
+ \frac{\log(a^2+x^2)}{a^2+x^2}\,\dd x
+ -\frac{2\pi}{a}\log(2a).
+\end{aligned}
+\tag{2.81}\label{eq:2.81}
+\end{equation}
+由柯西定理，左侧为零；再利用参数变号不改变被积函数这一事实，得到
+\begin{equation}
+ \boxed{\displaystyle
+ \int_{-\infty}^{\infty}
+ \frac{\log(a^2+x^2)}{a^2+x^2}\,\dd x
+ =\frac{2\pi}{|a|}\log(2|a|)},\qquad a\ne0.
+ \tag{2.82}\label{eq:2.82}
+\end{equation}
+
+\noindent{\footnotesize\textbf{统一公式的参数域补充（原印 (2.50) 的限定）：}
+原书在 (2.50) 前写「所有实数 $a,b$」，但必须排除 $b=0$，
+因为此时原式通常不是有限的反常积分。
+这里必须区分一个特殊例外：当 $b=0$ 且 $|a|=1$ 时，
+虽然公式右端的 $1/|b|$ 无定义，原积分却收敛，并且
+\[
+ \int_{-\infty}^{\infty}\frac{\log(1+x^2)}{x^2}\,\dd x
+ =2\int_{-\infty}^{\infty}\frac{\dd x}{1+x^2}
+ =2\pi,
+\]
+其中第二步由分部积分及端点边界项消失得到。
+若 $b=0$ 且 $|a|\ne1$，则积分在 $x=0$ 处发散：
+对 $a\ne0$，$\log(a^2+x^2)=\log(a^2)+O(x^2)$，除以 $x^2$
+后有不可积的非零常数项；$a=0$ 时 $\log(x^2)/x^2$ 也不可积。
+因此“统一公式不能在 $b=0$ 代入”不等于“每个 $b=0$ 的原积分都发散”。
+当 $b\ne0$ 固定、$a\to0$ 时，可以使用控制收敛定理：
+对 $|a|\le1$、$0<|x|\le1$，有
+$|\log(a^2+x^2)|\le 2|\log|x||+\log2$；
+对 $|x|\ge1$，又有
+$|\log(a^2+x^2)|\le2\log|x|+\log2$，
+这些上界除以 $b^2+x^2$ 后均可积。
+因此 $I(0,b)=\lim_{a\to0}I(a,b)$，
+从而得到适用于全部 $a\in\mathbb R$、$b\in\mathbb R\setminus\{0\}$ 的公式
+\[
+ \int_{-\infty}^{\infty}\frac{\log(a^2+x^2)}{b^2+x^2}\,\dd x
+ =\frac{2\pi}{|b|}\log(|a|+|b|).
+\]
+这一步是补充推导，不得将 $a=0$ 直接代入需要独立支点围道的前述证明。\par}
+
+本节希望读者清楚看到两个在入门课程中未必强调的概念：
+
+\begin{enumerate}
+ \item \textbf{柯西定理对奇点并无区别对待。} 不论遇到极点还是支点，都先设法建立一条使被积函数在内部解析、同时绕开奇点的闭合围道。如此思考，利用柯西定理求定积分就更自然。
+ \item \textbf{留数定理本质上是一条捷径。} 只有在弄清楚奇点的性质之后，才能判断是否可以不必计算通往极点的往返绕行部分。对于 $a>b$，我们知道可以把极点纳入围道，从而使用这条捷径。但作为默认策略，围道可以先设计为避开全部奇点，然后再进行简化。
+\end{enumerate}
+
+下一章将以这些原则为基础，研究各种能够通过复积分求解的定积分。许多例子在传统复分析入门课程中并不常见。

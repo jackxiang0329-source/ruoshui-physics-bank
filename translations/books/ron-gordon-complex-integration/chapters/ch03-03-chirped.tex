@@ -1,0 +1,158 @@
+% Original PDF pp.98–101, printed pp.82–85, equations (3.152)–(3.167).
+\subsection*{啁啾积分！}
+
+前面我们多次讨论：为了求得实积分，必须共同选择合适的复被积函数和围道。有时候，复被积函数与实被积函数的形式并不相同。下面较为详细的例子展示怎样一步一步寻找这一组合：
+\begin{equation}
+I=\int_0^\infty
+\frac{\cos(\pi x^2)}{1+2\cosh(2\pi x/\sqrt3)}\,\dd x.
+\tag{3.152}\label{eq:3.152}
+\end{equation}
+小标题中的「啁啾」指分子余弦函数的二次相位。第一反应仍是试用上半平面的半圆，并把余弦换成指数：
+\begin{equation}
+\begin{split}
+\oint_C\frac{\exp(i\pi z^2)}{1+2\cosh(2\pi z/\sqrt3)}\,\dd z
+={}&\int_{-R}^{R}
+\frac{\exp(i\pi x^2)}{1+2\cosh(2\pi x/\sqrt3)}\,\dd x\\
+&+iR\int_0^\pi
+\frac{\exp(i\theta)\exp(i\pi R^2e^{2i\theta})}
+{1+2\cosh(2\pi Re^{i\theta}/\sqrt3)}\,\dd\theta .
+\end{split}
+\tag{3.153}\label{eq:3.153}
+\end{equation}
+这里并不能轻易断言第二项在 $R\to\infty$ 时消失；在 $\theta=\pi/2$ 附近，分子、分母均剧烈振荡，且虚轴上存在无穷多极点。若硬要计算，围道积分还会涉及无穷留数和。若半径 $R$ 的有限半圆 $C_R$ 避开所有极点，留数定理实际给出的关系只能是有限和：
+\begin{equation}
+\oint_{C_R}
+\frac{\exp(i\pi z^2)}{1+2\cosh(2\pi z/\sqrt3)}
+\,\dd z
+=2\pi i\!\!\sum_{\substack{\operatorname{Im}z_j>0\\ |z_j|<R}}
+\operatorname{Res}_{z=z_j}
+\frac{\exp(i\pi z^2)}{1+2\cosh(2\pi z/\sqrt3)}.
+\tag{3.154}\label{eq:3.154}
+\end{equation}
+原书将右边改写成
+$2e^{-i\pi/3}\sum_{k=0}^{\infty}
+e^{-3i\pi k^2-i\pi k}\cos(\sqrt3\,\pi k)$，
+并直接当作无穷留数和；这一步不能成立。
+由于整数 $k$ 满足
+$e^{-3i\pi k^2-i\pi k}=(-1)^{k(k+1)}=1$，
+而 $\cos(\sqrt3\,\pi k)$ 不趋于零：若它趋于零，
+则偶数下标也应趋于零，但恒等式
+$\cos(2t)=2\cos^2t-1$ 又迫使偶数下标的余弦趋于 $-1$，
+产生矛盾。因此这个级数
+\emph{在普通意义下发散}。因此式~\eqref{eq:3.154} 明确仅指
+有限半径、有限极点集合的精确留数恒等式；
+令 $R\to\infty$ 时须同时处理大圆弧积分与截断极点和，
+不能将原书发散的无穷级数作为积分结果。
+但这并未解决大圆弧的困难。与其如此，不如寻找仅含少数极点的矩形围道。
+
+取以实轴为中线、顶点为 $\pm R\pm ib$ 的矩形 $C$；先把 $b$ 保留为待定参数，仍对原复被积函数积分。
+原书 PDF 第99页列矩形的四个顶点时，把最后一个重复印成 $R-ib$；
+实际第四个应为 $-R+ib$，译文已经使用正确的 $\pm R\pm ib$。
+\begin{equation}
+\oint_C\frac{\exp(i\pi z^2)}{1+2\cosh(2\pi z/\sqrt3)}\,\dd z .
+\tag{3.155}\label{eq:3.155}
+\end{equation}
+若两条竖边在 $R\to\infty$ 时积分消失，余下为两条水平边之差：
+\begin{equation}
+\int_{-\infty}^{\infty}
+\left[
+\frac{\exp(i\pi(x-ib)^2)}{1+2\cosh(2\pi(x-ib)/\sqrt3)}
+-\frac{\exp(i\pi(x+ib)^2)}{1+2\cosh(2\pi(x+ib)/\sqrt3)}
+\right]\dd x .
+\tag{3.156}\label{eq:3.156}
+\end{equation}
+注意
+\begin{equation}
+\cosh\!\left(\frac{2\pi}{\sqrt3}(x\pm ib)\right)
+=\cosh\!\frac{2\pi x}{\sqrt3}\cos\!\frac{2\pi b}{\sqrt3}
+\pm i\sinh\!\frac{2\pi x}{\sqrt3}\sin\!\frac{2\pi b}{\sqrt3}.
+\tag{3.157}\label{eq:3.157}
+\end{equation}
+\noindent{\footnotesize\textbf{原印符号核验：}
+原 PDF 第99页式 (3.157) 在
+$\cosh(u\pm iv)$ 右端虚部前误排为 $\mp i$；
+由双曲余弦加法公式应为
+$\cosh(u\pm iv)=\cosh u\cos v\pm i\sinh u\sin v$。
+式~\eqref{eq:3.157} 采用双曲余弦加法公式的正确符号；
+在后续选择特殊高度 $b$ 时，虚部的符号必须始终与平移方向一致。\par}
+当 $b=\sqrt3/2$ 时，最后一项消失，且双曲余弦部分改变符号。这样，矩形高度为 $\sqrt3$，由 (3.156) 化得
+\begin{equation}
+\oint_C\frac{\exp(i\pi z^2)}{1+2\cosh(2\pi z/\sqrt3)}\,\dd z
+=-2e^{-3\pi i/4}\int_{-\infty}^{\infty}
+\frac{\exp(i\pi x^2)\sinh(\sqrt3\,\pi x)}
+{-1+2\cosh(2\pi x/\sqrt3)}\,\dd x .
+\tag{3.158}\label{eq:3.158}
+\end{equation}
+右边仍不是 (3.152)，但它为修改复被积函数提供了线索。尝试
+\begin{equation}
+\oint_C
+\frac{\exp(i\pi z^2)}
+{\sinh(\sqrt3\,\pi z)\,[2\cosh(2\pi z/\sqrt3)-1]}\,\dd z .
+\tag{3.159}\label{eq:3.159}
+\end{equation}
+因为
+\begin{equation}
+\sinh\!\left(\sqrt3\pi\left(x\pm i\frac{\sqrt3}{2}\right)\right)
+=\mp i\cosh(\sqrt3\,\pi x),
+\tag{3.160}\label{eq:3.160}
+\end{equation}
+而水平位移同时改变分母中双曲余弦部分的符号，最终化成
+\begin{equation}
+\oint_C
+\frac{\exp(i\pi z^2)}
+{\sinh(\sqrt3\,\pi z)\,[2\cosh(2\pi z/\sqrt3)-1]}\,\dd z
+=2i\,e^{-3\pi i/4}\int_{-\infty}^{\infty}
+\frac{\exp(i\pi x^2)}{1+2\cosh(2\pi x/\sqrt3)}\,\dd x.
+\tag{3.161}\label{eq:3.161}
+\end{equation}
+至此才真正得到与原积分相关的合适围道。作者回顾了三次尝试：半圆引起复杂无穷留数和；第一次矩形产生错误的实积分，却提示应调整被积函数；第二次矩形与新分母相结合，终于得到所需积分。
+
+现在计算矩形内部的极点。它们位于 $z=0$，$z=\pm i\sqrt3/3$ 和 $z=\pm i\sqrt3/6$。留数分别为
+\begin{equation}
+\operatorname{Res}_{z=0}
+\frac{e^{i\pi z^2}}
+{\sinh(\sqrt3\,\pi z)[2\cosh(2\pi z/\sqrt3)-1]}
+=\frac1{\sqrt3\,\pi};
+\tag{3.162}\label{eq:3.162}
+\end{equation}
+\begin{equation}
+\operatorname{Res}_{z=\pm i\sqrt3/3}
+\frac{e^{i\pi z^2}}
+{\sinh(\sqrt3\,\pi z)[2\cosh(2\pi z/\sqrt3)-1]}
+=\frac{e^{-i\pi/3}}{2\sqrt3\,\pi};
+\tag{3.163}\label{eq:3.163}
+\end{equation}
+\begin{equation}
+\operatorname{Res}_{z=\pm i\sqrt3/6}
+\frac{e^{i\pi z^2}}
+{\sinh(\sqrt3\,\pi z)[2\cosh(2\pi z/\sqrt3)-1]}
+=-\frac{e^{-i\pi/12}}{2\pi}.
+\tag{3.164}\label{eq:3.164}
+\end{equation}
+由留数定理得到
+\begin{equation}
+2i\,e^{-3\pi i/4}
+\int_{-\infty}^{\infty}
+\frac{e^{i\pi x^2}}{1+2\cosh(2\pi x/\sqrt3)}\,\dd x
+=2\pi i\left(\frac1{\sqrt3\,\pi}
++\frac{e^{-i\pi/3}}{\sqrt3\,\pi}
+-\frac{e^{-i\pi/12}}{\pi}\right).
+\tag{3.165}\label{eq:3.165}
+\end{equation}
+把右侧整理，取实部得到原积分
+\begin{equation}
+\boxed{\displaystyle
+\int_0^\infty
+\frac{\cos(\pi x^2)}{1+2\cosh(2\pi x/\sqrt3)}\,\dd x
+=\frac{2+\sqrt2-\sqrt6}{8}} .
+\tag{3.166}\label{eq:3.166}
+\end{equation}
+取虚部还附带得到
+\begin{equation}
+\boxed{\displaystyle
+\int_0^\infty
+\frac{\sin(\pi x^2)}{1+2\cosh(2\pi x/\sqrt3)}\,\dd x
+=\frac{\sqrt2+\sqrt6-2\sqrt3}{8}} .
+\tag{3.167}\label{eq:3.167}
+\end{equation}
+作者希望读者从中掌握一种更系统的思路，而不是死记围道；在原书写作时，一些计算机代数系统甚至无法直接复现这两个闭式。

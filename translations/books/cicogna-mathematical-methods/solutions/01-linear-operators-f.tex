@@ -1,0 +1,203 @@
+\section*{微分算子与泛函：习题 1.91—1.100 的解答}
+\Sol{1.91}
+（1）令 $u(x)=e^{cx/2}v(x)$，则
+\[
+Tu=e^{cx/2}\left(-v''+\frac{c^2}{4}v\right).
+\]
+因此 $\lambda_n=n^2+c^2/4$，$u_n(x)=e^{cx/2}\sin nx$（$n\ge1$），均为单特征值。乘子 $e^{cx/2}$ 在有限区间内有界且有有界逆，故由正弦系的完备性得到 $\{u_n\}$ 完备。
+（2）所有 $\lambda_n>0$，故 $T$ 在狄利克雷的 $H^2\cap H^1_0$ 域上有有界逆。须注意 $T$ 在\emph{通常} $L^2$ 内积下非正规（$c\ne0$），不能直接把 $\norm{T^{-1}}$ 等同于 $1/\lambda_1$。精确地，其逆是积分算子
+\[
+(T^{-1}g)(x)=\int_0^\pi e^{c(x-y)/2}G_{|c|/2}(x,y)g(y)\,dy,
+\]
+其中当 $m>0$ 时
+\[
+G_m(x,y)=\frac{\sinh(m\min\{x,y\})\,
+\sinh(m(\pi-\max\{x,y\}))}{m\sinh(m\pi)},
+\]
+$m=0$ 时为 $\min\{x,y\}(\pi-\max\{x,y\})/\pi$。故 $\norm{T^{-1}}$ 等于上述显式核算子的最大奇异值，也具有精确的变分表述
+\[
+\norm{T^{-1}}^{-2}
+=\min_{\substack{u\in H^2(0,\pi)\cap H_0^1(0,\pi)\\
+\norm{u}_2=1}}
+\int_0^\pi |u''-cu'|^2\,dx.
+\]
+其中最小值可达到。特别地，$c=0$ 时 $\norm{T^{-1}}=1$；
+一般 $c$ 的值由该最小化问题确定，不能把非正规算子的逆范数直接等同于最小特征值的倒数。
+（3）$\int_0^\pi e^{-cx}\overline{u_m}u_n\,dx
+=\int_0^\pi\sin(mx)\sin(nx)\,dx=0$（$m\ne n$）。
+（4）取 $\rho=p=e^{-cx}$、$q=0$，则
+$-\rho^{-1}(p u')'=-u''+cu'$。
+
+\Sol{1.92}
+\EditorialNote{原题的算子 $T=x\,d/dx$ 与第（2）问指定的权重
+$\rho(x)=x$ 不相容。以下分别求解按原题算子及按作者答案
+所暗示的另一算子得到的两种问题，以明确其区别。}
+
+\textbf{甲：保持原题 $T=x\,d/dx$ 不变。}
+令 $L=\log\sqrt3>0$ 与 $t=\log x\in(0,L)$。
+本征方程 $xu'=\lambda u$ 及端点条件 $u(1)=u(\sqrt3)$
+等价于 $v'(t)=\lambda v(t)$、$v(0)=v(L)$。
+于是
+\[
+\lambda_n=\frac{2\pi in}{L},\qquad
+u_n(x)=\exp\!\left(\frac{2\pi in\log x}{L}\right),
+\qquad n\in\mathbb Z .
+\]
+它们关于\emph{正确}的权重 $dx/x$ 正交，且
+\[
+\int_1^{\sqrt3}\frac{\overline{u_m(x)}u_n(x)}{x}\,dx
+=L\delta_{mn}.
+\]
+由 $t=\log x$ 将 $L^2((1,\sqrt3),dx/x)$ 化为
+$L^2(0,L)$，得到标准傅里叶完备性。因为在这个有界正
+区间 $1/\sqrt3\le1/x\le1$，加权与未加权
+$L^2$ 范数等价，故 $\{u_n\}$ 在原希尔伯特空间也完备。
+
+但是按题（2）印出的权重 $x\,dx$，当 $k=n-m\ne0$，
+\[
+\int_1^{\sqrt3}x\,\overline{u_m(x)}u_n(x)\,dx
+=\int_0^L e^{2t}e^{2\pi ikt/L}\,dt
+=\frac{2}{2+2\pi ik/L}\ne0.
+\]
+故作者要求的\emph{$x$ 权正交性不成立}，不能直接采用其
+后各问以 $x\,dx$ 为内积所得系数公式。
+
+以正确归一化 $\widetilde u_n=u_n/\sqrt L$ 计算展开
+$f=\sum c_nu_n$，则
+\[
+c_n=\frac1L\int_1^{\sqrt3}
+f(x)\overline{u_n(x)}\,\frac{dx}{x}.
+\]
+当 $f(x)=x$ 时，具体得
+\[
+c_n=\frac{\sqrt3-1}{L-2\pi in},
+\qquad
+\sum_{n\in\mathbb Z}|c_n|^2
+=\frac1L\int_1^{\sqrt3}x^2\,\frac{dx}{x}
+=\frac1L.
+\]
+以上平方和采用未归一化的 $u_n$ 的展开系数定义；这与
+\emph{改变算子}后原书给出的答案 $2$ 不同。
+第（5）问：展开函数在 $t=\log x$ 上周期为 $L$，
+在 $x$ 上则是乘法周期 $\sqrt3$，不是通常的加法周期。
+在 $x_0=3/2$ 处的值会在
+\[
+x_k=\frac32(\sqrt3)^k,\qquad k\in\mathbb Z
+\]
+（均为正数）重复。若原函数端点值不匹配，接缝处的
+傅里叶极限须按左右极限均值处理。
+
+\textbf{乙：若坚持原书所印权重 $\rho=x$ 和作者书末答式。}
+必须把算子\emph{另行改成}
+$\widetilde T=x^{-1}d/dx$；这不是原书印式。
+令 $s=(x^2-1)/2\in(0,1)$，有 $ds=x\,dx$。
+此时
+\[
+\widetilde u_n(x)=e^{2\pi ins}
+=e^{i\pi n(x^2-1)},\qquad
+\widetilde\lambda_n=2\pi in.
+\]
+原书作者使用 $e^{i\pi n x^2}$，它仅与本式差一个
+常相位 $(-1)^n$，同样是关于 $x\,dx$ 的标准正交完备系，
+故
+\[
+\widetilde c_n=\int_1^{\sqrt3}
+x\,\overline{\widetilde u_n(x)}f(x)\,dx,\qquad
+\sum_n|\widetilde c_n|^2=\int_1^{\sqrt3}x|f(x)|^2dx=2
+\quad(f=x).
+\]
+这时 $s$ 的周期为 $1$，在 $x_0=3/2$ 的同值点
+$x=\sqrt{9/4+2k}$（$k\in\mathbb Z$，仅保留根号内正的值）。
+以上完全解释书末作者答案的内容，但\emph{不等于}证明
+原印算子 $T=x\,d/dx$ 的题（2）成立。
+\Sol{1.93}
+（1）对紧支集光滑 $f,g$ 分部积分，
+\[
+\int_0^\infty \overline g\,x f'\,dx
+=-\int_0^\infty(x\overline{g'}+\overline g)f\,dx;
+\]
+故形式伴随 $A^*=-x\,d/dx-I$，从而
+$(A+\frac12 I)^*=-(A+\frac12 I)$（在恰当闭延拓域上亦成立）。
+（2）换元 $y=e^\alpha x$，
+$\norm{T_\alpha f}_2^2=e^{-\alpha}\norm f_2^2$，所以
+$\norm{T_\alpha}=e^{-\alpha/2}$。取 $c(\alpha)=e^{\alpha/2}$，则
+$\widetilde T_\alpha=e^{\alpha/2}T_\alpha$ 是酉算子，且
+$\widetilde T_\alpha\widetilde T_\beta=\widetilde T_{\alpha+\beta}$。
+（3）在适当共同稠密域上求导：
+$Bf=xf'$，$\widetilde Bf=xf'+\frac12f$；它们分别是一般伸缩群与酉伸缩群的无穷小生成元，对应李代数上的导数。
+
+\Sol{1.94}
+（1）令
+$e_{mn}(x,y)=(2/\pi)\sin(mx)\sin(ny)$，$m,n\ge1$，则
+$Te_{mn}=-(m^2+n^2)e_{mn}$；特征值 $-k$ 的简并度是满足
+$m^2+n^2=k$ 的正整数有序对个数。
+（2）最小绝对特征值为 $2$（$m=n=1$），故
+$\norm{T^{-1}}=1/2$。
+（3）若 $g=\sum_{m,n\ge1}g_{mn}e_{mn}$，则
+$f=-\sum g_{mn}(m^2+n^2)^{-1}e_{mn}$ 是唯一解，且属于狄利克雷的自然二阶域。
+（4）因为与坐标交换 $S$ 有 $ST=TS$，而解唯一，所以 $Sg=g$ 蕴含 $Sf=f$。
+（5）对 $m<n$ 取
+$(e_{mn}\pm e_{nm})/\sqrt2$，它们同时是 $T$ 的特征向量（值均为 $-(m^2+n^2)$）和 $S$ 的 $\pm1$ 特征向量；对 $m=n$ 取 $e_{mm}$（$S$ 特征值 $+1$）。这些向量共同构成标准正交完备系。
+
+\Sol{1.95}
+（1）（2）二维周期傅里叶系
+$e_{nm}(x,y)=(2\pi)^{-1}e^{i(nx+my)}$，$n,m\in\mathbb Z$，在 $\Hil$ 中标准正交完备，且
+\[
+Te_{nm}=(in-\alpha)(im-\beta)e_{nm}.
+\]
+按此最大傅里叶乘子定义域，$T$ 自伴（厄米）当且仅当所有特征值为实数。这要求并且等价于 $\operatorname{Re}\alpha=\operatorname{Re}\beta=0$：将 $\alpha=a+iu,\ \beta=b+iv$ 代入虚部，所得关于 $n,m$ 的线性函数要恒为零，只能 $a=b=0$。
+（3）有非零核恰当且仅当 $\alpha=in$ 对某整数 $n$ 成立，或者 $\beta=im$ 对某整数 $m$ 成立；所以核平凡当且仅当 $\alpha\notin i\mathbb Z$ 且 $\beta\notin i\mathbb Z$。
+（4）当 $\alpha=\beta=0$，$Te_{nm}=-nm\,e_{nm}$，故 $(T-I)f=g$ 可解当且仅当 $g_{1,-1}=g_{-1,1}=0$；任意解还可加
+$C_+e^{i(x-y)}+C_-e^{-i(x-y)}$。给定
+$g=\sin2(x+y)$ 只有 $(n,m)=(2,2),(-2,-2)$ 两个模态，其特征因子为 $-5$，因此
+\[
+f=-\frac15\sin2(x+y)+C_+e^{i(x-y)}+C_-e^{-i(x-y)}.
+\]
+这里零解空间非平凡，所以即使可解也不唯一。
+
+\Sol{1.96}
+（1）同样用二维傅里叶系，有
+$Te_{nm}=i(n+\alpha m)e_{nm}$，它们构成完整正交系。
+（2a）$\alpha=1$ 时，核由 $e_{n,-n}$（$n\in\mathbb Z$）张成，维数无限。
+（2b）$\alpha=\sqrt2$ 时，整数方程 $n+\sqrt2 m=0$ 仅有 $(0,0)$，故核为常数空间，维数为 $1$。
+（3）初值 $\phi$ 为 $(0,\pi)$ 上 $1$、$(\pi,2\pi)$ 上 $0$ 的周期方波，
+$\phi(x)=\frac12+\frac2\pi\sum_{k\ge0}\sin((2k+1)x)/(2k+1)$。
+通解满足
+\[
+u(x,y)=\phi(x-y)=\frac12+\frac2\pi\sum_{k\ge0}
+\frac{\sin((2k+1)(x-y))}{2k+1},
+\]
+级数按二维 $L^2$ 及适当切片意义解释。特别地
+$u(x,\pi)=1-\phi(x)$（除跳点外），即在 $(0,\pi)$ 为 $0$，在 $(\pi,2\pi)$ 为 $1$。
+（4）任意 $\phi\in L^2(0,2\pi)$ 作 $2\pi$ 周期延拓后，$u(x,y)=\phi(x-y)$ 满足方程和初值；平移在 $L^2$ 意义下连续，因而此为合法的弱解与解的傅里叶表达式。
+
+\Sol{1.97}
+对线性泛函 $\Phi(f)=\int \!w(x)f(x)\,dx$（或坐标表达 $\sum c_na_n$），在所称 $L^2$ 空间上有界的充要条件是 \emph{权函数（或系数列）属于 $L^2$（或 $\ell^2$）}，此时里斯表示向量为 $\overline w$（或 $\sum\overline{c_n}e_n$），范数为其二范数，核为正交超平面；若权不平方可积，应在使积分有意义的稠密自然定义域上理解。
+（1a）$\Phi_N$ 有界，$\norm{\Phi_N}=\sqrt N$，里斯表示向量 $\sum_{n=1}^Ne_n$，核为 $\sum_{n=1}^Na_n=0$；无限和泛函一般无界，自然域为级数 $\sum a_n$ 收敛的向量，其零和核在 $\Hil$ 中稠密。
+（1b）有界当且仅当 $(c_n)\in\ell^2$，范数 $\norm c_2$，核为 $\sum c_na_n=0$。
+（2）有限区间上的两个权分别为 $1$、$e^x$，范数为
+$\sqrt{b-a}$ 与 $\sqrt{(e^{2b}-e^{2a})/2}$。
+（3a）$e^{-|x|}\in L^2(\R)$，范数为
+$(\int_\R e^{-2|x|})^{1/2}=1$，核由与该权正交的函数构成。
+（3b）常数权 $1$ 与 $\sin x$ 均不属于 $L^2(\R)$，两个全实线积分泛函均不能延拓为整个 $L^2$ 上的有界泛函；自然稠密定义域可取 $L^1\cap L^2$，零积分核稠密，振荡权的核亦稠密。
+（4）\textbf{题面域不一致。}按第一项所写 $L^2(-1,1)$，$\int_{-1}^1|x|^\alpha f$ 有界当且仅当 $\alpha>-1/2$，范数为 $\sqrt{2/(2\alpha+1)}$；但后两项积分上限含无穷，不能直接作为定义在 $L^2(-1,1)$ 上的泛函。若相应空间本意是 $L^2(0,\infty)$ 或 $L^2(\R)$，则权 $x^\beta$ 或 $|x|^\gamma$ 对任意实参数都不能同时在零点及无穷远平方可积，因此均无全空间有界延拓。
+（5）在任意非退化区间中，点值泛函不是 $L^2$ 等价类上的良定义泛函：需要先规定连续代表元；即便规定在连续函数子空间上，取高度 $1$、宽度趋零的三角尖峰，$L^2$ 范数趋零而点值不变，故无界。
+
+\Sol{1.98}
+由贝塞尔不等式，对任意固定 $x=\sum a_ne_n$ 有 $a_n\to0$，所以
+$\Phi_n(x)\to0$（强算子意义，此处值域为 $\C$）。但每个 $\Phi_n$ 的范数均为 $1$，故不范数收敛到零。
+
+\Sol{1.99}
+（1）$\Phi_a$ 的里斯表示向量为
+$h_a=a^{-1/2}\mathbf1_{(0,a)}$，其二范数为 $1$，故 $\norm{\Phi_a}=1$。
+（2）由柯西—施瓦茨
+\[
+|\Phi_a(f)|\le\biggl(\int_0^a|f(x)|^2\,dx\biggr)^{1/2}\to0
+\quad(a\to0^+)
+\]
+对每个 $f\in L^2(0,1)$ 成立。但 $\norm{\Phi_a}=1$ 恒定，故非范数收敛。
+
+\Sol{1.100}
+（1）同样由归一化示性函数表示得 $\norm{\Phi_a}=1$。
+（2）若 $f$ 有紧支集且支集在 $(0,R)$，则对 $a>R$，
+$|\Phi_a(f)|\le a^{-1/2}\int_0^R|f|\to0$。对任意 $f\in L^2(0,\infty)$，先以紧支集函数逼近，再利用 $\norm{\Phi_a}=1$ 的一致有界性，将极限推广到全空间。所以 $\Phi_a$ 强收敛到零，但不按范数收敛。

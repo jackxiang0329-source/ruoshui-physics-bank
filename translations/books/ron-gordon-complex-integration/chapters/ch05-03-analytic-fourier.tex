@@ -1,0 +1,133 @@
+% 原 PDF 第 176–180 页，公式 (5.85)–(5.99)。
+\subsection*{复平面上傅里叶变换的解析性}
+此前只考虑实数频率 $k$。若允许 $k\in\mathbb C$，傅里叶变换还能否继续定义，并保持我们所需的解析性？答案是在适当的衰减和解析条件下可以，而且它将成为研究拉普拉斯及梅林变换的桥梁。
+
+设 $z=x+iy$。假设 $f(z)$ 在与实轴平行的带状区域
+$S=\{z:y_-<\operatorname{Im}z<y_+\}$ 内解析，其中 $y_-<0<y_+$。本书给出一条关于傅里叶变换解析带的定理。
+
+\noindent\textbf{定理 5.2（原书叙述的解析带性质）}\quad
+设 $A,B,C,D$ 为实数。若 $f$ 在带状区域 $S$ 内解析，并沿水平方向满足某种指数型增长/衰减条件，例如
+\[
+\lim_{x\to\infty}|f(x+iy)|e^{-\tau_-x}=A,\qquad
+\lim_{x\to-\infty}|f(x+iy)|e^{-\tau_+x}=B,
+\]
+其中 $\tau_-<0<\tau_+$，则其傅里叶变换在相应的复频带
+$\widehat S=\{k=\sigma+i\tau:\tau_-<\tau<\tau_+\}$
+内解析。书中还讨论其在 $\sigma\to\pm\infty$ 时与 $y_\pm$ 相关的指数型界。
+\noindent{\footnotesize\textbf{数学核验说明：}原书定理 5.2 对极限是否关于 $y$ 一致、函数在水平边上的可积性、以及由解析性到 Fourier 变换的指数渐近所需的附加条件没有完整说明。这里忠实保留原书的内容方向，并把它记为待补足假设的陈述；不可直接当作无条件定理使用。\par}
+
+首先由定义写成
+\begin{equation}
+ F(\sigma+i\tau)=\int_{-\infty}^{\infty}
+ f(x)e^{i\sigma x}e^{-\tau x}\,\dd x .
+\tag{5.85}\label{eq:5.85}
+\end{equation}
+为使积分的正负无穷端同时收敛，必须让 $f(x)e^{-\tau x}$ 在两端具有适当衰减。若 $f$ 在水平带内解析，且允许将积分路径平移至 $\operatorname{Im}z=y$，则有
+\begin{equation}
+F(\sigma+i\tau)=e^{-\sigma y-i\tau y}
+\int_{-\infty}^{\infty}
+f(x+iy)e^{i\sigma x}e^{-\tau x}\,\dd x.
+\tag{5.86}\label{eq:5.86}
+\end{equation}
+于是不同高度 $y$ 上的收敛性可以约束 $F$ 的解析性和增长。作者强调：实轴上的平方可积性并不决定全部复频率行为。
+
+一个简单例子是 $f(z)=\sin z/z$。由于 $\sin z/z$ 在 $z=0$ 为可去奇点，可作整函数延拓；沿平行于实轴的直线有
+\begin{equation}
+ \int_{-\infty}^{\infty}
+ \left|\frac{\sin(x+iy)}{x+iy}\right|^2\,\dd x
+ =\pi\,\frac{\sinh(2y)}{2y}.
+\tag{5.87}\label{eq:5.87}
+\end{equation}
+在 $y=0$ 应按连续极限理解，右端为 $\pi$。这个结果可作为习题推导。虽然对每个有限 $y$，水平线上的平方积分都有限，但其值随 $|y|$ 大致指数增长。
+
+进一步假设 $f$ 本身不属于实轴上的 $L^2$，但存在某个实数 $\tau_0$，使
+$g(x)=f(x)e^{-\tau_0x}\in L^2(\mathbb R)$。便可对 $g$ 应用普朗歇雷反演：
+\begin{equation}
+g(x)=f(x)e^{-\tau_0x}
+=\frac1{2\pi}\int_{-\infty}^{\infty}
+G(\sigma)e^{-i\sigma x}\,\dd\sigma.
+\tag{5.88}\label{eq:5.88}
+\end{equation}
+乘回指数因子，把频率路径移到水平线 $\operatorname{Im}k=\tau_0$：
+\begin{equation}
+\begin{aligned}
+f(x)&=\frac1{2\pi}\int_{-\infty}^{\infty}
+G(\sigma)e^{-i\sigma x+\tau_0x}\,\dd\sigma\\
+&=\frac1{2\pi}\int_{-\infty+i\tau_0}^{\infty+i\tau_0}
+G(k-i\tau_0)e^{-ikx}\,\dd k.
+\end{aligned}
+\tag{5.89}\label{eq:5.89}
+\end{equation}
+相应的变换为
+\begin{equation}
+ G(\sigma)=\int_{-\infty}^{\infty}
+ f(x)e^{-\tau_0x}e^{i\sigma x}\,\dd x.
+\tag{5.90}\label{eq:5.90}
+\end{equation}
+因此
+\begin{equation}
+ G(k-i\tau_0)=\int_{-\infty}^{\infty}
+ f(x)e^{ikx}\,\dd x=F(k),
+ \qquad \operatorname{Im}k=\tau_0.
+\tag{5.91}\label{eq:5.91}
+\end{equation}
+代入即得沿复频率水平线的反演：
+\begin{equation}
+ \boxed{\displaystyle f(x)=\frac1{2\pi}
+ \int_{-\infty+i\tau_0}^{\infty+i\tau_0}
+ F(k)e^{-ikx}\,\dd k}.
+\tag{5.92}\label{eq:5.92}
+\end{equation}
+\noindent{\footnotesize\textbf{原印校勘：}原书 (5.90)、(5.91) 的正向变换多写了 $1/(2\pi)$，与 (5.7) 的约定相矛盾；(5.89) 的指数换元及 (5.92) 的被积变换记号也不一致。译文保持与 (5.7)、(5.8) 同一套正规化，得到上面的自洽公式。对于一般 $L^2$ 函数，(5.92) 按平方平均等适当意义解释。\par}
+
+有时对正负半轴必须选择不同的指数权重。原书引入两个函数：
+\begin{equation}
+ f_+(x)=
+ \begin{cases}0,&x<0,\\f(x)e^{-\tau_0x},&x>0,\end{cases}
+\tag{5.93}\label{eq:5.93}
+\end{equation}
+\begin{equation}
+ f_-(x)=
+ \begin{cases}f(x)e^{-\tau_1x},&x<0,\\0,&x>0,\end{cases}
+\tag{5.94}\label{eq:5.94}
+\end{equation}
+其中原书取 $\tau_0>0,\tau_1<0$。这里的权重用于使相应半轴上的函数平方可积。
+
+把正、负部分的\emph{未加权}傅里叶--拉普拉斯变换分别记为
+\begin{equation}
+ F_+(k)=\int_0^\infty f(x)e^{ikx}\,\dd x
+ =\int_0^\infty f(x)e^{-\tau x}e^{i\sigma x}\,\dd x,
+ \quad k=\sigma+i\tau,
+\tag{5.95}\label{eq:5.95}
+\end{equation}
+\begin{equation}
+ F_-(k)=\int_{-\infty}^{0}f(x)e^{ikx}\,\dd x
+ =\int_{-\infty}^0 f(x)e^{-\tau x}e^{i\sigma x}\,\dd x.
+\tag{5.96}\label{eq:5.96}
+\end{equation}
+原书使用与 $f_\pm$ 相同的记号表示加权部分和未加权变换，因此在严密推导时应区分：上面 $F_\pm$ 分别变换的是半轴上的原函数，权重只用于确立积分可存在的水平线。
+
+在相应的解析区域内反演：
+\begin{equation}
+ f(x)\mathbf1_{x>0}=\frac1{2\pi}
+ \int_{-\infty+i\tau_0}^{\infty+i\tau_0}
+ F_+(k)e^{-ikx}\,\dd k,
+\tag{5.97}\label{eq:5.97}
+\end{equation}
+\begin{equation}
+ f(x)\mathbf1_{x<0}=\frac1{2\pi}
+ \int_{-\infty+i\tau_1}^{\infty+i\tau_1}
+ F_-(k)e^{-ikx}\,\dd k.
+\tag{5.98}\label{eq:5.98}
+\end{equation}
+相加得到
+\begin{equation}
+\begin{aligned}
+f(x)=&\frac1{2\pi}\int_{-\infty+i\tau_0}^{\infty+i\tau_0}
+ F_+(k)e^{-ikx}\,\dd k\\
+&+\frac1{2\pi}\int_{-\infty+i\tau_1}^{\infty+i\tau_1}
+ F_-(k)e^{-ikx}\,\dd k .
+\end{aligned}
+\tag{5.99}\label{eq:5.99}
+\end{equation}
+正半轴的变换 $F_+$ 通常在满足收敛条件的上方半平面解析，负半轴的变换 $F_-$ 则在下方半平面解析。虽然需要在两条不同的频率水平线分别反演，这种情形恰好会用来研究泊松求和公式。

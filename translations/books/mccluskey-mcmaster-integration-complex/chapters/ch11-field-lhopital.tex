@@ -1,0 +1,91 @@
+% 原 PDF 266--268 页：第 11 章 §11.1--11.2。
+\chapter{为未兑现的承诺善后}
+
+\section{域公理}
+\subsection{定义}
+设 $F$ 是由某些对象组成的集合（对象可以是任何种类，但不妨把它们想成某种意义下的“数”）。如果在 $F$ 上定义了两个运算，通常称为加法和乘法，且满足下列全部条件，即\emph{域公理}，那么 $F$ 称为一个\emph{域}。
+\begin{enumerate}
+\item \textbf{加法公理}
+\begin{enumerate}[label=(\alph*)]
+\item 若 $a,b\in F$，则 $a+b\in F$；
+\item $a+b=b+a$（对所有 $a,b\in F$）；
+\item $a+(b+c)=(a+b)+c$（对所有 $a,b,c\in F$）；
+\item 存在特殊元素 $0\in F$，使 $a+0=a$（对所有 $a\in F$）；
+\item 对每个 $a\in F$，存在元素 $-a\in F$，使 $a+(-a)=0$。
+\end{enumerate}
+\item \textbf{乘法公理}
+\begin{enumerate}[label=(\alph*)]
+\item 若 $a,b\in F$，则 $ab\in F$；
+\item $ab=ba$（对所有 $a,b\in F$）；
+\item $a(bc)=(ab)c$（对所有 $a,b,c\in F$）；
+\item 存在特殊元素 $1\in F$，使 $a1=a$（对所有 $a\in F$）；
+\item 对每个 $a\in F\setminus\{0\}$，存在元素 $a^{-1}\in F$，使 $aa^{-1}=1$。
+\end{enumerate}
+\item \textbf{加法与乘法之间的分配律}
+\begin{enumerate}[label=(\alph*)]
+\item $a(b+c)=ab+ac$（对所有 $a,b,c\in F$）。
+\end{enumerate}
+\end{enumerate}
+我们熟悉的实数 $\R$ 和有理数 $\Q$ 确实遵守这些规则（因而构成域）；平日进行习以为常的算术或代数运算，依赖的正是这些基本规律。因此，第 2 章说复数 $\C$ 也满足通常的算术规则时，所指的恰好就是这里明确列出的公理。
+\par\smallskip
+\noindent\textbf{译者校勘说明}\quad
+标准的域公理还须明确要求 $0\ne1$。如果允许 $0=1$，上述条件还会被单元素零环满足，
+而这不是通常意义上的域。本书后文提及的域均采用 $0\ne1$ 的标准约定。
+原书 §11.1.1 未将此条件单独列出；此处仅补充必要约定，不修改作者所列各条公理。
+
+\section{复函数的洛必达法则}
+\subsection{命题}
+设 $f,g$ 在开圆盘 $D=D(a,r)$ 上正则，且都在 $a$ 处有零点；特别假设 $g$ 在 $a$ 处的零点是\emph{一阶零点}。那么
+\[
+\boxed{\lim_{z\to a}\frac{f(z)}{g(z)}
+=\lim_{z\to a}\frac{f'(z)}{g'(z)}.}
+\]
+\noindent\textbf{证明}\quad 如果 $f$ 在 $D$ 上恒等于零，那么 $f'$ 也恒等于零，几乎无须证明。因此可设 $f$ 在 $a$ 处有有限阶零点，阶数为 $m\ge1$。由泰勒定理及零点分解，可写成
+\[
+f(z)=(z-a)^mh(z)
+=(z-a)^m\bigl(a_0+a_1(z-a)+a_2(z-a)^2+\cdots\bigr),
+\]
+其中 $h$ 在某个（可能更小的）圆盘内正则且不为零。同样，
+\[
+g(z)=(z-a)k(z)
+=(z-a)\bigl(b_0+b_1(z-a)+b_2(z-a)^2+\cdots\bigr),
+\]
+其中 $k$ 正则且不为零。因此在 $z\ne a$ 时，
+\[
+\frac{f(z)}{g(z)}
+=\frac{(z-a)^mh(z)}{(z-a)k(z)}
+=(z-a)^{m-1}j(z),
+\quad j(z)=\frac{h(z)}{k(z)},
+\]
+而 $j$ 也是正则且不为零的函数。
+\begin{itemize}
+\item 若 $m>1$，则 $f(z)/g(z)\to0$；逐项求导还给出
+\[
+\frac{f'(z)}{g'(z)}
+=\frac{ma_0(z-a)^{m-1}+(m+1)a_1(z-a)^m+\cdots}
+{b_0+2b_1(z-a)+\cdots}\longrightarrow\frac0{b_0}=0,
+\]
+因为 $b_0\ne0$。
+\item 若 $m=1$，则
+\[
+\lim_{z\to a}\frac{f(z)}{g(z)}
+=\lim_{z\to a}\frac{h(z)}{k(z)}
+=\frac{h(a)}{k(a)}
+=\frac{a_0}{b_0}
+=\frac{f'(a)}{g'(a)}.
+\]
+\end{itemize}
+在两种情况下，命题中的两个极限均存在\footnote{这与实变量版本的洛必达法则不同；实变量版本通常需要把 $f'/g'$ 的极限存在作为假设之一。}且相等。
+
+\subsection{建议}
+把上述结果推广到高阶零点：与实分析中的洛必达法则相仿，依次考察
+\[
+\frac{f'}{g'},\quad\frac{f''}{g''},\quad
+\frac{f^{(3)}}{g^{(3)}},\ldots
+\]
+直到摆脱 $0/0$ 的情形。假设 $f,g$ 在开圆盘 $D(a,r)$ 上正则，$g$ 在 $a$ 处有有限阶零点 $m$，而 $f$ 在 $a$ 处有 $q$ 阶零点，其中 $q\ge m$。证明
+\[
+\boxed{\lim_{z\to a}\frac{f(z)}{g(z)}
+=\lim_{z\to a}\frac{f^{(m)}(z)}{g^{(m)}(z)}
+=\frac{f^{(m)}(a)}{g^{(m)}(a)}.}
+\]

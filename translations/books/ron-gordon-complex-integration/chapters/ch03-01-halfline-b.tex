@@ -1,0 +1,179 @@
+% 原 PDF 71--74 页；原书第 55--58 页，公式 (3.37)--(3.51)。
+\subsection*{来自无穷远处的贡献}
+
+此前的例子中，当大圆弧半径 $R\to\infty$ 时，我们都证明了它的积分贡献消失。下面这个例子提醒我们：处理无穷远处的贡献必须格外小心。
+
+而且，之前无需先对原积分作复杂变换，就可直接引入复围道积分。本例则不同：我们将先变换实定积分，再寻找更合适的围道表示。特别地，这次不使用本节通常采用的钥匙孔围道。考虑
+\begin{equation}
+ I=\int_0^\infty\frac{x\,\dd x}
+ {(x^2+1)(\e^{\pi x}+1)} .
+ \tag{3.37}\label{eq:3.37}
+\end{equation}
+一种自然尝试是在图 3.1 的钥匙孔围道 $C$ 上积分
+\begin{equation}
+ \oint_C\frac{z\log z}{(z^2+1)(\e^{\pi z}+1)}\,\dd z .
+ \tag{3.38}\label{eq:3.38}
+\end{equation}
+但这里大圆弧积分和留数之和都会遇到麻烦，其处理要到最后一章渐近分析时才会进一步说明。因此，我们转而利用被积函数中的对称性。先注意恒等式
+\begin{equation}
+ \frac1{\e^{\pi z}+1}
+ =\frac12-\frac12\tanh\frac{\pi z}{2}.
+ \tag{3.39}\label{eq:3.39}
+\end{equation}
+把函数拆成奇、偶部分后，
+\[
+\begin{aligned}
+ I&=\lim_{R\to\infty}
+ \left[
+ \frac12\int_0^R\frac{x}{x^2+1}\,\dd x
+ -\frac12\int_0^R\frac{x}{x^2+1}
+ \tanh\frac{\pi x}{2}\,\dd x
+ \right]\\
+ &=\frac14\lim_{R\to\infty}\left[
+ \log(R^2+1)
+ -\int_{-R}^{R}\frac{x}{x^2+1}
+ \frac{\e^{\pi x}-1}{\e^{\pi x}+1}\,\dd x
+ \right].
+\end{aligned}
+\]
+后面将使用 $\tanh$ 的指数形式。显然，上式的对数项在 $R\to\infty$ 时发散；因此，另一个积分也应包含恰好可以抵消它的发散部分。为求后者，考虑沿上半平面半圆围道的积分
+\begin{equation}
+ \oint_C
+ \frac{z}{z^2+1}\frac{\e^{\pi z}-1}{\e^{\pi z}+1}\,\dd z .
+ \tag{3.40}\label{eq:3.40}
+\end{equation}
+沿直径和大圆弧拆开，可写成
+\begin{equation}
+ \begin{aligned}
+ &\int_{-R}^{R}\frac{x}{x^2+1}
+ \frac{\e^{\pi x}-1}{\e^{\pi x}+1}\,\dd x\\
+ &\qquad+iR\int_0^\pi
+ \frac{\e^{i\theta}R\e^{i\theta}}{R^2\e^{2i\theta}+1}
+ \frac{\e^{\pi R\e^{i\theta}}-1}
+ {\e^{\pi R\e^{i\theta}}+1}\,\dd\theta .
+ \end{aligned}
+ \tag{3.41}\label{eq:3.41}
+\end{equation}
+原书声称第二项即大半圆积分趋于零，把证明留给练习。
+但这里不能直接对半圆应用 $ML$ 不等式：半圆长度为 $O(R)$，
+有理函数部分为 $O(1/R)$，仅得 $O(1)$，\emph{不足以证明趋零}。
+事实上，沿避开全部极点的偶整数半径 $R=2N$ 可以严格证明此极限。
+设 $z=2N\e^{i\theta}$，令
+\[
+ A_{2N}=\int_0^\pi
+ \frac{iR\e^{i\theta}\,R\e^{i\theta}}{R^2\e^{2i\theta}+1}
+ \tanh\frac{\pi R\e^{i\theta}}2\,\dd\theta,\qquad R=2N.
+\]
+将 $\tanh(u+iv)$ 的模写成
+\[
+ |\tanh(u+iv)|^2=
+ \frac{\sinh^2u+\sin^2v}{\sinh^2u+\cos^2v}.
+\]
+当 $|\operatorname{Re}z|\ge\tfrac12$ 时，
+$|u|\ge\pi/4$，故右端有统一上界；
+当 $|\operatorname{Re}z|<\tfrac12$ 时，
+$\operatorname{Im}z=2N+O(1/N)$，
+所以 $v=\pi N+O(1/N)$，$\cos^2v$ 有正下界。
+因此这些偶整数半圆上的 $\tanh(\pi z/2)$ 一致有界。
+对每个固定 $\theta\ne\pi/2$，当 $N\to\infty$，
+$\tanh(\pi R\e^{i\theta}/2)\to\operatorname{sgn}(\cos\theta)$，
+而前面的有理乘子趋于 $i$。
+由控制收敛定理，
+\[
+ A_{2N}\longrightarrow
+ i\int_0^\pi\operatorname{sgn}(\cos\theta)\,\dd\theta=0.
+\]
+这既补全原书略去的论证，也说明必须沿合适半径取极限；
+不能对任意逼近奇数半径（极点所在圆）的序列直接下结论。
+于是待求的实轴积分可由上半圆中的极点留数确定。
+
+闭合围道内的极点位于
+\[
+ z_k=i(2k+1),\qquad k=0,1,2,\ldots .
+\]
+其中 $k=0$ 对应重极点，其余为简单极点。为求 $k=0$ 时的留数，令 $z=i+\zeta$ 并展开：
+\[
+\begin{aligned}
+\frac{i+\zeta}{(i+\zeta)^2+1}
+\frac{\e^{\pi(i+\zeta)}-1}{\e^{\pi(i+\zeta)}+1}
+&=\frac{(i+\zeta)(-2-\pi\zeta-\cdots)}
+{(2i\zeta+\zeta^2)(-\pi\zeta-\frac{\pi^2}{2}\zeta^2-\cdots)}\\
+&=\frac{1}{\pi\zeta^2}
+ \left(1-\frac{i}{2}\zeta+\cdots\right).
+\end{aligned}
+\]
+因此 $\zeta^{-1}$ 项的系数为
+\begin{equation}
+ \operatorname{Res}_{z=i}
+ \left[\frac{z}{z^2+1}
+ \frac{\e^{\pi z}-1}{\e^{\pi z}+1}\right]
+ =\frac1{2\pi i}.
+ \tag{3.42}\label{eq:3.42}
+\end{equation}
+对于 $k\ge1$ 的简单极点，留数为
+\begin{equation}
+ \operatorname{Res}_{z=i(2k+1)}
+ \left[\frac{z}{z^2+1}
+ \frac{\e^{\pi z}-1}{\e^{\pi z}+1}\right]
+ =\frac1{2\pi i}\left(\frac1k+\frac1{k+1}\right).
+ \tag{3.43}\label{eq:3.43}
+\end{equation}
+留数定理首先给出的是整个闭合围道积分。对有限半径 $R$，还必须减去式~\eqref{eq:3.41} 中的半圆弧积分，记它为 $A_R$。因此严格地说，
+\begin{equation}
+ \int_{-R}^{R}\frac{x}{x^2+1}
+ \frac{\e^{\pi x}-1}{\e^{\pi x}+1}\,\dd x
+ =2\pi i\sum_{k=0}^{N(R)}
+ \operatorname{Res}_{z=i(2k+1)}
+ \left[\frac{z}{z^2+1}
+ \frac{\e^{\pi z}-1}{\e^{\pi z}+1}\right]-A_R.
+ \tag{3.44}\label{eq:3.44}
+\end{equation}
+其中留数部分可以精确求出：
+\begin{equation}
+ 2\pi i\sum_{k=0}^{N(R)}
+ \operatorname{Res}_{z=i(2k+1)}
+ \left[\frac{z}{z^2+1}\frac{\e^{\pi z}-1}{\e^{\pi z}+1}\right]
+ =1+\sum_{k=1}^{N(R)}\left(\frac1k+\frac1{k+1}\right)
+ \tag{3.45}\label{eq:3.45}
+\end{equation}
+\begin{equation}
+ 1+\sum_{k=1}^{N(R)}
+ \left(\frac1k+\frac1{k+1}\right)
+ =2H_{N(R)}+\frac1{N(R)+1}.
+ \tag{3.46}\label{eq:3.46}
+\end{equation}
+这里 $N(R)$ 表示上半圆内极点指标的上界；应取 $N(R)=\lfloor(R-1)/2\rfloor$，且 $R$ 不得恰好穿过极点。原印式~\eqref{eq:3.44} 直接把有限实轴积分与留数和写成等号，遗漏 $A_R$；例如 $R=4$ 时两者分别约为 $2.6013512923$ 与 $2.5$，并不相等。原书所称 $A_R\to0$ 必须沿避开极点且具有适当估计的半径序列使用（例如偶整数 $R$），不能对任意靠近极点的半径不加说明地断言。回忆
+\begin{equation}
+ H_N=\log N+\gamma+\frac{1}{2N}+O(N^{-2}),
+ \qquad N\to\infty,
+ \tag{3.47}\label{eq:3.47}
+\end{equation}
+其中 $\gamma\approx0.577216$ 为欧拉--马歇罗尼常数。由于式~\eqref{eq:3.48}—\eqref{eq:3.50} 的渐近式必须沿
+$R=2N$、$N\to\infty$ 使用，而半圆弧的贡献在该序列上确实为 $o(1)$，
+于是
+\begin{equation}
+ \int_{-R}^{R}\frac{x}{x^2+1}
+ \frac{\e^{\pi x}-1}{\e^{\pi x}+1}\,\dd x
+ =2\bigl(\log N(R)+\gamma\bigr)+o(1)
+ \tag{3.48}\label{eq:3.48}
+\end{equation}
+\begin{equation}
+ =-2(\log2-\gamma)+2\log(R-1)+o(1).
+ \tag{3.49}\label{eq:3.49}
+\end{equation}
+回到原积分：
+\begin{equation}
+ I=\frac14\lim_{R\to\infty}
+ \bigl[\log(R^2+1)-2\log(R-1)+2(\log2-\gamma)\bigr].
+ \tag{3.50}\label{eq:3.50}
+\end{equation}
+可以清楚看到，当 $R\to\infty$ 时，对数发散项彼此抵消。这正是应有的结果，也是检验推导的一种自然方式。最终
+\begin{equation}
+ \boxed{\displaystyle
+ \int_0^\infty\frac{x\,\dd x}
+ {(x^2+1)(\e^{\pi x}+1)}
+ =\frac12(\log2-\gamma)}.
+ \tag{3.51}\label{eq:3.51}
+\end{equation}
+
+通过把被积函数拆为奇、偶部分，我们找到了钥匙孔围道之外的另一种方法，能以更简单的留数和表达全部贡献，包括发散部分。如果本书有什么值得记住的教训，那便是：常规方法走不通时，应当主动寻找更有创造性的处理方式。

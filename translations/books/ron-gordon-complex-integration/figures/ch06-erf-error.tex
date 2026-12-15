@@ -1,0 +1,24 @@
+% Six-fix batch 2: original Fig. 6.7, PDF p.232.
+% J(M)=integral_0^infty t sin(t)(erf(t)/t)^M dt with s=1.
+% R(M)=abs(2J(M)*(2/sqrt(pi))^(-(M-1))-(M/3)^(-3/2)).
+% Ref asymptotic 9*sqrt(3)/(4*M^(5/2)) from Gaussian moments.
+% X=.65+1.95*(log10(M)-1), Y=.45+.45*(log10(R)+7).
+% Each of 14 nodes was integrated with 60-digit mpmath.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\draw[gray!75,->] (.55,.36)--(4.82,.36) node[right] {$\log_{10}M$};
+\draw[gray!75,->] (.55,.36)--(.55,3.20) node[above] {$\log_{10}|R(M)|$};
+\foreach \v/\xx in {1/.650,1.5/1.625,2/2.600,2.5/3.575,3/4.550}{
+\draw[gray!65](\xx,.36)--(\xx,.30) node[below,scale=.67] {$\v$};}
+\foreach \v/\yy in {-7/.450,-6/.900,-5/1.350,-4/1.800,-3/2.250,-2/2.700}{
+\draw[gray!20](.57,\yy)--(4.60,\yy);
+\node[left,scale=.65] at (.52,\yy) {$\v$};}
+\draw[blue!75!black,very thick] plot[smooth] coordinates {
+(0.6500,2.7768) (0.9349,2.6029) (1.2370,2.4207) (1.5220,2.2509) (1.8240,2.0727) (2.1090,1.9056) (2.4110,1.7294) (2.6960,1.5637) (2.9980,1.3885) (3.2830,1.2234) (3.5850,1.0487) (3.8738,0.8818) (4.1721,0.7094) (4.4608,0.5427)};
+\draw[red!70!black,thick,dashed] plot[smooth] coordinates {
+(0.6500,2.7408) (0.9349,2.5764) (1.2370,2.4022) (1.5220,2.2378) (1.8240,2.0635) (2.1090,1.8991) (2.4110,1.7249) (2.6960,1.5605) (2.9980,1.3862) (3.2830,1.2218) (3.5850,1.0475) (3.8738,0.8810) (4.1721,0.7089) (4.4608,0.5423)};
+\node[anchor=west,scale=.66] at (1.35,2.98) {实线：实际残差；虚线：$\frac{9\sqrt3}{4}M^{-5/2}$};
+\end{tikzpicture}
+\caption{原书图 6.7 的真实双对数坐标：$s=1$ 时，$R(M)=2J(M)(2/\sqrt{\pi})^{-(M-1)}-(M/3)^{-3/2}$，以高精度积分计算 $M=10$ 至 $900$ 的 14 个点并比较 $M^{-5/2}$ 参考项}
+\label{fig:gordon-ch6-erf-error}
+\end{figure}

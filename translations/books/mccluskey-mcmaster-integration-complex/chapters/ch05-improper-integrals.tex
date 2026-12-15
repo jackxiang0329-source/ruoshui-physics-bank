@@ -1,0 +1,112 @@
+% 原 PDF 105–109 页，§5.5；中文初译，未终审。
+\section{略谈反常积分}
+如果积分区间无界，或被积函数在区间的一个或多个点没有定义，或二者兼有，就称这个（定）积分为\emph{反常积分}。以下例子说明如何解释并计算一些反常积分。为完整起见，先给出实函数在 $x\to\infty$ 时趋于极限的定义，它只是定义4.2.7的轻微调整。
+
+\subsection{定义}
+设实函数 $f$ 的定义域包含任意大的正数，$L\in\R$。若对每个 $\varepsilon>0$，都存在一个正数 $K_\varepsilon$，使得
+\[
+ x\in\operatorname{dom}f,\quad x>K_\varepsilon\Longrightarrow |f(x)-L|<\varepsilon,
+\]
+则称当 $x\to\infty$ 时 $f(x)$ 趋于 $L$，记为
+\[
+ f(x)\to L\quad(x\to\infty),\qquad
+ \lim_{x\to\infty}f(x)=L.
+\]
+同样，$f(x)\to L$（$x\to-\infty$）意为 $f(-x)\to L$（$x\to\infty$）。
+
+\subsection{例题}
+\begin{enumerate}
+\item $\int_1^\infty x^{-2}\,dx$ 的区间无上界。先对 $K>1$ 积分：
+\[
+ \int_1^K x^{-2}\,dx=[-x^{-1}]_1^K=1-\frac1K.
+\]
+当 $K\to\infty$，结果趋于 $1$，故该反常积分\emph{收敛}，且
+\[
+ \int_1^\infty x^{-2}\,dx=1.
+\]
+\item $\int_e^\infty x^{-1}\,dx$ 同样在上端无界。对 $K>e$，
+\[
+ \int_e^K x^{-1}\,dx=[\log x]_e^K=\log K-1.
+\]
+当 $K\to\infty$，此值无上界，没有有限实极限，故原反常积分\emph{发散}。
+\item $\int_{-\infty}^{-1/\pi}x^{-2}\sin(x^{-1})\,dx$ 在下端无界。将下端换成 $-K$（$K$ 很大），并注意 $\cos(x^{-1})$ 的导数恰是 $x^{-2}\sin(x^{-1})$：
+\[
+ \begin{aligned}
+ \int_{-K}^{-1/\pi}x^{-2}\sin(x^{-1})\,dx
+ &=[\cos(x^{-1})]_{-K}^{-1/\pi}\\
+ &=\cos(-\pi)-\cos(-1/K)\longrightarrow-2.
+ \end{aligned}
+\]
+因此原积分收敛，值为 $-2$。
+\item $\int_0^1dx/\sqrt x$ 在左端 $0$ 处被积函数无定义。令 $h>0$ 且 $h\to0$，
+\[
+ \int_h^1\frac{dx}{\sqrt x}
+ =\int_h^1x^{-1/2}\,dx=[2\sqrt x]_h^1
+ =2-2\sqrt h\longrightarrow2.
+\]
+故原积分收敛且值为 $2$。
+\item $\int_{-1}^0 dx/x^2$ 在右端 $0$ 处无定义。令 $h<0$ 且 $h\to0$，
+\[
+ \int_{-1}^h\frac{dx}{x^2}
+ =[-1/x]_{-1}^h=-\frac1h-1.
+\]
+此量无界，故原积分发散。
+\end{enumerate}
+现在可以正式归纳这些例子。
+
+\subsection{定义}
+如果积分区间无界，或被积函数在区间中的某点无定义，则定积分称为\emph{反常积分}。四种基本类型如下：
+\begin{enumerate}
+\item $\displaystyle\int_a^\infty f(x)\,dx$：当且仅当 $\displaystyle\lim_{K\to\infty}\int_a^Kf(x)\,dx$ 存在时称为收敛，否则发散。
+\item $\displaystyle\int_{-\infty}^b f(x)\,dx$：当且仅当 $\displaystyle\lim_{K\to-\infty}\int_K^bf(x)\,dx$（等价地 $\lim_{K\to\infty}\int_{-K}^bf(x)\,dx$）存在时称为收敛，否则发散。
+\item $\displaystyle\int_a^b f(x)\,dx$，其中 $f(a)$ 无定义：当且仅当 $\displaystyle\lim_{h\downarrow0}\int_{a+h}^bf(x)\,dx$ 存在时称为收敛，否则发散。
+\item $\displaystyle\int_a^b f(x)\,dx$，其中 $f(b)$ 无定义：当且仅当 $\displaystyle\lim_{h\downarrow0}\int_a^{b-h}f(x)\,dx$ 存在时称为收敛，否则发散。
+\end{enumerate}
+若积分以更复杂的方式反常，应尽可能拆成有限个上述基本类型的反常积分；只有各部分全部收敛，才称原积分收敛，否则发散。
+
+\subsection{说明}
+最后一句值得解释：
+\begin{itemize}
+\item 对 $\int_{-\infty}^\infty f(x)\,dx$，分别考察 $\int_{-\infty}^0f(x)\,dx$ 与 $\int_0^\infty f(x)\,dx$。两者均收敛时原积分才收敛，其值为二者之和。若无其他奇点，也可以选取别的分割点。
+\item 若 $f$ 在 $a<c<b$ 处无定义，则将 $\int_a^bf(x)\,dx$ 拆为 $\int_a^cf(x)\,dx$ 和 $\int_c^bf(x)\,dx$，分别属于第4、3类；二者都收敛时原积分才收敛。
+\item 对 $\int_{-\infty}^\infty(\sin x)/x\,dx$，两端无界且 $x=0$ 处无定义。可拆为
+\[
+ \int_{-\infty}^{-\pi}\frac{\sin x}{x}\,dx
+ +\int_{-\pi}^0\frac{\sin x}{x}\,dx
+ +\int_0^\pi\frac{\sin x}{x}\,dx
+ +\int_\pi^\infty\frac{\sin x}{x}\,dx.
+\]
+只有四个基本积分都收敛，原积分才收敛。这里选 $-\pi,\pi$ 并无特殊必要，任意负数和正数均可。
+\end{itemize}
+反常积分的收敛判别法与级数的相应判别法很相似，证明方法也大致相同。下面两条特别有用。
+
+\subsection{引理：“绝对收敛蕴含收敛”}
+若反常积分
+\[
+ \int_a^\infty |f(x)|\,dx
+\]
+收敛，则
+\[
+ \int_a^\infty f(x)\,dx
+\]
+也收敛。对其他基本类型的反常积分有类似结论。
+
+\subsection{引理：“直接比较判别法”}
+若对每个 $x\in[a,\infty)$ 都有 $0\le f(x)\le g(x)$，且
+\[
+ \int_a^\infty g(x)\,dx
+\]
+收敛，则 $\int_a^\infty f(x)\,dx$ 也收敛。其他基本类型同理。\footnote{译者注：此处默认 $f$ 与 $g$ 在每个有限闭区间 $[a,K]$ 上均可积（例如连续），否则仅有逐点大小比较，未必能定义相应的黎曼积分。原书在本引理中未单列这一局部可积性前提。}
+
+\subsection{例题}
+判定反常积分
+\[
+ \int_1^\infty\frac{\sin x+e^{-x^2}}{x^2}\,dx
+\]
+是否收敛。
+
+\noindent\textbf{解}\quad 对所有 $x\ge1$，
+\[
+ |\sin x+e^{-x^2}|\le1+1=2.
+\]
+令 $f(x)$ 为原被积函数，$g(x)=2/x^2$，则 $0\le|f(x)|\le g(x)$。由5.5.2(1)的直接推广，$\int_1^\infty g(x)\,dx$ 收敛；由5.5.6，$\int_1^\infty|f(x)|\,dx$ 收敛；再由5.5.5，原积分收敛。

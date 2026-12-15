@@ -1,0 +1,144 @@
+% 原书第 3 章中文初译：原 PDF 第 54--56 页（印刷页 41--43）
+% 本文件收录 §3.1.1--§3.1.3；§3.1.4 已接入 ch03-limits.tex。
+\chapter{背景知识 B：实函数及其极限}
+正如我们在第 1 章开头所解释的，三个背景知识章节（第 1、3、5 章）只打算简短复习我们将要用到的基础实分析知识，并鼓励那些读完概览后发现自己准备不足的读者，花时间获得足够的技巧与理解，以便自信地继续学习。一个显而易见的办法，是查阅书末所列的参考教材之一。
+
+\section{实函数}
+
+\subsection{定义}
+\emph{实函数}是从实数集 $\R$ 的某个子集 $A$ 到 $\R$ 的某个子集 $B$ 的一个映射（也可称为映射关系或变换）。也就是说，它是某种规则，能够对 $A$ 中的每一个数 $x$，唯一确定 $B$ 中一个与之“对应”的数。集合 $A$ 和 $B$ 分别称为\emph{定义域}和\emph{陪域}。记号
+\[
+f:A\longrightarrow B
+\]
+表示 $f$ 是从定义域 $A$ 到陪域 $B$ 的实函数；$f(x)$ 则表示与典型元素 $x\in A$ 相对应的 $B$ 中元素。
+
+在我们关心的大多数情况下，映射由某个公式具体给出，告诉我们怎样计算每个相关 $x$ 的 $f(x)$。若是如此，除非另有说明，默认定义域 $A$ 就是所有使公式有意义（且给出实数）的实数 $x$ 所组成的集合；默认陪域则为整个 $\R$。只要讨论中的数都是实数，我们通常直接说“函数”，而不说“实函数”。
+
+例如，公式
+\[
+f(x)=ax^2+bx+c,\qquad
+g(x)=\sqrt{18-2x^2},\qquad
+h(x)=4\sin\bigl(\pi(x+0.25)\bigr)
+\]
+定义了三个具体的实函数：一般二次函数、一个特定的平方根函数，以及经过轻微变换的三角正弦函数。稍加思考就会发现
+\[
+f:\R\to\R,\qquad
+g:[-3,3]\to\R,\qquad
+h:\R\to\R.
+\]
+对于这样比较简单的情形，说“函数 $f(x)=ax^2+bx+c$”或者甚至说“函数 $\sqrt{18-2x^2}$”都完全正当。
+
+如果有理由这样做，我们也完全可以把上面的函数理解为
+\[
+g:[-3,3]\to[0,3\sqrt2],
+\qquad h:\R\to[-4,4].
+\]
+
+若函数 $f:A\to B$ 只有在 $x=y$ 时才可能满足 $f(x)=f(y)$，就称 $f$ 为\emph{一一的}（单射）；通俗地说，就是 $f$ 从不在两个或更多不同的自变量处取到相同的值。
+
+下面强调两类简单而极其有用的函数。
+
+\subsection{定义}
+\begin{itemize}
+\item \emph{多项式}是形如
+\[
+a_0+a_1x+a_2x^2+a_3x^3+\cdots+a_nx^n
+\]
+的函数，其中在 $a_n\ne0$ 的前提下，非负整数 $n$ 称为其\emph{次数}，常数 $a_0,a_1,\ldots,a_n$ 称为其\emph{系数}。多项式的默认定义域是 $\R$，因为对任意实数 $x$，这个公式都有意义。
+\item \emph{有理函数}是两个多项式的商，即形如
+\[
+\frac{a_0+a_1x+a_2x^2+a_3x^3+\cdots+a_nx^n}
+{b_0+b_1x+b_2x^2+b_3x^3+\cdots+b_mx^m}
+\]
+的函数。设分母的“零点”组成集合
+\[
+S=\{x\in\R:b_0+b_1x+b_2x^2+b_3x^3+\cdots+b_mx^m=0\}.
+\]
+那么有理函数的默认定义域就是 $\R\setminus S$，因为除了使分母为零的那些实数以外，公式对所有实数都有意义。
+\end{itemize}
+
+\subsection{定义}
+有时可以通过“串接”函数构造\emph{复合函数}。也就是说，若
+\[
+f:A\to B,\qquad g:B'\to C,\qquad B\subseteq B',
+\]
+（这样保证 $f$ 的每个函数值 $f(x)$ 都落在 $g$ 的定义域内\footnote{尽管并非严格必要，通常最好把 $B$ 和 $B'$ 直接取成相同的集合。}），便可以定义复合函数 $g\circ f:A\to C$，规则是
+\[
+(g\circ f)(x)=g(f(x))\qquad(x\in A).
+\]
+
+\begin{center}
+\begin{tikzpicture}[>=stealth,scale=.90,
+  setbox/.style={draw=black!75,ellipse,minimum width=1.25cm,minimum height=.86cm},
+  subset/.style={draw=gray!70,densely dotted,ellipse,minimum width=1.25cm,minimum height=.68cm},
+  arr/.style={->,red!75!black,thick}]
+% 原著 PDF 第56页共三格：f 的像、g 的定义域，以及复合映射。
+% B 是 B' 的子集，必须用嵌套椭圆表示，而非两只不相交的椭圆。
+\begin{scope}[yshift=5cm]
+ \draw[gray!55] (0,0) rectangle (9.5,2.25);
+ \node[setbox] (A1) at (1.45,.95) {};
+ \node[setbox,minimum width=2.0cm,minimum height=1.30cm] (B1) at (5.05,1.18) {};
+ \node[subset] at (5.30,1.18) {};
+ \fill (1.45,.95) circle (1.5pt) node[above right] {$x$};
+ \fill (5.30,1.18) circle (1.5pt);
+ \node[above,font=\scriptsize] at (5.30,1.48) {$f(x)$};
+ \node[below] at (1.45,.40) {$A$};
+ \node[font=\scriptsize] at (4.35,.37) {$B'$};
+ \node[font=\scriptsize] at (5.55,.88) {$B$};
+ \draw[arr] (1.95,1.37) to[out=65,in=155] node[above] {$f$} (5.10,1.18);
+\end{scope}
+\begin{scope}[yshift=2.5cm]
+ \draw[gray!55] (0,0) rectangle (9.5,2.25);
+ \node[setbox,minimum width=2.0cm,minimum height=1.30cm] at (3.2,1.16) {};
+ \node[subset] at (3.45,1.16) {};
+ \node[setbox] at (7.55,1.05) {};
+ \fill (3.45,1.16) circle (1.5pt);
+ \node[above,font=\scriptsize] at (3.45,1.42) {$y$};
+ \fill (7.55,1.05) circle (1.5pt);
+ \node[above,font=\scriptsize] at (7.55,1.32) {$g(y)$};
+ \node[font=\scriptsize] at (2.48,.40) {$B'$};
+ \node[font=\scriptsize] at (3.63,.88) {$B$};
+ \node[below] at (7.55,.50) {$C$};
+ \draw[arr] (4.10,1.55) to[out=35,in=135] node[above] {$g$} (7.12,1.40);
+\end{scope}
+\begin{scope}
+ \draw[gray!55] (0,0) rectangle (9.5,2.25);
+ \node[setbox] at (1.35,1.05) {};
+ \node[setbox,minimum width=2.0cm,minimum height=1.30cm] at (4.80,1.35) {};
+ \node[subset] at (5.05,1.35) {};
+ \node[setbox] at (8.05,1.12) {};
+ \fill (1.35,1.05) circle (1.5pt) node[above right] {$x$};
+ \fill (5.05,1.35) circle (1.5pt);
+ \node[above,font=\scriptsize] at (5.05,1.60) {$f(x)$};
+ \fill (8.05,1.12) circle (1.5pt);
+ \node[above,font=\scriptsize] at (8.05,1.38) {$g(f(x))$};
+ \node[below] at (1.35,.50) {$A$};
+ \node[font=\scriptsize] at (4.00,.51) {$B'$};
+ \node[font=\scriptsize] at (5.32,1.05) {$B$};
+ \node[below] at (8.05,.55) {$C$};
+ \draw[arr,densely dashed] (1.8,1.53) to[out=65,in=150] node[above] {$f$} (4.81,1.39);
+ \draw[arr,densely dashed] (5.55,1.69) to[out=35,in=135] node[above] {$g$} (7.67,1.47);
+ \draw[arr] (1.65,.62) to[out=-35,in=-145] node[below] {$g\circ f$} (7.72,.70);
+\end{scope}
+\end{tikzpicture}
+
+{\small 原书三格复合映射图：$f(A)\subseteq B\subseteq B'$，故 $g(f(x))$ 有意义。}
+\end{center}
+
+只要从不把某个函数应用于其定义域之外的数，这个思想自然可以推广到三个或更多函数的复合。
+
+例如，第 3.1.1 小节称为 $g$ 的函数就可以看成一个复合函数：定义
+\[
+\alpha:[-3,3]\to[0,\infty),\quad \alpha(x)=18-2x^2,
+\]
+以及
+\[
+\beta:[0,\infty)\to\R,\quad \beta(x)=\sqrt x,
+\]
+则 $\beta\circ\alpha$ 正是 $g$。类似地，第 3.1.1 小节的 $h$ 可以看作四个函数
+\[
+p(x)=x+0.25,\quad q(x)=\pi x,\quad r(x)=\sin x,\quad s(x)=4x
+\]
+的复合，只需合理且相容地选取它们的定义域与陪域即可。把一个相对复杂的函数——我们是指其定义公式相对复杂——分解成多个简单函数的复合，在求导时会非常有用；第 3.4 节将对此作简要复习。
+
+% 原PDF第57页§3.1.4已由 ch03-limits.tex 接续。

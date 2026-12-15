@@ -1,0 +1,475 @@
+\chapter*{第 3 章习题解答}
+\addcontentsline{toc}{chapter}{第 3 章习题解答}
+\noindent\textbf{傅里叶约定：}
+$\widehat f(\omega)=\int_\R f(t)e^{i\omega t}\,dt$，
+$f(t)=(2\pi)^{-1}\int_\R\widehat f(\omega)e^{-i\omega t}\,d\omega$；
+因此
+$\mathcal F[f']=-i\omega\widehat f$、
+$\mathcal F[tf]=-i\,\partial_\omega\widehat f$、
+$\mathcal F[f(\cdot-a)]=e^{i\omega a}\widehat f$。
+所有下述解析均依同一符号约定。
+
+\section*{第 3.1.1 节：习题 3.1—3.7}
+\Sol{3.1}
+记 $\Omega=\omega-\omega_0$，直接积分得到
+\[
+\widehat f(\omega)=\int_{-t_0}^{t_0}e^{i\Omega t}\,dt
+=\frac{2\sin(\Omega t_0)}{\Omega},
+\qquad
+\widehat f(\omega_0)=2t_0.
+\]
+频谱模是以 $\omega_0$ 为中心的 sinc 型包络，中心峰高为 $2t_0$，两个最近零点为 $\omega_0\pm\pi/t_0$，故主瓣宽度 $2\pi/t_0$。时间窗越长，频谱越窄、峰值越高。令 $t_0\to\infty$ 的严格极限须在缓增分布意义下解释为 $2\pi\delta(\omega-\omega_0)$，不能当作逐点极限函数。
+
+\Sol{3.2}
+令 $\Omega=\omega-\omega_0$。已知
+$\int_\R a^2/(a^2+t^2)\,e^{i\Omega t}dt
+=\pi a e^{-a|\Omega|}$，故
+\[
+\boxed{\widehat f_1(\omega)=\pi a\,e^{-a|\omega-\omega_0|}}.
+\]
+对高斯型波，
+$\int_\R e^{-t^2/a^2}e^{i\Omega t}dt
+=a\sqrt\pi\,e^{-a^2\Omega^2/4}$，故
+\[
+\boxed{\widehat f_2(\omega)=a\sqrt\pi\,
+e^{-a^2(\omega-\omega_0)^2/4}}.
+\]
+二者均以 $\omega_0$ 为中心，峰高分别为 $\pi a$ 与 $a\sqrt\pi$，特征频宽都按 $1/a$ 缩小。其 $a\to\infty$ 的极限按分布正规化为 $2\pi\delta_{\omega_0}$。
+
+\Sol{3.3}
+使用 $\mathcal F[(t^2+a^2)^{-1}]=(\pi/a)e^{-a|\omega|}$、平移定理与频率求导：
+\[
+\begin{aligned}
+\mathcal F\left[\frac1{t^2+t+1}\right](\omega)
+&=\frac{2\pi}{\sqrt3}
+e^{-\sqrt3|\omega|/2}e^{-i\omega/2},\\
+\mathcal F\left[\frac{t}{(1+t^2)^2}\right](\omega)
+&=\frac{i\pi\omega}{2}e^{-|\omega|},\\
+\mathcal F\left[\frac{\cos t}{1+t^2}\right](\omega)
+&=\frac\pi2\bigl(e^{-|\omega-1|}+e^{-|\omega+1|}\bigr).
+\end{aligned}
+\]
+令 $h(t)=\frac12e^{-|t|}$，于是
+$\mathcal F^{-1}[(1+\omega^2)^{-1}]=h(t)$。
+由频率相乘及平移，
+\[
+\mathcal F^{-1}\left[\frac{\omega\sin\omega}{1+\omega^2}\right](t)
+=\frac12\bigl(h'(t-1)-h'(t+1)\bigr),
+\quad h'(s)=-\frac12\operatorname{sgn}(s)e^{-|s|}
+\quad(s\ne0).
+\]
+定义
+\[
+H_{+,m}(t)=\frac{(-i)^m}{(m-1)!}t^{m-1}e^{-t}\theta(t),
+\qquad
+H_{-,m}(t)=\frac{i^m}{(m-1)!}(-t)^{m-1}e^t\theta(-t).
+\]
+由 $\mathcal F[\theta(t)t^{m-1}e^{-t}/(m-1)!]=(1-i\omega)^{-m}$ 等式得到
+\[
+\mathcal F^{-1}[(\omega+i)^{-3}]=H_{+,3}
+=\frac{i}{2}t^2e^{-t}\theta(t),\qquad
+\mathcal F^{-1}[(\omega-i)^{-3}]=H_{-,3}
+=-\frac{i}{2}t^2e^t\theta(-t),
+\]
+以及
+\[
+\boxed{\mathcal F^{-1}\left[\frac{\sin\omega}{(\omega\pm i)^4}\right]
+=\frac{H_{\pm,4}(t-1)-H_{\pm,4}(t+1)}{2i}}.
+\]
+这里 $H_{+,4}=t^3e^{-t}\theta(t)/6$，$H_{-,4}=(-t)^3e^t\theta(-t)/6$；在端点的取值不影响 $L^2$ 等价类。
+
+\Sol{3.4}
+本书约定 $\mathcal F[\dot x]=-i\omega\widehat x$。
+（1）因此
+\[
+\widehat x=\frac{\widehat f}{1-i\omega},
+\quad
+\boxed{G_+(t)=\theta(t)e^{-t}},
+\quad x=G_+*f.
+\]
+因为 $G_+\in L^1$，该卷积在 $L^2$ 中有定义，且 $G_+$ 因果。常微分方程一般解可加 $Ce^{-t}$，但 $Ce^{-t}$ 不属于整个实轴上的 $L^2(\R)$，所以函数空间条件选出唯一解。
+（2）对于 $\dot x-x=f$，
+\[
+\widehat x=-\frac{\widehat f}{1+i\omega},
+\quad
+\boxed{G_-(t)=-\theta(-t)e^t}.
+\]
+相应齐次项 $Ce^t$ 不属于整条实轴的 $L^2$，所以仍只有一个 $L^2$ 解。此格林函数在 $t<0$ 非零，因而不因果。
+（3）RL 电路的频域方程为
+$(R-i\omega L)\widehat I(\omega)=\widehat V(\omega)$，
+故传递函数为
+$\widehat I/\widehat V=(R-i\omega L)^{-1}$，其倒数是本书所用相位符号下的频域阻抗。工程中常把时间相量写成 $e^{+i\omega t}$，得到 $R+i\omega L$；两式的符号差来自变换/相量约定而非物理电路矛盾。
+
+\Sol{3.5}
+令 $x_+$、$x_-$ 分别为
+$\dot x+x=f$ 与 $\dot x-x=f$ 的唯一 $L^2$ 解；由上题
+\[
+x_+(t)=\int_{-\infty}^t e^{-(t-s)}f(s)\,ds,
+\qquad
+x_-(t)=-\int_t^\infty e^{t-s}f(s)\,ds.
+\]
+（a）当 $f(t)=\theta(t)e^{-ct}$，$c>0$：
+\[
+x_+(t)=
+\begin{cases}0,&t<0,\\
+(e^{-ct}-e^{-t})/(1-c),&t\ge0,\ c\ne1,\\
+te^{-t},&t\ge0,\ c=1,
+\end{cases}
+\]
+而
+\[
+\boxed{x_-(t)=
+\begin{cases}-e^t/(c+1),&t<0,\\
+-e^{-ct}/(c+1),&t\ge0.\end{cases}}
+\]
+（b）当 $f(t)=e^{-c|t|}$：
+\[
+x_+(t)=
+\begin{cases}
+e^{ct}/(c+1),&t<0,\\
+e^{-t}/(c+1)+(e^{-ct}-e^{-t})/(1-c),&t\ge0,\ c\ne1,\\
+e^{-t}(t+1/2),&t\ge0,\ c=1,
+\end{cases}
+\]
+并且
+\[
+x_-(t)=\begin{cases}
+-e^t\bigl[(1-e^{(c-1)t})/(c-1)+1/(c+1)\bigr],
+&t<0,\ c\ne1,\\
+-e^t(1/2-t),&t<0,\ c=1,\\
+-e^{-ct}/(c+1),&t\ge0.
+\end{cases}
+\]
+由微分方程逐段求导与在 $t=0$ 的连续性，可独立验证上述所有式子；当 $c\to1$ 时分式的极限给出含 $te^{-t}$ 项。
+
+\Sol{3.6}
+傅里叶变换将方程化为
+\[
+\widehat x(\omega)
+=\widehat G(\omega)\widehat f(\omega),\qquad
+\widehat G(\omega)=\frac1{-a\omega^2-ib\omega+c}.
+\]
+一般实系数情况下首先须检查该分母在实频率轴是否为零；若有零点，须指定辐射条件、因果条件或分布主值，不能声称总存在唯一的整轴 $L^2$ 解。对于 $a=0$，问题退化为一阶方程；对于 $b=0$ 或 $c=0$，原书另由 3.78—3.80 讨论边界/零频奇性。
+
+在物理稳定情形 $a,b,c>0$，令
+\[
+r_\pm=\frac{-b\pm\sqrt{b^2-4ac}}{2a},
+\quad
+\gamma=\frac b{2a}>0,\quad
+\omega_d=\frac{\sqrt{4ac-b^2}}{2a}.
+\]
+所有特征指数的实部严格为负，对应复频极点 $\omega=i r_\pm$ 位于下半平面。因果格林函数是
+\[
+G(t)=\begin{cases}
+\theta(t)\dfrac{e^{r_+t}-e^{r_-t}}{a(r_+-r_-)},
+&r_+\ne r_-,\\[2mm]
+\theta(t)\dfrac{t}{a}e^{-bt/(2a)},&r_+=r_-.
+\end{cases}
+\]
+明确分为三型：
+\[
+\begin{array}{ll}
+b^2<4ac\ (\text{欠阻尼}):&
+G(t)=\theta(t)\dfrac{e^{-\gamma t}\sin(\omega_dt)}
+{a\omega_d};\\[2mm]
+b^2=4ac\ (\text{临界阻尼}):&
+G(t)=\theta(t)\dfrac{t}{a}e^{-\gamma t};\\[2mm]
+b^2>4ac\ (\text{过阻尼}):&
+G(t)=\theta(t)\dfrac{e^{-\gamma t}\sinh(\kappa t)}{a\kappa},
+\quad \kappa=\dfrac{\sqrt{b^2-4ac}}{2a}.
+\end{array}
+\]
+三种表达均在 $t<0$ 为零；通过 $G(0^+)=0$、
+$aG'(0^+)=1$ 核对冲激归一化。欠阻尼时\emph{特征指数} $r_\pm$ 互为共轭，而对应\emph{频域极点} $\omega=i r_\pm$ 并非通常意义下互为复共轭；这是原书物理简述容易混淆的两种平面。
+
+\Sol{3.7}
+由
+$\mathcal F^{-1}[(1-i\omega)^{-1}]
+=\theta(t)e^{-t}$、
+$\mathcal F^{-1}[(1+i\omega)^{-1}]
+=\theta(-t)e^t$，以及
+$\mathcal F^{-1}[e^{i\omega a}H(\omega)](t)=h(t-a)$，四种结果为
+\[
+\begin{array}{l|l|l}
+\widehat G(\omega)&G(t)&\text{是否因果}\\\hline
+e^{i\omega}/(1-i\omega)&\theta(t-1)e^{-(t-1)}&\text{是}\\
+e^{-i\omega}/(1-i\omega)&\theta(t+1)e^{-(t+1)}&\text{否}\\
+e^{i\omega}/(1+i\omega)&\theta(1-t)e^{t-1}&\text{否}\\
+e^{-i\omega}/(1+i\omega)&\theta(-1-t)e^{t+1}&\text{否}
+\end{array}
+\]
+判断因果性时必须检查在\emph{所有} $t<0$ 是否为零，不能只依据分母决定；指数因子导致时间平移。
+
+\section*{第 3.1.1 节：习题 3.8—3.15 的解答}
+\Sol{3.8}
+（1）在本书约定下 $\widehat f(0)=\int_\R f(x)\,dx$。令
+$\mathcal D=\{\mathcal F^{-1}h:h\in C_c^\infty(\R),\,0\notin\operatorname{supp}h\}$。
+由频域单位酉性及点集测度为零的事实，$\mathcal D$ 在 $L^2$ 中稠密；而其元素均为施瓦茨函数，且 $\widehat f(0)=0$，故满足零积分条件。
+对固定 $q\ne0$，取 $h\in C_c^\infty$ 且
+$\operatorname{supp}h\cap\{q,-q\}=\varnothing$，得
+$\int f(x)\sin(qx)\,dx=(\widehat f(q)-\widehat f(-q))/(2i)=0$，
+而这种函数仍在 $L^2$ 中稠密；$q=0$ 时条件恒成立。
+\textbf{量词核验：}如果原题的“对任意 $q$”是指\emph{同一个} $f$ 对所有实数 $q$ 同时满足条件，则
+$\widehat f(q)=\widehat f(-q)$（对 $f\in L^1\cap L^2$），等价于 $f$ 为偶函数。偶函数空间是 $L^2$ 的真闭子空间，\emph{并不}稠密。因此该表述必须按“对每个固定 $q$”理解方能得到与题目意图一致的结论，原书量词疑义须保留。
+（2）$C_c^\infty(\R)\subset\{f:x^nf\in L^1\cap L^2,\ \forall n\ge0\}$，前者在 $L^2$ 稠密。
+（3）采用（1）定义的 $\mathcal D$，其 $\widehat f$ 在原点邻域恒为零，于是
+$\int_\R x^nf(x)\,dx=i^{-n}\widehat f^{(n)}(0)=0$ 对所有 $n$ 成立；同样由频域中剔除一点附近小区间的稠密性得到结论。
+
+\Sol{3.9}
+由
+$\mathcal F[\sin x/x](\omega)=\pi\,\mathbf1_{(-1,1)}(\omega)$（端点值无关紧要），帕塞瓦尔公式为
+$\|f\|_2^2=(2\pi)^{-1}\|\widehat f\|_2^2$。
+（1）
+\[
+\boxed{\int_\R\frac{\sin^2x}{x^2}\,dx
+=\frac1{2\pi}\int_{-1}^1\pi^2\,d\omega=\pi}.
+\]
+（2）$\widehat{f_n}(\omega)=(-i\omega)^n\pi\mathbf1_{(-1,1)}(\omega)$，故
+\[
+\boxed{\|f_n\|_2^2
+=\frac{\pi}{2}\int_{-1}^1\omega^{2n}\,d\omega
+=\frac{\pi}{2n+1}},\qquad
+\|f_n\|_2=\sqrt{\frac{\pi}{2n+1}}.
+\]
+（3）因 $\sin x=(-1)^n\sin(x-n\pi)$，
+$\widehat{f_n}(\omega)=(-1)^n\pi e^{in\pi\omega}\mathbf1_{(-1,1)}(\omega)$，
+所以
+\[
+\langle f_m,f_n\rangle
+=\frac{\pi}{2}\int_{-1}^1e^{i(n-m)\pi\omega}\,d\omega
+=\pi\delta_{mn}.
+\]
+$\{e^{in\pi\omega}:n\in\mathbb Z\}$ 在 $L^2(-1,1)$ 完备，故这组 $f_n$ 的闭线性包络恰为
+$\{g\in L^2:\operatorname{supp}\widehat g\subset[-1,1]\}$。
+该子空间不是整个 $L^2(\R)$，其正交补准确为
+\[
+\boxed{\{h\in L^2(\R):\widehat h(\omega)=0
+\text{ 对几乎所有 }|\omega|<1\}}.
+\]
+
+\Sol{3.10}
+（1）对于 $a>0$，直接对参数求导：
+\[
+I'(a)=\int_\R\frac{e^{ia\omega}}{1+i\omega}\,d\omega
+=2\pi e^{-a}.
+\]
+这里可先引入对称截断或指数阻尼再求导，末式由上半平面 $z=i$ 的留数给出；$I(0)=0$，故
+\[
+\boxed{I(a)=2\pi(1-e^{-a})},\qquad
+\boxed{\lim_{a\to\infty}I(a)=2\pi}.
+\]
+帕塞瓦尔的独立解释为
+$(e^{ia\omega}-1)/(i\omega)=\mathcal F[\mathbf1_{(0,a)}](\omega)$，
+$1/(1+i\omega)=\mathcal F[\theta(-t)e^t](\omega)$。
+两者相乘的反变换在 $t=0$ 给出
+$\int_0^ae^{-s}\,ds=1-e^{-a}$，再乘 $2\pi$ 一致。
+（2）设
+$J(a)=\int_\R(e^{ia\omega}-1)e^{-\omega^2}/(i\omega)\,d\omega$。
+由高斯的傅里叶积分，
+$J'(a)=\int_\R e^{ia\omega}e^{-\omega^2}d\omega
+=\sqrt\pi e^{-a^2/4}$，故
+\[
+J(a)=\sqrt\pi\int_0^ae^{-s^2/4}ds,\qquad
+\boxed{\lim_{a\to\infty}J(a)=\pi}.
+\]
+该计算也可视为区间示性函数与高斯在时域的积分配对。
+
+\Sol{3.11}
+（1）由平移定理，
+\[
+f_1(t)=\mathcal F^{-1}\left[\frac{e^{i\omega}}{1-i\omega}\right]
+=\theta(t-1)e^{-(t-1)},
+\quad
+f_2(t)=\mathcal F^{-1}\left[\frac{e^{-i\omega}}{1+i\omega}\right]
+=\theta(-t-1)e^{t+1}.
+\]
+（2）若 $\widehat h(\omega)$ 对应 $h(t)$，则
+$\widehat h(-\omega)$ 对应 $h(-t)$。因为
+$e^{-i\omega}/(1+i\omega)$ 是
+$e^{i(-\omega)}/(1-i(-\omega))$，故 $f_2(t)=f_1(-t)$。
+（3）$z=-i$ 是 $(1-iz)^{-2}$ 的唯一极点，位于下半平面，而 $e^{2iz}$ 使上半圆的弧积分消失，所以
+\[
+\boxed{I=\int_\R\frac{e^{2i\omega}}{(1-i\omega)^2}\,d\omega=0}.
+\]
+（4）频域中
+$\widehat f_1\,\overline{\widehat f_2}
+=e^{2i\omega}/(1-i\omega)^2$（实 $\omega$），故
+$I=2\pi\langle f_2,f_1\rangle$（内积共轭方向以本书习惯定义）。
+$f_1$ 支撑于 $[1,\infty)$，$f_2$ 支撑于 $(-\infty,-1]$，不相交，内积为零，核验一致。
+
+\Sol{3.12}
+本题严格按原印 \textbf{（1）$\beta\ne1$、（4）$\beta=1$}
+的顺序分别计算。两个参数情形应分开处理，
+不能将非共振条件与共振情形混同。
+
+设 $G_\beta(t)=\theta(t)e^{-\beta t}$，则
+$\widehat G_\beta(\omega)=(\beta-i\omega)^{-1}$，
+并且 $f(t)=\theta(t)e^{-t}$ 对应
+$\widehat f(\omega)=(1-i\omega)^{-1}$。
+
+（1）当 $\beta>0$ 且 $\beta\ne1$，
+\[
+\boxed{\widehat v(\omega)=
+\frac1{(1-i\omega)(\beta-i\omega)}},
+\qquad
+\boxed{v(t)=\theta(t)\frac{e^{-t}-e^{-\beta t}}{\beta-1}}.
+\]
+该逆变换也可由因果卷积
+$v=G_\beta*f$ 直接得到，且 $v(t)\to0$
+当 $t\to+\infty$。
+
+（2）用（1）的表达式按原题要求直接积分，外力做功为
+\[
+\begin{aligned}
+W_f&=\int_{\mathbb R}f(t)v(t)\,dt
+=\frac1{\beta-1}
+\left(\frac12-\frac1{\beta+1}\right)
+=\boxed{\frac1{2(\beta+1)}}.
+\end{aligned}
+\]
+阻力耗散的正值为
+\[
+\begin{aligned}
+W_\beta
+&=\beta\int_{\mathbb R}v(t)^2\,dt\\
+&=\frac{\beta}{(\beta-1)^2}
+\left(\frac12-\frac{2}{\beta+1}+\frac1{2\beta}\right)
+=\boxed{\frac1{2(\beta+1)}}=W_f.
+\end{aligned}
+\]
+另一种核验是将 $v'+\beta v=f$ 乘以 $v$，
+在全实轴积分得到
+$W_f-W_\beta=[v(t)^2/2]_{-\infty}^{+\infty}=0$。
+
+（3）使用本书正号傅里叶约定下的帕塞瓦尔恒等式，
+\[
+\begin{aligned}
+W_f&=\frac1{2\pi}\int_{\mathbb R}
+\overline{\widehat f(\omega)}\,\widehat v(\omega)\,d\omega
+=\frac1{2\pi}\int_{\mathbb R}
+\frac{d\omega}{(1+\omega^2)(\beta-i\omega)},\\
+W_\beta&=\frac{\beta}{2\pi}\int_{\mathbb R}
+\frac{d\omega}{(1+\omega^2)(\beta^2+\omega^2)}.
+\end{aligned}
+\]
+第一积分的虚部为奇函数，故其值等于
+\[
+\frac{\beta}{2\pi}\int_{\mathbb R}
+\frac{d\omega}{(1+\omega^2)(\beta^2+\omega^2)}
+=\frac{\beta}{2\pi}\frac{\pi}{\beta(\beta+1)}
+=\boxed{\frac1{2(\beta+1)}}.
+\]
+其中标准有理积分可用上下半平面留数求得；
+$\beta=1$ 时按连续极限也成立。这再次证明
+$W_f=W_\beta$，与（2）的时域计算独立一致。
+
+（4）原书现在才设 $\beta=1$。
+此时频域出现二重极点，取极限或直接卷积有
+\[
+\boxed{\widehat v(\omega)=\frac1{(1-i\omega)^2}},
+\qquad
+\boxed{v(t)=t e^{-t}\theta(t)}.
+\]
+直接积分得到
+\[
+W_f=\int_0^\infty te^{-2t}\,dt=\frac14,
+\qquad
+W_\beta=\int_0^\infty t^2e^{-2t}\,dt=\frac14.
+\]
+在频域，
+$W_\beta=(2\pi)^{-1}\int_{\mathbb R}
+(1+\omega^2)^{-2}\,d\omega
+=(2\pi)^{-1}(\pi/2)=1/4$；
+$W_f$ 也由（3）的 $\beta\to1$ 计算为 $1/4$。
+\Sol{3.13}
+（1）$\widehat G_\beta=(\beta-i\omega)^{-1}$，
+$\widehat v=\widehat f/(\beta-i\omega)$。
+因 $f\in L^2$，$\widehat f\in L^2$，而
+$(\beta-i\omega)^{-1}\in L^2$，柯西—施瓦茨给出
+$\widehat v\in L^1$。由傅里叶反演及黎曼—勒贝格引理，$v$ 有连续代表元且 $v(t)\to0$ 当 $|t|\to\infty$，最终动能为零。
+（2）$f$ 实值，故
+$\overline{\widehat f(\omega)}=\widehat f(-\omega)$，
+且 $|\widehat f(\omega)|^2$ 为偶函数。帕塞瓦尔得
+\[
+W_f=\frac1{2\pi}\int_\R
+\frac{|\widehat f(\omega)|^2}{\beta-i\omega}\,d\omega.
+\]
+被积函数的虚部是奇函数，积分为零，因此
+\[
+W_f=\frac\beta{2\pi}\int_\R
+\frac{|\widehat f(\omega)|^2}{\beta^2+\omega^2}\,d\omega.
+\]
+又
+\[
+W_\beta=\frac\beta{2\pi}\int_\R|\widehat v(\omega)|^2d\omega
+=\frac\beta{2\pi}\int_\R
+\frac{|\widehat f(\omega)|^2}{\beta^2+\omega^2}\,d\omega
+=W_f.
+\]
+等式也可由 $\dot v\,v+\beta v^2=fv$ 在整个实轴积分、利用两端速度为零得到。
+
+\Sol{3.14}
+（1）Young 卷积不等式给出
+\[
+\boxed{\|G*a\|_2\le\|G\|_1\|a\|_2},\qquad C=\|G\|_1.
+\]
+（2）$G,a\in L^2$，故 $\widehat G,\widehat a\in L^2$。由柯西—施瓦茨，乘积 $\widehat G\,\widehat a\in L^1$。因此
+$b=\mathcal F^{-1}[\widehat G\,\widehat a]$
+具有连续且在无穷远趋零的代表元；并有
+$\|b\|_\infty\le\|G\|_2\|a\|_2$。
+（3）若 $\operatorname{supp}\widehat G\subset[-M,M]$，
+则 $\widehat G\,\widehat a$ 是紧支集的 $L^1$ 函数，且对每个整数 $n\ge0$，
+$\omega^n\widehat G\,\widehat a\in L^1$。可以在反演积分内任意次求导：
+\[
+b^{(n)}(t)=\frac1{2\pi}\int_{-M}^{M}
+(-i\omega)^n\widehat G(\omega)\widehat a(\omega)e^{-i\omega t}\,d\omega.
+\]
+所以 $b\in C^\infty(\R)$，且所有这些导数均趋零。它\emph{不必}有紧支集；非零的紧频谱函数甚至有整函数延拓，若又有紧时域支集则恒等于零。
+
+\Sol{3.15}
+（1）利用时频平移与调制，设 $\bar t=\bar\omega=0$。
+以原书正变换号的帕塞瓦尔定理，
+$\|\partial_\omega\widehat f\|_2^2=2\pi\|tf\|_2^2$，
+$\|\omega\widehat f\|_2^2
+=2\pi\|f\|_2^2(\Delta\omega)^2$。
+对平方非负性展开：
+\[
+\begin{aligned}
+0&\le\left\|
+\partial_\omega\widehat f+
+\frac{\omega}{2(\Delta\omega)^2}\widehat f
+\right\|_2^2\\
+&=\|\partial_\omega\widehat f\|_2^2+
+\frac{\|\widehat f\|_2^2}{4(\Delta\omega)^2}
++\frac1{2(\Delta\omega)^2}
+\int_\R\omega\frac d{d\omega}|\widehat f(\omega)|^2d\omega\\
+&=\|\partial_\omega\widehat f\|_2^2-
+\frac{\|\widehat f\|_2^2}{4(\Delta\omega)^2}.
+\end{aligned}
+\]
+最后一步为分部积分，边界项由假设保证为零。代入帕塞瓦尔得
+$\boxed{\Delta t\,\Delta\omega\ge1/2}$。
+（2）等号成立当且仅当
+$\partial_\omega\widehat f+
+[\omega/(2(\Delta\omega)^2)]\widehat f=0$，故中心化后的谱为高斯。恢复一般中心，
+\[
+\boxed{f(t)=C\exp\!\left[-\frac{\alpha^2(t-\bar t)^2}{2}\right]
+e^{-i\bar\omega t}},
+\quad
+\boxed{\Delta t=\frac1{\sqrt2\alpha},\
+\Delta\omega=\frac{\alpha}{\sqrt2},\
+\alpha=\sqrt2\Delta\omega=\frac1{\sqrt2\Delta t}}.
+\]
+（3）$\omega=2\pi c/\lambda$，$\Delta x=c/(2\Delta\omega)$，所以
+\[
+\Delta x=\frac{\lambda}{4\pi}\,
+\frac{\omega}{\Delta\omega}.
+\]
+以 $\lambda=7000\,\text{\AA}=7\times10^{-7}\,\mathrm m$：
+若相对线宽 $10^{-6}$，$\Delta x\gtrsim 5.57\times10^{-2}\,\mathrm m$（约 $5.6$ 厘米）；
+若 $10^{-12}$，$\Delta x\gtrsim5.57\times10^4\,\mathrm m$（约 $56$ 千米）。
+这些是以方差定义的理想最小长度量级；不能将所有真实波包都说成恰好达到下界。
+（4）把 $t,\omega$ 换成 $x,k$，
+$\Delta x\,\Delta k\ge1/2$。由 $p=\hbar k$，
+$\Delta p=\hbar\Delta k$，故
+$\boxed{\Delta x\,\Delta p\ge\hbar/2}$。

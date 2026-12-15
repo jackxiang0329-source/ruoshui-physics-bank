@@ -1,0 +1,111 @@
+\section*{习题 3.110—3.113：泊松核、唯一性与三维傅里叶变换}
+\Sol{3.110}
+（1）由 $\mathcal F_x[u_{xx}]=-k^2\widehat u$，
+$\widehat u_{yy}-k^2\widehat u=0$。
+对 $k\ne0$ 通解
+$\widehat u=A(k)e^{ky}+B(k)e^{-ky}$；
+等价地以 $|k|$ 重写成
+$\widehat u=\widetilde A(k)e^{-|k|y}
++\widetilde B(k)e^{|k|y}$。
+$k=0$ 时的独立常微分解是 $A_0+B_0y$，而在整体分布框架中还可能出现集中于 $k=0$ 的高阶狄拉克导数，须按增长/边值条件分别考虑。
+（2）对每个固定非零频率，排除 $e^{|k|y}$ 的增长分量，再取 $\widehat u(k,0)=\widehat f(k)$，有
+$\widehat u(k,y)=e^{-|k|y}\widehat f(k)$。
+于是
+\[
+\boxed{u(x,y)=f*P_y(x)},\qquad
+\boxed{P_y(x)=\frac{y}{\pi(x^2+y^2)}}\quad(y>0).
+\]
+这一泊松解在适当有界性假设和函数类中唯一；零边值的非有界调和解可另外存在，不能只用零边值就断言唯一。
+（3）$P_y$ 质量为 $1$，且
+$P_y(x)=y^{-1}P_1(x/y)$，
+故
+$\boxed{P_y\to\delta}$ 于 $\mathcal S'$，也给出 $f*P_y\to f$ 的相应初值回归。
+
+\Sol{3.111}
+（1）若 $f\in L^2$，对每个 $y>0$，
+$\widehat u=e^{-|k|y}\widehat f$；
+对任意 $m,n\ge0$，乘子
+$(-ik)^m(-|k|)^n e^{-|k|y}$ 有界并在乘 $\widehat f$ 后属于 $L^1\cap L^2$。
+因此 $u(\cdot,y)\in C^\infty\cap L^2$，并对 $x,y$ 所有混合阶导数均连续。
+（2）$\widehat f(k)=\pi e^{-|k|}$，所以
+$\widehat u(k,y)=\pi e^{-(1+y)|k|}$，
+\[
+\boxed{u(x,y)=\frac{1+y}{x^2+(1+y)^2}}.
+\]
+这与复分析泊松积分的结果相符。
+（3）由
+$x^2/(1+x^2)^2=1/(1+x^2)-1/(1+x^2)^2$ 及
+\[
+\mathcal F\!\left[\frac1{(1+x^2)^2}\right]
+=\frac\pi2(1+|k|)e^{-|k|},
+\]
+得
+$\widehat f(k)=\frac\pi2(1-|k|)e^{-|k|}$。
+记 $A=1+y$，则
+\[
+\widehat u(k,y)=\frac\pi2(1-|k|)e^{-A|k|},
+\quad
+\boxed{u(x,y)=\frac12\left[
+\frac A{A^2+x^2}
+-\frac{A^2-x^2}{(A^2+x^2)^2}\right]}.
+\]
+代入 $y=0$ 还原初值，验证常数与符号。
+
+\Sol{3.112}
+（1）对 $k\ne0$，
+零边值 $\widehat u(k,0)=0$ 迫使两个指数项的系数互为相反数：
+\[
+\boxed{\widehat u(k,y)=C(k)(e^{ky}-e^{-ky})}.
+\]
+例如任取 $C\in C_c^\infty(\R)$ 非零，
+对每个固定 $y$，右式仍属于 $C_c^\infty\subset\mathcal S'$，
+逆变换得到非零调和函数且 $u(x,0)=0$。
+因此\emph{仅以每个固定 $y$ 都是缓增分布为条件，并不能推出
+$\operatorname{supp}C\subset\{0\}$}。
+若额外要求解对 $y\to\infty$ 不出现指数增长或在全半平面满足适当统一多项式增长，则要进一步排除非零频率系数；这是原文该断言需要补充的函数空间条件。
+（2）令 $h(k,y)=e^{ky}-e^{-ky}=2\sinh(ky)$，
+有 $h(0,y)=0,h_k'(0,y)=2y,h_k''(0,y)=0$。
+利用
+$h\delta'=h(0)\delta'-h'(0)\delta$，
+$h\delta''=h(0)\delta''-2h'(0)\delta'+h''(0)\delta$，
+取 $C=\delta'$ 得
+$\widehat u=-2y\delta(k)$，故
+$\boxed{u(x,y)=-y/\pi}$；
+取 $C=\delta''$ 得
+$\widehat u=-4y\delta'(k)$，故
+$\boxed{u(x,y)=-2i xy/\pi}$。
+这两者都满足 $u_{xx}+u_{yy}=0$、$u(x,0)=0$，
+但都是非零的多项式增长调和解。
+它们的系数取决于原书的未归一化傅里叶约定；用
+$\mathcal F^{-1}[\delta']=ix/(2\pi)$ 可直接核验。
+
+\Sol{3.113}
+（1）在三维采用 $e^{i\mathbf k\cdot\mathbf x}$，
+并按缓增分布解释非 $L^1$ 因子。
+因为
+$\mathcal F_x[e^{-|x|}]=2/(1+k_1^2)$，
+$\mathcal F_y[y]=-2\pi i\delta'(k_2)$，
+$\mathcal F_z[1]=2\pi\delta(k_3)$，
+所以
+\[
+\boxed{\widehat f(k_1,k_2,k_3)
+=-\frac{8\pi^2 i}{1+k_1^2}
+\delta'(k_2)\delta(k_3)}.
+\]
+（2）对径向 $f(r)$，先积分角变量，得
+\[
+\widehat f(k)=4\pi\int_0^\infty
+r^2 f(r)\frac{\sin(kr)}{kr}\,dr,
+\qquad k=|\mathbf k|>0.
+\]
+于是 $f_1(r)=1/r^2$ 时
+$\widehat f_1(k)=4\pi k^{-1}\int_0^\infty\sin(kr)/r\,dr
+=\boxed{2\pi^2/k}$，
+在 $k=0$ 的分布意义下按局部可积奇性解释。
+对 $f_2(r)=e^{-r}$，用
+$\int_0^\infty re^{-r}\sin(kr)\,dr=2k/(1+k^2)^2$，
+得到
+\[
+\boxed{\widehat f_2(k)=\frac{8\pi}{(1+k^2)^2}}.
+\]
+以上公式的 $2\pi$ 常数取决于本书非酉归一化约定，不能直接套用不同规范的径向傅里叶表。

@@ -1,0 +1,182 @@
+% Original PDF pp.218–220 (printed pp.202–204): all Problems 5.1–5.15.
+% Includes final tagged equation (5.268); no invented solutions.
+\section*{习题}
+\addcontentsline{toc}{section}{习题}
+
+\noindent\textbf{5.1}\quad 利用卷积级数求下列函数在原点处的麦克劳林展开：
+\begin{enumerate}[label=(\alph*)]
+\item $f(z)=\log^2(1-z)$；
+\item $\displaystyle f(z)=\frac{\log(1-z)}{1-z}$。
+\end{enumerate}
+
+\noindent\textbf{5.2}\quad 求下列函数的傅里叶变换：
+\begin{enumerate}[label=(\alph*)]
+\item $f(x)=x^n e^{-x^2/2}$；
+\item $\displaystyle f(x)=\frac{x-\sin x}{x^3}$；
+\item $f(x)=(1+x^2)^{-(1+\nu)/2}$；
+\item $\displaystyle f(x)=\frac1{2-2x-x^2}$。
+\end{enumerate}
+\noindent{\footnotesize\textbf{严格分域与可计算的主值结果：}
+5.2(d) 的分母分解为
+$2-2x-x^2=-(x+1-\sqrt3)(x+1+\sqrt3)$，故在
+$r_\pm=-1\pm\sqrt3$ 各有实轴简单极点，原题的普通傅里叶积分不存在。
+如果另行\emph{明确}对两个极点分别采用对称挖孔的柯西主值，
+则按本书 (5.7) 的 $e^{ikx}$ 约定，
+\[
+\operatorname{PV}\int_{\mathbb R}
+\frac{e^{ikx}}{2-2x-x^2}\,\dd x
+=\frac{\pi}{\sqrt3}\operatorname{sgn}(k)\,
+e^{-ik}\sin(\sqrt3\,k),\qquad k\in\mathbb R,
+\]
+并在 $k=0$ 取值 $0$。证明只需对
+$[(x-r_-)^{-1}-(x-r_+)^{-1}]/(2\sqrt3)$
+逐项使用
+$\operatorname{PV}\int e^{ikx}/(x-r)\,\dd x
+=i\pi\operatorname{sgn}(k)e^{ikr}$；
+该公式是题目在\emph{主值解释下}的补充求解，并不擅自将原印
+没有规定的普通积分解释为有限值。\par}
+
+\noindent\textbf{5.3}\quad
+\begin{enumerate}[label=(\alph*)]
+\item 对 $n\in\{3,4,5,6,7,8\}$，求
+\[
+ f_n(x)=\left(\frac{\sin x}{x}\right)^n
+\]
+的傅里叶变换，并在每种情形中都表达为显式的偶函数。
+\item 精确求出
+\[
+S_8=\sum_{n=-\infty}^{\infty}\left(\frac{\sin n}{n}\right)^8.
+\]
+\noindent{\footnotesize\textbf{零点的连续延拓：}原题的求和范围含 $n=0$，但该项按字面是 $0/0$。须采用 $\lim_{x\to0}\sin x/x=1$ 的连续延拓，规定 $n=0$ 项为 $1$，否则 $S_8$ 未定义。\par}
+\end{enumerate}
+
+\noindent\textbf{5.4}\quad 验证式~\eqref{eq:5.39} 中洛伦兹函数的卷积结果。
+
+\noindent\textbf{5.5}\quad 对下列两组函数，分别使用直接积分和傅里叶卷积定理计算 $f*g$：
+\begin{enumerate}[label=(\alph*)]
+\item
+\[
+f(x)=\frac{a}{\pi(a^2+x^2)},\qquad
+g(x)=\frac1{b\sqrt\pi}e^{-x^2/b^2};
+\]
+\item
+\[
+f(t)=g(t)=
+\begin{cases}
+T+t,&t\in[-T,0],\\
+T-t,&t\in[0,T],\\
+0,&t\notin[-T,T].
+\end{cases}
+\]
+\end{enumerate}
+
+\noindent\textbf{5.6}\quad
+\begin{enumerate}[label=(\alph*)]
+\item 直接使用留数定理证明式~\eqref{eq:5.87}。
+\item 先求
+\[
+f(x)=\frac{\sin(x+iy)}{x+iy}
+\]
+的傅里叶变换，再用帕塞瓦尔等式证明式~\eqref{eq:5.87}。
+\end{enumerate}
+
+\noindent\textbf{5.7}\quad 在计算复变量误差函数时，我们选择先沿实轴从 $0$ 到 $x$，再从 $x$ 沿虚轴方向到达 $z=x+iy$。请换一条路径：先从 $0$ 沿虚轴到 $iy$，再从 $iy$ 沿水平线到 $x+iy$，重复类似计算。
+\noindent{\footnotesize\textbf{原印校勘：}英语原文第二段写作 “from $iy$ to $x+iy$ parallel to the imaginary axis”，显然与端点几何不符，应为平行实轴；译文据端点改为水平路径。\par}
+
+\noindent\textbf{5.8}\quad 使用拉普拉斯变换求解初值问题
+\[
+\ddot x+2a\dot x+a^2x=\sin(\omega t),\qquad
+x(0)=\dot x(0)=0.
+\]
+
+\noindent\textbf{5.9}\quad 按正文讨论求解热方程，但把 (5.158) 中的边界条件改为
+$\alpha(t)=\cos(\omega t)$。这是一个困难但值得完成的计算；最好在拉普拉斯变换域工作，而不是直接使用卷积结果。
+
+\noindent\textbf{5.10}\quad 求解具有径向对称性的热方程
+\[
+\frac{\partial^2u}{\partial r^2}
++\frac1r\frac{\partial u}{\partial r}
+=\frac{\partial u}{\partial t},
+\]
+条件为
+\[
+u(1,t)=1,\qquad
+\lim_{r\to\infty}u(r,t)=0,\qquad
+u(r,0)=0\quad(r>1).
+\]
+结果应在定性上与正文中推得的 $\operatorname{erfc}$ 解相似。
+
+\noindent\textbf{5.11}\quad 求下列积分：
+\begin{enumerate}[label=(\alph*)]
+\item
+\[
+\int_0^1[t(1-t)]^{-1/2}
+e^{-a^2/t}e^{-b^2/(1-t)}\,\dd t;
+\]
+\item
+\[
+\int_0^1 t^{-3/2}(1-t)^{-1/2}
+e^{-a^2/t}e^{-b^2/(1-t)}\,\dd t;
+\]
+\noindent{\footnotesize\textbf{严格的参数分域和求值：}
+对实参数 $a,b$，(a) 的积分在全部参数下收敛，
+可由 $t=(1+u^2)^{-1}$ 或卷积公式得到
+\[
+\int_0^1[t(1-t)]^{-1/2}
+e^{-a^2/t-b^2/(1-t)}\,\dd t
+=\pi\operatorname{erfc}(|a|+|b|).
+\]
+对 $a\ne0$ 在局部一致可积支配下对 $a$ 求导，
+得到原题(b)真正的普通积分闭式
+\[
+\boxed{\displaystyle
+\int_0^1t^{-3/2}(1-t)^{-1/2}
+e^{-a^2/t-b^2/(1-t)}\,\dd t
+=\frac{\sqrt\pi}{|a|}e^{-(|a|+|b|)^2}.}
+\]
+当 $a=0$（任意有限实数 $b$）时，(b) 在
+$t\downarrow0$ 按 $t^{-3/2}$ 发散，不能把右侧形式极限当作有限值。
+原书没有限定参数范围，因此保留原题并附上有效的精确分域解。\par}
+\item
+\[
+\int_0^1\log t\,\log(1-t)\,\dd t.
+\]
+\end{enumerate}
+
+\noindent\textbf{5.12}\quad 不使用正文关于伸缩指数的推导，直接求出
+$s^{-3/2}e^{-\sqrt s}$ 的逆拉普拉斯变换。
+
+\noindent\textbf{5.13}\quad 求以下拉普拉斯变换的逆变换（$b\in\mathbb R$）：
+\begin{enumerate}[label=(\alph*)]
+\item $\displaystyle F(s)=e^{-\sqrt{s(s+b)}}$；
+\item $\displaystyle F(s)=s^{-3/2}e^{-\sqrt{s(s+b)}}$。
+\end{enumerate}
+
+\noindent\textbf{5.14}\quad 使用梅林卷积定理验证式~\eqref{eq:5.258}。
+
+\noindent\textbf{5.15}\quad 原书要求对
+$f,g,h\in L^2(-\infty,\infty)$ 证明下式；
+然而单独这三个假设\emph{不足以保证等式两侧普通积分存在}。
+数学上有效的强条件是先令 $f,g,h\in\mathcal S(\mathbb R)$，
+并在该函数类中证明
+\begin{equation}
+\boxed{\displaystyle
+\int_{-\infty}^{\infty}f(x)g(x)\overline{h(x)}\,\dd x
+=\frac1{4\pi^2}\int_{-\infty}^{\infty}F(k)\,\dd k
+\int_{-\infty}^{\infty}G(k')\overline{H(k+k')}\,\dd k'}.
+\tag{5.268}\label{eq:5.268}
+\end{equation}
+\noindent{\footnotesize\textbf{原题不足的具体反例与严格证明：}
+取 $f=g=h=|x|^{-2/5}\mathbf1_{(0,1)}(x)$。
+则各函数都在 $L^2(\mathbb R)$，因为
+$\int_0^1x^{-4/5}\,\dd x=5$；但是
+$f g\overline h=x^{-6/5}\mathbf1_{(0,1)}$ 不可积，
+故原印 $L^2$ 假设下等式左侧甚至没有有限值。
+若三者都属于 Schwartz 类，取本书的
+$F(k)=\int f(x)e^{ikx}\,\dd x$ 约定，
+则 $\widehat{fg}(q)=(2\pi)^{-1}
+\int F(k)G(q-k)\,\dd k$，经 Plancherel 和
+变量替换 $q=k+k'$ 得到 (5.268)；
+两重积分此时绝对收敛，复共轭不可遗漏。
+对一般 $L^2$ 情形不能直接用密度论证把它升级成普通积分等式，
+须另加三函数乘积的可积条件和频域配对解释。\par}

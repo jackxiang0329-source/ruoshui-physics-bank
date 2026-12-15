@@ -1,0 +1,82 @@
+% 原 PDF 170--172 页，第7章 §7.7 全部10道章末习题。以原PDF页面图像复核积分限与分式。
+\section{习题}
+在本组习题中，$C(z_0,r)$ 表示以 $z_0$ 为圆心、$r$ 为半径的圆周，作为从 $z_0+r$ 出发、最后回到该点、逆时针绕行一周的简单闭积分围道。
+\begin{enumerate}
+\item 设 $\gamma_1,\gamma_2$ 是起点同为 $z_0$、终点同为 $z_1$ 的两条路径，且存在一个星形区域 $G$，同时包含两条路径的轨迹，函数 $f$ 在 $G$ 上正则。证明
+\[
+ \int_{\gamma_1}f(z)\,dz=\int_{\gamma_2}f(z)\,dz.
+\]
+
+\item \begin{enumerate}
+\item 仔细画出路径 $\gamma(t)=t+(1-t^3)i$（$0\le t\le1$）和四分之一圆弧 $\delta(t)=e^{\pi i(1/2-t)}$（$0\le t\le1/2$）。
+\item 写出并化简 $\displaystyle\int_\gamma z^{-1}\,dz$ 的定义式。
+\item 找到一个星形区域，使其包含 $\gamma,\delta$ 的轨迹，且 $z^{-1}$ 在该区域正则。
+\item 由此求值
+\[
+ \int_0^1\frac{1+2t^3}{1+t^2-2t^3+t^6}\,dt.
+\]
+\end{enumerate}
+
+\item 求下列积分：
+\begin{enumerate}
+\item $\displaystyle\int_{C(-3,3)}\frac{\sin(\pi z/8)}{z^3-2z+4}\,dz$；
+\item $\displaystyle\int_{C(3i,3)}\frac{\sin(\pi z/8)}{z^3-2z+4}\,dz$；
+\item $\displaystyle\int_\gamma\frac{\sin(\pi z/8)}{z^3-2z+4}\,dz$，
+其中 $\gamma$ 按逆时针方向，由圆周 $C(3,3)$ 的下半圆弧及其边界直径 $[0,6]$ 构成。第 (b)、(c) 问的答案不必化简。
+\end{enumerate}
+
+\item 求下列两个积分：
+\[
+ \int_{C(-2i,1)}\frac{z^3}{z+4i}\,dz,\qquad
+ \int_{C(-2i,3)}\frac{z^3}{z+4i}\,dz.
+\]
+
+\item 求下列两个积分：
+\[
+ \int_{C(3i,2)}\frac{e^z}{\sin z}\,dz,\qquad
+ \int_{C(2,1)}\frac{e^z}{(z-\pi/2)\sin z}\,dz.
+\]
+
+\item 求下列两个积分：
+\[
+ \int_{C(2i,2)}\frac{\cos(\pi iz/4)}{z^2+1}\,dz,\qquad
+ \int_{C(0,1)}\frac{ze^z}{z^3-2z^2+9z-18}\,dz.
+\]
+
+\item \begin{enumerate}
+\item 仔细画出路径 $\gamma,\alpha$：
+\[
+ \gamma(t)=t+i(1-t^2)\quad(-1\le t\le1),\qquad
+ \alpha(t)=e^{-\pi it}\quad(1\le t\le2).
+\]
+\item 验证
+\[
+ \int_\gamma\frac1z\,dz
+ =\int_{-1}^{1}\frac{(2t^3-t)-i(t^2+1)}{t^4-t^2+1}\,dt.
+\]
+\item 找到一个包含这两条路径轨迹、且 $f(z)=1/z$ 在其上正则的星形区域。（画出清楚的示意图即可。）
+\item 由此求值
+\[
+ \int_{-1}^{1}\frac{t^2+1}{t^4-t^2+1}\,dt.
+\]
+\end{enumerate}
+
+\item 利用柯西积分公式计算：
+\begin{enumerate}
+\item $\displaystyle\int_{C(0,3)}\frac{(z+i)\cos(\pi z)}{z}\,dz$；
+\item $\displaystyle\int_{C(-i,1)}\frac{z^4+3iz^2-z+2i+1}{4z+i}\,dz$；
+\item $\displaystyle\int_{C(-2-i,2)}\frac{e^{\sin z}}{z^2-9}\,dz$。
+\end{enumerate}
+
+\item 必要时使用例题 7.6.4(3) 的技术，计算：
+\begin{enumerate}
+\item $\displaystyle\int_{C(1,1)}\frac{\sin(\pi z/3)}{16z^4-81}\,dz$；
+\item $\displaystyle\int_{C(1,1)}\frac{\cos(\pi z/3)}{(16z^4-81)^2}\,dz$。
+\end{enumerate}
+
+\item 利用柯西积分公式计算
+\[
+ \int_{C(4,4)}\frac{1-\cos(2\pi z)}{(z^3-1)^3}\,dz.
+\]
+\emph{提示：}重新思考例题 7.6.4(3) 中的论证。
+\end{enumerate}

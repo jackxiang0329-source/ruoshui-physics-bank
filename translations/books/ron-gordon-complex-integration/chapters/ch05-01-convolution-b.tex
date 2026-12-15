@@ -1,0 +1,152 @@
+% 原 PDF 第 168–171 页；原书式 (5.53)–(5.67)。
+对于式~\eqref{eq:5.52} 的四项积分，单独拆开后会出现 $1/\omega^3$ 与 $1/\omega^2$。严格说来，含有 $1/\omega^2$ 的各项不能作为普通柯西主值积分；因此式~\eqref{eq:5.54}–(5.63) 统一改写为在 $|\omega|>\varepsilon$ 上的\emph{共同对称挖孔积分}。含 $1/\varepsilon$ 的表达式须作为 $\varepsilon\downarrow0$ 的渐近展开，绝不能误读成已经收敛的有限主值。只有按 (5.52) 合并各项后，发散部分才会相消而得到 (5.64) 的正确有限结果。
+
+先考虑第一项，令 $s=3T-t$：
+\begin{equation}
+ \oint_C\left(\frac1{z^3}-i\frac{2T}{z^2}\right)e^{isz}\,\dd z.
+\tag{5.53}\label{eq:5.53}
+\end{equation}
+当 $s>0$，围道如图 5.1；当 $s<0$，改用图 5.2 的下半平面围道。对 $s>0$，沿实轴（避开原点）与原点附近的小半圆的贡献为
+\begin{equation}
+\begin{aligned}
+ \oint_C\left(\frac1{z^3}-i\frac{2T}{z^2}\right)e^{isz}\,\dd z
+={}&\int_{|\omega|>\varepsilon}
+\left(\frac1{\omega^3}-i\frac{2T}{\omega^2}\right)e^{is\omega}\,\dd\omega\\
+&+i\varepsilon\int_\pi^0 e^{i\phi}
+\left(\frac1{\varepsilon^3e^{3i\phi}}
+-i\frac{2T}{\varepsilon^2e^{2i\phi}}\right)
+e^{is\varepsilon e^{i\phi}}\,\dd\phi .
+\end{aligned}
+\tag{5.54}\label{eq:5.54}
+\end{equation}
+无穷远大圆弧因若尔当引理消失。柯西定理使闭路积分为零，因此
+\begin{equation}
+\begin{aligned}
+\int_{|\omega|>\varepsilon}
+\left(\frac1{\omega^3}-i\frac{2T}{\omega^2}\right)e^{is\omega}\,\dd\omega
+=-i\varepsilon\int_\pi^0 e^{i\phi}
+\left(\frac1{\varepsilon^3e^{3i\phi}}
+-i\frac{2T}{\varepsilon^2e^{2i\phi}}\right)
+e^{is\varepsilon e^{i\phi}}\,\dd\phi.
+\end{aligned}
+\tag{5.55}\label{eq:5.55}
+\end{equation}
+把右侧第一部分的指数展开：
+\begin{equation}
+\begin{aligned}
+-\frac{i}{\varepsilon^2}\int_\pi^0
+e^{-2i\phi}\left[1+is\varepsilon e^{i\phi}
+-\frac12s^2\varepsilon^2e^{2i\phi}+\cdots\right]\dd\phi
+=\frac{2is}{\varepsilon}-\frac{i\pi s^2}{2}+O(\varepsilon).
+\end{aligned}
+\tag{5.56}\label{eq:5.56}
+\end{equation}
+第二部分同样展开：
+\begin{equation}
+-\frac{2T}{\varepsilon}\int_\pi^0
+e^{-i\phi}\left[1+is\varepsilon e^{i\phi}+\cdots\right]\dd\phi
+=-\frac{4iT}{\varepsilon}+2\pi iTs+O(\varepsilon).
+\tag{5.57}\label{eq:5.57}
+\end{equation}
+两部分相加得到（$s=3T-t>0$）
+\begin{equation}
+\int_{|\omega|>\varepsilon}
+\left(\frac1{\omega^3}-i\frac{2T}{\omega^2}\right)e^{i(3T-t)\omega}\,\dd\omega
+=\frac{2i(T-t)}{\varepsilon}
++\frac{\pi i}{2}(3T-t)(T+t)+O(\varepsilon).
+\tag{5.58}\label{eq:5.58}
+\end{equation}
+当 $t>3T$，改为下半平面围道，绕原点的小圆辐角从 $\pi$ 走到 $2\pi$：
+\begin{equation}
+\begin{aligned}
+\int_{|\omega|>\varepsilon}
+\left(\frac1{\omega^3}-i\frac{2T}{\omega^2}\right)e^{i(3T-t)\omega}\,\dd\omega
+=-i\varepsilon\int_\pi^{2\pi}e^{i\phi}
+\left(\frac1{\varepsilon^3e^{3i\phi}}
+-i\frac{2T}{\varepsilon^2e^{2i\phi}}\right)
+e^{i(3T-t)\varepsilon e^{i\phi}}\,\dd\phi.
+\end{aligned}
+\tag{5.59}\label{eq:5.59}
+\end{equation}
+原书合并两种情形：
+\begin{equation}
+\begin{aligned}
+\frac{T}{2\pi i}\int_{|\omega|>\varepsilon}
+\left(\frac1{\omega^3}-i\frac{2T}{\omega^2}\right)
+e^{i(3T-t)\omega}\,\dd\omega
+=\frac{T(T-t)}{\pi\varepsilon}
++\frac14(3T^3+2T^2t-Tt^2)\operatorname{sgn}(3T-t)+O(\varepsilon).
+\end{aligned}
+\tag{5.60}\label{eq:5.60}
+\end{equation}
+这一项包含 $1/\varepsilon$。另外三个积分的计算相似，留给习题；原书列出的结果依次为
+\begin{equation}
+\begin{aligned}
+\frac{T}{2\pi i}\int_{|\omega|>\varepsilon}
+\left(\frac1{\omega^3}-i\frac{2T}{\omega^2}\right)
+e^{i(2T-t)\omega}\,\dd\omega
+=-\frac{Tt}{\pi\varepsilon}
++\frac14(4T^3-Tt^2)\operatorname{sgn}(2T-t)+O(\varepsilon);
+\end{aligned}
+\tag{5.61}\label{eq:5.61}
+\end{equation}
+\begin{equation}
+\frac{T}{2\pi i}\int_{|\omega|>\varepsilon}
+\frac{e^{i(T-t)\omega}}{\omega^3}\,\dd\omega
+=\frac{T(T-t)}{\pi\varepsilon}
+-\frac14T(t-T)^2\operatorname{sgn}(T-t)+O(\varepsilon);
+\tag{5.62}\label{eq:5.62}
+\end{equation}
+\begin{equation}
+\frac{T}{2\pi i}\int_{|\omega|>\varepsilon}
+\frac{e^{-it\omega}}{\omega^3}\,\dd\omega
+=-\frac{Tt}{\pi\varepsilon}
+-\frac14Tt^2\operatorname{sgn}(-t)+O(\varepsilon).
+\tag{5.63}\label{eq:5.63}
+\end{equation}
+最后按式~\eqref{eq:5.52} 的正负号组合时，所有 $1/\varepsilon$ 项抵消，得到
+\begin{equation}
+\begin{aligned}
+(f*g)(t)={}&
+\frac14(3T^3+2T^2t-Tt^2)\operatorname{sgn}(3T-t)
+-\frac14(4T^3-Tt^2)\operatorname{sgn}(2T-t)\\
+&-\frac14(-T^3+2T^2t-Tt^2)\operatorname{sgn}(T-t)
++\frac14Tt^2\operatorname{sgn}(t).
+\end{aligned}
+\tag{5.64}\label{eq:5.64}
+\end{equation}
+\noindent{\footnotesize\textbf{数学核验提示：}原印 (5.64) 的第三项在 OCR 层容易误读；本稿按分段卷积 (5.48) 的连续性和临界区间反算第三项符号。式~\eqref{eq:5.60}–(5.63) 属于以共同挖孔半径正则化的形式表达，不能把各项直接视为存在的普通 Cauchy 主值。对最终结果可独立以 (5.48) 检验。\par}
+这一例子说明：对有限支撑信号，卷积定理把几何重叠问题转化为代数求逆，尽管有时也会遇到需要精确抵消的形式发散项。
+
+\subsection*{希尔伯特变换也是一种卷积}
+回忆第四章的希尔伯特变换和式~\eqref{eq:5.19}，书中写成
+\begin{equation}
+\begin{aligned}
+u(\omega)
+&=\frac1\pi\operatorname{PV}\int_{-\infty}^{\infty}
+\frac{v(\omega')}{\omega'-\omega}\,\dd\omega'\\
+&=\frac1\pi\int_{-\infty}^{\infty}
+V(t)\,i\pi\operatorname{sgn}(t)e^{i\omega t}\,\dd t\\
+&=i\left[\int_0^\infty V(t)e^{i\omega t}\,\dd t
+-\int_0^\infty V(-t)e^{-i\omega t}\,\dd t\right]\\
+&=-2\operatorname{Im}\int_0^\infty V(t)e^{i\omega t}\,\dd t .
+\end{aligned}
+\tag{5.65}\label{eq:5.65}
+\end{equation}
+这里
+\begin{equation}
+V(t)=\frac1{2\pi}\int_{-\infty}^{\infty}
+v(\omega)e^{-i\omega t}\,\dd\omega
+\tag{5.66}\label{eq:5.66}
+\end{equation}
+是解析信号虚部的时间域表示。原印以 $V(-t)=V(t)$ 解释最后一步，但对于一般实值 $v(\omega)$，由 (5.66) 实际得到的是厄米对称性 $V(-t)=\overline{V(t)}$，不一定为偶函数。因而在 $v$ 实值、$\omega$ 实数且积分存在时，第二个单侧积分恰为第一个的复共轭，才可推出末行 $-2\operatorname{Im}$；对一般复值 $v$，末行不成立。已用非偶实高斯信号独立验证这一修正。
+
+\subsection*{帕塞瓦尔等式}
+由于傅里叶逆变换的核（除归一化因子外）是正变换核的共轭，因此在 $f\in L^2(\mathbb R)$ 时具有帕塞瓦尔等式：
+\begin{equation}
+\boxed{\displaystyle
+\int_{-\infty}^{\infty}|f(x)|^2\,\dd x
+=\frac1{2\pi}\int_{-\infty}^{\infty}|F(k)|^2\,\dd k}.
+\tag{5.67}\label{eq:5.67}
+\end{equation}
+有了它，只需求出一对傅里叶变换，就可以将某些十分困难的实积分化为简单积分。

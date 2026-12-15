@@ -1,0 +1,18 @@
+% Figure 4.2, pole z=i*pi on left vertical side.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.95,>=Stealth]
+\draw[gray!65,->] (-.4,0)--(5.5,0);
+\draw[gray!65,->] (0,-.4)--(0,3.8);
+\draw[very thick] (0,0)--(5,0) node[midway,below] {$\gamma_1$};
+\draw[very thick] (5,0)--(5,3.4) node[midway,right] {$\gamma_2$};
+\draw[very thick] (5,3.4)--(0,3.4) node[midway,above] {$\gamma_3$};
+\draw[very thick] (0,3.4)--(0,2.03) node[midway,left] {$\gamma_4$};
+\draw[very thick] (0,2.03) arc[start angle=90,end angle=-90,radius=.33];
+\draw[very thick] (0,1.37)--(0,0) node[midway,left] {$\gamma_6$};
+\fill (0,1.70) circle (1.7pt) node[left] {$i\pi$};
+\node at (.8,1.7) {$\gamma_5$};
+\node[below] at (5,0) {$R$};
+\node[above] at (0,3.4) {$2\pi i$};
+\end{tikzpicture}
+\caption{矩形左侧边上有简单极点 $z=i\pi$，用半圆凹口绕行。}
+\label{fig:gordon-ch04-edge}\end{figure}

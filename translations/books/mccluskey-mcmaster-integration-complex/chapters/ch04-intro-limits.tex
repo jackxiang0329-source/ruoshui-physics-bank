@@ -1,0 +1,167 @@
+% 对照原 PDF 76--80 页（印刷页 63--67），第 4 章导言及 4.2.1--4.2.9。
+\chapter{复函数}
+\section{引言}
+首先，我们同意自己已经知道如何用一个数减去另一个数，也知道两个数 $t,u$ 之差是什么意思（尽管这里有一点无关紧要的歧义：究竟是 $t-u$ 还是 $u-t$）。
+
+现在考虑这样一句话：“一个数的模就是它到零的距离，而两个数之间的距离就是它们的差的模。”
+
+我们可以从两个不同的立场理解这句话。一方面，可以从代数出发（已经知道模的计算公式），把它看作对几何概念“距离”的定义；另一方面，如果先站稳几何的立场（包括对距离的理解），就可以用它定义代数概念“模”。和往常一样，采用哪种态度并不重要；这又是代数与几何相互滋养的一个小例子。二者在这里并无冲突：一方能够为另一方想要表达的内容提供补充或替代的见解。
+
+这会影响极限和连续性等概念，因为我们可以很方便地用距离语言表达数列极限的定义：数列 $(t_n)_{n\in\N}$ 收敛到极限 $L$，是指对于每个正的“容限”$\varepsilon$，只要让 $n$ 达到或超过某个正整数“门槛”$n_\varepsilon$，就能保证 $t_n$ 与 $L$ 之间的距离小于 $\varepsilon$。继续这样做，也能同样自然地用距离表述函数 $f$ 在点 $p$ 的极限为 $L$：对每个 $\varepsilon>0$，只要使 $t$ 与 $p$ 的距离小于某个经过仔细确定的正数 $\delta$（但仍要求 $t\ne p$），就能保证 $f(t)$ 与 $L$ 的距离小于 $\varepsilon$。有了这些，$f$ 在 $p$ 处连续仍可表示为 $t\to p$ 时 $f(t)$ 的极限等于 $f(p)$。甚至先前定义的 $f$ 在 $p$ 处可导，即
+\[
+ \frac{f(t)-f(p)}{t-p}
+\]
+在 $t\to p$ 时有极限，也不会带来新的困难，只要式中的除法有意义即可。
+
+请注意，我们在这段引言中并未说这些“数”究竟是实数还是复数，因为这并不重要：一旦明确了点之间的距离——不管这些点是哪类对象——数列极限、函数极限和函数连续性的定义就会像此前复习的那样自然建立；只要除法有意义，可导性的定义也同样如此。
+
+这是本章的两个核心信息之一：凡是曾经期待或担忧复数上的函数极限、连续性和可导性会立刻带来全新而刺激的挑战的人，都要失望或松一口气了；即将给出的复函数定义，以及在它们之上建立的初步理论，几乎与实函数的对应内容完全相同\footnote{不过务必记住，复数不支持实数中经常很有用的“小于、大于、左、右、递增、递减”等顺序概念。例如在复平面上，绝不能把 $|t-p|<\delta$ 改写为 $p-\delta<t<p+\delta$，或把 $|f(t)-L|<\varepsilon$ 改写为 $L-\varepsilon<f(t)<L+\varepsilon$；也不能试图把 $\lim_{z\to p}f(z)$ 拆成从“左边”或“右边”趋于 $p$ 的极限。这些做法对于复数及复函数都没有意义。}。
+
+\section{极限、连续性与可导性（再谈）}
+\subsection{定义}
+\emph{复函数}是从复数集 $\C$ 的某个子集 $A$ 到 $\C$ 的某个子集 $B$ 的映射。也就是说，它是一种规则，使我们能够为 $A$ 中的每个复数 $z$ 唯一确定 $B$ 中与之“对应”的一个数。集合 $A,B$ 分别称为函数的\emph{定义域}和\emph{陪域}。记号
+\[
+ f:A\longrightarrow B
+\]
+表示 $f$ 是从定义域 $A$ 到陪域 $B$ 的复函数；$f(z)$ 则表示与典型元素 $z\in A$ 对应的 $B$ 中元素。我们关注的大多数映射都由某种计算公式具体给出。此时，除非另有说明，默认定义域是所有使公式有意义并产生复数结果的复数 $z$ 组成的集合，默认陪域则是整个 $\C$。
+
+与实函数一样，复函数极限有两种有用、不同而完全等价的定义方式。
+
+\subsection{定义：通过数列定义复函数极限}
+如果对于 $A\setminus\{w\}$ 中任意满足 $z_n\to w$ 的数列 $(z_n)_{n\in\N}$，都有 $f(z_n)\to L$，就说当 $z$ 趋于（或收敛于）$w$ 时，复函数 $f:A\to B$ 趋于（或收敛于）$\C$ 中的极限 $L$。此时记为
+\[
+ \lim_{z\to w}f(z)=L,
+\]
+也可以写作 $f(z)\to L$（当 $z\to w$）。\footnote{译者注：此处及下文的 $\varepsilon$--$\delta$ 极限定义，均应约定 $w$ 是 $A\setminus\{w\}$ 的聚点。否则在孤立点处没有来自穿孔定义域的趋近数列，两种定义对任意极限值 $L$ 均空真，极限不唯一。}
+
+\subsection{例题}
+利用 4.2.2 求极限
+\[
+ \lim_{z\to2}\frac{z^3-8}{z^5-32}.
+\]
+
+\noindent\textbf{部分解答}\quad 默认定义域是整个 $\C$ 去掉分母的零点，即 $32$ 的五个不同五次方根（见 2.4.8）。
+\begin{center}
+\begin{tikzpicture}[x=.75cm,y=.75cm,>=stealth]
+% 原PDF第78页五次根图：必须含五条红色径向线与 w(k) 编号。
+\draw[gray!45,thin] (-2.85,-2.85) rectangle (3.5,2.85);
+\draw[->] (-2.7,0)--(2.7,0);
+\draw[->] (0,-2.6)--(0,2.6);
+\draw[blue!70!black,thick] (0,0) circle (2);
+\foreach \k in {0,...,4}{
+ \draw[red!75!black] (0,0)--({2*cos(72*\k)},{2*sin(72*\k)});
+ \fill[blue!70!black] ({2*cos(72*\k)},{2*sin(72*\k)}) circle (2pt);
+}
+\node[below left] at (0,0) {$0$};
+\node[above,font=\small] at (2,0) {$w(0)=2$};
+\node[above right] at ({2*cos(72)},{2*sin(72)}) {$w(1)$};
+\node[above] at ({2*cos(144)},{2*sin(144)}) {$w(2)$};
+\node[below] at ({2*cos(216)},{2*sin(216)}) {$w(3)$};
+\node[below right] at ({2*cos(288)},{2*sin(288)}) {$w(4)$};
+\end{tikzpicture}
+\end{center}
+若 $(z_n)$ 是定义域中任意满足 $z_n\to2$ 的数列，则
+\[
+ f(z_n)=\frac{z_n^3-8}{z_n^5-32}.
+\]
+从这里开始，完全照搬 3.2.2 的论证便可得出 $z\to2$ 时 $f(z)\to3/20$。最重要的一点，恰恰是两种论证完全相同。
+
+\subsection{定义：用 $\varepsilon$--$\delta$ 语言定义复函数极限}
+如果对于每个正实数 $\varepsilon$，都能找到正数 $\delta$，使得
+\[
+ z\in A,\quad0<|z-w|<\delta
+ \quad\Longrightarrow\quad |f(z)-L|<\varepsilon,
+\]
+就说复函数 $f:A\to B$ 在 $z\to w$ 时趋于极限 $L\in\C$。仍记为 $\lim_{z\to w}f(z)=L$，或 $f(z)\to L$（当 $z\to w$）。
+
+\subsection{例题}
+设
+\[
+ f(z)=\frac{(z^2+1)^2}{|z-i|},
+\]
+用 $\varepsilon$--$\delta$ 论证证明 $z\to i$ 时 $f(z)\to0$。
+
+\noindent\textbf{解}\quad $f$ 的定义域是除 $i$ 以外的整个 $\C$。现在
+\[
+ \begin{aligned}
+ |f(z)-0|
+ &=\left|\frac{(z^2+1)^2}{|z-i|}\right|
+ =\left|\frac{(z+i)^2(z-i)^2}{|z-i|}\right|\\
+ &=\frac{|z+i|^2|z-i|^2}{|z-i|}
+ =|z+i|^2|z-i|.
+ \end{aligned}
+\]
+如果先试着保证 $|z-i|<1$，则
+\[
+ |z+i|=|z-i+2i|\le|z-i|+|2i|<1+2=3,
+\]
+从而 $|z+i|^2|z-i|<3^2|z-i|=9|z-i|$。任给 $\varepsilon>0$，只要进一步保证 $|z-i|<\varepsilon/9$，便有 $9|z-i|<\varepsilon$。因此取
+\[
+ \delta=\min\left\{1,\frac{\varepsilon}{9}\right\}>0,
+\]
+就能由 $0<|z-i|<\delta$ 推出 $|f(z)-0|<\varepsilon$，证毕。
+
+\subsection{定理：复函数极限的代数运算}
+设 $f,g$ 是两个复函数，$K$ 是复常数，且当 $z\to w$ 时 $f(z)\to L$、$g(z)\to M$。则
+\begin{enumerate}
+\item $f(z)+g(z)\to L+M$；
+\item $f(z)-g(z)\to L-M$；
+\item $Kf(z)\to KL$；
+\item $f(z)g(z)\to LM$；
+\item $|f(z)|\to|L|$；
+\item 若 $M\ne0$，则 $\dfrac{f(z)}{g(z)}\to\dfrac LM$。
+\end{enumerate}
+上述极限均指 $z\to w$。请注意，这里没有关于跨越不等式取复函数极限的定理，也没有复函数极限的夹逼原理！一旦讨论的数变为复数，这些想法就失去了意义。
+
+有时需要讨论复函数 $f(z)$ 的极限，但不是当 $z$ 非常接近某个关注点 $w$，而是当 $z$ 距离这样的中心越来越远时。这类极限称为“$z$ 趋于无穷大时的极限”，也称“$|z|$ 趋于无穷大时的极限”。下面给出严格表述。
+
+\subsection{定义}
+设复函数 $f$ 的定义域 $A$ 包含距原点任意远的点，且 $L\in\C$。如果对每个 $\varepsilon>0$，都存在（足够大的）正数 $K_\varepsilon$，使得
+\[
+ z\in A,\quad |z|>K_\varepsilon
+ \quad\Longrightarrow\quad |f(z)-L|<\varepsilon,
+\]
+就称 $|z|\to\infty$ 时 $f(z)\to L$，记为
+\[
+ \lim_{|z|\to\infty}f(z)=L.
+\]
+非正式地说，只要让 $z$ 离原点足够远，就能让 $f(z)$ 任意接近 $L$。
+
+\subsection{例题}
+证明函数
+\[
+ f(z)=e^{z-3|z|}
+\]
+在 $|z|\to\infty$ 时趋于 $0$。
+
+\noindent\textbf{解}\quad 首先注意
+\[
+ |e^z|=|e^{\Re z+i\Im z}|=|e^{\Re z}|\,|e^{i\Im z}|=e^{\Re z}.
+\]
+其次，
+\[
+ \Re(z-3|z|)=\Re z-3|z|\le |z|-3|z|=-2|z|,
+\]
+因而
+\[
+ |e^{z-3|z|}|=e^{\Re z-3|z|}\le e^{-2|z|}.
+\]
+任给 $\varepsilon>0$，选择任意满足
+\[
+ K_\varepsilon>0,\qquad K_\varepsilon>-\tfrac12\log\varepsilon
+\]
+的数，则
+\[
+ |z|>K_\varepsilon
+ \Longrightarrow |z|>-\tfrac12\log\varepsilon
+ \Longrightarrow -2|z|<\log\varepsilon
+ \Longrightarrow e^{-2|z|}<\varepsilon.
+\]
+因此 $|f(z)-0|<\varepsilon$，结论得证。
+
+\subsection{定义}
+复函数 $f:A\to B$ 在点 $w\in A$ 处\emph{连续}\footnote{原书的 non-isolated point 限制仅针对穿孔邻域的极限表达法。按标准的相对定义域连续性定义，孤立点始终是连续点；下文 4.2.10--4.2.11 的数列及 $\varepsilon$--$\delta$ 表述在孤立点仍成立。不能误以为孤立点必不连续。}，是指
+\[
+ \lim_{z\to w}f(z)=f(w),
+\]
+或等价地，$f(z)\to f(w)$（当 $z\to w$）。

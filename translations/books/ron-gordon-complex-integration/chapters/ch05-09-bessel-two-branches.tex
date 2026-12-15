@@ -1,0 +1,202 @@
+% Source PDF pp.205–209, source equations (5.209)–(5.229).
+
+\subsection*{迈出贝塞尔函数的一步}
+
+本例考虑一个具有\emph{两个支点}的拉普拉斯逆变换：
+\begin{equation}
+f(t)=\frac1{2\pi i}\int_{\tau_0-i\infty}^{\tau_0+i\infty}
+e^{-\sqrt{s^2+s}}e^{st}\,\dd s .
+\tag{5.209}\label{eq:5.209}
+\end{equation}
+被积函数的根式在 $s=0$ 和 $s=-1$ 有支点，因此不能直接沿一条没有绕行的左半平面半圆闭合。考虑
+\begin{equation}
+\oint_C e^{-\sqrt{z^2+z}}e^{zt}\,\dd z ,
+\tag{5.210}\label{eq:5.210}
+\end{equation}
+围道见图~\ref{fig:gordon-ch5-two-branch}.
+\input{figures/ch05-two-branch.tex}
+其中竖直段 $\gamma_1$ 是逆变换的 $2\pi i$ 倍，$\gamma_4,\gamma_6,\gamma_8$ 在其绕行半径缩小时消失。其余相关路径依次为
+\begin{equation}
+\int_{\gamma_2+\gamma_{10}}e^{-\sqrt{z^2+z}}e^{zt}\,\dd z
+=iR\int_{\pi/2-\arcsin(\tau_0/R)}^{3\pi/2+\arcsin(\tau_0/R)}
+e^{i\theta}e^{-\sqrt{R^2e^{2i\theta}+Re^{i\theta}}}
+e^{tRe^{i\theta}}\,\dd\theta;
+\tag{5.211}\label{eq:5.211}
+\end{equation}
+\begin{equation}
+\int_{\gamma_3}e^{-\sqrt{z^2+z}}e^{zt}\,\dd z
+=e^{i\pi}\int_R^1 e^{\sqrt{x(x-1)}}e^{-xt}\,\dd x;
+\tag{5.212}\label{eq:5.212}
+\end{equation}
+\begin{equation}
+\int_{\gamma_5}e^{-\sqrt{z^2+z}}e^{zt}\,\dd z
+=e^{i\pi}\int_1^0e^{-i\sqrt{x(1-x)}}e^{-xt}\,\dd x;
+\tag{5.213}\label{eq:5.213}
+\end{equation}
+\begin{equation}
+\int_{\gamma_7}e^{-\sqrt{z^2+z}}e^{zt}\,\dd z
+=e^{-i\pi}\int_0^1e^{i\sqrt{x(1-x)}}e^{-xt}\,\dd x;
+\tag{5.214}\label{eq:5.214}
+\end{equation}
+\begin{equation}
+\int_{\gamma_9}e^{-\sqrt{z^2+z}}e^{zt}\,\dd z
+=e^{-i\pi}\int_1^R e^{\sqrt{x(x-1)}}e^{-xt}\,\dd x.
+\tag{5.215}\label{eq:5.215}
+\end{equation}
+在 $R\to\infty$ 时，大圆弧与前面若尔当引理的情形不同：当 $t=1$，它不会完全消失。沿大圆置 $\zeta=e^{i\theta}$ 并在 $R\to\infty$ 时展开
+$\sqrt{R^2\zeta^2+R\zeta}=R\zeta+1/2+O(R^{-1})$，得到
+\begin{equation}
+\begin{aligned}
+\int_{\gamma_2+\gamma_{10}}e^{-\sqrt{z^2+z}}e^{zt}\,\dd z
+&\sim e^{-1/2}R\int_i^{-i}e^{R(t-1)\zeta}\,\dd\zeta\\
+&=-2i\,e^{-1/2}\frac{\sin[R(t-1)]}{t-1}\\
+&=-2\pi i\,e^{-1/2}
+\frac{\sin[R(t-1)]}{\pi(t-1)} .
+\end{aligned}
+\tag{5.216}\label{eq:5.216}
+\end{equation}
+熟悉的分布核
+\[
+\frac{\sin(Rx)}{\pi x}\ \xrightarrow[R\to\infty]{}\ \delta(x)
+\]
+在\emph{分布}意义下成立，而非逐点一致收敛。一个经典归一化关系是
+\begin{equation}
+\int_{-\infty}^{\infty}\frac{\sin[R(t-1)]}{t-1}\,\dd t=\pi ,
+\qquad R>0.
+\tag{5.217}\label{eq:5.217}
+\end{equation}
+因此大圆弧提供
+\begin{equation}
+\int_{\gamma_2+\gamma_{10}}e^{-\sqrt{z^2+z}}e^{zt}\,\dd z
+\longrightarrow-2\pi i\,e^{-1/2}\delta(t-1).
+\tag{5.218}\label{eq:5.218}
+\end{equation}
+这是一项集中于 $t=1$ 的冲激贡献，不能因其在几乎所有固定 $t$ 处为零就忽略。
+
+负实轴 $(-\infty,-1)$ 两侧的路径 $\gamma_3$、$\gamma_9$ 相消，只有两支点之间的 $\gamma_5$、$\gamma_7$ 留下：
+\begin{equation}
+\int_{\gamma_5+\gamma_7}e^{-\sqrt{z^2+z}}e^{zt}\,\dd z
+=-2i\int_0^1\sin\!\sqrt{x(1-x)}\,e^{-xt}\,\dd x.
+\tag{5.219}\label{eq:5.219}
+\end{equation}
+令 $x=\cos^2(\theta/2)$，可将它变为
+\begin{equation}
+\begin{aligned}
+\int_0^1\sin\!\sqrt{x(1-x)}\,e^{-xt}\,\dd x
+&=\frac12e^{-t/2}\int_0^\pi
+\sin\theta\sin\!\left(\frac{\sin\theta}{2}\right)
+e^{-(t/2)\cos\theta}\,\dd\theta\\
+&=\frac14e^{-t/2}\operatorname{Im}
+\int_{-\pi}^{\pi}\sin\theta
+e^{(i/2)\sin\theta}e^{-(t/2)\cos\theta}\,\dd\theta.
+\end{aligned}
+\tag{5.220}\label{eq:5.220}
+\end{equation}
+用 $z=e^{i\theta}$，单位圆积分整理为
+\begin{equation}
+\int_{-\pi}^{\pi}\sin\theta\,
+e^{(i/2)\sin\theta}e^{-(t/2)\cos\theta}\,\dd\theta
+=-\frac12\oint_{|z|=1}
+\frac{z-z^{-1}}z
+\exp\!\left[-\frac14(t-1)z-\frac14(t+1)z^{-1}\right]\dd z .
+\tag{5.221}\label{eq:5.221}
+\end{equation}
+\noindent{\footnotesize\textbf{校勘说明：}原印 (5.221) 中指数的 $z,z^{-1}$ 项随复数相位记号可能出现交换；译稿依据 (5.220) 的 $z=e^{i\theta}$ 直接代数化简重新确认符号，实际计算必须以前一式为依据。\par}
+
+式~\eqref{eq:5.221} 的指数取 $-t\cos\theta/2$，而下述
+正系数展开使用 $+t\cos\theta/2$；两者并不可以无说明地互换。
+但由于被积函数是 $2\pi$ 周期函数，变量替换
+$\theta\mapsto\pi-\theta$ 保持 $\sin\theta$ 不变、
+将 $\cos\theta$ 变号，故严格有
+\[
+\int_{-\pi}^{\pi}\sin\theta\,
+e^{(i/2)\sin\theta-(t/2)\cos\theta}\,\dd\theta
+=\int_{-\pi}^{\pi}\sin\theta\,
+e^{(i/2)\sin\theta+(t/2)\cos\theta}\,\dd\theta.
+\]
+因此可在变号后的等价周期积分里设
+$a=(t+1)/4$、$b=(t-1)/4$，
+研究 $(z-z^{-1})e^{az+bz^{-1}}$ 的洛朗展开：
+\begin{equation}
+\begin{aligned}
+(z-z^{-1})e^{az+bz^{-1}}
+&=(z-z^{-1})\sum_{k=0}^\infty\frac{(az+bz^{-1})^k}{k!}\\
+&=(z-z^{-1})\sum_{k=0}^\infty\sum_{m=0}^{k}
+\frac{a^mb^{k-m}}{m!(k-m)!}z^{2m-k}\\
+&=(z-z^{-1})\sum_{k=0}^\infty b^k\sum_{m=0}^k
+\frac{(a/b)^m}{m!(k-m)!}z^{2m-k}.
+\end{aligned}
+\tag{5.222}\label{eq:5.222}
+\end{equation}
+只有奇数 $k=2j+1$ 可能产生 $z^0$ 项：
+\begin{equation}
+(z-z^{-1})e^{az+bz^{-1}}
+=(z-z^{-1})\sum_{j=0}^\infty b^{2j+1}
+\sum_{m=0}^{2j+1}
+\frac{(a/b)^m}{m!(2j+1-m)!}z^{2m-2j-1}.
+\tag{5.223}\label{eq:5.223}
+\end{equation}
+常数项来自 $m=j$、$m=j+1$。利用第一类修正贝塞尔函数
+$I_1$ 的幂级数，可以得到
+\begin{equation}
+\int_{-\pi}^\pi\sin\theta\,
+e^{(i/2)\sin\theta}e^{(t/2)\cos\theta}\,\dd\theta
+=-i\pi\frac{b-a}{\sqrt{ab}}I_1(2\sqrt{ab}).
+\tag{5.224}\label{eq:5.224}
+\end{equation}
+把 $a=(t+1)/4,b=(t-1)/4$ 代回，有
+\begin{equation}
+\int_0^1\sin\!\sqrt{x(1-x)}\,e^{-tx}\,\dd x
+=\frac\pi2e^{-t/2}\,
+\frac{I_1\!\left(\frac12\sqrt{t^2-1}\right)}
+{\sqrt{t^2-1}}.
+\tag{5.225}\label{eq:5.225}
+\end{equation}
+由柯西定理与两类非消失路径的贡献，可得在 $t\in\mathbb R$ 上按分布意义成立的逆拉普拉斯公式
+\begin{equation}
+\begin{aligned}
+\frac1{2\pi i}\int_{\tau_0-i\infty}^{\tau_0+i\infty}
+e^{-\sqrt{s^2+s}}e^{st}\,\dd s
+=&\frac{e^{-t/2}}{2\sqrt{t^2-1}}\,
+I_1\!\left(\frac12\sqrt{t^2-1}\right)\Theta(t-1)\\
+&+e^{-1/2}\delta(t-1).
+\end{aligned}
+\tag{5.226}\label{eq:5.226}
+\end{equation}
+这里实际上包含普通函数部分与分布冲激部分。源书随后引入阶跃函数，但原印 (5.227) 漏掉了集中于 $t=1$ 的冲激质量。
+下式按分布意义给出与 (5.226) 一致的\emph{正确完整反演}：
+\begin{equation}
+\begin{aligned}
+\mathcal L^{-1}\!\left[e^{-\sqrt{s^2+s}}\right](t)
+={}&e^{-1/2}\delta(t-1)\\
+&+\frac{e^{-t/2}}{2\sqrt{t^2-1}}\,
+I_1\!\left(\frac12\sqrt{t^2-1}\right)\Theta(t-1).
+\end{aligned}
+\tag{5.227}\label{eq:5.227}
+\end{equation}
+原印将右侧第一项直接丢弃，并以
+「$\delta(t-1)\Theta(t-1)=0$」作为理由；一般分布与不连续的
+Heaviside 函数的乘积在跳跃点并无这样的定义。
+这里的冲激项可以独立由
+$e^{-\sqrt{s^2+s}}=e^{-s-1/2}[1+O(s^{-1})]$
+在 $\operatorname{Re}s\to+\infty$ 的渐近式确定，也可用
+(5.225) 的连续部分计算拉普拉斯变换后逐项核验。
+对固定 $t\ne1$，冲激项为零；但这一逐点事实绝不能让
+它从分布型反演式消失。
+
+\section{双侧拉普拉斯变换与梅林变换}
+
+经历了傅里叶、单侧拉普拉斯及其逆变换之后，现在转向较少在入门课程中深入使用的一类变换。它们能够引出后续复积分方法中的新工具。
+
+\subsection*{双侧拉普拉斯变换}
+
+回忆单侧拉普拉斯变换：
+\begin{equation}
+F(s)=\int_0^\infty f(t)e^{-st}\,\dd t .
+\tag{5.228}\label{eq:5.228}
+\end{equation}
+当 $f(t)$ 的指数增长率不超过 $s_0$，该积分通常在 $\operatorname{Re}s>s_0$ 的右半平面收敛，反演竖线可以取在此区域内。单侧变换天然适合具有因果条件的函数；而对不必满足因果性的函数，定义\emph{双侧拉普拉斯变换}：
+\begin{equation}
+F(s)=\int_{-\infty}^\infty f(t)e^{-st}\,\dd t .
+\tag{5.229}\label{eq:5.229}
+\end{equation}

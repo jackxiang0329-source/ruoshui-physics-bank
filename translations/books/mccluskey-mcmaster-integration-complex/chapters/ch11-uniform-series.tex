@@ -1,0 +1,259 @@
+% 原 PDF 271--276 页：§11.3.8--11.3.16，含全部证明与泰勒/洛朗缺口修补。
+函数列的逐点收敛和一致收敛，也可像初等分析中数项级数那样推广到函数项级数：只须考察部分和构成的函数列。
+
+\subsection{定义}
+设 $\sum_{k=1}^\infty w_k$ 是实函数或复函数组成的级数，$g$ 是函数，集合 $T$ 包含于所有函数的定义域中。称
+\begin{enumerate}
+\item $\sum w_k$ 在 $T$ 上逐点收敛于 $g$，若部分和函数列
+\[
+S_n=w_1+w_2+\cdots+w_n=\sum_{k=1}^n w_k
+\]
+在 $T$ 上逐点收敛于 $g$；
+\item $\sum w_k$ 在 $T$ 上一致收敛于 $g$，若 $(S_n)$ 在 $T$ 上一致收敛于 $g$。
+\end{enumerate}
+当然，函数项级数可以从 $k=0$ 而不是 $k=1$ 开始；幂级数通常正是这样写的。
+
+先前关于一致极限可与积分交换的命题 11.3.6，正好适用于级数求和与积分交换。
+
+\subsection{命题}
+假设
+\[
+g(z)=\sum_{k=1}^\infty w_k(z)
+\]
+在区域 $D$ 上成立，且该级数在 $D$ 内围道 $\gamma$ 的轨迹上一致收敛。那么\footnote{应用 11.3.6 还需沿有限长围道的各项积分及和函数的积分有意义；例如假设 $\gamma$ 分段光滑，各 $w_k$ 在其轨迹上连续即可。原书 11.3.9 未在命题中逐项明说这些存在性前提，此处作译者补充说明。}
+\[
+\boxed{\int_\gamma\sum_{k=1}^\infty w_k(z)\,dz
+=\sum_{k=1}^\infty\int_\gamma w_k(z)\,dz.}
+\]
+也就是说，在一致收敛的条件下，可以交换求和与积分。
+
+\noindent\textbf{证明}\quad 令 $S_n(z)=\sum_{k=1}^n w_k(z)$。已知 $S_n\to g$ 在 $D$ 上逐点成立，并且在 $\gamma$ 的轨迹上是一致的。由命题 11.3.6，
+\[
+\begin{aligned}
+\int_\gamma\sum_{k=1}^\infty w_k(z)\,dz
+&=\lim_{n\to\infty}\int_\gamma\sum_{k=1}^n w_k(z)\,dz\\
+&=\lim_{n\to\infty}\sum_{k=1}^n\int_\gamma w_k(z)\,dz
+=\sum_{k=1}^\infty\int_\gamma w_k(z)\,dz.
+\end{aligned}
+\]
+第二行使用了围道积分对有限和的线性性（参见 6.6.8 的第一条，并作归纳推广）。
+
+下面是验证一致收敛最有用的工具之一，通常称为\emph{魏尔斯特拉斯 $M$ 判别法}。
+
+\subsection{命题（魏尔斯特拉斯 $M$ 判别法）}
+设 $\sum_{k=1}^\infty w_k$ 是定义在集合 $T$ 上的实或复函数项级数。若对每个 $k\in\N$，都能找到正常数 $M_k$，使
+\[
+|w_k(t)|\le M_k\quad(\forall\,t\in T),
+\]
+且数项级数 $\sum_{k=1}^\infty M_k$ 收敛，则 $\sum_{k=1}^\infty w_k$ 在 $T$ 上一致收敛于某个函数。
+
+\noindent\textbf{证明}\quad 对每个 $t\in T$，由直接比较判别法，$\sum|w_k(t)|$ 收敛，因此 $\sum w_k(t)$ 绝对收敛，进而收敛。于是可以定义
+\[
+g(t)=\sum_{k=1}^\infty w_k(t).
+\]
+设 $\sum M_k$ 的和为 $Q$。给定 $\varepsilon>0$，可取 $n_\varepsilon$，使对所有 $n\ge n_\varepsilon$，
+\[
+\sum_{k=n+1}^\infty M_k=Q-\sum_{k=1}^n M_k<\varepsilon.
+\]
+因而对任意 $t\in T$ 及 $n\ge n_\varepsilon$，
+\[
+\left|\sum_{k=1}^n w_k(t)-g(t)\right|
+=\left|\sum_{k=n+1}^\infty w_k(t)\right|
+\le\sum_{k=n+1}^\infty|w_k(t)|
+\le\sum_{k=n+1}^\infty M_k<\varepsilon,
+\]
+证得一致收敛。
+
+$M$ 判别法的一个重要应用，是证明幂级数在收敛圆内部“离边界保持距离”的集合上一致收敛。下面给出所需的特殊情形。
+
+\subsection{命题}
+设复幂级数
+\[
+\sum_{k=0}^\infty a_k(z-a)^k
+\]
+在圆盘 $D(a,r)$ 的每一点收敛。取以 $a$ 为圆心、半径 $0<r'<r$ 的圆周 $C=C(a,r')$。则该幂级数在 $C$ 上一致收敛。\footnote{译者注：原书 §11.3.11 只写半径 $r'$ 严格小于 $r$；为使 $C$ 确为通常的非退化圆周，须明确 $r'>0$。这与下文 §11.3.12 的穿孔圆盘情形保持一致。}
+
+\noindent\textbf{证明}\quad 选取 $z_1\in D(a,r)$，使 $r''=|z_1-a|$ 满足 $r'<r''<r$。此时 $r'/r''<1$。由于 $\sum a_k(z_1-a)^k$ 收敛，其通项趋于零，因而有界；存在常数 $B$，使每个 $k$ 都有
+\[
+|a_k(z_1-a)^k|<B.
+\]
+对 $z\in C$，
+\[
+|a_k(z-a)^k|
+=\left|a_k\left(\frac{z-a}{z_1-a}\right)^k(z_1-a)^k\right|
+\le B\left(\frac{r'}{r''}\right)^k.
+\]
+因为几何级数 $\sum B(r'/r'')^k$ 收敛，$M$ 判别法保证原级数在 $C$ 上一致收敛。
+
+将这一论证稍作修改，便可处理洛朗型双向幂级数。
+
+\subsection{命题}
+设复双向幂级数
+\[
+\sum_{k=-\infty}^\infty a_k(z-a)^k
+\]
+在去心圆盘 $D(a,r)\setminus\{a\}$ 的每一点收敛。取圆心为 $a$、半径 $0<r'<r$ 的圆周 $C=C(a,r')$。则该双向幂级数在 $C$ 上一致收敛。
+
+\par\smallskip
+\noindent\textbf{译者补充证明（原书此处略去证明）}\quad
+双向级数的收敛按非负次幂与负次幂两部分分别收敛理解。
+选取
+\[
+0<\rho_-<r'<\rho_+<r,
+\qquad |z_--a|=\rho_-,
+\qquad |z_+-a|=\rho_+.
+\]
+因为原级数在 $z_+$ 收敛，非负次幂部分的通项
+$a_k(z_+-a)^k$（$k\ge0$）有界。可取 $B_+>0$，
+使 $|a_k(z_+-a)^k|\le B_+$。当 $|z-a|=r'$ 时，
+\[
+|a_k(z-a)^k|
+\le B_+\left(\frac{r'}{\rho_+}\right)^k
+\quad(k\ge0).
+\]
+由于 $r'/\rho_+<1$，$M$ 判别法保证非负次幂级数
+在 $C$ 上一致收敛。
+
+另一方面，原级数在 $z_-$ 收敛，故负次幂部分通项
+$a_{-m}(z_--a)^{-m}$（$m\ge1$）也有界。
+存在 $B_->0$，使其模不超过 $B_-$。于是
+\[
+|a_{-m}(z-a)^{-m}|
+\le B_-\left(\frac{\rho_-}{r'}\right)^m
+\quad(m\ge1,\ |z-a|=r').
+\]
+因 $\rho_-/r'<1$，由 $M$ 判别法，负次幂级数
+在 $C$ 上亦一致收敛。两个一致收敛级数相加仍一致收敛，
+故整个洛朗级数在 $C$ 上一致收敛，证毕。
+
+\noindent\emph{说明：}原书 §11.3.12 仅提示证明与泰勒级数情形类似。
+上述补证分别选取目标圆周内、外两侧的比较半径，
+以确保负次幂与非负次幂部分都满足一致收敛的估计。
+
+
+\subsection{小结}
+命题 11.3.9、11.3.11 和 11.3.12 的要点是：只要在收敛圆内部的圆周上积分泰勒级数或洛朗级数，就可以合法地交换积分与求和。现在用这一事实填补前面留下的证明缺口。
+
+\subsection{定理（洛朗系数的唯一性）}
+如果
+\[
+\sum_{k=-\infty}^\infty a_k(z-a)^k,\qquad
+\sum_{k=-\infty}^\infty b_k(z-a)^k
+\]
+在同一去心圆盘 $D(a,r)\setminus\{a\}$ 上收敛于同一个函数，那么对每个整数 $n$（正、负或零），都有 $a_n=b_n$。
+
+\noindent\textbf{证明}\quad 两级数相减，得到恒等于零的函数
+\[
+f(z)=\sum_{k=-\infty}^\infty(a_k-b_k)(z-a)^k.
+\]
+任取整数 $m$，乘以 $(z-a)^m$ 后仍为零。于是对去心圆盘内任意以 $a$ 为圆心的圆周 $C$，
+\[
+\begin{aligned}
+0&=\int_Cf(z)(z-a)^m\,dz\\
+&=\int_C\sum_{k=-\infty}^\infty
+(a_k-b_k)(z-a)^{m+k}\,dz\\
+&=\sum_{k=-\infty}^\infty(a_k-b_k)
+\int_C(z-a)^{m+k}\,dz.
+\end{aligned}
+\]
+由 6.6.3，最后一行的圆周积分仅在 $m+k=-1$（即 $k=-m-1$）时为 $2\pi i$，其余情形均为零。因此
+\[
+0=2\pi i(a_{-m-1}-b_{-m-1}).
+\]
+$m$ 可取任意整数，故全部系数对应相等。
+
+\subsection{填补泰勒定理证明中的缺口（8.2.3）}
+第 8 章泰勒定理证明中尚未充分论证的一步是
+\[
+\int_C\sum_{n=0}^\infty
+f(w)\frac{(z-a)^n}{(w-a)^{n+1}}\,dw
+=\sum_{n=0}^\infty\int_C
+f(w)\frac{(z-a)^n}{(w-a)^{n+1}}\,dw.
+\]
+这里 $f$ 连续，$C$ 是以 $a$ 为圆心的圆周；当积分变量 $w$ 沿 $C$ 变化时，
+\[
+t=\left|\frac{z-a}{w-a}\right|<1
+\]
+是一个满足 $0\le t<1$ 的常数。特别地，若取 $z=a$，则 $t=0$，所有 $n\ge1$ 的展开项均为零，而 $n=0$ 的项仍有意义，因此交换求和与积分更加直接；一般的 $0<t<1$ 情形由下述几何级数估计处理。要调用 11.3.9，只需证明被积函数项级数在 $C$ 上一致收敛。连续函数 $|f(w)|$ 在紧圆周 $C$ 上取得最大值 $B$，因此
+\[
+\left|f(w)\frac{(z-a)^n}{(w-a)^{n+1}}\right|
+\le\frac{B}{|w-a|}t^n.
+\]
+因为 $\sum_{n=0}^\infty B t^n/|w-a|$ 是收敛的几何级数（$|w-a|$ 在 $C$ 上恒定），魏尔斯特拉斯 $M$ 判别法证明了所需的一致收敛。
+
+\subsection{填补洛朗定理证明中的缺口（9.1.1）}
+第 9 章洛朗定理证明中留下的缺口是：如何把当时记为
+\[
+-I_2=-\int_{C^-}\frac{f(w)}{w-z}\,dw
+\]
+的积分，整理为
+\[
+\sum_{n=-\infty}^{-1}a_n(z-a)^n,
+\]
+其中系数如 9.1.1 所规定；这里 $C^-$ 是以 $a$ 为圆心、半径足够小而使 $z$ 位于圆周之外的圆周。
+\begin{center}
+\begin{tikzpicture}[x=.86cm,y=.86cm,>=stealth]
+% 原PDF275：外红虚线盘D、两个不同的黑色同心圆C- C+、黑色w、z和红色圆心a。
+\draw[gray!55,thin](-3.33,-3.33)rectangle(3.33,3.33);
+\draw[red!60!black,thin,densely dashed](0,0)circle(2.96);
+\draw[gray!85,thin](0,0)circle(2.39);
+\draw[black,thick](0,0)circle(1.50);
+\fill[red!70!black](0,0)circle(1.8pt)node[left,font=\scriptsize]{$a$};
+\fill(-.50,1.414)circle(1.7pt)node[above,font=\scriptsize]{$w$};
+\fill(1.28,1.45)circle(1.7pt)node[above right,font=\scriptsize]{$z$};
+\node[font=\scriptsize]at(1.29,-.43){$C^{-}$};
+\node[font=\scriptsize]at(2.59,.20){$C^{+}$};
+\node[red!70!black,font=\scriptsize]at(2.84,2.22){$D$};
+\end{tikzpicture}
+\end{center}
+当 $w$ 沿 $C^-$ 运动时，
+\[
+-(w-z)=(z-a)-(w-a)
+=(z-a)\left(1-\frac{w-a}{z-a}\right),
+\qquad \left|\frac{w-a}{z-a}\right|<1.
+\]
+因此
+\[
+-\frac1{w-z}
+=\frac1{z-a}\left(1-\frac{w-a}{z-a}\right)^{-1}
+=\frac1{z-a}\sum_{r=0}^\infty
+\left(\frac{w-a}{z-a}\right)^r,
+\]
+从而
+\[
+-I_2=\int_{C^-}f(w)
+\sum_{r=0}^\infty\frac{(w-a)^r}{(z-a)^{r+1}}\,dw.
+\]
+再次需要交换求和与积分。令 $B=\max_{w\in C^-}|f(w)|$，则
+\[
+\left|f(w)\frac{(w-a)^r}{(z-a)^{r+1}}\right|
+\le\frac{B}{|z-a|}
+\left|\frac{w-a}{z-a}\right|^r.
+\]
+右侧的几何级数收敛，$M$ 判别法证明了在 $C^-$ 上的一致收敛。交换求和与积分后，
+\[
+-I_2=\sum_{r=0}^\infty
+\int_{C^-}f(w)\frac{(w-a)^r}{(z-a)^{r+1}}\,dw.
+\]
+令 $s=-r-1$（即 $r=-1-s$），便有
+\[
+\begin{aligned}
+-I_2
+&=\sum_{s=-\infty}^{-1}
+\int_{C^-}f(w)\frac{(w-a)^{-1-s}}{(z-a)^{-s}}\,dw\\
+&=\sum_{s=-\infty}^{-1}
+\left(\int_{C^-}\frac{f(w)}{(w-a)^{s+1}}\,dw\right)(z-a)^s\\
+&=2\pi i\sum_{s=-\infty}^{-1}a_s(z-a)^s.
+\end{aligned}
+\]
+这里最后一步使用第 9.1.1 节的洛朗系数公式
+\[
+a_s=\frac{1}{2\pi i}\int_{C^-}\frac{f(w)}{(w-a)^{s+1}}\,dw.
+\]
+因此应当\emph{先除以} $2\pi i$，才能得到主要部分的标准形式：
+\[
+\boxed{-\frac{I_2}{2\pi i}=\sum_{s=-\infty}^{-1}a_s(z-a)^s.}
+\]
+\noindent\textbf{译者校勘注}\quad 原书 §11.3.16（原 PDF 第276页、印刷页263）在将围道积分写成洛朗系数时漏掉归一化因子 $1/(2\pi i)$，这里按 §9.1.1 的系数定义补正。以 $f(w)=1/w$、$a=0$ 验算：当内圆围住 $0$ 且 $|z|$ 大于内圆半径时，$-I_2=2\pi i/z$，而主要部分应为 $1/z$，两者恰差因子 $2\pi i$。
+
+这正是洛朗展开主要部分的标准形式。

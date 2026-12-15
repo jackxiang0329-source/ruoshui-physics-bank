@@ -1,0 +1,26 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[scale=.72,>=Stealth,line width=.8pt]
+  % Real axis; the origin is bypassed by a small upper semicircle.
+  \draw[gray!60] (-4.8,0)--(4.8,0);
+  \draw[->] (-4.4,0)--(-.52,0);
+  \draw[->] (.52,0)--(4.4,0);
+  % Positively oriented outer arc, from +R to -R.
+  \draw[->] (4.4,0) arc[start angle=0,end angle=180,radius=4.4];
+  % Clockwise indentation: from -r to +r along the upper semicircle.
+  \draw[->] (-.52,0) arc[start angle=180,end angle=0,radius=.52];
+  \node[below] at (-4.4,0) {$-R$};
+  \node[below] at (4.4,0) {$+R$};
+  \node[below] at (-.52,0) {$-r$};
+  \node[below] at (.52,0) {$+r$};
+  \node[above right] at (.30,.44) {$\gamma$};
+  \node[above] at (-1.0,3.95) {$\Gamma$};
+  \draw[gray!60] (0,0)--(0,2.7);
+  \node[scale=1.15] at (0,1.80) {$\times$};
+  \node[right] at (.12,2.0) {$z$};
+\end{tikzpicture}
+\caption{原图 2.1：上半圆闭路与原点处的上半圆小凹口。
+外弧逆时针、内凹弧顺时针；十字代表上半平面内的极点。
+图示适用于习题 2.28—2.31 的绕行方法。}
+\label{fig:source-2-1}
+\end{figure}

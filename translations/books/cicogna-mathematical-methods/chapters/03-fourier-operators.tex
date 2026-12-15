@@ -1,0 +1,82 @@
+\subsection{傅里叶变换与 $L^2(\R)$ 中的线性算子}
+本小节首先考察一些线性算子 $T:L^2(\R)\to L^2(\R)$ 的例子。引入它们的“傅里叶变换”算子 $\widehat T$ 后，往往可以方便地研究这些算子。具体地，若
+\[
+Tf(x)=g(x),\qquad f(x),g(x)\in L^2(\R),
+\]
+则定义算子 $\widehat T$ 满足
+\[
+\widehat{Tf}(\omega)
+=(\widehat T\,\widehat f)(\omega)=\widehat g(\omega),
+\qquad\text{即}\qquad
+\widehat T=\mathcal F\,T\,\mathcal F^{-1}.
+\]
+关于傅里叶变换与分布框架下更一般的算子例子，将在 §3.2.2 中讨论。
+\EditorialNote{对无界算子，上述共轭关系须连同定义域一起理解；这一点在题目涉及微分算子时尤其重要。}
+
+\Pb{3.16}
+（1）证明 $T$ 与 $\widehat T$ 在 $L^2$ 上具有相同的算子范数。
+（2）若 $\widehat T$ 是到 $H_1\subset L^2(\R)$ 的正交投影，判断 $T$ 是否也是正交投影，求其值域。
+（3）若 $\widehat T$ 有特征值 $\lambda$ 和特征向量 $\varphi(\omega)$，对 $T$ 可得什么结论？
+（4）若 $\widehat T$ 具有标准正交的完备特征函数系，$T$ 是否也如此？
+
+\Pb{3.17}
+计算下列算子的傅里叶共轭 $\widehat T$：
+\[
+(Tf)(x)=f(x-a)\quad(a\in\R);\qquad
+(Tf)(x)=\frac{df}{dx};
+\qquad
+(Tf)(x)=\int_\R f(x-y)g(y)\,dy=f*g(x),
+\]
+其中第三项 $g\in L^1(\R)\cap L^2(\R)$。涉及导数的算子应给出自然的索博列夫定义域。
+
+\Pb{3.18}
+令
+\[
+(Tf)(t)=\int_\R f(\tau)\,
+\frac{\sin(t-\tau)}{\pi(t-\tau)}\,d\tau
+\quad\text{（在 }L^2\text{ 意义下）}.
+\]
+（1）用傅里叶变换证明 $T$ 是正交投影，求投影到哪个子空间。
+（2）解释这个算子在频率 $\omega$ 上的物理意义。
+（3）讨论 $g=Tf$ 的可微性及其在 $|t|\to\infty$ 时的行为。
+（4）把核中的 $\sin(t-\tau)$ 换成 $\sin(n(t-\tau))$，得到 $T_n$。
+讨论 $n\to\infty$ 时的算子收敛方式。
+
+\Pb{3.19}
+在 $L^2(\R)$ 中定义卷积算子
+\[
+(Tf)(x)=\int_\R\frac{f(y)}{1+(x-y)^2}\,dy.
+\]
+利用傅里叶变换：
+（1）求算子 $\widehat T$；
+（2）求 $\operatorname{Ran}T$，判断是否为全空间，至少是否稠密；
+（3）对哪些 $\rho\in\R$，$T-\rho I$ 有有界逆？
+（4）$g=Tf$ 具有什么可微性质？
+（5）若 $\{f_n\}$ 在 $L^2(\R)$ 中完备，$\{Tf_n\}$ 是否仍完备？
+（6）讨论 $a\to0^+$ 时
+\[
+(T_af)(x)=\int_\R\frac{a}{a^2+(x-y)^2}f(y)\,dy
+\]
+的强、弱以及算子范数收敛。
+
+\Pb{3.20}
+对于平移算子 $T_af(x)=f(x-a)$（$a\in\R$）：
+（1）证明当 $a\to+\infty$ 时，$T_a$ 在弱算子意义下趋于零；
+（2）证明当 $a\to0$ 时，$T_a$ 在强算子意义下趋于恒等算子 $I$。并讨论范数收敛是否成立。
+
+\Pb{3.21}
+采用酉归一化傅里叶变换
+\[
+(\widetilde{\mathcal F}f)(y)=\frac1{\sqrt{2\pi}}\int_\R f(x)e^{ixy}dx,
+\qquad
+(\widetilde{\mathcal F}^{-1}g)(x)
+=\frac1{\sqrt{2\pi}}\int_\R g(y)e^{-ixy}dy.
+\]
+（1）证明 $\widetilde{\mathcal F}$ 与其逆在 $L^2(\R)$ 上都是酉算子。
+（2）证明 $\widetilde{\mathcal F}^2=S$，其中 $Sf(x)=f(-x)$，故
+$\widetilde{\mathcal F}^4=I$。
+（3）考虑埃尔米特算子 $H=-d^2/dx^2+x^2$（以其标准自伴实现为准），证明
+$\widetilde{\mathcal F}H\widetilde{\mathcal F}^{-1}=H$，也即 $\widetilde{\mathcal F}$ 与 $H$ 交换。
+（4）回忆埃尔米特函数
+$u_n(x)=e^{-x^2/2}H_n(x)$ 为 $H$ 的特征函数，单重特征值 $2n+1$，推导酉傅里叶算子的特征函数及特征值。
+（5）证明 $\widetilde{\mathcal F}$ 是四个两两正交投影的线性组合，并描述对应子空间。

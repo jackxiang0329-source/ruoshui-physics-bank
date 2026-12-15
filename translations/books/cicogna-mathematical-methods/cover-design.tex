@@ -1,0 +1,68 @@
+% 以矢量 TikZ 绘制的原创封面；无外部位图依赖。
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[BookInk] (current page.south west) rectangle (current page.north east);
+  \fill[BookBlue] ([xshift=-4mm]current page.north east)
+     rectangle ([xshift=-10mm]current page.south east);
+  % 右侧的傅里叶波纹及相空间轨道均为抽象数学装饰。
+  \begin{scope}[shift={([xshift=16mm,yshift=-18mm]current page.center)}]
+    \foreach \r in {1.5,2.45,3.40,4.35,5.30}{
+      \draw[BookPaper,opacity=0.11,line width=0.42pt] (0,0) circle (\r cm);
+    }
+    \foreach \ang in {20,55,90,125,160}{
+      \draw[BookGold,opacity=0.25,rotate=\ang,line width=0.55pt]
+        (0,0) ellipse (5.55cm and 1.65cm);
+    }
+    \draw[BookGold!85!white,opacity=0.85,line width=1.0pt,
+       domain=-5.0:5.0,samples=190,smooth]
+      plot (\x,{0.66*sin(62*\x)*exp(-0.09*\x*\x)});
+    \draw[BookPaper,opacity=0.48,line width=.5pt]
+      (-5.5,0) -- (5.6,0);
+    \fill[BookGold] (0,0) circle (1.5mm);
+  \end{scope}
+  % 装帧引导线：与书名左边界保持固定距离，不依赖外部图片。
+  \draw[BookGold,opacity=0.65,line width=0.85pt]
+    ([xshift=18mm,yshift=-30mm]current page.north west)
+    -- ([xshift=18mm,yshift=31mm]current page.south west);
+  \draw[BookPaper,opacity=0.12,line width=0.4pt]
+    ([xshift=21mm,yshift=-30mm]current page.north west)
+    -- ([xshift=21mm,yshift=31mm]current page.south west);
+  \draw[BookGold,line width=1.4pt]
+    ([xshift=24mm,yshift=-24mm]current page.north west)
+    -- ([xshift=66mm,yshift=-24mm]current page.north west);
+  \draw[BookGold,line width=.7pt]
+    ([xshift=24mm,yshift=24mm]current page.south west)
+    -- ([xshift=93mm,yshift=24mm]current page.south west);
+\end{tikzpicture}
+\vspace*{35mm}
+\hspace*{24mm}\begin{minipage}[t]{0.76\textwidth}
+  {\color{BookGold}\normalsize\bfseries
+    数学分析\quad·\quad物理方法\quad·\quad对称性\par}
+  \vspace{24mm}
+  {\color{white}\fontsize{34}{47}\selectfont\bfseries
+    物理数学方法\par}
+  \vspace{4mm}
+  {\color{white}\fontsize{28}{40}\selectfont
+    习题与问题\par}
+  \vspace{16mm}
+  {\color{BookPaper}\large
+    Exercises and Problems\par
+    in Mathematical Methods of Physics\par}
+  \vspace{8mm}
+  {\color{BookPaper}\small
+    350 道习题\quad·\quad350 份独立详解\quad·\quad原作者答案附录\par}
+  \vspace{11mm}
+  {\color{BookGold}\rule{48mm}{0.8pt}\par}
+\end{minipage}
+\vfill
+\hspace*{24mm}\begin{minipage}[b]{0.75\textwidth}
+  {\color{BookGold}\small 原著作者\par}
+  \vspace{2mm}
+  {\color{white}\Large Giampaolo Cicogna\par}
+  \vspace{4mm}
+  {\color{BookPaper}\small 原著出版于 2018 年\par}
+  \vspace{11mm}
+\end{minipage}
+\vspace*{24mm}
+\end{titlepage}

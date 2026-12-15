@@ -1,0 +1,119 @@
+\section*{第 2.3 节　调和函数与保角映射：解答}
+
+\Sol{2.43}
+分别写 $f=u+iv$，则：
+\[
+\begin{array}{c|c|c}
+f(z)&u(x,y)&v(x,y)\\\hline
+z&x&y\\
+z^2&x^2-y^2&2xy\\
+\log z&\log\sqrt{x^2+y^2}&\arg z
+\end{array}
+\]
+对于 $f=z$，等势线为竖直线 $x=c$，场线为水平线 $y=d$。
+对于 $f=z^2$，两组分别为直角双曲线 $x^2-y^2=c$ 和 $2xy=d$，除原点等临界位置外互相正交。
+在选定平方根分支后，令 $w=\sqrt z=u+iv$，即
+$x=u^2-v^2,\ y=2uv$。固定 $u=c\ne0$ 时
+$x=c^2-y^2/(4c^2)$；固定 $v=d\ne0$ 时
+$x=y^2/(4d^2)-d^2$，为互相正交的两组抛物线。
+对于 $\log z$，等势线 $\log r=c$ 为同心圆 $r=e^c$，场线 $\theta=d$ 为从原点出发的射线。分支割线与奇点 $z=0$ 必须从定义域排除。
+
+\Sol{2.44}
+（1）映射 $w=z^2$ 把 $0<\arg z<\pi/2$ 变为 $\operatorname{Im}w>0$，且两条边映到实轴。取
+\[
+f(z)=-iz^2,\qquad u(x,y)=\operatorname{Re}f=2xy,
+\quad v(x,y)=\operatorname{Im}f=y^2-x^2.
+\]
+由 $u(0,y)=u(x,0)=0$ 得到要求的一个解。
+等势线 $2xy=c$ 是第一象限内的双曲线，场线 $y^2-x^2=d$ 是另一组双曲线。由于区域无界，未规定增长条件时\emph{不是唯一解}。
+（2）写 $z=re^{i\theta}$，$0<\theta<\alpha$，则 $\log z=\log r+i\theta$ 将扇形映到条带 $0<\operatorname{Im}w<\alpha$。在条带上取线性调和函数
+$u=u_0\,\operatorname{Im}w/\alpha$，拉回得到
+\[
+\boxed{u(r,\theta)=\frac{u_0}{\alpha}\theta},\qquad
+f(z)=-i\frac{u_0}{\alpha}\log z,\qquad
+v(r,\theta)=-\frac{u_0}{\alpha}\log r.
+\]
+等势线是固定 $\theta$ 的射线，场线是固定 $r$ 的圆弧；顶点与所选割线不属于常规解析域。
+
+\Sol{2.45}
+（1）因为
+\[
+|\Phi(z)|^2=\frac{|i-z|^2}{|i+z|^2}
+=\frac{x^2+(1-y)^2}{x^2+(1+y)^2}\le1
+\iff y\ge0,
+\]
+故上半平面映为单位圆盘；逆变换为
+$z=i(1-w)/(1+w)$，其中边界点 $w=-1$ 对应无穷远。
+（2）在圆周 $w=e^{i\phi}$ 上，
+\[
+x=i\,\frac{1-e^{i\phi}}{1+e^{i\phi}}
+=\tan(\phi/2),
+\]
+所以圆周条件是 $F(\tan(\phi/2))$。
+（3）$F(\tan(\phi/2))=\cos^2(\phi/2)=(1+\cos\phi)/2$。
+圆盘中的调和延拓为
+$\widetilde u(w)=\frac12(1+\operatorname{Re}w)$。代入 $w=\Phi(z)$ 得
+\[
+\boxed{u(x,y)=\operatorname{Re}\frac{i}{z+i}
+=\frac{1+y}{x^2+(1+y)^2}}.
+\]
+在 $y=0$ 时即 $1/(1+x^2)$。
+（4）圆周边值
+$\tan^2(\phi/2)/(1+\tan^2(\phi/2))^2
+=\frac14\sin^2\phi=\frac18(1-\cos2\phi)$。
+对应圆盘解为 $\widetilde u(w)=\frac18(1-\operatorname{Re}w^2)$，从而
+\[
+\boxed{u(x,y)=\frac18\left[1-\operatorname{Re}
+\left(\frac{i-z}{i+z}\right)^2\right]}.
+\]
+此式在整个开上半平面调和，且在实轴恢复题定边值。
+
+\Sol{2.46}
+将 $z=x+i$ 代入凯莱变换得
+$w=(-x)/(x+2i)$，直接计算
+$|w+1/2|^2=1/4$，故水平线 $y=1$ 映到圆周
+$|w+1/2|=1/2$。
+更一般地，变换的逆式
+$z=i(1-w)/(1+w)$ 表明
+\[
+\operatorname{Im}z
+=\operatorname{Re}\frac{1-w}{1+w}
+=\frac{1-|w|^2}{|1+w|^2}.
+\]
+因此 $y\ge1$ 等价于
+$1-|w|^2\ge|1+w|^2$，亦即
+$|w+1/2|\le1/2$。
+条带 $0\le y\le1$ 则映为闭单位圆盘减去小圆盘的内部：
+\[
+\boxed{|w|\le1,\qquad|w+1/2|\ge1/2},
+\]
+须将与无穷远对应的接触点 $w=-1$ 视为边界极限，而不是映射的普通有限像点。
+
+\Sol{2.47}
+由上题，$D$ 被
+$z=i(1-w)/(1+w)$ 映到水平条带 $0<\operatorname{Im}z<1$。在条带中取线性调和解 $u(z)=\operatorname{Im}z$，拉回得
+\[
+\boxed{u(w)=\operatorname{Re}\frac{1-w}{1+w}
+=\frac{1-|w|^2}{|1+w|^2}}.
+\]
+在外圆 $|w|=1$（除接触点 $w=-1$）分子为零，故 $u=0$。
+在内圆 $|w+1/2|=1/2$，等价于
+$|w|^2+\operatorname{Re}w=0$，于是
+$|1+w|^2=1+2\operatorname{Re}w+|w|^2
+=1-|w|^2$，故 $u=1$。
+接触点处两侧边界数据不相容，因此条件只能分别沿各个光滑圆弧理解；本区域存在边界尖点，不能声称该解在所有闭包点连续延拓。
+
+\Sol{2.48}
+（1）$u(x,y)=y$ 与 $u(x,y)=xy$ 都满足 $\Delta u=0$ 且 $u(x,0)=0$，但在上半平面内不恒为零；同理，对各个正整数 $n$，$\operatorname{Re}(iz^n)$ 在实轴上为零并且调和，因此有无穷多线性无关的零边值解。更一般地，在适当的边界正则条件下，这些是上半平面上可向下半平面作奇反射的调和函数；不限制无穷远增长则不能从零边值推导唯一性。
+（2）由 $z=i(1-w)/(1+w)$，
+\[
+y=\operatorname{Re}\frac{1-w}{1+w}
+=\frac{1-|w|^2}{|1+w|^2},
+\]
+在单位圆除 $w=-1$ 外边值为零，但于 $w\to-1$ 有边界奇性。对 $xy=\operatorname{Re}(-iz^2/2)$，
+\[
+xy=\operatorname{Re}\left[\frac{i}{2}
+\left(\frac{1-w}{1+w}\right)^2\right],
+\]
+在同一个边界点出现更强的二阶极点型增长。
+因此两解均不满足“在闭单位圆盘上连续且有界”的标准狄利克雷类条件。对半平面可以要求解有界（配合适当有界连续边值），对圆盘则要求边界处处有规定的连续延拓；在这类条件下借助最大值原理恢复唯一性。仅给定几乎处处边值或不对边界尖点施加控制并不足够。

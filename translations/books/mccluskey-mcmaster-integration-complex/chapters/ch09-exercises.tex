@@ -1,0 +1,121 @@
+% 原 PDF 208--211 页：§9.4 全部 15 道章末习题。对照页面图像核实 7、8 题指数与分母。
+\section{习题}
+\begin{enumerate}
+\item 求下列函数在指定点的洛朗展开，并确定留数：
+\begin{enumerate}[label=(\alph*)]
+\item $\displaystyle\frac{z^4+2z^2+3}{z^2+1}$，在 $z=i$；
+\item $\displaystyle z^{-2}\sin^2\left(\frac{\pi z}{4}\right)$，在 $z=0$；
+\item $\displaystyle z^3e^{1/z}$，在 $z=0$。
+\end{enumerate}
+\item 对下列函数，找出奇点，判定每个奇点的类型，并求每处的留数（9.1.7(3) 往往有帮助）：
+\begin{enumerate}[label=(\alph*)]
+\item $\displaystyle\frac z{z^2+100}$；
+\item $\displaystyle\frac{e^z}{z^3(z^3+1)}$；
+\item $\displaystyle\frac1{(z^2+1)^2(z^2-1)^2}$；
+\item $\displaystyle z^{-3}e^{\sin z}$；
+\item $\displaystyle\frac{\cos(z^3)}{z^6-1}$。
+\end{enumerate}
+\item
+\begin{enumerate}[label=(\alph*)]
+\item 求 (i) $\cot z$ 在 $z=0$、(ii) $\tan z$ 在 $z=\pi/2$ 的洛朗展开主要部分；
+\item 求 (i) $\cot^2z$ 在 $z=0$、(ii) $\tan^2z$ 在 $z=\pi/2$ 的洛朗展开主要部分。
+\end{enumerate}
+\item 对函数 $f(z)=z^{-5}e^z\cos z$，求它在 $0$ 的洛朗展开主要部分，并指出留数。
+\item 求函数
+\[
+f(z)=z^{-9}e^{-z^2}\cos(z^3)
+\]
+在 $0$ 的洛朗展开主要部分。利用它写出以下围绕原点的充分小逆时针圆周 $C$ 上积分的值：
+\[
+\int_C z^{-1}e^{-z^2}\cos(z^3)\,dz,\quad
+\int_C z^{-2}e^{-z^2}\cos(z^3)\,dz,\quad
+\int_C z^{-7}e^{-z^2}\cos(z^3)\,dz.
+\]
+\item 计算下列函数在指定奇点处的留数：
+\begin{enumerate}[label=(\alph*)]
+\item $\displaystyle\frac{e^{iz}}{z^2+4}$，$z=2i$；
+\item $\displaystyle\frac{\cos(\pi z)}{z^3+z^2+z+1}$，$z=-1$；
+\item $\displaystyle\frac{e^z\cos z}{z^6}$，$z=0$。
+\end{enumerate}
+\item 仔细画出由
+\[
+\gamma(t)=
+\begin{cases}
+2e^{2\pi it},&0\le t\le2,\\
+1+e^{-2\pi it},&2\le t\le3
+\end{cases}
+\]
+定义的围道。然后计算
+\[
+\int_\gamma\frac{e^{\sin(\pi z/2)}}{(z^2-1)(z^2+16)}\,dz.
+\]
+（提示：$\gamma$ 可方便地表示为 $C_1\oplus C_2\ominus C_3$，其中 $C_1,C_2,C_3$ 均为逆时针简单闭圆形围道。）
+\item 对函数
+\[
+f(z)=\frac{ze^{iz}}{z^4+5z^2+4}
+\]
+以及围道
+\[
+\begin{aligned}
+\gamma_1(t)&=3i+3e^{it},&0\le t\le2\pi,\\
+\gamma_2(t)&=3i+3e^{it},&0\le t\le6\pi,\\
+\gamma_3(t)&=3i+3e^{-it},&0\le t\le2\pi,\\
+\gamma_4(t)&=3i+3e^{-it},&0\le t\le10\pi,
+\end{aligned}
+\]
+计算 $\int_{\gamma_1}f(z)\,dz$、$\int_{\gamma_2}f(z)\,dz$、$\int_{\gamma_3}f(z)\,dz$ 和 $\int_{\gamma_4}f(z)\,dz$。
+\item
+\begin{enumerate}[label=(\alph*)]
+\item 由 9.3.2 推导并证明一个计算三阶极点处留数的公式。
+\item 由此求 $\displaystyle\operatorname{Res}\left(\frac{z^2}{(z^2+9)^3},3i\right)$。
+\end{enumerate}
+\item 函数
+\[
+f(z)=\frac1{(z^2-9)(z^2-36)}
+\]
+在 $-6,-3,3,6$ 处有奇点。（注意：这四点到 $2+i$ 的距离互不相同。）研究
+\[
+\int_{C(2+i,r)}f(z)\,dz
+\]
+如何随逆时针简单闭圆 $C(2+i,r)$ 的半径 $r$ 变化；排除圆周恰好经过奇点的半径。
+\item
+\begin{enumerate}[label=(\alph*)]
+\item 设 $f$ 只有有限个奇点，且存在正常数 $R_0,K$，使当 $|z|>R_0$ 时
+\[
+|f(z)|<\frac K{|z|^2}.
+\]
+用围道积分估计证明
+\[
+\int_{C(0,R)}f(z)\,dz\longrightarrow0\quad(R\to\infty),
+\]
+其中 $C(0,R)$ 为逆时针简单闭圆。
+\item 设
+\[
+f(z)=\frac{z^n+a_{n-1}z^{n-1}+\cdots+a_1z+a_0}
+{z^{n+2}+b_{n+1}z^{n+1}+b_nz^n+\cdots+b_1z+b_0}.
+\]
+利用 (a) 证明：无论正整数 $n$ 和各系数 $a_k,b_k$ 如何选取，$f$ 的全部奇点处留数之和必为零。
+\end{enumerate}
+\item 设 $f$ 在 $a$ 处有单零点。证明：若 $C$ 为以 $a$ 为圆心、充分小的逆时针圆周，则
+\[
+\int_C\frac{zf'(z)}{f(z)}\,dz=2\pi ia.
+\]
+（提示：从 8.4.2 的零点分解开始。）
+\item 设 $n$ 为正整数，$\gamma(n)$ 是顶点
+\[
+n+\frac12+i,\quad -n-\frac12+i,\quad
+-n-\frac12-i,\quad n+\frac12-i
+\]
+所确定的逆时针简单闭矩形围道。计算
+\[
+\int_{\gamma(n)}\cot(\pi z)\,dz.
+\]
+\item 函数 $f$ 在 $z=a$ 有孤立本性奇点。证明 $f$ 的值域在 $\C$ 中稠密，即 $\C$ 中每个开圆盘都包含 $f$ 的某个函数值。
+
+（提示：反证。若有开圆盘 $D(b,r)$ 不包含 $f$ 的值，那么
+\[
+g(z)=\frac1{f(z)-b}
+\]
+具有什么性质？它在靠近奇点时会怎样？\footnote{译者原书勘误：英文原著PDF第211页（印刷第198页）第14题提示末句误写成“as $z\to b$”。这里 $b$ 是被假设遗漏的\emph{函数值圆盘}的中心，真正需要研究的是自变量趋向函数的孤立本性奇点 $a$，即 $z\to a$；本译文用“靠近奇点”避免混淆。}）
+\item 继续第 14 题，证明：若 $f$ 在 $\C$ 中某点有孤立本性奇点，则每个复数都是 $f$ 的某个函数值序列的极限。
+\end{enumerate}

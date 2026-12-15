@@ -1,0 +1,273 @@
+\section*{第四章 4.32—4.36：对称性与偏微分方程}
+\Sol{4.32}
+若 $z=x+iy$，则任一整函数 $F(z)$ 的实部是调和函数。
+以 $F(z)=e^z$ 为例，令
+$z'=e^{i\phi}z$，得到
+\[
+\boxed{u_\phi(x,y)=
+e^{x\cos\phi-y\sin\phi}
+\cos(x\sin\phi+y\cos\phi)}.
+\]
+这恰是原解 $e^x\cos y$ 在旋转后的坐标 $(x',y')$ 上的取值；
+因为二维拉普拉斯算子与旋转交换，
+$\Delta u_\phi=0$。
+从 $u=\operatorname{Re}z^n$ 出发可构造
+$\operatorname{Re}(e^{in\phi}z^n)$；
+从 $u=\log|z-z_0|$（在 $z\ne z_0$）也可旋转奇点位置生成新族。
+这些构造必须在原解定义的区域内进行。
+
+\Sol{4.33}
+径向函数 $u=f(r)$ 的二维拉普拉斯算子为
+$f''(r)+r^{-1}f'(r)$（$r>0$），故
+\[
+(rf'(r))'=r^{n+1}.
+\]
+两次积分得到
+\[
+\boxed{f(r)=\frac{r^{n+2}}{(n+2)^2}
++C\log r+D},\qquad r>0.
+\]
+若要求包含原点的经典有界解，须令 $C=0$，
+否则 $\log r$ 有奇性，并作为分布产生
+$\Delta\log r=2\pi\delta_0$ 的额外源。
+所以全平面无额外点电荷的径向特解可取
+$\boxed{u=r^{n+2}/(n+2)^2}$；加常数仍为解。
+
+\Sol{4.34}
+（1）置 $s=x-vt$、$u=f(s)$，则
+$u_t=-vf'$、$u_{xx}=f''$，ODE 为
+$f''+vf'=0$。
+因此
+\[
+\boxed{v\ne0:\ f(s)=A+B e^{-vs}},\qquad
+\boxed{v=0:\ f(s)=A+Bs}.
+\]
+速度为任意实数，但若对整个实轴要求有界或 $L^2$，
+这些形式会受到额外限制。
+（2）波动方程给
+$(1-v^2)f''=0$。
+若 $v=\pm1$，则 $\boxed{u=f(x\mp t)}$
+对任意足够光滑（或分布）波形成立；
+当 $v^2\ne1$，只有
+$\boxed{u=A+B(x-vt)}$
+这类仿射解。因此非平凡任意形状行波只能以波速传播。
+
+\Sol{4.35}
+（1）在单位波速 $c=1$、$|v|<1$ 下设
+$x'=\gamma(x-vt)$、$t'=\gamma(t-vx)$，
+$\gamma=(1-v^2)^{-1/2}$。
+洛伦兹推动保持
+$\partial_x^2-\partial_t^2$ 不变，
+所以
+\[
+\boxed{u_v(x,t)=x'^3+3x't'^2}
+\]
+仍满足 $u_{xx}=u_{tt}$。
+也可以用任意实快度 $\alpha$ 写
+$x'=x\cosh\alpha-t\sinh\alpha$、
+$t'=t\cosh\alpha-x\sinh\alpha$。
+（2）令 $s=x^2-t^2$ 且 $u=f(s)$，
+则
+\[
+u_{xx}-u_{tt}
+=4[f'(s)+sf''(s)]
+=4(sf')'.
+\]
+因此
+$4(sf')'=s^n$，积分得到
+\[
+\boxed{u(x,t)=
+\frac{(x^2-t^2)^{n+1}}{4(n+1)^2}
++C\log|x^2-t^2|+D}.
+\]
+在不跨过光锥的区域上这给出径向/双曲对称局部解；
+若要求跨越 $s=0$ 的光滑全局解，
+应取 $C=0$（否则有对数奇性）。
+这也是对称性降低 PDE 维数的直接例子。
+
+\Sol{4.36}
+对不计自旋且哈密顿量与全部 $SO(3)$ 旋转交换的系统，
+固定角动量 $\ell$ 的不可约表示维数为
+$\boxed{2\ell+1}$，
+因此能级内存在该组由对称性保护的 $m=-\ell,\ldots,\ell$
+简并；其他隐藏对称性可再增大简并。
+沿 $z$ 的均匀磁场 $\mathbf B$ 是轴向伪矢量：
+绕 $z$ 的连续旋转保持它，但含平面反射的 $O(2)$
+通常改变伪矢量方向，故纯空间残余对称群为 $SO(2)$。
+其复不可约表示一维，标号 $m$，不再有纯空间对称性强制
+$m$ 与 $-m$ 等能；弱场下塞曼分裂可随 $m$ 不同。
+电场 $\mathbf E$ 是极矢量，绕 $z$ 的旋转及包含 $z$ 轴的
+镜面对称都保持它，残余群为 $O(2)$；
+对 $m\ne0$，其二维实/复不可约表示包含
+$m$ 与 $-m$ 的配对，故这些态仍有由 $O(2)$
+保护的双重简并，$m=0$ 可为单重。
+具体额外简并或更细的谱劈裂依哈密顿量、自旋、
+时间反演及相互作用而定，不可仅从以上群论断言数值能量差。
+
+\section*{第四章 4.37—4.39：SO(4)、氢原子与各向同性振子}
+\Sol{4.37}
+（1）$\mathfrak{so}(4)$ 是 $4\times4$ 实反对称矩阵空间，
+维数 $\binom42=6$。
+在厄米规范中取平面转动生成元并乘适当的 $i$，
+其交换子按原题符号满足
+\[
+[A_i,A_j]=i\varepsilon_{ijk}A_k,\qquad
+[B_i,B_j]=i\varepsilon_{ijk}A_k,\qquad
+[A_i,B_j]=i\varepsilon_{ijk}B_k.
+\]
+这些关系可由矩阵单位 $E_{ab}$ 的交换恒等式
+$[E_{ab},E_{cd}]=\delta_{bc}E_{ad}-\delta_{da}E_{cb}$
+逐项验证，三组分别表示两个空间转动与含第 4 轴转动的几何组合。
+（2）$M_i=(A_i+B_i)/2$，
+$N_i=(A_i-B_i)/2$，
+将各交换子线性展开，得到
+\[
+\boxed{[M_i,M_j]=i\varepsilon_{ijk}M_k,\quad
+[N_i,N_j]=i\varepsilon_{ijk}N_k,\quad
+[M_i,N_j]=0}.
+\]
+所以
+$\boxed{\mathfrak{so}(4)\simeq
+\mathfrak{su}(2)\oplus\mathfrak{su}(2)}$。
+群的精确关系则是
+$\operatorname{Spin}(4)\simeq SU(2)\times SU(2)$，
+而
+$\boxed{SO(4)\simeq
+[SU(2)\times SU(2)]/\{(I,I),(-I,-I)\}}$；
+不可把李代数直和直接写成群的直积同构。
+（3）覆盖群的不可约表示用两个半整数
+$(j_M,j_N)$ 标记，
+维数
+$\boxed{d=(2j_M+1)(2j_N+1)}$。
+要使它下降为 $SO(4)$ 的真正线性表示，中心
+$(-I,-I)$ 必须作用为恒等，
+即
+$\boxed{j_M+j_N\in\mathbb Z}$；
+否则为覆盖群表示而非普通 $SO(4)$ 表示。
+（4）$M_3,N_3$ 相互交换且线性独立，
+它们张成一个二维嘉当子代数，
+故 $\operatorname{rank}SO(4)=2$。
+由 $A=M+N,B=M-N$，
+\[
+\boxed{C_1=A^2+B^2=2(M^2+N^2)},\qquad
+\boxed{C_2=A\cdot B=M^2-N^2}.
+\]
+它们与所有生成元交换。
+在 $(j_M,j_N)$ 上，
+\[
+\boxed{\begin{aligned}
+C_1&=2[j_M(j_M+1)+j_N(j_N+1)],\\
+C_2&=j_M(j_M+1)-j_N(j_N+1).
+\end{aligned}}
+\]
+
+\Sol{4.38}
+（1）在量子库仑问题中，
+角动量与厄米对称化龙格—楞次矢量正交，
+$\mathbf L\cdot\mathbf R=0$；按给定规范等价于
+$\boxed{A\cdot B=M^2-N^2=0}$。
+因 $M^2$、$N^2$ 的本征值分别为
+$j_M(j_M+1)$、$j_N(j_N+1)$，
+非负半整数上此函数严格递增，故
+$\boxed{j_M=j_N=j}$。
+因此束缚态不可约表示维数
+$\boxed{(2j+1)^2=n^2}$，
+其中主量子数 $n=2j+1\in\mathbb N$。
+这说明忽略自旋时每一束缚能级的额外
+$SO(4)$ 对称性简并是 $n^2$，超出普通 $SO(3)$ 旋转对称性所需。
+（2）当 $j_M=j_N=j$，
+$A^2+B^2=4j(j+1)=n^2-1$，
+代入原题给定恒等式
+$(A^2+B^2+1)H=-me^4/(2\hbar^2)$ 得
+\[
+\boxed{E_n=-\frac{me^4}{2\hbar^2n^2}},
+\qquad n=1,2,\ldots.
+\]
+（3）普通空间旋转由
+$\mathbf L=\hbar(\mathbf M+\mathbf N)$ 产生，
+两个相等自旋 $j$ 的角动量耦合规则给
+\[
+\boxed{j\otimes j=
+\bigoplus_{\ell=0}^{2j}\ell
+=\bigoplus_{\ell=0}^{n-1}\ell}.
+\]
+每个 $\ell$ 出现一次，维数为 $2\ell+1$，
+总数
+$\sum_{\ell=0}^{n-1}(2\ell+1)=n^2$，
+与 $SO(4)$ 简并度完全一致。
+
+\Sol{4.39}
+（1）经典谐振子
+$H=\frac12\sum_j(p_j^2+x_j^2)$，
+$\zeta_j=(x_j+ip_j)/\sqrt2$，
+因 $x_j,p_j$ 为实变量，
+\[
+\boxed{H=\sum_{j=1}^3\zeta_j^*\zeta_j}.
+\]
+哈密顿方程 $\dot x_j=p_j,\dot p_j=-x_j$
+推出 $\dot\zeta_j=-i\zeta_j$、
+$\dot\zeta_j^*=i\zeta_j^*$，
+所以
+$\frac d{dt}(\zeta_j^*\zeta_k)=
+i\zeta_j^*\zeta_k-i\zeta_j^*\zeta_k=0$；
+九个实/复组合均为守恒量。
+（2a）量子定义
+$a_j=(x_j+\partial_j)/\sqrt2$、
+$a_j^\dagger=(x_j-\partial_j)/\sqrt2$，
+满足 $[a_j,a_k^\dagger]=\delta_{jk}$。
+哈密顿量
+$\boxed{H=\sum_j(a_j^\dagger a_j+\tfrac12)}$，
+故
+$[H,a_j^\dagger]=a_j^\dagger$、
+$[H,a_k]=-a_k$，因此
+$\boxed{[H,A_{jk}]=0,\quad A_{jk}=a_j^\dagger a_k}$。
+（2b）这些算子满足
+\[
+\boxed{[A_{ij},A_{kl}]
+=\delta_{jk}A_{il}-\delta_{li}A_{kj}},
+\]
+所以适当厄米实线性组合生成
+$\mathfrak u(3)$ 的九维李代数。
+前三个反对称组合对应普通空间旋转（与角动量相差固定符号因子）；
+迹算子
+$N=\operatorname{tr}A=\sum_j a_j^\dagger a_j$
+与所有 $A_{jk}$ 交换，并满足
+$\boxed{H=N+3/2}$。
+\EditorialNote{原书写作 $U(3)=SU(3)\times U(1)$。严格地说，群层面应为 $\boxed{U(3)\simeq[SU(3)\times U(1)]/\mathbb Z_3}$；但在李代数层面，直和分解 $\mathfrak u(3)=\mathfrak{su}(3)\oplus\mathfrak u(1)$ 成立。}
+（2c）固定总激发数 $q\ge0$ 的状态
+$(a_1^\dagger)^{q_1}(a_2^\dagger)^{q_2}
+(a_3^\dagger)^{q_3}|0\rangle$，
+$q_1+q_2+q_3=q$，
+形成基本三维表示的完全对称 $q$ 次张量，
+维数
+$\boxed{d_q=\binom{q+2}{2}}$。
+所以第二、第三激发态分别有
+$d_2=6$、$d_3=10$ 个状态。
+用坐标波函数表示时，须采用正规埃尔米特多项式
+（例如 $q=2$ 的对角态含 $x_j^2-1/2$ 型校正），
+不能把所有 $x_jx_k e^{-r^2/2}$
+不加修正地当作能量本征函数。
+（2d）第二激发态
+$\operatorname{Sym}^2(\C^3)$
+按旋转群分成标量迹与无迹二阶张量：
+\[
+\boxed{6=1\ (\ell=0)+5\ (\ell=2)}.
+\]
+一般的 $q$ 次完全对称张量由调和张量分解得
+\[
+\boxed{\operatorname{Sym}^q(3)\big|_{SO(3)}
+=\bigoplus_{r=0}^{\lfloor q/2\rfloor}
+(\ell=q-2r)}.
+\]
+于是每级含 $\ell=q,q-2,\ldots$，各出现一次。
+（2e）对 $N>1$ 维等频谐振子，
+对称性是 $U(N)$，
+固定总激发数 $q$ 的状态构成
+$\operatorname{Sym}^q(\C^N)$，
+能量与简并度为
+\[
+\boxed{E_q=q+\frac N2,\qquad
+d_q=\binom{q+N-1}{N-1}}.
+\]
+其中 $\hbar=\omega=1$；一般单位须乘 $\hbar\omega$。
+按 $SO(N)$ 的分解可继续用无迹对称张量与其迹的递归分解进行。

@@ -1,0 +1,162 @@
+% 原PDF第133–137页：§6.4–6.5.4；依据原文翻译；图形仍待与原版逐一比对。
+\section{路径的组合}
+在同一张纸上画一条从 $z_0$ 到 $z_1$ 的路径，再画一条从 $z_1$ 到 $z_2$ 的路径，几乎无法不把它们看成一条从 $z_0$ 到 $z_2$ 的路径。只需一点初等代数，就能把这一几何直观变成严格的拼接定义。
+\begin{center}
+\begin{tikzpicture}[scale=.80,>=stealth]
+% 原PDF第133页彩色拼接图：蓝γ先到z1、红β续至z2；恢复灰框。
+\draw[gray!50,thin](-.50,-.60)rectangle(5.80,2.62);
+\coordinate (a) at (0,0);\coordinate (b) at (2.30,2.12);\coordinate (c) at (5.20,-.12);
+\draw[very thick,blue!70!black,->] (a)..controls(-.30,1.30)and(1.28,2.95)..(b);
+\draw[very thick,red!75!black,->] (b)..controls(1.95,1.25)and(4.48,.62)..(c);
+\node[below left]at(a){$z_0$};\node[above right]at(b){$z_1$};\node[below right]at(c){$z_2$};
+\node[blue!70!black]at(.70,1.95){$\gamma$};
+\node[red!75!black]at(4.35,1.17){$\beta$};
+\end{tikzpicture}
+\end{center}
+
+\subsection{定义：路径的和（拼接）}
+设 $\gamma:[a,b]\to\C$ 与 $\beta:[c,d]\to\C$ 是两条路径，例如分别从 $z_0$ 到 $z_1$、从 $z_1$ 到 $z_2$，并且 $\gamma(b)=\beta(c)$。定义它们的\emph{和}或\emph{拼接} $\gamma\oplus\beta$ 为\footnote{这里特意选用不太标准的 $\oplus$，以提醒读者这种“加法”不遵循通常的算术规律。例如一般不应期待 $\gamma\oplus\beta=\beta\oplus\gamma$；前者有定义时，后者往往根本没有定义。即使两者都有定义，按 6.3.2(2) 的意义通常也不等价。}
+\[
+ (\gamma\oplus\beta)(t)=
+ \begin{cases}
+ \gamma(t),&a\le t\le b,\\
+ \beta(t-b+c),&b\le t\le b+d-c.
+ \end{cases}
+\]
+在 $t=b$ 处两式一致，因而没有歧义；第二段的时间参数已调整，使 $\beta$ 在 $\gamma$ 结束的瞬间接着出发，且仍用完整的 $d-c$ 时间走完全程。拼接点处连续性不被破坏，因此 $\gamma\oplus\beta$ 是从 $z_0$ 到 $z_2$ 的路径。即使 $\gamma,\beta$ 各自光滑，拼接后也可能在 $t=b$ 出现尖角或尖点而不再光滑，但仍分段光滑；若原来两段就只是分段光滑，结论依然成立。
+
+现在从几何上考虑将一条从 $z_0$ 到 $z_1$ 的路径“反向”：运动质点以相反顺序经过原来的各点，便得到一条从 $z_1$ 到 $z_0$ 的路径。代数上也只须稍作调整。
+
+\begin{center}
+\begin{tikzpicture}[x=.75cm,y=.75cm,>=stealth]
+% 原PDF第134页反向路径的两个对照灰框：两者同迹、行进相反。
+\begin{scope}
+\draw[gray!50,thin](-.40,-.65)rectangle(3.85,2.35);
+\draw[very thick,blue!70!black,->] (0,0)..controls(.05,2.25)and(2.40,2.55)..(3.40,.0);
+\node[below]at(0,0){$z_0$};\node[below]at(3.4,0){$z_1$};
+\node at(1.70,1.60){$\gamma$};
+\end{scope}
+\begin{scope}[xshift=5.0cm]
+\draw[gray!50,thin](-.40,-.65)rectangle(3.85,2.35);
+\draw[very thick,red!75!black,<-] (0,0)..controls(.05,2.25)and(2.40,2.55)..(3.40,.0);
+\node[below]at(0,0){$z_0$};\node[below]at(3.4,0){$z_1$};
+\node at(1.70,1.60){$\ominus\gamma$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+
+\subsection{定义：反向路径}
+对任意路径 $\gamma:[a,b]\to\C$（例如从 $z_0$ 到 $z_1$），定义\emph{反向路径}
+\[
+ \ominus\gamma:[-b,-a]\to\C,\qquad
+ (\ominus\gamma)(t)=\gamma(-t),\quad-b\le t\le-a.
+\]
+于是 $\ominus\gamma$ 从 $z_1$ 走到 $z_0$；它是光滑还是分段光滑，取决于 $\gamma$ 的相应性质。\footnote{符号 $\ominus$ 不是标准记法，但与前面路径之和的 $\oplus$ 相配。}
+
+\subsection{评注}
+若 $\gamma$ 与 $\beta$ 都是从 $z_0$ 到 $z_1$ 的路径，那么
+\[
+ \gamma\oplus(\ominus\beta)
+\]
+是一条以 $z_0$ 为起点和终点的闭路径。若两条原路径都分段光滑，则拼接后得到一条\emph{闭围道}。
+\begin{center}
+\begin{tikzpicture}[scale=.85,>=stealth]
+% 原PDF第135页第三幅拼接闭路径图，蓝γ正向/红反向β，独立灰框。
+\draw[gray!50,thin](-.70,-2.15)rectangle(4.70,2.75);
+\coordinate (a) at (0,0);\coordinate (b) at (4,0);
+\draw[very thick,blue!70!black,->] (a)..controls(1,2.4)and(3,2.4)..(b);
+\draw[very thick,red!75!black,->] (b)..controls(3,-1.8)and(1,-1.8)..(a);
+\node[above left]at(a){$z_0$};\node[above right]at(b){$z_1$};
+\node at(2,1.7){$\gamma$};\node at(2,-1.4){$\ominus\beta$};
+\node[below left,font=\scriptsize]at(a){起点＝终点};
+\end{tikzpicture}
+\end{center}
+
+我们打算沿连接两点的路径对复函数积分，路径显然必须处在该函数的定义域内。因此，定义域还必须能容纳我们需要的连接路径。这促使我们简短讨论适合进行积分的定义域在整体“形状”——即拓扑性质——方面应满足什么条件。幸运的是，常见函数的定义域大多符合这些要求，但我们需要先知道条件是什么。
+
+\section{连通集与区域}
+\subsection{定义：连通集}
+非空集合 $H\subseteq\C$ 称为\emph{连通的}\footnote{更准确地说，原书这里定义的是\emph{道路连通}，并非对任意集合都等价的拓扑“连通”。不过对复平面的\emph{开集}而言，连通与道路连通等价，所以后文把连通开集称为“区域”的论述不受这个术语简化的影响。}，若 $H$ 内任意两点都能由一条完全位于 $H$ 内的路径连接。也就是说，对每个 $x,y\in H$，存在起点为 $x$、终点为 $y$，且轨迹包含于 $H$ 的路径 $\gamma$。
+
+\begin{center}
+\begin{tikzpicture}[x=.77cm,y=.77cm,>=stealth]
+% 原PDF第135页两幅"道路连通"示意：非凸凹域与有孔圆环。
+\begin{scope}
+\draw[gray!50,thin](-.45,-.55)rectangle(4.20,3.85);
+\fill[gray!12] (.1,.2)..controls(-.1,1.4)and(2.0,3.8)..(3.6,3.65)
+ ..controls(3.2,3.08)and(3.85,1.12)..(3.25,.25)
+ ..controls(1.5,0.55)and(.9,-.12)..cycle;
+\draw[thick] (.1,.2)..controls(-.1,1.4)and(2.0,3.8)..(3.6,3.65)
+ ..controls(3.2,3.08)and(3.85,1.12)..(3.25,.25)
+ ..controls(1.5,0.55)and(.9,-.12)..cycle;
+\draw[very thick,red!70!black,->] (.42,.37)..controls(1.1,1.40)and(2.05,.83)..(3.12,.42);
+\node[below]at(.42,.37){$x$};\node[below]at(3.12,.42){$y$};
+\node at(2.0,2.3){$H$};
+\end{scope}
+\begin{scope}[xshift=6.5cm,yshift=1.48cm]
+\draw[gray!50,thin](-1.88,-2.04)rectangle(1.88,2.04);
+\fill[gray!25,even odd rule] (0,0)circle(1.55) (0,0)circle(.80);
+\draw[thick] (0,0)circle(1.55);
+\draw[thick] (0,0)circle(.80);
+\draw[very thick,red!70!black,->] (130:1.19)arc(130:355:1.19);
+\fill[blue!70!black] (130:1.19)circle(2pt)node[above left]{$x$};
+\fill[blue!70!black] (355:1.19)circle(2pt)node[right]{$y$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+例如，对任意适当的 $z_0,r$，圆周 $C(z_0,r)$、开圆盘 $D(z_0,r)$ 和闭圆盘 $\overline{D}(z_0,r)$ 显然连通；\emph{圆环}（两同心圆之间的平面区域）也连通。相反，两块互不相交的圆盘之并、$\C$ 中实轴的补集，以及集合
+\[
+ \{z=x+iy\in\C:y=\sin(1/x),\ x\ne0\}
+\]
+（把函数 $y=\sin(1/x)$ 的图像看作复平面中的点集）都是不连通集的简单例子。
+
+实际经常遇到的一类特殊连通集称为\emph{星形集}。这个名称颇为形象，但仍需要精确定义。
+
+\subsection{定义：星形集}
+非空集合 $S\subseteq\C$ 称为\emph{星形的}，若存在至少一个点 $z_0\in S$，使得对每个 $w\in S$，连接 $z_0$ 与 $w$ 的整个直线段 $[z_0,w]$ 都包含于 $S$。这样的 $z_0$ 称为 $S$ 的一个\emph{星心}。
+\begin{center}
+\begin{tikzpicture}[scale=.72]
+% 原PDF第136页的星形区域为有框点线边界，保留已精确证明可行的星心及多边形。
+\draw[gray!50,thin](-.35,-.46)rectangle(3.55,3.75);
+\fill[blue!10] (0,0)--(1.4,.8)--(3,.4)--(2.4,2)--(3.2,3)--(1.5,2.6)--(.3,3.3)--(.8,1.8)--cycle;
+\draw[thick] (0,0)--(1.4,.8)--(3,.4)--(2.4,2)--(3.2,3)--(1.5,2.6)--(.3,3.3)--(.8,1.8)--cycle;
+\fill(1.6,1.6)circle(2pt)node[below]{$z_0$};
+\fill(1.0,2.45)circle(2pt)node[above]{$w$};
+\draw[thick](1.6,1.6)--(1.0,2.45)node[midway,right,font=\scriptsize,fill=white,inner sep=.5pt]{$[z_0,w]$};
+\end{tikzpicture}
+\end{center}
+实轴与虚轴的并是一个相当极端的星形集，它唯一的星心是原点。任何开圆盘或闭圆盘都是星形集，且其中每一点都可作星心。
+
+\subsection{引理：星形集必连通}
+每个星形集都是连通集。
+
+\noindent\textbf{证明}\quad 几何上的证明几乎立即可得。设 $S$ 星形，$z_0$ 为其星心，$w_1,w_2\in S$。两条线段 $[z_0,w_1]$ 和 $[z_0,w_2]$ 都包含于 $S$，合起来便给出连接 $w_1,w_2$ 的路线。
+
+若不愿只依靠示意图，我们也可以严格地使用路径的定义。对任意 $w,z\in\C$，有向线段 $[w,z]$ 对应路径
+\[
+ \gamma_{w,z}(t)=(1-t)w+tz,\qquad t\in[0,1].
+\]
+以后说“线段作为一条路径”时，均指这一参数化。于是 $[w_1,z_0]$ 从 $w_1$ 到 $z_0$，$[z_0,w_2]$ 从 $z_0$ 到 $w_2$；它们的拼接
+\[
+ [w_1,z_0]\oplus[z_0,w_2]
+\]
+确实是一条完全处于 $S$ 内、从 $w_1$ 到 $w_2$ 的路径。证毕。
+
+\begin{center}
+\begin{tikzpicture}[scale=.80,>=stealth]
+% 原PDF第137页：在星形区域内部，从w1经星心z0走到w2。
+\draw[gray!50,thin](-.35,-.46)rectangle(3.55,3.75);
+\fill[blue!8] (0,0)--(1.4,.8)--(3,.4)--(2.4,2)--(3.2,3)--(1.5,2.6)--(.3,3.3)--(.8,1.8)--cycle;
+\draw[blue!70!black,densely dotted,thick] (0,0)--(1.4,.8)--(3,.4)--(2.4,2)--(3.2,3)--(1.5,2.6)--(.3,3.3)--(.8,1.8)--cycle;
+\fill(1.6,1.6)circle(2pt)node[below]{$z_0$};
+\fill(1.0,2.45)circle(2pt)node[above left]{$w_1$};
+\fill(2.55,1.58)circle(2pt)node[right]{$w_2$};
+\draw[->,very thick,green!55!black](1.0,2.45)--(1.6,1.6);
+\draw[->,very thick,green!55!black](1.6,1.6)--(2.55,1.58);
+\end{tikzpicture}
+\end{center}
+在较复杂的论证中，允许用几何直观判断这类路径拼接，而不每次都展开参数公式，可以节省不少时间。前面提到的圆环也提醒我们：并非所有连通集都是星形的；上述引理的逆命题不成立。
+
+\subsection{定义：区域}
+在复分析中，\emph{连通开集}通常称为\emph{区域}（domain）。这样一来，英语中的 domain 有两个意义，似乎略显不便，但实际很少引起混淆：我们研究的大多数复函数，其定义域也恰好是这里所说的区域。

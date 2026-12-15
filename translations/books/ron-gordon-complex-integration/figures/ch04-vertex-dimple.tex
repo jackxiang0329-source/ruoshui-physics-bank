@@ -1,0 +1,15 @@
+% Figure 4.3, quarter-circle detour at upper left.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.95,>=Stealth]
+\draw[gray!65,->] (-.3,0)--(5.35,0);
+\draw[gray!65,->] (0,-.3)--(0,3.85);
+\draw[very thick] (0,0)--(5,0) node[midway,below] {$\gamma_1$};
+\draw[very thick] (5,0)--(5,3.4) node[midway,right] {$\gamma_2$};
+\draw[very thick] (5,3.4)--(.38,3.4) node[midway,above] {$\gamma_3$};
+\draw[very thick] (.38,3.4) arc[start angle=0,end angle=-90,radius=.38];
+\draw[very thick] (0,3.02)--(0,0) node[midway,left] {$\gamma_4$};
+\fill (0,3.4) circle (1.8pt) node[above left] {$i\pi$};
+\node at (.90,2.91) {$\gamma_5$};
+\end{tikzpicture}
+\caption{矩形顶点处的极点需要四分之一圆凹口。}
+\label{fig:gordon-ch04-vertex}\end{figure}

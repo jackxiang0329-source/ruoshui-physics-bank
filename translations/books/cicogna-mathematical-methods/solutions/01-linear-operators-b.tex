@@ -1,0 +1,168 @@
+\section*{第 1.2 节：解答，习题 1.52—1.61}
+\Sol{1.52}
+（1）设 $Ue_n=e_{n-1}$（双侧酉移位），则 $T=I-U$。（a）若 $Tx=0$，有 $x_n=x_{n+1}$，平方可和的双侧常数序列只能为零，故 $\ker T=\{0\}$。
+（b）$\norm T\le\norm I+\norm U=2$；实际上在双侧傅里叶模型下乘子为 $1-e^{-ix}$，所以 $\norm T=2$。
+（c）由望远镜求和，
+\[
+T(e_0+\cdots+e_k)=e_k-e_{-1}.
+\]
+输入范数为 $\sqrt{k+1}$，输出范数为 $\sqrt2$。若 $T^{-1}$ 在值域上有界，将推出 $\sqrt{k+1}\le C\sqrt2$，矛盾，故逆算子不可能有界。
+（2a）对 $T=\alpha I-\beta U$ 且 $\alpha\beta\ne0$，由双侧系数递推可知 $\ker T^*=\{0\}$：任何非零解均为双向几何级数而不能平方可和。因此
+$\overline{\operatorname{Ran}T}=\Hil$，即 $\{Te_n\}$ 完备、值域稠密。
+（2b）若 $Tx=\lambda x$，则
+$U x=(\alpha-\lambda)x/\beta$；双侧酉移位无非零特征向量，故 $T$ 也无非零特征向量。
+（3）在 $L^2(0,2\pi)$ 模型中
+\[
+\varphi(x)=\alpha-\beta e^{-ix},\qquad
+\norm T=\operatorname*{ess\,sup}|\varphi|=|\alpha|+|\beta|.
+\]
+它只在至多一个模零点上消失，故 $\ker T=\ker T^*=\{0\}$、值域稠密，且没有特征向量。有界逆存在且值域为全空间当且仅当
+$\operatorname*{ess\,inf}|\varphi|=\bigl||\alpha|-|\beta|\bigr|>0$。
+当 $\alpha=\beta=1$ 时，$1/\varphi$ 在 $x=0$ 附近表现为 $1/x$，非 $L^2$，所以常数函数 $1$ 不在值域；但
+$\sin x/(1-e^{-ix})$ 可延拓成有界函数，所以 $\sin x$ 在值域中。
+
+\Sol{1.53}
+写 $x=\sum a_ne_n$，定义连续线性泛函 $L(x)=\sum c_na_n$，则
+$Tx=x+L(x)x_0$，并且
+$|L(x)|\le\norm{(c_n)}_{\ell^2}\norm x$，从而
+$\norm T\le1+\norm{(c_n)}_{\ell^2}\norm{x_0}$，这证明（1）。
+（2）设 $\gamma=L(x_0)$。若 $L=0$ 或 $x_0=0$，$T=I$。若 $L\ne0$、$x_0\ne0$、$\gamma\ne0$，则
+$\ker L$ 是特征值 $1$ 的特征子空间，$\operatorname{span}\{x_0\}$ 是特征值 $1+\gamma$ 的特征子空间，且
+$\Hil=\ker L\oplus\operatorname{span}\{x_0\}$，特征向量完备。若 $\gamma=0$，$T=I+N$ 且 $N^2=0\ne N$，唯一特征值为 $1$，特征子空间只有 $\ker L$，不完备。
+（3）特别令 $x_0=\sum c_ne_n$，记
+$r^2=\sum|c_n|^2$、$\gamma=\sum c_n^2$。复系数情形 $L$ 的里斯表示向量一般是 $w=\sum\overline{c_n}e_n$，未必等于 $x_0$。在 $\operatorname{span}\{x_0,w\}$ 上计算 $T^*T$，非平凡奇异值平方的根满足
+\[
+t^2-\bigl(2+2\operatorname{Re}\gamma+r^4\bigr)t
++|1+\gamma|^2=0.
+\]
+因此（当 $r>0$）
+\[
+\norm T=\sqrt{\max\left\{1,
+\frac{2+2\operatorname{Re}\gamma+r^4+
+\sqrt{(2+2\operatorname{Re}\gamma+r^4)^2-4|1+\gamma|^2}}2\right\}}.
+\]
+若所有 $c_n$ 为实数，则 $w=x_0$、$\gamma=r^2$，简化为 $\norm T=1+r^2$，特征向量完备；但对于任意复数列不能无条件使用这一简式，例如 $c_1=1,c_2=i$、其他为零时，$r^2=2,\gamma=0$，$\norm T=1+\sqrt2\ne3$，且特征向量不完备。原书的相应简答隐含的实系数/共轭约定需要单独核验。
+
+\Sol{1.54}
+（1a）由 $\norm{Te_n}=|\alpha_n|$ 与双侧移位可知，$T$ 酉当且仅当全部 $|\alpha_n|=1$。
+（1b）$T$ 有界当且仅当 $\sup_n|\alpha_n|<\infty$，此时范数为该上确界。
+（1c）若 $T^2=T$，比较 $T^2e_n$（在 $e_{n+2}$ 方向）与 $Te_n$（在 $e_{n+1}$ 方向），可知所有 $\alpha_n=0$；故只有零算子可能是投影。
+（2）$T^*e_n=\overline{\alpha_{n-1}}e_{n-1}$。
+（3a）$|\alpha_n|$ 按模 $4$ 的余数为 $\sqrt2,2,\sqrt2,0$，所以 $\norm T=2$。
+（3b）$\alpha_n=0$ 当且仅当 $n\equiv3\pmod4$，故
+$\ker T=\overline{\operatorname{span}}\{e_{4k+3}:k\in\mathbb Z\}$。同时
+$Te_{4k+2}=(-1+i)e_{4k+3}$，所以 $\ker T\cap\operatorname{Ran}T$ 包含全部 $e_{4k+3}$，并非零空间。
+
+\Sol{1.55}
+在有限线性组合上，
+\[
+T\Bigl(\sum_{k=1}^m a_ke_k\Bigr)
+=\Bigl(\sum_{k=1}^m a_k\Bigr)x_0.
+\]
+（1）由于 $x_0\ne0$，若 $T$ 有界，取
+$x^{(m)}=m^{-1/2}\sum_{k=1}^m e_k$（范数为 $1$），其像为 $\sqrt m\,x_0$，矛盾。故它不能连续延拓为整个 $\Hil$ 上的有界算子；自然的最大级数定义域可取 $\{x=\sum a_ke_k:\sum a_k\text{ 收敛}\}$，为稠密真子空间。
+（2）核为该定义域内 $\sum a_k=0$ 的向量，包含所有有限支集零和向量，由 1.16 可知在 $\Hil$ 中稠密。
+（3）取
+$z_n=e_1-\frac1n\sum_{k=2}^{n+1}e_k$，则 $z_n\to e_1$、$Tz_n=0$；
+再取 $w_n=e_1+e_n/n$（$n\ge2$），则 $w_n\to e_1$，$Tw_n=(1+1/n)x_0\to x_0$。
+\textbf{原印校勘：}原题要求 $Tw_n\to e_1$；但由于所有像均在 $\operatorname{span}\{x_0\}$ 中，除 $x_0$ 与 $e_1$ 共线等特殊情形，这不可能成立。原题应理解为展示同一输入极限可以产生不同的像极限；不能按字面假造证明。
+（4）因为 $(z_n,Tz_n)\to(e_1,0)$，而 $Te_1=x_0\ne0$，算子图像不闭。
+
+\Sol{1.56}
+设 $L(\sum a_ne_n)=\sum a_n$，则 $T=\alpha I+\beta e_1L$。
+（1）当 $\beta\ne0$ 时，其自然定义域与上题相同且算子无界；当 $\beta=0$ 时 $T=\alpha I$ 在整个 $\Hil$ 上有界。
+（2）若 $\alpha=0,\beta\ne0$，$\ker T=\ker L$，无限维且稠密；若 $\alpha\ne0$、$\beta\ne0$，由 $Tx=0$ 得 $x$ 与 $e_1$ 共线，存在非零解当且仅当 $\alpha+\beta=0$，此时核为 $\operatorname{span}\{e_1\}$；若 $\beta=0$ 且 $\alpha\ne0$，核平凡。
+（3）在稠密子空间 $\ker L$ 上，$Tx=\alpha x$。
+（4）$\beta=0$ 时有界从而闭；$\beta\ne0$ 时若 $T$ 闭，则 $T-\alpha I=\beta e_1L$ 也闭，但它在稠密的 $\ker L$ 上为零却非零，且图像极限矛盾，所以 $T$ 不闭。
+
+\Sol{1.57}
+（1）每对 $\{e_n,e_{-n}\}$（$n>0$）对应矩阵
+$\begin{pmatrix}0&c_{-n}\\c_n&0\end{pmatrix}$。
+（a）有界当且仅当 $\sup_{n\in\mathbb Z}|c_n|<\infty$。
+（b）正规当且仅当 $|c_n|=|c_{-n}|$（$n\ne0$）。
+（c）自伴需 $c_0\in\R$ 且 $c_{-n}=\overline{c_n}$。
+（d）$T^2=I$ 当且仅当 $c_0^2=1$，$c_nc_{-n}=1$ 对全部 $n\ne0$。
+（2）在非零乘积 $c_nc_{-n}\ne0$ 的二维块上，两特征值为
+$\lambda_\pm=\pm\sqrt{c_nc_{-n}}$，两特征向量线性独立；$e_0$ 是特征值 $c_0$ 的向量。若某块恰有一个系数为零而另一个非零，则该块为非零幂零若尔当块，只有一维特征子空间，因而\emph{不能无条件声称}全空间的特征向量都完备。两系数同为零的块则全部是零特征向量。
+（3a）若印本意为 $c_n=-c_{-n}\ne0$，则二维块的特征值为 $\pm i c_n$，不必为实数；由于此时 $|c_n|=|c_{-n}|$，各块为正规矩阵，块内不同特征值的向量实际上可以取为正交。本条原印不等号和符号必须以源图再次确认。
+（3b）令 $n>0$，系数为 $c_n=n$、$c_{-n}=1/n^2$，则特征值 $\pm n^{-1/2}$，趋于零；但 $\norm{Te_n}=n\to\infty$，所以 $T$ 无界，当然不紧。
+（3c）当 $\alpha\ne0$ 且 $c_n=\alpha^n$（$n\in\mathbb Z$），若 $|\alpha|\ne1$，一侧的系数会无界，故算子无界且不能是有界酉算子；当 $|\alpha|=1$，系数全部模为 $1$，$T$ 酉且满射。在最大对角定义域意义下，$|\alpha|\ne1$ 时也不能对每个 $y\in\Hil$ 都有平方可和的逆像，故非满射。
+
+\Sol{1.58}
+（1）$\Hil=\operatorname{span}\{e_0\}\oplus\bigoplus_{n\ge1}\operatorname{span}\{e_n,e_{-n}\}$。在第 $n$ 个二维块上，
+$T=\begin{pmatrix}0&n^2\\n^2&0\end{pmatrix}$，故特征值 $\pm n^2$，对应标准正交向量 $(e_n\pm e_{-n})/\sqrt2$；$e_0$ 为特征值 $0$ 的向量。它们组成完整标准正交系。
+（2）$-1$ 是 $T$ 的特征值，故 $T+I$ 不可逆。
+（3）在自然最大定义域中，$T$ 为自伴算子，谱恰为 $\{0\}\cup\{\pm n^2:n\ge1\}$。因此 $T+cI$ 存在有界、处处定义的逆算子，当且仅当 $-c$ 不属于此集合。
+（4）利用正交特征展开，
+\[
+\norm{(T+cI)^{-1}}
+=\left(\inf_{\lambda\in\sigma(T)}|\lambda+c|\right)^{-1},
+\]
+依次得到
+$\norm{(T+20I)^{-1}}=1/4$，
+$\norm{(T+iI)^{-1}}=1$，
+$\norm{(T+(2+i)I)^{-1}}=1/\sqrt2$。
+
+\Sol{1.59}
+（1）二维块的特征值为 $\pm n^{-2}$，向量为 $(e_n\pm e_{-n})/\sqrt2$；另有简单特征值 $0$（$e_0$），此系统完备。
+（2）若 $g=\sum b_ne_n$，则
+\[
+g\in\operatorname{Ran}T
+\ \Longleftrightarrow\
+b_0=0,\quad\sum_{n\ne0}n^4|b_n|^2<\infty.
+\]
+因此值域稠密于 $e_0^\perp$，却不是闭子空间；其闭包为 $e_0^\perp$。
+（3a）$\cos^2x-\frac12=\frac12\cos2x$，而 $T(\cos2x)=\frac14\cos2x$，故
+$f=2\cos2x+C$ 是解，常数 $C$ 任意，非唯一。
+（3b）$\cos^4x$ 的平均值是 $3/8\ne0$，但 $T$ 的值域全是零平均函数，故无解。
+（3c）$|x|-\pi/2$ 平均值为零，但其余弦系数在奇频上按 $1/n^2$ 衰减；乘以 $n^2$ 后不平方可和，所以不在值域，无解。
+（4）\textbf{原书解答的重要数学疑点。}对 $n=\pm1$，$T$ 的限制是交换两基向量的算子 $J$，$J^2=I$。于是
+\[
+T^{2m}\longrightarrow P_{\operatorname{span}\{e_1,e_{-1}\}},
+\qquad
+T^{2m+1}\longrightarrow J\,P_{\operatorname{span}\{e_1,e_{-1}\}}
+\]
+均为\emph{范数}收敛，且两个误差可精确计算为
+$4^{-2m}$ 和 $4^{-(2m+1)}$。
+由于偶次极限是 $P_{\pm1}$ 而奇次是 $JP_{\pm1}$，
+并且 $\|P_{\pm1}-JP_{\pm1}\|=2$，
+故\emph{完整的 $T^N$ 序列不收敛}。
+若 $S_1=JP_{\pm1}$ 是原书的交换极限，
+则对偶数 $N\ge2$，$\|T^N-S_1\|=2$；
+对奇数 $N\ge1$，才有 $\|T^N-S_1\|=4^{-N}$。
+原书给出的无条件收敛式忽略了这一奇偶差别。
+
+\Sol{1.60}
+（1）记 $z=\sum_{n\ge1}2^{-n}e_n$，$\norm z^2=1/3$，则
+$Tx=(e_1+e_2)\langle z,x\rangle$。
+（a）秩一算子范数为
+$\norm T=\norm{e_1+e_2}\norm z=\sqrt{2/3}$。
+（b）$e_1+e_2$ 是特征值
+$\langle z,e_1+e_2\rangle=1/2+1/4=3/4$ 的向量；$z^\perp$ 对应特征值 $0$（无限简并）。
+（c）$T^*x=z\langle e_1+e_2,x\rangle$（按本文内积约定）。
+（2）$T$ 在全空间有界的充要条件是 $(\alpha_n),(\beta_n)\in\ell^2$，由两坐标线性泛函的里斯表示与一致有界性得出。
+（3a）把两系数列视为两个 $\ell^2$ 线性泛函，它们线性相关但不同时为零时值域是一维；若同时为零则值域为零维。
+（3b）一般地，对有界算子都有
+$(\ker T)^\perp=\overline{\operatorname{Ran}T^*}$；此处
+$\operatorname{Ran}T$ 与 $\ker T$ 正交的充要条件即
+$\operatorname{Ran}T\subset\overline{\operatorname{Ran}T^*}$。用两系数列的里斯表示向量 $z_\alpha,z_\beta$ 表示，等价于
+$\operatorname{Ran}T\subset\operatorname{span}\{z_\alpha,z_\beta\}$；这一定式同时包含秩一与秩二情形，避免错误假定 $\alpha,\beta$ 独立。
+（4）记 $z_N=\sum_{n>N}2^{-(n-N)}e_n$，则
+$T_Nx=(e_1+e_2)\langle z_N,x\rangle$。
+由于 $z_N\rightharpoonup0$，$T_N$ 强收敛到 $0$；但 $\norm{T_N}=\sqrt{2/3}$，所以不范数收敛。相反
+$T_N^*x=z_N\langle e_1+e_2,x\rangle$，对一般 $x$ 范数不趋零，故只弱收敛到 $0$。
+
+\Sol{1.61}
+（1）$S$ 在 $e_n$ 上对角，特征值 $\lambda_n=n^2/(1+n^4)$，$\lambda_{-n}=\lambda_n$；$n=0$ 对应 $0$。对固定 $N$，$T_N$ 在 $|n|\le N$ 的特征值为 $1$；在每对 $n>N$ 的二维空间上，$(e_n\pm e_{-n})/\sqrt2$ 对应特征值 $\pm1$。因为 $S$ 在每个 $\{e_n,e_{-n}\}$ 上均是同一标量，两个算子交换且存在共同标准正交特征完备系。
+（2）$\lambda_n\to0$，因此 $S$ 为紧算子；有界算子与紧算子的乘积仍紧，故 $T_NS$ 和 $ST_N$ 都紧。
+（3）对 $x=\sum a_ne_n$，
+\[
+\norm{(T_N-I)x}\le2\left(\sum_{|n|>N}|a_n|^2\right)^{1/2}\to0,
+\]
+故 $T_N\to I$ 强收敛，但 $\norm{T_N-I}=2$（在尾部反对称向量上达到），不范数收敛。
+又由 $T_NS=ST_N$，
+\[
+\norm{T_NS-S}=\norm{ST_N-S}
+\le2\sup_{|n|>N}\frac{n^2}{1+n^4}\longrightarrow0,
+\]
+故两乘积均在算子范数下收敛到 $S$。

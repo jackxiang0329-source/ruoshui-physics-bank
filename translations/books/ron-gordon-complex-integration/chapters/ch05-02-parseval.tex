@@ -1,0 +1,177 @@
+% 原 PDF 第 172–176 页，(5.68)–(5.84)。原印偏差另见勘误。
+一个非常有用的例子是 $f(x)=\sin x/x$。利用式~\eqref{eq:5.19}：
+\begin{equation}
+\begin{aligned}
+\int_{-\infty}^{\infty}\frac{\sin x}{x}e^{ikx}\,\dd x
+&=\frac1{2i}\operatorname{PV}\int_{-\infty}^{\infty}
+\frac{e^{i(k+1)x}-e^{i(k-1)x}}x\,\dd x\\
+&=\frac\pi2[\operatorname{sgn}(k+1)-\operatorname{sgn}(k-1)]\\
+&=\begin{cases}\pi,&|k|<1,\\0,&|k|>1.\end{cases}
+\end{aligned}
+\tag{5.68}\label{eq:5.68}
+\end{equation}
+在 $k=\pm1$，对称积分可给出 $\pi/2$；边界两点的取值不影响帕塞瓦尔积分。于是
+\begin{equation}
+ \int_{-\infty}^{\infty}\frac{\sin^2x}{x^2}\,\dd x
+ =\frac1{2\pi}\int_{-1}^{1}\pi^2\,\dd k=\pi.
+\tag{5.69}\label{eq:5.69}
+\end{equation}
+再考虑 $\sin^2x/x^2$ 的傅里叶变换。把分子写成指数形式：
+\begin{equation}
+\int_{-\infty}^{\infty}\frac{\sin^2x}{x^2}e^{ikx}\,\dd x
+=\frac14\operatorname{FP}\int_{-\infty}^{\infty}
+\frac{2e^{ikx}-e^{i(k+2)x}-e^{i(k-2)x}}{x^2}\,\dd x.
+\tag{5.70}\label{eq:5.70}
+\end{equation}
+\noindent{\footnotesize\textbf{校勘说明：}源书将拆开的各项记为 $\operatorname{PV}\int e^{ikx}/x^2\,\dd x$；但二阶极点的普通柯西主值通常发散，应理解为同一挖孔下的组合极限或 Hadamard 有限部（$\operatorname{FP}$）。对整个分子而言，分子在 $x=0$ 的零点足以抵消分母的奇性。\par}
+为计算对应的有限部核，作者考虑
+\begin{equation}
+ \oint_C\frac{e^{ikz}}{z^2}\,\dd z.
+\tag{5.71}\label{eq:5.71}
+\end{equation}
+与图 5.1、5.2 相似，按 $k$ 的正负选择上、下半平面围道。对 $k>0$，小半圆半径为 $\varepsilon$：
+\begin{equation}
+\begin{aligned}
+\int_{\substack{|x|>\varepsilon}}\frac{e^{ikx}}{x^2}\,\dd x
+&=-i\varepsilon\int_\pi^0
+\frac{e^{i\phi}e^{ik\varepsilon e^{i\phi}}}
+{\varepsilon^2e^{2i\phi}}\,\dd\phi\\
+&=-\frac i\varepsilon\int_\pi^0
+e^{-i\phi}(1+ik\varepsilon e^{i\phi}+\cdots)\,\dd\phi
+=\frac2\varepsilon-\pi k+o(1).
+\end{aligned}
+\tag{5.72}\label{eq:5.72}
+\end{equation}
+下半平面的相应计算给出
+\begin{equation}
+\int_{\substack{|x|>\varepsilon}}\frac{e^{ikx}}{x^2}\,\dd x
+=\frac2\varepsilon-\pi|k|+o(1).
+\tag{5.73}\label{eq:5.73}
+\end{equation}
+可见单项发散项在 (5.70) 的组合中恰好抵消，得到三角形傅里叶变换
+\begin{equation}
+\begin{aligned}
+\int_{-\infty}^{\infty}\frac{\sin^2x}{x^2}e^{ikx}\,\dd x
+&=\frac\pi4\bigl(|k+2|+|k-2|-2|k|\bigr)\\
+&=\begin{cases}\pi(1-\frac{|k|}{2}),&|k|\le2,\\0,&|k|>2.\end{cases}
+\end{aligned}
+\tag{5.74}\label{eq:5.74}
+\end{equation}
+再次应用帕塞瓦尔等式，得
+\begin{equation}
+\boxed{\displaystyle
+\int_{-\infty}^{\infty}\frac{\sin^4x}{x^4}\,\dd x
+=\frac1{2\pi}\int_{-2}^2\pi^2(1-|k|/2)^2\,\dd k
+=\frac{2\pi}{3}}.
+\tag{5.75}\label{eq:5.75}
+\end{equation}
+
+帕塞瓦尔等式可以推广到两个函数 $f,g\in L^2(\mathbb R)$。令它们的傅里叶变换为 $F,G$。在本书的符号约定下，正确的复值形式是
+\begin{equation}
+\boxed{\displaystyle
+\int_{-\infty}^{\infty}f(x)\overline{g(x)}\,\dd x
+=\frac1{2\pi}\int_{-\infty}^{\infty}
+F(k)\overline{G(k)}\,\dd k}.
+\tag{5.76}\label{eq:5.76}
+\end{equation}
+\noindent{\footnotesize\textbf{第六轮原页复核：}直接查看原 PDF 第 173 页，确认原著式~\eqref{eq:5.76}、(5.77) 的复共轭上划线\emph{确实存在}；此前 PDF 纯文本抽取遗漏了上划线，导致旧勘误错误地指责原书缺少共轭。上面的带共轭内积公式与原著印刷版一致，现撤销该条误报。作为补充，若不取共轭，则正确双线性版本为 $\int f(x)g(x)\,\dd x=(2\pi)^{-1}\int F(k)G(-k)\,\dd k$。\par}
+可将 $f$ 改成 $f+e^{i\theta}g$，将 $F$ 改成 $F+e^{i\theta}G$，再应用范数等式并比较含 $e^{\pm i\theta}$ 的项，得到
+\begin{equation}
+\begin{aligned}
+e^{-i\theta}\Bigg[
+\int f(x)\overline{g(x)}\,\dd x
+-\frac1{2\pi}\int F(k)\overline{G(k)}\,\dd k
+\Bigg]\\
++e^{i\theta}\Bigg[
+\int g(x)\overline{f(x)}\,\dd x
+-\frac1{2\pi}\int G(k)\overline{F(k)}\,\dd k
+\Bigg]=0,
+\end{aligned}
+\tag{5.77}\label{eq:5.77}
+\end{equation}
+积分区间均为整个实轴。由于任意 $\theta$ 下关系都成立，两个括号必须分别为零。
+
+这立刻提供一批新积分。例如选用 $\sin x/x$ 和 $\sin^2x/x^2$：
+\begin{equation}
+\begin{aligned}
+\int_{-\infty}^{\infty}\frac{\sin^3x}{x^3}\,\dd x
+&=\frac1{2\pi}\int_{-1}^{1}
+\pi^2\left(1-\frac{|k|}{2}\right)\,\dd k\\
+&=\pi\int_0^1(1-k/2)\,\dd k
+=\frac{3\pi}{4}.
+\end{aligned}
+\tag{5.78}\label{eq:5.78}
+\end{equation}
+稍作变形，还可计算两个反正切的乘积积分。对 $a,b>0$，令
+$\arctan(ax)=a x\int_0^1[1+a^2u^2x^2]^{-1}\dd u$，使用洛伦兹线形的傅里叶变换：
+\begin{equation}
+\begin{aligned}
+\int_{-\infty}^{\infty}\frac{\arctan(ax)\arctan(bx)}{x^2}\,\dd x
+&=ab\int_0^1\!\int_0^1\dd u\,\dd v
+\int_{-\infty}^{\infty}\frac{\dd x}
+{(1+a^2u^2x^2)(1+b^2v^2x^2)}\\
+&=\pi ab\int_0^1\!\int_0^1\frac{\dd u\,\dd v}{au+bv}\\
+&=\pi\left[a\log\!\left(1+\frac ba\right)
++b\log\!\left(1+\frac ab\right)\right].
+\end{aligned}
+\tag{5.79}\label{eq:5.79}
+\end{equation}
+虽然也能用留数定理求得，但分式代数通常比帕塞瓦尔方法更复杂。选择最合适的工具本身就是求解技巧的一部分。
+
+再看一个更难的例子：
+\begin{equation}
+ J(s)=\int_0^\infty\frac{\sin x}{x}\,
+\operatorname{erfi}(\sqrt x)e^{-sx}\,\dd x,
+\qquad s>1.
+\tag{5.80}\label{eq:5.80}
+\end{equation}
+其中
+\begin{equation}
+\operatorname{erfi}(y)=\frac2{\sqrt\pi}\int_0^y e^{t^2}\,\dd t.
+\tag{5.81}\label{eq:5.81}
+\end{equation}
+由于 $\sin x/x$ 的傅里叶变换支撑在 $[-1,1]$，
+只需计算另一因子的傅里叶变换。利用积分表示
+\[
+\operatorname{erfi}(\sqrt x)
+=\frac{2\sqrt x}{\sqrt\pi}\int_0^1 e^{xt^2}\,\dd t,
+\]
+代入后得到
+\begin{equation}
+\begin{aligned}
+\int_0^\infty \operatorname{erfi}(\sqrt x)e^{-sx}e^{ikx}\,\dd x
+&=\frac2{\sqrt\pi}\int_0^1\dd t\int_0^\infty
+\sqrt x\,e^{-(s-t^2-ik)x}\,\dd x\\
+&=\int_0^1(s-t^2-ik)^{-3/2}\,\dd t\\
+&=\frac{1}{(s-ik)\sqrt{s-1-ik}}.
+\end{aligned}
+\tag{5.82}\label{eq:5.82}
+\end{equation}
+由广义帕塞瓦尔公式及傅里叶变换符号的相应取向，可把 $J(s)$ 写为沿有限频率区间的积分：
+\begin{equation}
+\begin{aligned}
+J(s)
+&=\frac12\int_{-1}^{1}
+\frac{\dd k}{(s-ik)\sqrt{s-1-ik}}\\
+&=-i\int_{\sqrt{s-1-i}}^{\sqrt{s-1+i}}
+\frac{\dd v}{1+v^2}.
+\end{aligned}
+\tag{5.83}\label{eq:5.83}
+\end{equation}
+\noindent{\footnotesize\textbf{校勘说明：}在第一行采用 (5.82) 的频率取向时，第二行的有向端点和 $-i$ 前因子须一并确认。正确值可直接以 $J(s)=\frac12\int_{-1}^1\frac{\dd k}{(s-ik)\sqrt{s-1-ik}}$ 作为可数值复核的无歧义表达。\par}
+复平面上沿不穿越 $v=\pm i$ 的路径，可使用反正切函数的原函数。将反正切的复值表示化成实对数形式，原书的最终结果为
+\begin{equation}
+\boxed{\displaystyle
+J(s)=\frac12\log\!\left(
+\frac{1+\sqrt{(s-1)^2+1}+
+\sqrt{2\sqrt{(s-1)^2+1}-2(s-1)}}
+{1+\sqrt{(s-1)^2+1}-
+\sqrt{2\sqrt{(s-1)^2+1}-2(s-1)}}
+\right)},\quad s>1.
+\tag{5.84}\label{eq:5.84}
+\end{equation}
+一个便于复核的等价写法是
+$J(s)=2\operatorname{Im}\arctan\sqrt{s-1+i}$，
+其中根式与反正切采用与积分路径相容的分支。使用高精度 mpmath 独立检验了 $s=1.3,2,3$，实积分、原印实对数闭式和该等价表达一致。
+
+对周期函数，还可以使用傅里叶级数版本的帕塞瓦尔等式，将级数化为积分；相关例子留给习题。

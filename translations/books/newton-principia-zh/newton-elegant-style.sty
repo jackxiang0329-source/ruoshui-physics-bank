@@ -1,0 +1,49 @@
+% 本模板为 ElegantBook 风格自定义样式；系统未安装 elegantbook.cls，采用 ctexbook 正式编译。
+\ProvidesPackage{newton-elegant-style}
+\usepackage[a4paper,inner=2.75cm,outer=2.35cm,top=2.7cm,bottom=2.7cm,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage[most]{tcolorbox}
+\usepackage{graphicx,booktabs,longtable,tabularx}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{needspace}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\usepackage{xcolor}
+\usepackage{setspace}
+\definecolor{ElegBlue}{HTML}{17416B}
+\definecolor{ElegGold}{HTML}{A98047}
+\definecolor{ElegGray}{HTML}{5E6570}
+\definecolor{ElegLight}{HTML}{F2F5F8}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\setmonofont{DejaVu Sans Mono}
+\linespread{1.27}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\ctexset{chapter={format=\centering\Huge\sffamily\bfseries\color{ElegBlue},beforeskip=2em,afterskip=1.4em},section={format=\Large\sffamily\bfseries\color{ElegBlue}},subsection={format=\large\sffamily\bfseries\color{ElegBlue}}}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=ElegBlue,urlcolor=ElegBlue,pdfauthor={艾萨克·牛顿},pdftitle={自然哲学的数学原理——Elegant中文重排（累计第50轮校样，原PDF一校至445页）}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\small\color{ElegGray}\thepage\hspace{1.2em}\nouppercase{\leftmark}}
+\fancyhead[RO]{\small\color{ElegGray}\nouppercase{\rightmark}\hspace{1.2em}\thepage}
+\fancyfoot[C]{\scriptsize\color{ElegGray}赵振江译本重排校样\,·\,第 50 轮扫描一校校样}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setcounter{tocdepth}{1}
+\newcommand{\sourcepage}[1]{\par\vspace{0.42em}\noindent{\scriptsize\color{ElegGold}〔原扫描 PDF 第 #1 页〕}\par\vspace{0.05em}}
+\newcommand{\defhead}[1]{\par\Needspace{8\baselineskip}\medskip\noindent{\large\sffamily\bfseries\color{ElegBlue}定义 #1}\par\smallskip}
+\newcommand{\lawhead}[1]{\par\Needspace{8\baselineskip}\medskip\noindent{\large\sffamily\bfseries\color{ElegBlue}定律 #1}\par\smallskip}
+\newcommand{\subhead}[1]{\par\Needspace{6\baselineskip}\medskip\noindent{\large\sffamily\bfseries\color{ElegBlue}#1}\par\smallskip}
+\newcommand{\sourcefigure}[3]{\begin{figure}[htbp]\centering\includegraphics[width=#2\linewidth]{figures/source_#1.png}\caption{#3（原书图像，后续批次重新矢量化）}\end{figure}}
+
+% 第一卷可复用的命题层级标识
+\newcommand{\lemmahead}[1]{\par\Needspace{7\baselineskip}\medskip\noindent{\large\sffamily\bfseries\color{ElegBlue}引理 #1}\par\smallskip}
+\newcommand{\propositionhead}[1]{\par\Needspace{7\baselineskip}\medskip\noindent{\large\sffamily\bfseries\color{ElegBlue}命题 #1}\par\smallskip}
+\newcommand{\corollaryhead}[1]{\par\Needspace{6\baselineskip}\smallskip\noindent{\bfseries\color{ElegBlue}系理 #1}\par\smallskip}
+\newcommand{\mathfigure}[3]{\begin{figure}[!htbp]\centering\includegraphics[width=#2\linewidth,height=.42\textheight,keepaspectratio]{figures/#1}\caption{#3}\end{figure}}

@@ -1,0 +1,200 @@
+% 原 PDF 81--86；原书 pp.65--70，式 (3.77)--(3.98)。
+\subsection*{二重对数来了！}
+
+有时，多项式乘以三角有理函数的积分比预期简单得多；有时却会使我们掉进一个深深的兔子洞。不过，探索这种曲折的解法，难道不正是本书的乐趣吗？先看
+\begin{equation}
+ I_1=\int_0^\pi\frac{x\sin x}{1+\cos^2x}\,\dd x .
+ \tag{3.77}\label{eq:3.77}
+\end{equation}
+若不愿处理前述复杂围道，最先想到的是分部积分，但这会引入不太好算的 $\arctan(\cos x)$。实际上有一种巧妙的捷径：作 $x\mapsto\pi-x$，得到
+\begin{equation}
+ \begin{split}
+ I_1&=\int_0^\pi\frac{(\pi-x)\sin(\pi-x)}
+ {1+\cos^2(\pi-x)}\,\dd x\\
+ &=\pi\int_0^\pi\frac{\sin x}{1+\cos^2x}\,\dd x-I_1 .
+ \end{split}
+ \tag{3.78}\label{eq:3.78}
+\end{equation}
+因此
+\begin{equation}
+ I_1=\frac\pi2\int_0^\pi\frac{\sin x}{1+\cos^2x}\,\dd x
+ =-\frac\pi2[\arctan(\cos x)]_0^\pi
+ =\frac{\pi^2}{4}.
+ \tag{3.79}\label{eq:3.79}
+\end{equation}
+这里和许多利用柯西定理或留数定理的计算一样，通过一个代数关系就能解出积分，十分优美。或许相似的积分
+\begin{equation}
+ I_2=\int_0^\pi\frac{x\cos x}{1+\sin^2x}\,\dd x
+ \tag{3.80}\label{eq:3.80}
+\end{equation}
+也会同样容易？并非如此：因为 $\cos(\pi-x)=-\cos x$，同一替换最终只会得到平凡等式 $0=0$，而分部积分仍留下棘手的表达式。
+
+我们因此转向复积分，但采用与前面将 $x$ 直接写为 $\log z$ 不同的方法：引入参数，再在积分号下求导。具体来说，
+\begin{equation}
+ \int_0^\pi\frac{x\cos x}{1+\sin^2x}\,\dd x
+ =\left.\frac{\partial}{\partial\alpha}
+ \left[\int_0^\pi\frac{\sin(\alpha x)}{1+\sin^2x}\,\dd x\right]
+ \right|_{\alpha=1}.
+ \tag{3.81}\label{eq:3.81}
+\end{equation}
+这就是常说的\emph{费曼技巧}。传说物理学家费曼曾把参数求导作为复积分的简单替代方案；本书在这里反过来将它和复积分结合。
+
+为了将 $[0,\pi]$ 上的积分转化为单位圆上的完整一周，我们考虑
+\begin{equation}
+ \begin{split}
+ \int_0^{2\pi}\frac{\sin(\alpha x)}{1+\sin^2x}\,\dd x
+ &=(1+\cos\pi\alpha)
+ \int_0^\pi\frac{\sin(\alpha x)}{1+\sin^2x}\,\dd x\\
+ &\quad+\sin\pi\alpha
+ \int_0^\pi\frac{\cos(\alpha x)}{1+\sin^2x}\,\dd x .
+ \end{split}
+ \tag{3.82}\label{eq:3.82}
+\end{equation}
+现在得到两个不同角度范围的单位圆积分。其一为
+\begin{equation}
+ \int_0^\pi\frac{\cos(\alpha x)}{1+\sin^2x}\,\dd x
+ =\frac12\int_{-\pi}^\pi
+ \frac{\cos(\alpha x)}{1+\sin^2x}\,\dd x ,
+ \tag{3.83}\label{eq:3.83}
+\end{equation}
+相应的复积分支割线位于负实轴。其二为
+\begin{equation}
+ \int_0^{2\pi}\frac{\sin(\alpha x)}{1+\sin^2x}\,\dd x,
+ \tag{3.84}\label{eq:3.84}
+\end{equation}
+复积分支割线则位于正实轴。采用 $z=\e^{ix}$ 后，都可转化为
+\begin{equation}
+ 4i\oint_{C_\pm}\frac{z^{1+\alpha}}{z^4-6z^2+1}\,\dd z .
+ \tag{3.85}\label{eq:3.85}
+\end{equation}
+这里须针对两种支割线分别设计 $C_+$ 和 $C_-$。单位圆内的极点为
+$\pm z_0=\pm(\sqrt2-1)$；不论哪条支割线，都有一个极点落在其上。于是 $C_+$ 采用图 3.2 那样的钥匙孔形单位圆围道，并绕过 $z=z_0$；$C_-$ 则为其关于虚轴的镜像。
+
+为使切口原点附近的绕行小圆积分趋零，首先取实参数
+$\alpha>-2$：因为在 $z\to0$ 时
+$z^{1+\alpha}/(z^4-6z^2+1)=O(|z|^{1+\alpha})$，
+其小圆积分为 $O(\varepsilon^{2+\alpha})$。
+支割线上的简单极点 $z_0=\sqrt2-1$ 必须另以小半圆绕开；
+有限围道应取 $0<\varepsilon<\tfrac12\min\{z_0,1-z_0\}$。
+下面的主值公式先在该参数域证明，再在允许的范围内微分，
+特别是代入 $\alpha=1$ 时没有问题。
+
+先令
+\begin{equation}
+ I(\alpha)=\int_0^{2\pi}
+ \frac{\e^{i\alpha x}}{1+\sin^2x}\,\dd x .
+ \tag{3.86}\label{eq:3.86}
+\end{equation}
+对 $C_+$，将围道各部分组合为
+\begin{equation}
+ 4i\int_{\gamma_1}\frac{z^{1+\alpha}}{z^4-6z^2+1}\,\dd z
+ =I(\alpha).
+ \tag{3.87}\label{eq:3.87}
+\end{equation}
+\begin{equation}
+ 4i\int_{\gamma_2+\gamma_4+\gamma_6+\gamma_8}
+ \frac{z^{1+\alpha}}{z^4-6z^2+1}\,\dd z
+ =4i(1-\e^{2\pi i\alpha})\operatorname{PV}
+ \int_0^1\frac{x^{1+\alpha}}{x^4-6x^2+1}\,\dd x .
+ \tag{3.88}\label{eq:3.88}
+\end{equation}
+在支割线上极点处的上、下半圆分别给出
+\begin{equation}
+ 4i\int_{\gamma_3}\frac{z^{1+\alpha}}{z^4-6z^2+1}\,\dd z
+ =-4\varepsilon\int_{2\pi}^{\pi}
+ \frac{\e^{i\phi}(z_0\e^{2\pi i}+\varepsilon\e^{i\phi})^{1+\alpha}}
+ {(z_0+\varepsilon\e^{i\phi})^4-6(z_0+\varepsilon\e^{i\phi})^2+1}
+ \,\dd\phi .
+ \tag{3.89}\label{eq:3.89}
+\end{equation}
+绕原点的小圆给出
+\begin{equation}
+ 4i\int_{\gamma_5}\frac{z^{1+\alpha}}{z^4-6z^2+1}\,\dd z
+ =-4\varepsilon\int_{2\pi}^{0}
+ \frac{\e^{i\phi}(\varepsilon\e^{i\phi})^{1+\alpha}}
+ {(\varepsilon\e^{i\phi})^4-6(\varepsilon\e^{i\phi})^2+1}
+ \,\dd\phi .
+ \tag{3.90}\label{eq:3.90}
+\end{equation}
+另一半绕行小圆为
+\begin{equation}
+ 4i\int_{\gamma_7}\frac{z^{1+\alpha}}{z^4-6z^2+1}\,\dd z
+ =-4\varepsilon\int_{\pi}^{0}
+ \frac{\e^{i\phi}(z_0+\varepsilon\e^{i\phi})^{1+\alpha}}
+ {(z_0+\varepsilon\e^{i\phi})^4-6(z_0+\varepsilon\e^{i\phi})^2+1}
+ \,\dd\phi .
+ \tag{3.91}\label{eq:3.91}
+\end{equation}
+\noindent{\footnotesize\textbf{校勘说明：}原印式~\eqref{eq:3.90}、(3.91) 的左端路径标记分别与此前已编号路径重复。根据图 3.2 中的八段路径和前后式子，译稿将绕原点的小圆标为 $\gamma_5$，第二段极点绕行为 $\gamma_7$。\par}
+
+$C_+$ 内尚有极点 $z=-z_0$，其相位要取为 $\e^{i\pi}$。留数定理给出
+\begin{equation}
+ 4i\oint_{C_+}\frac{z^{1+\alpha}}{z^4-6z^2+1}\,\dd z
+ =8\pi i^2
+ \operatorname{Res}_{z=-z_0}
+ \frac{z^{1+\alpha}}{z^4-6z^2+1}
+ =\frac{\pi}{\sqrt2}\e^{i\pi\alpha}z_0^\alpha .
+ \tag{3.92}\label{eq:3.92}
+\end{equation}
+把各部分合并、整理，有
+\begin{equation}
+ I(\alpha)=4i(\e^{2\pi i\alpha}-1)
+ \operatorname{PV}\int_0^1\frac{x^{1+\alpha}}{x^4-6x^2+1}\,\dd x
+ +\frac{\pi}{2\sqrt2}z_0^\alpha
+ (\e^{i\pi\alpha}+1)^2.
+ \tag{3.93}\label{eq:3.93}
+\end{equation}
+我们只需 $I(\alpha)$ 的虚部，因此
+\begin{equation}
+ \begin{split}
+ \int_0^{2\pi}\frac{\sin(\alpha x)}{1+\sin^2x}\,\dd x
+ &=-8\sin^2(\pi\alpha)
+ \operatorname{PV}\int_0^1
+ \frac{x^{1+\alpha}}{x^4-6x^2+1}\,\dd x\\
+ &\quad+\frac{\pi}{\sqrt2}z_0^\alpha
+ \sin(\pi\alpha)(1+\cos\pi\alpha).
+ \end{split}
+ \tag{3.94}\label{eq:3.94}
+\end{equation}
+
+上面的等式对每个固定 $\alpha>-2$ 而言，
+须理解为先合并左右切口及绕极点小圆贡献，
+再令小圆半径 $\varepsilon\to0^+$；对有限正 $\varepsilon$
+不应把主值积分当成无误差的精确相等。
+
+这完成了我们所需两个单位圆积分中的第一个。对于另一条支割线，定义
+\begin{equation}
+ J(\alpha)=\int_{-\pi}^{\pi}
+ \frac{\e^{i\alpha x}}{1+\sin^2x}\,\dd x .
+ \tag{3.95}\label{eq:3.95}
+\end{equation}
+其围道 $C_-$ 对应图 3.3，极点绕行位于 $-z_0$。\input{figures/ch03-unit-negative.tex}类似的留数计算留给读者，结果是
+\begin{equation}
+ \begin{split}
+ \int_{-\pi}^{\pi}\frac{\cos(\alpha x)}{1+\sin^2x}\,\dd x
+ &=\operatorname{Re}J(\alpha)\\
+ &=-8\sin(\pi\alpha)
+ \operatorname{PV}\int_0^1
+ \frac{x^{1+\alpha}}{x^4-6x^2+1}\,\dd x\\
+ &\quad+\frac{\pi}{\sqrt2}z_0^\alpha(1+\cos\pi\alpha).
+ \end{split}
+ \tag{3.96}\label{eq:3.96}
+\end{equation}
+结合 (3.82)、(3.94) 和 (3.96)，得到
+\begin{equation}
+ \int_0^\pi\frac{\sin(\alpha x)}{1+\sin^2x}\,\dd x
+ =\frac{\pi}{2\sqrt2}z_0^\alpha\sin(\pi\alpha)
+ -8\sin^2\!\frac{\pi\alpha}{2}\,
+ \operatorname{PV}\int_0^1
+ \frac{x^{1+\alpha}}{x^4-6x^2+1}\,\dd x .
+ \tag{3.97}\label{eq:3.97}
+\end{equation}
+现在两边对 $\alpha$ 求导，再取 $\alpha=1$，便将最初的积分转化为一个含对数有理函数的主值积分：
+\begin{equation}
+ \int_0^\pi\frac{x\cos x}{1+\sin^2x}\,\dd x
+ =-\frac{\pi^2}{2\sqrt2}(\sqrt2-1)
+ -8\operatorname{PV}\int_0^1
+ \frac{x^2\log x}{x^4-6x^2+1}\,\dd x .
+ \tag{3.98}\label{eq:3.98}
+\end{equation}
+这看似比原来的积分更加复杂，但实际上已取得进展：我们知道，这类有理函数乘以对数的积分通常可以用\emph{二重对数函数}（dilogarithm）表示。

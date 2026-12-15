@@ -1,0 +1,210 @@
+% 原 PDF 141--147 页，原书 125--131 页，式 (4.112)--(4.137)。
+\section{希尔伯特变换}
+
+本节转向物理学，尤其是电磁学，以此为下一章的积分变换及最后一章的渐近方法作准备。在各向同性、线性介质中，电场 $\boldsymbol E$ 与电位移场 $\boldsymbol D$ 在频率域内满足
+$\boldsymbol D(\omega)=f(\omega)\boldsymbol E(\omega)$，其中复值函数 $f$ 是介质的介电响应函数。为使时域响应满足因果性，频域函数必须具有适当的解析性；在相关假设下，蒂奇马什定理把因果性与半平面解析性联系起来。
+
+作者采用上半平面上的解析函数 $f$，考察
+\begin{equation}
+\oint_C\frac{f(z)}{z-\omega}\,\dd z ,
+\qquad \omega\in\mathbb R.
+\tag{4.112}\label{eq:4.112}
+\end{equation}
+围道如图 4.4，在实轴上的 $z=\omega$ 附近用半圆凹口绕行。
+\input{figures/ch04-hilbert-contour.tex}
+如果参数 $\omega$ 不在实轴上，便更接近柯西积分公式；这里则通过分数留数和主值积分处理。
+
+为使围道取向与上半平面解析性一致，先把原书核的符号差异明确处理。标准正向围道、上方半圆凹口对应
+\begin{equation}
+\operatorname{PV}\int_{-R}^R\frac{f(\omega')}{\omega'-\omega}\,\dd\omega'
++iR\int_0^\pi\frac{e^{i\theta}f(Re^{i\theta})}{Re^{i\theta}-\omega}\,\dd\theta
+=i\pi f(\omega).
+\tag{4.113}\label{eq:4.113}
+\end{equation}
+为使大圆弧贡献消失，作者给出如下充分条件：
+\begin{equation}
+\lim_{R\to\infty}\max_{\theta\in[0,\pi]}
+\left|f(Re^{i\theta})\right|=0.
+\tag{4.114}\label{eq:4.114}
+\end{equation}
+假定此条件成立，书中得到
+\begin{equation}
+\operatorname{PV}\int_{-\infty}^{\infty}
+\frac{f(\omega')}{\omega'-\omega}\,\dd\omega'
+=i\pi f(\omega).
+\tag{4.115}\label{eq:4.115}
+\end{equation}
+\noindent{\footnotesize\textbf{数学核验提示：}原印 (4.113)--(4.117) 把分母写作 $\omega-\omega'$，而右端仍为 $i\pi f(\omega)$，与正向上半圆及上半平面解析性不一致。此处将核统一为 $\omega'-\omega$，保留右端 $i\pi f(\omega)$；原印差异已另记勘误。\par}
+
+设 $f(\omega)=u(\omega)+iv(\omega)$，书中从实、虚部得到
+\begin{equation}
+u(\omega)=\frac1\pi\operatorname{PV}
+\int_{-\infty}^\infty\frac{v(\omega')}{\omega'-\omega}\,\dd\omega';
+\tag{4.116}\label{eq:4.116}
+\end{equation}
+\begin{equation}
+v(\omega)=-\frac1\pi\operatorname{PV}
+\int_{-\infty}^\infty\frac{u(\omega')}{\omega'-\omega}\,\dd\omega'.
+\tag{4.117}\label{eq:4.117}
+\end{equation}
+这两个关系合称\emph{希尔伯特变换}，在物理文献中常称\emph{克拉默斯--克勒尼希关系}（Kramers--Krönig relations）。它们的含义是：在满足解析性、适当衰减性及其他边界条件时，复响应函数的实部与虚部并非彼此独立。原书将这种函数在实轴上的边界值称为某一物理量的解析信号。
+
+若时域响应为实值，则频域响应通常具有共轭对称性：
+\begin{equation}
+f^*(\omega)=f(-\omega).
+\tag{4.118}\label{eq:4.118}
+\end{equation}
+因此 $u$ 为偶函数、$v$ 为奇函数。这让我们能够将双边的主值积分化为正频率上的积分。由 (4.117)，书中逐步变换为
+\begin{equation}
+\begin{split}
+v(\omega)
+&=-\frac1\pi\operatorname{PV}\int_{-\infty}^{\infty}
+\frac{u(\omega')}{\omega'-\omega}\,\dd\omega'\\
+&=-\frac1\pi\left[
+-\operatorname{PV}\int_0^\infty\frac{u(-\omega')}{\omega'+\omega}\,\dd\omega'
++\operatorname{PV}\int_0^\infty\frac{u(\omega')}{\omega'-\omega}\,\dd\omega'
+\right]\\
+&=-\frac{2\omega}{\pi}\operatorname{PV}\int_0^\infty
+\frac{u(\omega')}{\omega'^2-\omega^2}\,\dd\omega'.
+\end{split}
+\tag{4.119}\label{eq:4.119}
+\end{equation}
+\noindent{\footnotesize\textbf{数学核验提示：}原印 (4.117) 和 (4.119) 首行的分母正负相反；按前面 (4.113)--(4.117) 已明确统一为 $\omega'-\omega$ 后，(4.119) 可与上半平面的解析约定一致。\par}
+相应的逆向关系为
+\begin{equation}
+u(\omega)=\frac2\pi\operatorname{PV}\int_0^\infty
+\frac{\omega'v(\omega')}{\omega'^2-\omega^2}\,\dd\omega'.
+\tag{4.120}\label{eq:4.120}
+\end{equation}
+
+\subsection*{一对具体的希尔伯特变换}
+
+考虑一个正实参数 $a>0$，假设复介电函数的实部由高斯函数给出：
+\begin{equation}
+u(\omega)=\operatorname{Re}[n^2(\omega)-1]=e^{-a\omega^2}.
+\tag{4.121}\label{eq:4.121}
+\end{equation}
+按书中的式~\eqref{eq:4.119}，虚部被写成
+\begin{equation}
+v(\omega)=-\frac{2\omega}{\pi}\operatorname{PV}
+\int_0^\infty\frac{e^{-a\omega'^2}}{\omega'^2-\omega^2}\,\dd\omega'.
+\tag{4.122}\label{eq:4.122}
+\end{equation}
+\noindent{\footnotesize\textbf{校勘说明：}原书 (4.122) 的指数印作 $e^{-a\omega^2}$，但积分变量是 $\omega'$，且 (4.124) 恰使用 $e^{-a\omega'^2}$；此处按变量一致性更正。\par}
+为计算主值积分，选择夹角为 $\pi/4$ 的扇形围道（图 4.5），考察
+\begin{equation}
+\oint_C\frac{e^{-az^2}}{z^2-\omega^2}\,\dd z .
+\tag{4.123}\label{eq:4.123}
+\end{equation}
+\input{figures/ch04-gaussian-wedge.tex}
+其中实轴路径的两段合起来为
+\begin{equation}
+\int_{\gamma_1+\gamma_3}\frac{e^{-az^2}}{z^2-\omega^2}\,\dd z
+=\operatorname{PV}\int_0^R
+\frac{e^{-a\omega'^2}}{\omega'^2-\omega^2}\,\dd\omega';
+\tag{4.124}\label{eq:4.124}
+\end{equation}
+大圆弧为
+\begin{equation}
+\int_{\gamma_4}\frac{e^{-az^2}}{z^2-\omega^2}\,\dd z
+=iR\int_0^{\pi/4}
+\frac{e^{i\theta}e^{-aR^2e^{2i\theta}}}
+{R^2e^{2i\theta}-\omega^2}\,\dd\theta;
+\tag{4.125}\label{eq:4.125}
+\end{equation}
+沿 $\arg z=\pi/4$ 的斜线段为
+\begin{equation}
+\int_{\gamma_5}\frac{e^{-az^2}}{z^2-\omega^2}\,\dd z
+=-e^{i\pi/4}\int_0^R\frac{e^{-iat^2}}{it^2-\omega^2}\,\dd t.
+\tag{4.126}\label{eq:4.126}
+\end{equation}
+当 $R\to\infty$ 时，大圆弧贡献消失。斜线段可以借助类似费曼技巧的参数求导处理：
+\begin{equation}
+-e^{i\pi/4}\int_0^\infty\frac{e^{-iat^2}}{it^2-\omega^2}\,\dd t
+=-e^{i\pi/4}e^{-a\omega^2}
+\int_0^\infty\frac{e^{-a(it^2-\omega^2)}}{it^2-\omega^2}\,\dd t.
+\tag{4.127}\label{eq:4.127}
+\end{equation}
+定义
+\begin{equation}
+F(a):=\int_0^\infty\frac{e^{-a(it^2-\omega^2)}}{it^2-\omega^2}\,\dd t.
+\tag{4.128}\label{eq:4.128}
+\end{equation}
+因 $\omega>0$，分母在正实轴 $t$ 上不为零，对参数微分得到
+\begin{equation}
+F'(a)=-e^{a\omega^2}\int_0^\infty e^{-iat^2}\,\dd t
+=-\frac12e^{-i\pi/4}e^{a\omega^2}\sqrt{\frac\pi a}.
+\tag{4.129}\label{eq:4.129}
+\end{equation}
+\noindent{\footnotesize\textbf{校勘说明：}原书 (4.129) 最右端的整体负号缺失；前一式对参数求导必然保留 $-1$。本译稿据微分恒等式修正，并在勘误中单列。\par}
+积分后写为
+\begin{equation}
+\begin{split}
+F(a)
+&=F(0)-\frac{\sqrt\pi}{2}e^{-i\pi/4}
+\int_0^a s^{-1/2}e^{\omega^2s}\,\dd s\\
+&=F(0)-\frac{\pi}{2\omega}e^{-i\pi/4}
+\operatorname{erfi}(\sqrt a\,\omega).
+\end{split}
+\tag{4.130}\label{eq:4.130}
+\end{equation}
+其中虚误差函数定义为
+\begin{equation}
+\operatorname{erfi}(x)=\frac2{\sqrt\pi}\int_0^x e^{v^2}\,\dd v.
+\tag{4.131}\label{eq:4.131}
+\end{equation}
+为计算积分常数，令 $a=0$，可得
+\begin{equation}
+\begin{split}
+F(0)&=\int_0^\infty\frac{\dd t}{it^2-\omega^2}
+=-i\int_0^\infty\frac{\dd t}{t^2+i\omega^2}\\
+&=-\frac{\pi}{2\omega}e^{i\pi/4}.
+\end{split}
+\tag{4.132}\label{eq:4.132}
+\end{equation}
+因此斜线段的贡献是
+\begin{equation}
+\int_{\gamma_5}\frac{e^{-az^2}}{z^2-\omega^2}\,\dd z
+=\frac{i\pi}{2\omega}e^{-a\omega^2}
++\frac{\pi}{2\omega}e^{-a\omega^2}
+\operatorname{erfi}(\sqrt a\,\omega).
+\tag{4.133}\label{eq:4.133}
+\end{equation}
+\noindent{\footnotesize\textbf{校勘说明：}式~\eqref{eq:4.133} 按经修正的 (4.129)--(4.130) 重新代入 (4.127) 得到；原印中第二项为负号，涉及前述符号不一致，须和最终希尔伯特变换约定统一复核。\par}
+因此，\emph{暂不计入}小凹口 $\gamma_2$ 的其余四段积分之和为
+\begin{equation}
+\begin{split}
+\int_{\gamma_1+\gamma_3+\gamma_4+\gamma_5}\frac{e^{-az^2}}{z^2-\omega^2}\,\dd z
+={}&\operatorname{PV}\int_0^\infty
+\frac{e^{-a\omega'^2}}{\omega'^2-\omega^2}\,\dd\omega'\\
+&+\frac{i\pi}{2\omega}e^{-a\omega^2}
++\frac{\pi}{2\omega}e^{-a\omega^2}
+\operatorname{erfi}(\sqrt a\,\omega).
+\end{split}
+\tag{4.134}\label{eq:4.134}
+\end{equation}
+对真正的闭合凹口围道 $C$，被积函数在内部无极点，故 $\oint_C=0$；但小弧 $\gamma_2$ 顺时针从 $\phi=\pi$ 到 $0$，其极限为 $-i\pi\operatorname{Res}_{z=\omega}$。因此，\emph{不含凹口的四段积分之和}才等于正的半留数贡献：
+\begin{equation}
+\int_{\gamma_1+\gamma_3+\gamma_4+\gamma_5}\frac{e^{-az^2}}{z^2-\omega^2}\,\dd z
+=i\pi\operatorname{Res}_{z=\omega}\frac{e^{-az^2}}{z^2-\omega^2}
+=\frac{i\pi}{2\omega}e^{-a\omega^2}.
+\tag{4.135}\label{eq:4.135}
+\end{equation}
+对照实部得到主值积分
+\[
+\operatorname{PV}\int_0^\infty\frac{e^{-a\omega'^2}}
+{\omega'^2-\omega^2}\,\dd\omega'
+=-\frac{\pi}{2\omega}e^{-a\omega^2}\operatorname{erfi}(\sqrt a\,\omega).
+\]
+进而使用原书正频率定义，虚部为
+\begin{equation}
+v(\omega)=e^{-a\omega^2}\operatorname{erfi}(\sqrt a\,\omega).
+\tag{4.136}\label{eq:4.136}
+\end{equation}
+\noindent{\footnotesize\textbf{校勘说明：}原印 (4.136) 写作负号；按本节 (4.119) 印出的正频率关系及本节修正后的实轴主值，得到的是正号。若坚持原书的 $f=u-iv$ 或下半平面约定，则须同时改变其他关系，不能混用。\par}
+于是按本次统一的正频率变换记号，实轴上的解析信号为
+\begin{equation}
+f(\omega)=e^{-a\omega^2}\left[1+i\,\operatorname{erfi}(\sqrt a\,\omega)\right].
+\tag{4.137}\label{eq:4.137}
+\end{equation}
+\noindent{\footnotesize\textbf{来源差异说明：}原书 (4.137) 印作 $1-i\,\operatorname{erfi}$，与前述上半平面的解析性和核号选择不一致。译稿采用与高斯 Hilbert 变换及 $\omega'-\omega$ 核一致的 $+i$ 号；原印差异另记勘误。\par}

@@ -1,0 +1,137 @@
+% 对照原 PDF 184--186 页：§8.4.5--8.4.11；初译，未逐页终审。
+\subsection{孤立零点定理}
+若正则函数 $f$ 在 $a$ 处有有限阶零点，则存在以 $a$ 为圆心的圆盘，使 $a$ 是该圆盘中 $f$ 的唯一零点。
+
+\noindent\textbf{证明}\quad 设 $f$ 在区域 $D$ 上正则，在 $a\in D$ 处有 $m$ 阶零点。由于 $D$ 是开集，可先取圆盘 $D(a,r)\subset D$。由 8.4.2，在该圆盘上
+\[
+f(z)=(z-a)^m g(z),
+\]
+其中 $g$ 也正则，且 $g(a)\ne0$。正则性蕴含连续性，所以可取 $0<\delta<r$，使 $|z-a|<\delta$ 时
+\[
+|g(z)-g(a)|<|g(a)|,
+\]
+从而 $g(z)\ne0$。因此 $g$ 在较小圆盘 $D(a,\delta)$ 内处处非零，而 $(z-a)^m$ 仅在 $a$ 处为零。故 $f$ 在该小圆盘内的唯一零点就是 $a$。\hfill$\square$
+
+\subsection{说明}
+这是实分析与复分析表现迥异的又一个地方。我们刚证明，非常数正则复函数的零点必须彼此分离\footnote{译者注：严格地说，前面的8.4.5只直接处理有限阶零点。要推出“定义在连通区域上的非常零正则函数的所有零点都是孤立的”，还需结合下文8.4.7的恒等定理，排除所有泰勒系数为零而函数却不恒等于零的情形。}；可导实函数则未必。例如
+\[
+f(x)=
+\begin{cases}
+x^2\sin(\pi/x),&x\ne0,\\
+0,&x=0
+\end{cases}
+\]
+在整个 $\R$ 上可导，零点包括 $0$ 和所有非零整数 $n$ 的倒数 $1/n$。每个 $1/n$ 本身虽是孤立零点，但由于 $1/n\to0$，以 $0$ 为中心的任何开区间都含有别的零点。
+
+以下两个重要定理虽然稍稍偏离本书主线，却值得顺路介绍。
+
+\subsection{恒等定理，第一种形式}
+设 $f$ 在区域 $D$ 上正则。如果 $D$ 中有一个不是孤立零点的零点 $a$，则 $f$ 在整个 $D$ 上恒等于零。\footnote{也常表述为“$f$ 在 $D$ 上恒为零”。}
+
+\noindent\textbf{证明}\quad 反设存在 $b\in D$ 使 $f(b)\ne0$。由 8.4.1，存在圆盘 $D(a,r)$，使 $f$ 在其上恒为零。由于 $D$ 连通，可以取一条完全位于 $D$ 内、从 $a$ 到 $b$ 的路径 $\gamma:[0,1]\to D$。直观上，我们沿路径尽可能远地前进而不遇到非零函数值，再研究不能继续前进的地方。
+
+\begin{center}
+\begin{tikzpicture}[x=.84cm,y=.84cm,>=stealth]
+% 原PDF第185页：包含原版4处粉色局部区域与两圆盘，蓝色路径和时间标度。
+\draw[gray!50,thin](-3.90,-3.33)rectangle(4.05,4.47);
+% 复杂连通域D：上缘向右上升，右侧凹凸，下缘曲线返回a。
+\draw[thick](-2.96,-.35)
+ ..controls(-3.50,.72)and(-1.68,2.35)..(-.30,3.50)
+ ..controls(.90,4.38)and(2.12,4.32)..(2.36,3.91)
+ ..controls(1.85,3.56)and(2.60,2.70)..(2.70,1.78)
+ ..controls(2.96,.80)and(3.47,-.18)..(3.24,-.45)
+ ..controls(3.03,-.95)and(2.29,-.79)..(1.23,-.68)
+ ..controls(-.58,-.47)and(-1.52,-.37)..(-2.00,-.65)
+ ..controls(-2.45,-1.09)and(-3.19,-.94)..(-2.96,-.35);
+\node[font=\small]at(-.53,2.83){$D$};
+% 三个粉色圆盘/零函数局部区域，与PDF185一致。
+\fill[red!26](-2.65,-.21)ellipse(.43 and .51);
+\fill[red!26](-1.25,1.18)ellipse(.51 and .49);
+\fill[red!26](1.53,1.01)ellipse(.47 and .45);
+\fill[red!26](.98,3.16)ellipse(.74 and .62);
+% 从a到b的有向路径：原图细蓝色曲线穿过若干粉色区域。
+\draw[blue!75!black,very thick,->](-2.76,-.65)
+ ..controls(-2.60,1.15)and(-1.12,1.45)..(-.26,1.32)
+ ..controls(.82,1.27)and(1.91,1.13)..(2.60,-.61);
+\fill[blue!70!black](-2.76,-.65)circle(1.6pt);
+\fill[blue!70!black](2.60,-.61)circle(1.6pt);
+\node[blue!70!black,font=\scriptsize,below left]at(-2.76,-.65){$a$};
+\node[blue!70!black,font=\scriptsize,below right]at(2.60,-.61){$b$};
+\node[blue!70!black,font=\scriptsize]at(.10,1.77){$\gamma$};
+% 原PDF的D(a,r)与D(gamma(T),delta)箭头、后者指向路径上T。
+\draw[red!75!black,thin,->](-3.67,.54)--(-2.95,-.29);
+\node[red!75!black,font=\scriptsize]at(-3.27,.84){$D(a,r)$};
+\draw[gray!80,densely dashed](-1.18,1.16)circle(.61);
+\node[font=\scriptsize]at(-.15,2.29){$D(\gamma(T),\delta)$};
+\node[blue!70!black,font=\scriptsize]at(-.92,.76){$\gamma(T)$};
+% 两端与T均对齐独立蓝色时间轴，原图三条虚线复原。
+\draw[blue!60!black,densely dotted](-2.76,-.65)..controls(-2.59,-1.37)and(-2.30,-1.78)..(-2.18,-2.33);
+\draw[blue!60!black,densely dotted](-1.18,1.16)..controls(-.77,.10)and(-.53,-1.21)..(-.36,-2.33);
+\draw[blue!60!black,densely dotted](2.60,-.61)..controls(2.31,-1.20)and(2.18,-1.86)..(2.08,-2.33);
+\draw[blue!75!black,thick,->](-2.18,-2.33)--(2.08,-2.33)node[right]{$t$};
+\node[blue!75!black,font=\scriptsize,below]at(-2.18,-2.33){$0$};
+\node[blue!75!black,font=\scriptsize,below]at(-.36,-2.33){$T$};
+\node[blue!75!black,font=\scriptsize,below]at(2.08,-2.33){$1$};
+\end{tikzpicture}
+
+{\small 原图设定：假设 $f$ 只在图中粉色区域上为零。图中蓝色路径及其时间参数说明原著证明思路；该路径论证的严格性限制见下方译者校勘。}
+\end{center}
+
+严格地说，令
+\[
+T=\sup\{t\in[0,1]:f\text{ 在 }\gamma([0,t])\text{ 上恒为零}\}.
+\]
+由于路径从 $D(a,r)$ 内开始，$T>0$。可以取任意接近 $T$、且小于 $T$ 的参数值 $t$，使 $f(\gamma(t))=0$。由连续性得 $f(\gamma(T))=0$，且此零点并不孤立。又因 $f(b)\ne0$，有 $\gamma(T)\ne b$。再次应用 8.4.1，得到以 $\gamma(T)$ 为圆心的圆盘 $D(\gamma(T),\delta)$，其上 $f$ 恒为零。路径连续性于是保证存在大于 $T$ 的参数，在此以前 $f$ 沿路径仍恒为零，与 $T$ 的上确界定义矛盾。\hfill$\square$
+
+\noindent\textbf{严格性补充（译者校勘）}\quad 上述路径证明中，从参数 $t<T$ 上的零点直接断言 $\gamma(T)$ 是非孤立零点，需要排除路径在该点附近停留等退化情形。可用开闭集法补全：令
+\[
+S=\{z\in D:\text{$f$ 在 $z$ 的某个邻域恒为零}\}.
+\]
+$S$ 非空且在 $D$ 中开。若 $z\in\overline S\cap D$，则由连续性 $f(z)=0$；若 $z\notin S$，由 8.4.1 的泰勒展开，$z$ 必是有限阶零点，于是由 8.4.5 应为孤立零点，与 $S$ 中的零点趋向 $z$ 矛盾。因此 $S$ 在 $D$ 中也闭。由 $D$ 连通，$S=D$，结论成立。
+
+\subsection{恒等定理，第二种形式}
+设 $f,g$ 在区域 $D$ 上正则，并存在 $D$ 中两两不同的点列 $(z_n)_{n\in\N}$，其极限也属于 $D$，且每个 $n$ 都满足 $f(z_n)=g(z_n)$。那么 $f$ 与 $g$ 在整个 $D$ 上恒等。
+
+\noindent\textbf{证明}\quad 将第一种形式应用于 $f-g$ 即得。\hfill$\square$
+
+\subsection{注}
+8.4.6 的实函数例子再度说明，实分析中没有这样的结论：该函数在收敛点列 $(1/n)$ 的每一项上都与零函数相等，却并不恒等于零函数。
+
+\subsection{代数学基本定理}
+每一个次数大于零的多项式方程都在 $\C$ 中有根。\footnote{系数可以是实数或复数。}
+
+亦即，若
+\[
+p(z)=a_0+a_1z+\cdots+a_{n-1}z^{n-1}+a_nz^n,\qquad a_n\ne0,\quad n\ge1,
+\]
+则存在 $z_1\in\C$ 使 $p(z_1)=0$。
+
+\noindent\textbf{证明}\quad 当 $|z|$ 很大时，最高次项 $a_nz^n$ 的作用超过其余项之和。将这一观察严格化：写成
+\[
+p(z)=z^n\left(a_n+\frac{a_{n-1}}z+\frac{a_{n-2}}{z^2}+\cdots+\frac{a_0}{z^n}\right)
+=z^n g(z).
+\]
+由于 $g(z)\to a_n$（$|z|\to\infty$），存在 $L>0$，使 $|z|\ge L$ 时
+\[
+0.9|a_nz^n|\le |p(z)|\le1.1|a_nz^n|.
+\]
+特别地，在圆 $|z|=L$ 以外，
+\[
+|p(z)|\ge0.9|a_n||z|^n\ge0.9|a_n|L^n.
+\]
+反设 $p$ 在 $\C$ 上没有零点，则 $1/p$ 在整个复平面正则；由于连续，它在闭圆盘 $\overline{D(0,L)}$ 上有界，在圆盘以外则满足
+\[
+\left|\frac1{p(z)}\right|\le\frac1{0.9|a_n|L^n}.
+\]
+因此 $1/p$ 是有界整函数。由刘维尔定理（8.2.5），$1/p$ 必为常数，$p$ 亦为常数，这与 $p$ 的次数至少为 $1$ 矛盾。故 $p$ 必在复平面上有零点。\hfill$\square$
+
+\subsection{后记}
+沿用上述记号。已知 $p$ 在 $z_1$ 有某个有限阶零点，8.4.2 使其分解为
+\[
+p(z)=(z-z_1)^m g(z),
+\]
+其中 $g$ 正则并可展开为幂级数；观察多项式的结构便知 $g$ 只能是次数小于 $n$ 的多项式。再对 $g$ 使用 8.4.10，继续抽取因子 $(z-z_2)^p$，如此反复，直至只剩非零常数 $K$，得到
+\[
+p(z)=K(z-z_1)^m(z-z_2)^p(z-z_3)^q\cdots,\qquad K\ne0.
+\]
+各零点阶数之和等于 $p$ 的次数。这正是常见的说法：“$n$ 次实系数或复系数多项式，按重数计算，恰有 $n$ 个复根。”

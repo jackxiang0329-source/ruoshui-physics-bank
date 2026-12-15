@@ -1,0 +1,136 @@
+% !TeX program = xelatex
+% Ron Gordon, Complex Integration (2023), Chinese translation project.
+% 独立书稿入口，不修改仓库现有 Cicogna 译稿。
+\documentclass[UTF8,a4paper,11pt,oneside,openany]{ctexbook}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{etoolbox}
+% Printed source equation numbers use explicit \tag{...}. Keep the internal
+% hyperref equation destination counter advancing, or all 949 anchors
+% collapse to equation.<chapter>.1 and xdvipdfmx reports duplicates.
+\AtBeginEnvironment{equation}{\stepcounter{equation}}
+\AtBeginEnvironment{align}{\stepcounter{equation}}
+\usepackage{geometry,enumitem,booktabs,microtype,xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.markings}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!55!black]{hyperref}
+\geometry{top=28mm,bottom=27mm,left=29mm,right=26mm,headheight=14pt}
+\IfFontExistsTF{Noto Serif CJK SC}{\setCJKmainfont{Noto Serif CJK SC}}{\setCJKmainfont{FandolSong-Regular}}
+\IfFontExistsTF{TeX Gyre Pagella}{\setmainfont{TeX Gyre Pagella}}{}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.3ex}
+\linespread{1.17}
+\setlist[enumerate]{itemsep=0.35em,topsep=0.5em}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\pv}{\operatorname{PV}}
+\renewcommand{\contentsname}{目\quad 录}
+\hypersetup{pdftitle={复积分：积分与求和的巧妙方法集萃},pdfauthor={Ron Gordon},pdfsubject={中文学术翻译与研究用排印}}
+\begin{document}
+\frontmatter
+% Avoid duplicate roman-page hyperref destinations during custom titlepage.
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[blue!3] (current page.south west) rectangle (current page.north east);
+  \draw[blue!55!black,line width=1.2pt]
+    ([xshift=30mm,yshift=-32mm]current page.north west)
+    -- ([xshift=-27mm,yshift=-32mm]current page.north east);
+  \draw[blue!55!black,line width=1.2pt]
+    ([xshift=30mm,yshift=30mm]current page.south west)
+    -- ([xshift=-27mm,yshift=30mm]current page.south east);
+\end{tikzpicture}
+\vspace*{31mm}
+\begin{flushleft}
+{\fontsize{14}{19}\selectfont\color{blue!65!black}\textsc{Ron Gordon}\par}
+\vspace{22mm}
+{\fontsize{41}{51}\selectfont\bfseries 复\quad 积\quad 分\par}
+\vspace{5mm}
+{\fontsize{20}{30}\selectfont 积分与求和的巧妙方法集萃\par}
+\vspace{12mm}
+{\fontsize{13}{21}\selectfont\itshape Complex Integration\par}
+{\fontsize{11}{18}\selectfont\color{black!68}
+  A Compendium of Smart and Little-Known Techniques\\
+  for Evaluating Integrals and Sums\par}
+\vspace{23mm}
+{\color{blue!60!black}\rule{40mm}{0.65pt}\par}
+\vspace{10mm}
+{\fontsize{13}{20}\selectfont Ron Gordon 著\par}
+{\fontsize{12}{19}\selectfont 中文翻译与数学校勘\par}
+\end{flushleft}
+\vfill
+\begin{flushleft}
+{\small\color{black!70} 原著 Springer Nature · 2023\par}
+{\small\color{black!70} 中文学术校勘稿 · 仅供研究与私人阅读\par}
+\end{flushleft}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\thispagestyle{empty}
+\vspace*{\fill}
+\noindent\textbf{原著：} Ron Gordon, \emph{Complex Integration: A Compendium of Smart and Little-Known Techniques for Evaluating Integrals and Sums}, Springer, 2023.\\
+\textbf{DOI：} \url{https://doi.org/10.1007/978-3-031-24228-1}\\[6pt]
+\textbf{权利说明：} 原著版权与翻译权归相应权利人所有。此中文整理仅用于个人研究、翻译校勘与私人阅读，不表示取得发行授权，不得擅自公开发行。
+\clearpage
+\input{frontmatter/dedication.tex}
+\input{frontmatter/preface.tex}
+\input{frontmatter/acknowledgements.tex}
+\input{frontmatter/prologue.tex}
+\tableofcontents
+\mainmatter
+\input{chapters/ch01-01.tex}
+\input{chapters/ch01-01-cont.tex}
+\input{chapters/ch01-02-integrals.tex}
+\input{chapters/ch01-03-two-dimensions.tex}
+\input{chapters/ch01-04-analytic.tex}
+\input{chapters/ch01-problems.tex}
+\input{chapters/ch02-01-poles.tex}
+\input{chapters/ch02-02-branch-points.tex}
+\input{chapters/ch02-03-mixed-a-gt-b.tex}
+\input{chapters/ch02-04-mixed-a-lt-b.tex}
+\input{chapters/ch02-05-mixed-coincident.tex}
+\input{chapters/ch02-problems.tex}
+\input{chapters/ch03-01-halfline-a.tex}
+\input{chapters/ch03-01-halfline-b.tex}
+\input{chapters/ch03-02-circle-a.tex}
+\input{chapters/ch03-02-circle-b.tex}
+\input{chapters/ch03-02-circle-c.tex}
+\input{chapters/ch03-03-wedge-intro.tex}
+\input{chapters/ch03-03-wedge-rectangle.tex}
+\input{chapters/ch03-03-chirped.tex}
+\input{chapters/ch03-04-between-branch-points.tex}
+\input{chapters/ch03-05-sums-a.tex}
+\input{chapters/ch03-05-sums-b.tex}
+\input{chapters/ch03-problems.tex}
+\input{chapters/ch04-01-removable-a.tex}
+\input{chapters/ch04-01-removable-b.tex}
+\input{chapters/ch04-01-removable-c.tex}
+\input{chapters/ch04-02-poles-on-contours.tex}
+\input{chapters/ch04-03-hilbert-a.tex}
+\input{chapters/ch04-03-hilbert-b.tex}
+\input{chapters/ch04-problems.tex}
+\input{chapters/ch05-00-fourier-foundations.tex}
+\input{chapters/ch05-01-convolution-a.tex}
+\input{chapters/ch05-01-convolution-b.tex}
+\input{chapters/ch05-02-parseval.tex}
+\input{chapters/ch05-03-analytic-fourier.tex}
+\input{chapters/ch05-04-poisson-sinc.tex}
+\input{chapters/ch05-05-complex-erf-laplace-intro.tex}
+\input{chapters/ch05-06-laplace-ode-heat.tex}
+\input{chapters/ch05-07-heat-branch-convolution.tex}
+\input{chapters/ch05-08-stretched-exponential.tex}
+\input{chapters/ch05-09-bessel-two-branches.tex}
+\input{chapters/ch05-10-bilateral-mellin-intro.tex}
+\input{chapters/ch05-11-mellin-log-powers.tex}
+\input{chapters/ch05-12-mellin-inversion-convolution.tex}
+\input{chapters/ch05-problems.tex}
+\input{chapters/ch06-01-asymptotic-a.tex}
+\input{chapters/ch06-01-asymptotic-b.tex}
+\input{chapters/ch06-02-htransform-intro.tex}
+\input{chapters/ch06-03-htransform-evaluation.tex}
+\input{chapters/ch06-04-classic-integral.tex}
+\input{chapters/ch06-05-euler-maclaurin-a.tex}
+\input{chapters/ch06-06-euler-maclaurin-b.tex}
+\input{chapters/epilogue.tex}
+\end{document}

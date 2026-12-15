@@ -1,0 +1,28 @@
+% Fig. 5.8 (source PDF p.196). Six connected pieces; one clockwise
+% indentation around the branch point at zero (not two disconnected semicircles).
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+\draw[gray!60,->](-3.2,0)--(1.5,0) node[right] {$\Re s$};
+\draw[gray!60,->](0,-2.60)--(0,2.60) node[above] {$\Im s$};
+% Outer upper/lower circular arcs, radius 2.5 centered at zero.
+\draw[very thick] (.50,2.449) arc[start angle=78.463,end angle=177.708,radius=2.5];
+\draw[very thick] (-2.498,-.10) arc[start angle=182.292,end angle=281.537,radius=2.5];
+% Upper cut, single near-complete clockwise indentation, lower cut.
+\draw[very thick] (-2.498,.10)--(-.20,.10)
+  .. controls (-.10,.28) and (.20,.25) .. (.23,0)
+  .. controls (.20,-.25) and (-.10,-.28) .. (-.20,-.10)
+  --(-2.498,-.10);
+% Bromwich vertical segment: upward orientation.
+\draw[very thick,->] (.50,-2.449)--(.50,2.449);
+\node[right] at (.50,1.35) {$\gamma_1$};
+\node at (-1.68,1.94) {$\gamma_2$};
+\node[above] at (-1.48,.10) {$\gamma_3$};
+\node[right] at (.23,.10) {$\gamma_4$};
+\node[below] at (-1.48,-.10) {$\gamma_5$};
+\node at (-1.68,-1.94) {$\gamma_6$};
+\fill (0,0) circle (1.4pt) node[below right] {$0$};
+\node[below right] at (.50,0) {$\tau_0$};
+\end{tikzpicture}
+\caption{原点为支点的布罗姆维奇围道。上、下支割线通过一条连续的顺时针凹入路径连接。}
+\label{fig:gordon-ch5-bromwich-branch}
+\end{figure}

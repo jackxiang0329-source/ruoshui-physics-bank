@@ -1,0 +1,35 @@
+% Fig. 5.11 (source PDF p.213): eight connected contour pieces.
+% Negative-axis cut of log(1+z), positive-axis cut of z^(s-1).
+% The loops around -1 and 0 are single near-full circles, not pairs
+% of disconnected semicircles.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.98,>=Stealth]
+\draw[gray!55,->](-3.1,0)--(3.1,0) node[right] {$\Re z$};
+\draw[gray!55,->](0,-2.9)--(0,2.9) node[above] {$\Im z$};
+% Outer upper and lower arcs of radius 2.7, cut off at y=+/-0.12.
+\draw[very thick] (2.697,.12) arc[start angle=2.548,end angle=177.452,radius=2.7];
+\draw[very thick] (-2.697,-.12) arc[start angle=182.548,end angle=357.452,radius=2.7];
+% Upper and lower negative-axis segments connected around z=-1.
+\draw[very thick] (-2.697,.12)--(-1.20,.12)
+  .. controls (-1.10,.30) and (-.80,.27) .. (-.77,0)
+  .. controls (-.80,-.27) and (-1.10,-.30) .. (-1.20,-.12)
+  --(-2.697,-.12);
+% Lower and upper positive-axis segments connected around z=0.
+\draw[very thick] (2.697,-.12)--(.20,-.12)
+  .. controls (.10,-.30) and (-.20,-.27) .. (-.23,0)
+  .. controls (-.20,.27) and (.10,.30) .. (.20,.12)
+  --(2.697,.12);
+\fill (-1,0) circle (1.4pt) node[below] {$-1$};
+\fill (0,0) circle (1.4pt) node[below] {$0$};
+\node at (1.70,2.06) {$\gamma_2$};
+\node at (1.70,-2.06) {$\gamma_6$};
+\node[above] at (-2.03,.12) {$\gamma_3$};
+\node[above] at (-1,.42) {$\gamma_4$};
+\node[below] at (-2.03,-.12) {$\gamma_5$};
+\node[above] at (1.65,.12) {$\gamma_1$};
+\node[below] at (1.65,-.12) {$\gamma_7$};
+\node[below] at (0,-.42) {$\gamma_8$};
+\end{tikzpicture}
+\caption{计算 $\log(1+x)$ 的梅林变换所用的八段双支割线连通围道。}
+\label{fig:gordon-ch5-mellin-cuts}
+\end{figure}

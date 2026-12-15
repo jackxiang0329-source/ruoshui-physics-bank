@@ -1,0 +1,102 @@
+% Original PDF pp.251–252; §6.3 final example, (6.120)–(6.129).
+\subsection*{交错对数级数}
+
+本章最后一个例子是对一个交错级数求\emph{精确值}：
+\begin{equation}
+S=\sum_{k=1}^{\infty}(-1)^{k+1}\frac{\log^2k}{k}.
+\tag{6.120}\label{eq:6.120}
+\end{equation}
+仿照前面对交错双曲函数级数的处理，先取偶数个部分和：
+\begin{equation}
+\begin{aligned}
+S_{2n}
+&=\sum_{k=1}^{2n}(-1)^{k+1}\frac{\log^2k}{k}\\
+&=\sum_{k=1}^{2n}\frac{\log^2k}{k}
+-2\sum_{k=1}^{n}\frac{\log^2(2k)}{2k}.
+\end{aligned}
+\tag{6.121}\label{eq:6.121}
+\end{equation}
+展开后一个和式中的 $\log(2k)=\log2+\log k$：
+\begin{equation}
+2\sum_{k=1}^{n}\frac{\log^2(2k)}{2k}
+=(\log^22)H_n
++2\log2\sum_{k=1}^{n}\frac{\log k}{k}
++\sum_{k=1}^{n}\frac{\log^2k}{k}.
+\tag{6.122}\label{eq:6.122}
+\end{equation}
+相减便得到
+\begin{equation}
+S_{2n}
+=\sum_{k=n+1}^{2n}\frac{\log^2k}{k}
+-(\log^22)H_n
+-2\log2\sum_{k=1}^{n}\frac{\log k}{k}.
+\tag{6.123}\label{eq:6.123}
+\end{equation}
+对第一项应用欧拉--麦克劳林公式。由于 $x^{-1}\log^2x$ 具有显式原函数，主导项为
+\begin{equation}
+\begin{aligned}
+\sum_{k=n+1}^{2n}\frac{\log^2k}{k}
+&=\int_n^{2n}\frac{\log^2x}{x}\,\dd x+o(1)\\
+&=\frac13[\log^3(2n)-\log^3n]+o(1)\\
+&=\frac13\log^32+\log^22\,\log n
++\log2\,\log^2n+o(1).
+\end{aligned}
+\tag{6.124}\label{eq:6.124}
+\end{equation}
+重新组合可见，所有显式发散项由两类常数的定义吸收：
+\begin{equation}
+\begin{aligned}
+S_{2n}
+={}&\frac13\log^32
+-(\log^22)(H_n-\log n)\\
+&-2\log2\left[
+\sum_{k=1}^{n}\frac{\log k}{k}-\frac12\log^2n
+\right]+o(1).
+\end{aligned}
+\tag{6.125}\label{eq:6.125}
+\end{equation}
+调和数满足
+\begin{equation}
+\lim_{n\to\infty}(H_n-\log n)
+=\gamma=\gamma_0,
+\tag{6.126}\label{eq:6.126}
+\end{equation}
+其中 $\gamma$ 为欧拉--马歇罗尼常数。更一般地定义\emph{斯蒂尔切斯常数}
+\begin{equation}
+\gamma_m=\lim_{n\to\infty}
+\left[
+\sum_{k=1}^{n}\frac{\log^mk}{k}
+-\frac{\log^{m+1}n}{m+1}
+\right].
+\tag{6.127}\label{eq:6.127}
+\end{equation}
+它们是黎曼 $\zeta$ 函数在 $s=1$ 的洛朗展开系数：
+\begin{equation}
+\zeta(s)=\frac1{s-1}
++\sum_{n=0}^{\infty}\frac{(-1)^n}{n!}\gamma_n(s-1)^n.
+\tag{6.128}\label{eq:6.128}
+\end{equation}
+数值上 $\gamma_1\approx-0.07281584548$。
+\noindent{\footnotesize\textbf{原书勘误：}原印将 $\gamma_1$ 写为正的 $0.0728158$，与标准斯蒂尔切斯常数及前一行极限定义均矛盾。标准值是\emph{负}数；这里按定义修正。\par}
+
+将上述极限带回 (6.125)，得到
+\[
+\sum_{k=1}^{\infty}(-1)^{k+1}\frac{\log^2k}{k}
+=\frac13\log^32-\gamma\log^22-2\gamma_1\log2.
+\]
+因此，与本节一开始定义的 $S$（式~\eqref{eq:6.120}）一致，
+最后的精确等式是
+\begin{equation}
+\boxed{\displaystyle
+S=\sum_{k=1}^{\infty}(-1)^{k+1}\frac{\log^2k}{k}
+=\frac13\log^32-\gamma\log^22-2\gamma_1\log2.}
+\tag{6.129}\label{eq:6.129}
+\end{equation}
+\noindent{\footnotesize\textbf{原书符号勘误：}
+原印 (6.129) 的求和因子由 (6.120) 的 $(-1)^{k+1}$
+误变为 $(-1)^k$，相差整体负号。
+这里已与 $S$ 的定义统一；若采用原印的 $(-1)^k$，闭式右侧
+也须整体取负。可独立利用
+$\eta(s)=(1-2^{1-s})\zeta(s)$
+在 $s=1$ 的二阶导数验证本式。\par}
+这再次说明，渐近分析不仅能描述函数和级数的增长速度，还能够在含发散项的组合中提取准确的常数，得到看似并非渐近问题的精确结果。至此，第六章的正文结束。

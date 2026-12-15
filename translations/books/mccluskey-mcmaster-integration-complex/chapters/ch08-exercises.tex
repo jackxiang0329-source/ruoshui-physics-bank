@@ -1,0 +1,113 @@
+% 原 PDF 187--190 页：§8.5，全部十五道章末习题；未附原书以外的答案。
+\section{习题}
+% 仅在本节局部收紧习题编号之间的间距；不牺牲正文底边距。
+% 原先用 \enlargethispage 强行挤进一页会使末行接近纸张底缘，故撤销。
+\begingroup
+\setlist[enumerate]{itemsep=0.16em,topsep=0.26em,parsep=0pt,partopsep=0pt}
+本节中，$C(z_0,r)$ 表示以 $z_0$ 为圆心、$r$ 为半径的圆形围道，逆时针绕行一周，从 $z_0+r$ 出发并回到该点。
+\begin{enumerate}
+\item 从 $\sin z,\cos z,e^z$ 在 $z=0$ 的标准泰勒展开出发，写出下列积分的值。这里 $C$ 是以原点为圆心、半径充分小的逆时针圆形围道：
+\begin{enumerate}[label=(\alph*)]
+\item $\displaystyle \int_C\frac{\sin z}{z^4}\,dz,\quad
+\int_C\frac{\sin z}{z^7}\,dz,\quad
+\int_C\frac{\sin z}{z^{10}}\,dz$；
+\item $\displaystyle \int_C\frac{\cos z}{z^3}\,dz,\quad
+\int_C\frac{\cos z}{z^7}\,dz,\quad
+\int_C\frac{\cos z}{z^8}\,dz$；
+\item $\displaystyle \int_C\frac{e^z}{z^2}\,dz,\quad
+\int_C\frac{e^z}{z^6}\,dz,\quad
+\int_C\frac{e^z}{z^9}\,dz$。
+\end{enumerate}
+\item 用导数公式计算以下积分。每题中，积分围道都是以被积函数分母的零点为圆心、半径充分小的逆时针简单闭圆：
+\begin{enumerate}[label=(\alph*)]
+\item $\displaystyle\int_C\frac{e^{2z}}{(z-3)^2}\,dz$；
+\item $\displaystyle\int_C\frac{(z^3+1)^3}{(z+3)^3}\,dz$；
+\item $\displaystyle\int_C\frac{ze^z}{(z+i)^4}\,dz$。
+\end{enumerate}
+\item 求在单位圆盘 $D(0,1)$ 上正则的函数 $f$ 的一个幂级数表示，已知 $f(0)=3,\ f'(0)=2$，且对每个 $n\ge1$，
+\[
+f^{(n+1)}(0)=\frac{3n-1}{3n+2}f^{(n)}(0).
+\]
+\item 对第 3 题确定的函数 $f$，计算
+\[
+\int_C\frac{f(z)}{z^{35}}\,dz,\qquad
+\int_C\frac{f(z)}{(1-z)z^4}\,dz,\qquad
+\int_C\frac{f(z)^2}{z^3}\,dz,
+\]
+其中 $C=C(0,0.1)$。
+\item 求 $f(z)=ze^{2z}$ 在以 $z=1$ 为圆心的圆盘内有效的泰勒展开，即写成 $(z-1)$ 的幂级数。利用该级数计算
+\[
+\int_{C(1,1)}\frac{f(z)}{(z-1)^{13}}\,dz,\qquad
+\int_{C(1,1)}\frac{f(z)\cos(z-1)}{(z-1)^4}\,dz.
+\]
+\item 回顾第 4 章习题 22：复对数的主值 $\operatorname{Log}z$ 定义在割平面 $\C\setminus(-\infty,0]$ 上，在此正则，导数为 $1/z$，且 $e^{\operatorname{Log}z}=z$。求其在 $D(1,1)$ 内的泰勒级数，即把 $\operatorname{Log}(1+w)$ 写成 $|w|<1$ 的幂级数。利用此展开计算
+\[
+\int_K\frac{\operatorname{Log}z}{(z-1)^3}\,dz,\quad
+\int_K\frac{\operatorname{Log}z}{(z-1)^6}\,dz,\quad
+\int_K\frac{e^z\operatorname{Log}z}{(z-1)^4}\,dz,
+\qquad K=C(1,0.5).
+\]
+\item 继续第 6 题，求 $\operatorname{Log}(1+i/20)$ 的近似值，要求正确到小数点后六位；将所得值代入指数函数 $e^z$，非正式地检验精度。
+\item 平方根函数的主值（通常记为 $z^{1/2}$）在割平面 $\C\setminus(-\infty,0]$ 上定义为
+\[
+z^{1/2}=e^{(\operatorname{Log}z)/2}.
+\]
+验证它在割平面上正则，并求在 $D(1,1)$ 内有效的泰勒展开前六项：
+\[
+(1+w)^{1/2}=a_0+a_1w+a_2w^2+a_3w^3+a_4w^4+a_5w^5+\cdots.
+\]
+\item 利用第 8 题的级数，求
+\[
+\left(1+\frac{1+i}{10\sqrt2}\right)^{1/2}
+\]
+的近似值，要求正确到小数点后六位；把答案代入平方函数 $z^2$，非正式地检查精度。
+\item 设 $f$ 是整函数，其虚部有上界。证明 $f$ 为常数。如何修改论证，以证明整函数的虚部有下界、实部有上界或实部有下界时，也必为常数？
+\item 设整函数 $f$ 和多项式 $p$ 满足
+\[
+|f(z)|\le |p(z)|\qquad(z\in\C).
+\]
+利用泰勒定理证明 $f$ 必为多项式。（提示：重新考察刘维尔定理的证明。）
+\item 找出以下函数的全部零点，并确定每个零点的阶数：
+\begin{enumerate}[label=(\alph*)]
+\item $(z^3+1)(z-1)^5$；
+\item $\sin(\pi z)$；
+\item $\displaystyle e^{\cos z}\left(1+\frac3{z^4}+\frac3{z^8}+\frac1{z^{12}}\right)$；
+\item $\sin(\pi e^z)$。
+\end{enumerate}
+\item 计算下列积分：
+\begin{enumerate}[label=(\alph*)]
+\item $\displaystyle\int_C\frac{3z^3-5z^2+7z-9}{z^2-6z+25}\,dz$，其中 $C=C(3+4i,1)$；
+\item $\displaystyle\int_Q\frac{2\cos(\pi z)+e^{-z}}{z^{55}}\,dz$，其中 $Q$ 为顶点 $1-i,1+i,-2+i,-2-i$ 所成的逆时针简单闭矩形围道；
+\item $\displaystyle\int_C\frac{\sin(e^{\sin z}-1)}{z^4}\,dz$，其中 $C=C(0,0.01)$。
+\end{enumerate}
+\item
+\begin{enumerate}[label=(\alph*)]
+\item 若 $f$ 在 $D(0,1)$ 上正则，并对每个正整数 $n$ 满足
+\[
+f\left(\frac1{n+1}\right)=\frac1{(n+1)^2},
+\]
+可以确定 $f$ 的哪些性质？
+\item 若 $f$ 在 $D(0,1)$ 上正则，并对每个正整数 $n$ 满足
+\[
+f\left(\frac1{n+1}\right)=\frac{(-1)^n}{(n+1)^2},
+\]
+又能确定什么？
+\item 若 $f$ 在 $D(0,1)$ 上正则，并对每个正整数 $n$ 满足
+\[
+f\left(\frac n{n+1}\right)=\frac{n^2}{(n+1)^2},
+\]
+能否得出同样确定的结论？
+\end{enumerate}
+\item
+\begin{enumerate}[label=(\alph*)]
+\item 设 $p$ 是 $n$ 次多项式，在 $\C$ 中有少于 $n$ 个不同的根。证明存在 $w\in\C$，使 $p(w)=p'(w)=0$。
+\item 反之，若 $n$ 次多项式 $p$ 与其一阶导数 $p'$ 有公共根，证明 $p$ 在 $\C$ 中少于 $n$ 个不同的根。
+\item $n$ 次多项式能否有 $n$ 个不同的根，却与二阶导数 $p''$ 有公共根？（提示：考虑 $n=3$ 即可。）
+\item 对 $n\in\N$，证明方程
+\[
+z^n+z^{n-1}+\cdots+z^2+z+1=0
+\]
+有 $n$ 个不同的根。
+\end{enumerate}
+\end{enumerate}
+\endgroup

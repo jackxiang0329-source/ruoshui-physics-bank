@@ -1,0 +1,278 @@
+% 原 PDF 133--141 页、原书 117--125 页：式 (4.75)--(4.111)。
+\section{围道上的极点}
+有时极点出现在闭合围道本身，而非围道内部。这比实轴上的极点更容易被忽视。本节通过两个例子揭示：绕极点的小弧只占整圆的一部分时，留数的贡献也按所经过的角度相应缩放。例如，半圆绕行对应半个留数贡献，直角顶点上的四分之一圆则对应四分之一贡献。
+
+\subsection*{矩形边缘上的一个凹口}
+计算
+\begin{equation}
+I=\int_0^\infty\frac{x}{1+e^x}\,\dd x.
+\tag{4.75}\label{eq:4.75}
+\end{equation}
+最初也许会想使用钥匙孔围道上的
+\begin{equation}
+\oint_C\frac{z\log z}{1+e^z}\,\dd z .
+\tag{4.76}\label{eq:4.76}
+\end{equation}
+但这样只会引入难以处理的无穷留数和与大圆弧积分。更合理的是改用宽为 $R$、高为 $2\pi$ 的矩形，顶点为 $0,R,R+2\pi i,2\pi i$。问题在于 $z=i\pi$ 位于矩形的左侧边上，因此必须用半圆凹口绕开。沿上下两边合并时 $z$ 的一次项会抵消，故改用
+\begin{equation}
+\oint_C\frac{z^2}{1+e^z}\,\dd z.
+\tag{4.77}\label{eq:4.77}
+\end{equation}
+\input{figures/ch04-edge-dimple.tex}
+按图 4.2 中的六段路径，得到
+\begin{equation}
+\int_{\gamma_1}\frac{z^2}{1+e^z}\,\dd z
+=\int_0^R\frac{x^2}{1+e^x}\,\dd x;
+\tag{4.78}\label{eq:4.78}
+\end{equation}
+\begin{equation}
+\int_{\gamma_2}\frac{z^2}{1+e^z}\,\dd z
+=i\int_0^{2\pi}\frac{(R+iy)^2}{1+e^{R+iy}}\,\dd y;
+\tag{4.79}\label{eq:4.79}
+\end{equation}
+\begin{equation}
+\int_{\gamma_3}\frac{z^2}{1+e^z}\,\dd z
+=\int_R^0\frac{(x+2\pi i)^2}{1+e^x}\,\dd x;
+\tag{4.80}\label{eq:4.80}
+\end{equation}
+\begin{equation}
+\int_{\gamma_4}\frac{z^2}{1+e^z}\,\dd z
+=i\int_{2\pi}^{\pi+\varepsilon}
+\frac{(iy)^2}{1+e^{iy}}\,\dd y;
+\tag{4.81}\label{eq:4.81}
+\end{equation}
+\begin{equation}
+\int_{\gamma_5}\frac{z^2}{1+e^z}\,\dd z
+=i\varepsilon\int_{\pi/2}^{-\pi/2}
+\frac{e^{i\phi}(i\pi+\varepsilon e^{i\phi})^2}
+{1-e^{\varepsilon e^{i\phi}}}\,\dd\phi;
+\tag{4.82}\label{eq:4.82}
+\end{equation}
+\begin{equation}
+\int_{\gamma_6}\frac{z^2}{1+e^z}\,\dd z
+=i\int_{\pi-\varepsilon}^{0}
+\frac{(iy)^2}{1+e^{iy}}\,\dd y .
+\tag{4.83}\label{eq:4.83}
+\end{equation}
+\noindent{\footnotesize\textbf{路径取向与极限：}
+记这条宽为 $R$、凹口半径为 $\varepsilon$ 的完整围道为
+$C_{R,\varepsilon}$。
+正向矩形的左侧边从 $2\pi i$ 向下行至 $0$；
+其中 $\gamma_4$ 的参数为
+$y:2\pi\to\pi+\varepsilon$，
+右侧小半圆 $\gamma_5$ 按顺时针方向
+$\phi:\pi/2\to-\pi/2$ 绕行，
+$\gamma_6$ 则沿 $y:\pi-\varepsilon\to0$。
+两段直线合成的主值\emph{只有在}
+$\varepsilon\downarrow0$ 后才成立；
+对于固定 $\varepsilon>0$，
+它们仍是缺去极点邻域的有限路径积分。\par}
+把水平两边相加，令 $R\to\infty$：
+\begin{equation}
+\lim_{R\to\infty}\int_{\gamma_1+\gamma_3}
+\frac{z^2}{1+e^z}\,\dd z
+=-4\pi i\int_0^\infty\frac{x}{1+e^x}\,\dd x
++4\pi^2\int_0^\infty\frac{\dd x}{1+e^x}.
+\tag{4.84}\label{eq:4.84}
+\end{equation}
+右侧竖边 $\gamma_2$ 的贡献趋于零，左侧的两段直线则形成主值：
+\begin{equation}
+\begin{split}
+\lim_{\varepsilon\downarrow0}\int_{\gamma_4+\gamma_6}
+\frac{z^2}{1+e^z}\,\dd z
+&=i\operatorname{PV}\int_0^{2\pi}\frac{y^2}{1+e^{iy}}\,\dd y\\
+&=i\int_0^{2\pi}\frac{y^2(1+\cos y)}{2+2\cos y}\,\dd y
++\operatorname{PV}\int_0^{2\pi}
+\frac{y^2\sin y}{2+2\cos y}\,\dd y\\
+&=\frac{4\pi^3i}{3}
++\frac12\operatorname{PV}\int_0^{2\pi}y^2\tan(y/2)\,\dd y.
+\end{split}
+\tag{4.85}\label{eq:4.85}
+\end{equation}
+围绕极点的小半圆弧满足
+\begin{equation}
+\lim_{\varepsilon\to0}\int_{\gamma_5}\frac{z^2}{1+e^z}\,\dd z
+=-i\pi^3.
+\tag{4.86}\label{eq:4.86}
+\end{equation}
+因此
+\begin{equation}
+\begin{split}
+0=\lim_{\varepsilon\downarrow0}\lim_{R\to\infty}
+\oint_{C_{R,\varepsilon}}\frac{z^2}{1+e^z}\,\dd z
+={}&-4\pi i\int_0^\infty\frac{x}{1+e^x}\,\dd x
++\frac{i\pi^3}{3}\\
+&+4\pi^2\int_0^\infty\frac{\dd x}{1+e^x}
++\frac12\operatorname{PV}\int_0^{2\pi}y^2\tan(y/2)\,\dd y.
+\end{split}
+\tag{4.87}\label{eq:4.87}
+\end{equation}
+围道已绕开唯一极点，其内部解析；比较虚部，得到
+\begin{equation}
+\boxed{\displaystyle
+\int_0^\infty\frac{x}{1+e^x}\,\dd x=\frac{\pi^2}{12}}.
+\tag{4.88}\label{eq:4.88}
+\end{equation}
+这里半圆绕行的作用还有更简洁的表述。原复被积函数在 $z=i\pi$ 的留数为
+\begin{equation}
+\operatorname{Res}_{z=i\pi}\frac{z^2}{1+e^z}=\pi^2.
+\tag{4.89}\label{eq:4.89}
+\end{equation}
+若把半圆凹口从围道书写中省去，边缘上的极点恰好产生 $i\pi$ 倍的留数，而不是通常的 $2\pi i$ 倍。因此可以把它视为半个留数的贡献。这只是完整围道凹口计算的一种快捷写法。
+
+从 (4.87) 取实部，还得到
+\begin{equation}
+\boxed{\displaystyle
+\int_0^\infty\frac{\dd x}{1+e^x}
+=-\frac1{8\pi^2}\operatorname{PV}
+\int_0^{2\pi}y^2\tan(y/2)\,\dd y=\log2}.
+\tag{4.90}\label{eq:4.90}
+\end{equation}
+
+\subsection*{位于围道顶点的极点}
+现在研究四分之一圆凹口。设
+\begin{equation}
+I_n=\int_0^\infty\frac{\sin x}{\sinh x}e^{-nx}\,\dd x,
+\qquad n\in\mathbb N.
+\tag{4.91}\label{eq:4.91}
+\end{equation}
+更一般的参数可取 $\operatorname{Re}\alpha>0$，但为得到有限三角和式，本例只取正整数 $n$。构造
+\begin{equation}
+\oint_C\frac{\sin z}{\sinh z}e^{-nz}\,\dd z .
+\tag{4.92}\label{eq:4.92}
+\end{equation}
+由 $\sinh z$ 的零点在 $z=ik\pi$，又因 $e^{-nz}$ 破坏了左右对称，适当的矩形顶点为 $0,R,R+i\pi,i\pi$。在 $z=0$，$\sin z/\sinh z$ 的奇性可去；但顶点 $z=i\pi$ 为真极点，须用四分之一圆凹口绕行。于是可把它的贡献视为四分之一留数，而先列出矩形其余四条边：
+\input{figures/ch04-vertex-dimple.tex}
+\begin{equation}
+\int_{\gamma_1}\frac{\sin z\,e^{-nz}}{\sinh z}\,\dd z
+=\int_0^R\frac{\sin x}{\sinh x}e^{-nx}\,\dd x;
+\tag{4.93}\label{eq:4.93}
+\end{equation}
+\begin{equation}
+\int_{\gamma_2}\frac{\sin z\,e^{-nz}}{\sinh z}\,\dd z
+=i\int_0^\pi\frac{\sin(R+iy)}{\sinh(R+iy)}e^{-n(R+iy)}\,\dd y;
+\tag{4.94}\label{eq:4.94}
+\end{equation}
+\begin{equation}
+\int_{\gamma_3}\frac{\sin z\,e^{-nz}}{\sinh z}\,\dd z
+=-\operatorname{PV}\int_0^R
+\frac{\sin(x+i\pi)}{\sinh(x+i\pi)}e^{-n(x+i\pi)}\,\dd x;
+\tag{4.95}\label{eq:4.95}
+\end{equation}
+\begin{equation}
+\int_{\gamma_4}\frac{\sin z\,e^{-nz}}{\sinh z}\,\dd z
+=-i\operatorname{PV}\int_0^\pi
+\frac{\sin(iy)}{\sinh(iy)}e^{-iny}\,\dd y .
+\tag{4.96}\label{eq:4.96}
+\end{equation}
+这里的 $\operatorname{PV}$ 实际是端点凹口极限的简写，并非严格意义下对内部极点的对称主值。两条恒等式为
+\begin{equation}
+\sinh(x+i\pi)=-\sinh x;
+\tag{4.97}\label{eq:4.97}
+\end{equation}
+\begin{equation}
+\sin(x+i\pi)=\cosh\pi\,\sin x+i\sinh\pi\,\cos x.
+\tag{4.98}\label{eq:4.98}
+\end{equation}
+因此
+\begin{equation}
+\begin{split}
+\int_{\gamma_3}\frac{\sin z\,e^{-nz}}{\sinh z}\,\dd z
+={}&(-1)^n\cosh\pi
+\int_0^\infty\frac{\sin x}{\sinh x}e^{-nx}\,\dd x\\
+&+i(-1)^n\sinh\pi\,\operatorname{PV}
+\int_0^\infty\frac{\cos x}{\sinh x}e^{-nx}\,\dd x.
+\end{split}
+\tag{4.99}\label{eq:4.99}
+\end{equation}
+左侧竖边拆开实、虚部也有
+\begin{equation}
+\begin{split}
+\int_{\gamma_4}\frac{\sin z\,e^{-nz}}{\sinh z}\,\dd z
+&=-\int_0^\pi\frac{\sinh y}{\sin y}\sin(ny)\,\dd y\\
+&\quad-i\operatorname{PV}\int_0^\pi
+\frac{\sinh y}{\sin y}\cos(ny)\,\dd y .
+\end{split}
+\tag{4.100}\label{eq:4.100}
+\end{equation}
+将四分之一圆凹口换成「四分之一留数」的快捷记法，得到
+\begin{equation}
+\begin{split}
+\oint_C\frac{\sin z\,e^{-nz}}{\sinh z}\,\dd z
+&=\frac{i\pi}{2}\operatorname{Res}_{z=i\pi}
+\frac{\sin z\,e^{-nz}}{\sinh z}\\
+&=\frac{(-1)^n\pi}{2}\sinh\pi.
+\end{split}
+\tag{4.101}\label{eq:4.101}
+\end{equation}
+提取实部：
+\begin{equation}
+\bigl[1+(-1)^n\cosh\pi\bigr]I_n
+-\int_0^\pi\frac{\sinh y}{\sin y}\sin(ny)\,\dd y
+=\frac{(-1)^n\pi}{2}\sinh\pi.
+\tag{4.102}\label{eq:4.102}
+\end{equation}
+要计算剩下的积分，注意整数倍角的恒等式：
+\begin{equation}
+\frac{\sin(ny)}{\sin y}
+=\begin{cases}
+2\displaystyle\sum_{k=0}^{m-1}\cos((2k+1)y),&n=2m,\\[2mm]
+1+2\displaystyle\sum_{k=1}^{m-1}\cos(2ky),&n=2m-1.
+\end{cases}
+\tag{4.103}\label{eq:4.103}
+\end{equation}
+\noindent{\footnotesize\textbf{校勘说明：}原印奇数分支的和式下限写 $k=0$，导致额外重复计算常数项；应从 $k=1$ 起。译文作了数学更正并登记。\par}
+
+现在只分析偶数 $n=2m$，奇数情况留作习题。由 (4.102) 得
+\begin{equation}
+I_{2m}
+=\frac{\pi}{2}\tanh\frac{\pi}{2}
++\frac{2}{1+\cosh\pi}
+\sum_{k=0}^{m-1}\int_0^\pi\sinh y\cos((2k+1)y)\,\dd y .
+\tag{4.104}\label{eq:4.104}
+\end{equation}
+内层积分很容易算出：
+\begin{equation}
+\begin{split}
+\int_0^\pi\sinh y\cos((2k+1)y)\,\dd y
+&=\operatorname{Re}
+\frac{\cosh([1+i(2k+1)]\pi)-1}{1+i(2k+1)}\\
+&=-\frac{1+\cosh\pi}{1+(2k+1)^2}.
+\end{split}
+\tag{4.105}\label{eq:4.105}
+\end{equation}
+\noindent{\footnotesize\textbf{校勘说明：}原书式~\eqref{eq:4.105} 的最终分子排印为 $-1+\cosh\pi$；由前一行及 $\cos((2k+1)\pi)=-1$ 可知应是 $-(1+\cosh\pi)$。修正后的表达式与随后的 (4.106) 一致。\par}
+由此得到
+\begin{equation}
+\boxed{\displaystyle
+I_{2m}=\int_0^\infty\frac{\sin x}{\sinh x}e^{-2mx}\,\dd x
+=\frac{\pi}{2}\tanh\frac{\pi}{2}
+-\sum_{k=0}^{m-1}\frac{1}{2k^2+2k+1}}.
+\tag{4.106}\label{eq:4.106}
+\end{equation}
+例如，依次取 $m=1,2,3$：
+\begin{equation}
+I_2=\frac{\pi}{2}\tanh\frac{\pi}{2}-1;
+\tag{4.107}\label{eq:4.107}
+\end{equation}
+\begin{equation}
+I_4=\frac{\pi}{2}\tanh\frac{\pi}{2}-\frac65;
+\tag{4.108}\label{eq:4.108}
+\end{equation}
+\begin{equation}
+I_6=\frac{\pi}{2}\tanh\frac{\pi}{2}-\frac{83}{65}.
+\tag{4.109}\label{eq:4.109}
+\end{equation}
+并且
+\begin{equation}
+I_{2(m+1)}=I_{2m}-\frac{1}{2m^2+2m+1}.
+\tag{4.110}\label{eq:4.110}
+\end{equation}
+当 $m\to\infty$ 时，左侧积分趋于零，因此还得到漂亮的求和公式
+\begin{equation}
+\boxed{\displaystyle
+\sum_{k=0}^\infty\frac{1}{2k^2+2k+1}
+=\frac{\pi}{2}\tanh\frac{\pi}{2}}.
+\tag{4.111}\label{eq:4.111}
+\end{equation}
+本节展示的「分数留数」并不是取代留数定理的新定理，而是对实际凹口角度积分的一种简写。它有助于处理正好落在围道边缘或顶点的极点。接下来，这种思想将通向物理中十分重要的希尔伯特变换。

@@ -1,0 +1,1181 @@
+% Original PDF pp.115–118 (original printed pp.99–102).
+% All Chapter 3 exercises, original numbering 3.1–3.12. No invented solutions.
+\section*{习题}
+\addcontentsline{toc}{section}{习题}
+
+\noindent\textbf{3.1}\quad
+\begin{enumerate}[label=(\alph*)]
+\item 证明如下递推关系：
+\[
+\sum_{k=0}^{m}\binom{m+1}{k}(2\pi i)^{m-k}I_k
+=-\sum_{j=1}^{N}R_j\log^{m+1}z_j,
+\]
+其中
+\[
+I_k=\int_0^\infty f(x)\log^k x\,\dd x,\qquad
+R_j=\operatorname{Res}_{z=z_j}f(z),
+\]
+函数 $f:\mathbb C\to\mathbb C$ 在正实轴以外有 $N$ 个孤立简单极点。
+\item 利用 (a) 的递推关系和式~\eqref{eq:3.33}，求通用多项式 $\mathcal P_3,\mathcal P_4,\mathcal P_5$。
+\item 计算下列积分（$\beta\in[-1,1]$）：
+\[
+\text{(i)}\quad\int_0^\infty
+\frac{\log^2x}{x^2+2x\cos(\pi\beta)+1}\,\dd x,
+\]
+\[
+\text{(ii)}\quad\int_0^\infty
+\frac{\log^4x}{x^2+2x\cos(\pi\beta)+1}\,\dd x.
+\]
+当 $\beta=\pm1$ 时，分母在 $x=1$ 处为 $(x-1)^2$，
+但 $\log^2x/(x-1)^2\to1$、$\log^4x/(x-1)^2\to0$；
+按可去奇点连续延拓，两种积分仍然收敛。
+能否为 (i) 的答案提供一种独立检验方法？
+\end{enumerate}
+
+\noindent{\footnotesize\textbf{习题 3.1(a)、(b) 递推及通用多项式完整证明（译者独立推导，非原书内容）：}
+先假设 $f$ 在正实轴上没有极点，
+所需的 $I_k=\int_0^\infty f(x)\log^k x\,\dd x$
+都绝对收敛，且钥匙孔围道的大、小圆积分
+在极限下确实消失、围道内留数求和合法；
+仅有“$f$ 的极点为简单极点”并不足以保证这些条件。
+沿上侧取 $\log z=\log x$，下侧取
+$\log z=\log x+2\pi i$，对
+$f(z)\log^{m+1}z$ 应用留数定理，得到
+\[
+\begin{aligned}
+&\int_0^\infty f(x)
+ \bigl[\log^{m+1}x-(\log x+2\pi i)^{m+1}\bigr]
+ \,\dd x\\
+&\qquad=2\pi i\sum_{j=1}^{N}R_j\ell_j^{m+1},
+\quad \ell_j=\log z_j,\quad
+R_j=\operatorname{Res}_{z=z_j}f(z).
+\end{aligned}
+\]
+展开左端并按 $I_k$ 收集，除以 $-2\pi i$，
+即严格导出 (a) 要证的递推式
+\[
+\boxed{\displaystyle
+\sum_{k=0}^{m}\binom{m+1}{k}
+ (2\pi i)^{m-k}I_k
+=-\sum_{j=1}^{N}R_j\ell_j^{m+1}.}
+\]
+特别地，$I_0=-\sum_jR_j\ell_j$。
+为了求 (b)，定义
+$Q_m(\ell)=\ell\,\mathcal P_m(\ell)$，
+从式~\eqref{eq:3.33} 有
+$I_m=-\sum_jR_jQ_m(\ell_j)/(m+1)$。
+把它代回上面的递推关系并整理出最高次项，
+得精确的多项式递推
+\[
+Q_0(\ell)=\ell,\qquad
+Q_m(\ell)=\ell^{m+1}
+-\sum_{k=0}^{m-1}
+\frac{\binom{m+1}{k}}{k+1}
+ (2\pi i)^{m-k}Q_k(\ell).
+\]
+由此算得
+$Q_1=\ell^2-2\pi i\ell$、
+$Q_2=\ell^3-3\pi i\ell^2-2\pi^2\ell$，
+与原书式~\eqref{eq:3.35}、\eqref{eq:3.36}
+逐项一致；继续计算即得 (b) 所求的三个通用多项式：
+\[
+\begin{aligned}
+\boxed{\mathcal P_3(\ell)}
+ &=\ell^3-4\pi i\ell^2-4\pi^2\ell,\\
+\boxed{\mathcal P_4(\ell)}
+ &=\ell^4-5\pi i\ell^3
+   -\frac{20\pi^2}{3}\ell^2-\frac{8\pi^4}{3},\\
+\boxed{\mathcal P_5(\ell)}
+ &=\ell^5-6\pi i\ell^4
+   -10\pi^2\ell^3-8\pi^4\ell.
+\end{aligned}
+\]
+这些等式是形式多项式恒等式，不依赖于任何数值近似；
+把 $\ell=0$ 代入时按右侧多项式延拓即可。
+还可用 Bernoulli 多项式的母函数
+$te^{ut}/(e^t-1)$ 作独立系数检验，
+但式 (a) 的递推已经给出全部所需结果。\par}
+
+\noindent{\footnotesize\textbf{习题 3.1(c) 双重严格解法与端点校勘（译者独立推导，非原书内容）：}
+记 $\theta=\pi\beta$，先取 $-\pi<\theta<\pi$。
+对 $0<\operatorname{Re}s<2$，定义 Mellin 积分
+\[
+M(s;\theta)=\int_0^\infty
+\frac{x^{s-1}}{x^2+2x\cos\theta+1}\,\dd x.
+\]
+利用
+$(x+e^{i\theta})(x+e^{-i\theta})$
+的部分分式以及 Euler 积分，再由解析延拓可得
+\[
+M(s;\theta)
+=\frac{\pi\sin((1-s)\theta)}{\sin(\pi s)\sin\theta},
+\]
+其中 $s=1$、$\theta=0$ 的可去奇点按极限理解。
+令 $s=1+u$，在 $u=0$ 展开，
+\[
+M(1+u;\theta)=\frac{\theta}{\sin\theta}
+\left[1+\frac{\pi^2-\theta^2}{6}u^2
++\frac{(\pi^2-\theta^2)(7\pi^2-3\theta^2)}{360}u^4
++O(u^6)\right].
+\]
+参数邻域内的 $x^{s-1}|\log x|^4$ 在两端均有
+可积支配，故可合法求二阶、四阶导数。
+由 $I_2=M''(1;\theta)$、$I_4=M^{(4)}(1;\theta)$，
+得到原题两小问的精确答案
+\[
+\boxed{\begin{aligned}
+I_2(\beta)&=\frac{\pi^3\beta(1-\beta^2)}
+                   {3\sin(\pi\beta)},\\
+I_4(\beta)&=\frac{\pi^5\beta(1-\beta^2)(7-3\beta^2)}
+                   {15\sin(\pi\beta)}.
+\end{aligned}}
+\]
+它们对 $\beta\in(-1,1)\setminus\{0\}$ 直接成立；
+三个特殊值由连续延拓给出：
+\[
+\begin{array}{c|cc}
+\beta & I_2(\beta)&I_4(\beta)\\ \hline
+0&\pi^2/3&7\pi^4/15\\
+\pm1&2\pi^2/3&8\pi^4/15
+\end{array}
+\]
+端点 $\beta=\pm1$ 时原被积函数虽在 $x=1$
+呈 $0/0$ 形式，但由于 $\log x/(x-1)\to1$，
+两种积分都具有可积支配，因而极限与积分可交换。
+
+\textbf{题目所要求的 (i) 独立检验：}
+对 $|\theta|<\pi$、$\sin\theta\ne0$，
+用 $x\mapsto1/x$ 将偶次对数积分化为
+$2\int_0^1(\cdots)\dd x$；再在 $0<x<1$ 展开
+\[
+\frac1{1+2x\cos\theta+x^2}
+=\frac1{\sin\theta}\sum_{k=1}^{\infty}
+ (-1)^{k-1}\sin(k\theta)x^{k-1}.
+\]
+因 $\int_0^1x^{k-1}\log^2x\,\dd x=2/k^3$，
+级数经积分后绝对收敛，故逐项积分合法，得到
+\[
+I_2(\beta)
+=\frac4{\sin\theta}\sum_{k=1}^{\infty}
+\frac{(-1)^{k-1}\sin(k\theta)}{k^3}.
+\]
+由逐次积分的经典傅里叶级数
+$\sum_{k\ge1}\sin(kv)/k^3
+=(v^3-3\pi v^2+2\pi^2v)/12$
+（$0\le v\le2\pi$），代入 $v=\pi+\theta$ 得
+$\sum_{k\ge1}(-1)^{k-1}\sin(k\theta)/k^3
+=\theta(\pi^2-\theta^2)/12$，
+于是再次严格得到上述 $I_2$ 闭式；
+此推导不使用 Mellin 参数求导。\par}
+
+\noindent\textbf{3.2}\quad 证明式~\eqref{eq:3.41} 中第二个积分在 $R\to\infty$ 时趋于零。提示：将其分成实部和虚部。
+
+\noindent{\footnotesize\textbf{习题 3.2 完整围道估计（译者独立推导，非原书内容）：}
+此题须注意极点 $z=i(2k+1)$ 会靠近某些圆弧，
+因此不能对任意 $R\to\infty$ 不加限制地使用统一估计。
+取偶整数半径 $R=2N\ge4$，令
+$z=Re^{i\theta}$，$0\le\theta\le\pi$。
+式~\eqref{eq:3.41} 中的第二项正是
+\[
+\begin{aligned}
+A_R&=\int_{|z|=R,\ \operatorname{Im}z\ge0}
+ \frac{z}{z^2+1}
+ \tanh\!\left(\frac{\pi z}{2}\right)\,\dd z\\
+&=i\int_0^\pi
+ \frac{R^2e^{2i\theta}}{R^2e^{2i\theta}+1}
+ \tanh\!\left(\frac{\pi Re^{i\theta}}{2}\right)\,\dd\theta.
+\end{aligned}
+\]
+下面先证明双曲正切沿所选圆弧\emph{一致有界}。
+写 $\pi z/2=u+iv$，并利用恒等式
+\[
+|\tanh(u+iv)|^2
+=\frac{\sinh^2u+\sin^2v}
+       {\sinh^2u+\cos^2v}.
+\]
+当 $|\operatorname{Re}z|\ge1$ 时，
+$|u|\ge\pi/2$，故
+$|\tanh(u+iv)|\le\coth(\pi/2)$。
+当 $|\operatorname{Re}z|<1$ 时，
+由 $R^2=(\operatorname{Re}z)^2+(\operatorname{Im}z)^2$
+以及 $\operatorname{Im}z\ge0$，得到
+\[
+0\le R-\operatorname{Im}z
+=\frac{(\operatorname{Re}z)^2}{R+\operatorname{Im}z}
+\le\frac1R\le\frac14.
+\]
+因 $R=2N$，此时
+$v=\pi N-\pi(R-\operatorname{Im}z)/2$，
+从而 $|\cos v|\ge\cos(\pi/8)>0$，
+$\tanh(u+iv)$ 仍有与 $R,\theta$ 无关的上界。
+另一方面，对 $R\ge4$，
+\[
+\left|\frac{R^2e^{2i\theta}}
+{R^2e^{2i\theta}+1}\right|
+\le\frac{R^2}{R^2-1}\le\frac{16}{15}.
+\]
+因此 $A_R$ 的角度积分满足支配收敛定理的假设。
+对于固定 $\theta\ne\pi/2$，
+$\operatorname{Re}(Re^{i\theta})=R\cos\theta$
+趋于正无穷或负无穷；故
+\[
+\frac{R^2e^{2i\theta}}{R^2e^{2i\theta}+1}
+\longrightarrow1,\qquad
+\tanh\!\left(\frac{\pi Re^{i\theta}}2\right)
+\longrightarrow\operatorname{sgn}(\cos\theta).
+\]
+于是，沿偶整数半径，
+\[
+\boxed{\displaystyle
+\lim_{N\to\infty}A_{2N}
+=i\int_0^\pi\operatorname{sgn}(\cos\theta)
+ \,\dd\theta=0.}
+\]
+这也证明实部、虚部均趋于零。
+在半径 $R=2N$ 下，上半圆包含极点
+$i,3i,\ldots,(2N-1)i$。
+利用式~\eqref{eq:3.42}--\eqref{eq:3.46} 得到
+\[
+\int_{-2N}^{2N}
+ \frac{x}{x^2+1}\tanh\!\left(\frac{\pi x}2\right)\,\dd x
++A_{2N}
+=2H_{N-1}+\frac1N.
+\]
+例如 $A_4\approx-0.1013512922734163$、
+$A_8\approx-0.0258575719139829$，
+显示弧积分在有限半径并非零，也与渐近消失一致。
+若任意选择接近奇整数极点的半径，双曲正切沿圆弧
+可能失去上述统一上界，不能把此证明擅自推广到所有
+$R\to\infty$ 的路径。\par}
+
+\medskip\noindent\textbf{3.3}\quad
+\begin{enumerate}[label=(\alph*)]
+\item 计算
+\[
+\int_0^\infty t^{-p-1}\log(1+xt)\,\dd t,
+\quad 0<p<1,\ x>0.
+\]
+须仔细选择围道，并考虑复被积函数每一因子带来的支割线。
+\item 计算
+\[
+\int_0^\infty
+\frac{\log(1+x^3)}{(1+x)^2}\,\dd x.
+\]
+同样要求仔细考虑围道和各因子的支割线。
+\end{enumerate}
+\noindent{\footnotesize\textbf{校勘说明：}原书习题 3.3(b) 的积分微分写为 $\dd t$，而被积式全部以 $x$ 表示。译文统一为 $\dd x$，不改变题目意图。\par}
+
+\noindent{\footnotesize\textbf{习题 3.3(a)、(b) 补充完整解答（译者独立推导，非原书内容）：}
+(a) 在原题给定的 $0<p<1$、$x>0$ 下，令
+$I(p,x)=\int_0^\infty t^{-p-1}\log(1+xt)\,\dd t$。
+因 $t\to0^+$ 时被积函数为 $O(t^{-p})$，而
+$t\to\infty$ 时为 $O(t^{-p-1}\log t)$，积分绝对收敛，
+分部积分的边界项 $t^{-p}\log(1+xt)$ 在两端均趋于零。
+于是令 $u=xt$，
+\[
+\begin{aligned}
+I(p,x)&=\frac{x}{p}\int_0^\infty\frac{t^{-p}}{1+xt}\,\dd t
+=\frac{x^p}{p}\int_0^\infty\frac{u^{-p}}{1+u}\,\dd u\\
+&=\frac{x^p}{p}\,B(1-p,p)
+=\boxed{\frac{\pi x^p}{p\sin(\pi p)}}.
+\end{aligned}
+\]
+最后一步使用 $B(1-p,p)=\Gamma(1-p)\Gamma(p)
+=\pi/\sin(\pi p)$。
+
+(b) 令 $J=\int_0^\infty\log(1+u^3)/(1+u)^2\,\dd u$。
+积分在 $0$ 附近的被积函数为 $O(u^3)$，在无穷远为
+$O(\log u/u^2)$，故绝对收敛。对 $\log(1+u^3)$ 分部积分，
+两端边界项为零，且
+\[
+\begin{aligned}
+J&=\int_0^\infty\frac{3u^2}{(1+u)(1+u^3)}\,\dd u\\
+&=\int_0^\infty\left[
+\frac{u}{u^2-u+1}-\frac1{1+u}+\frac1{(1+u)^2}
+\right]\dd u.
+\end{aligned}
+\]
+括号内的一个原函数是
+\[
+\begin{aligned}
+F(u)={}&\frac12\log(u^2-u+1)-\log(1+u)\\
+&+\frac1{\sqrt3}\arctan\!\frac{2u-1}{\sqrt3}
+ -\frac1{1+u}.
+\end{aligned}
+\]
+由 $F(\infty)=\pi/(2\sqrt3)$、
+$F(0)=-1-\pi/(6\sqrt3)$，最终
+\[
+\boxed{J=1+\frac{2\pi}{3\sqrt3}}.
+\]
+以上均为普通收敛积分，不涉及主值或解析延拓约定。\par}
+
+\medskip\noindent\textbf{3.4}\quad
+\begin{enumerate}[label=(\alph*)]
+\item 计算
+\[
+\int_0^\pi\frac{x\sin x}{1+a^2-2a\cos x}\,\dd x,
+\]
+分别讨论 (i) $0<a<1$ 与 (ii) $a\in\mathbb C$。
+\noindent{\footnotesize\textbf{题设适用性提示：}原书 3.4(a)(ii) 写作任意 $a\in\mathbb C$，但
+$1+a^2-2a\cos x=(a-e^{ix})(a-e^{-ix})$。
+若 $a=e^{i\theta}$ 且 $0<\theta<\pi$，则 $x=\theta$ 处出现实积分路径上的简单极点；$a=-1$ 时在 $x=\pi$ 端点产生不可积奇性。题目作为普通反常积分并非对全部复数 $a$ 都有定义，需排除这些参数或另行明确主值/解析延拓解释。此处保留原题，不擅自更换参数范围。\par}
+
+\noindent{\footnotesize\textbf{普通积分的精确分域解：}
+若 $|a|<1$，利用
+$\log(1+a^2-2a\cos x)=
+\log(1-ae^{ix})+\log(1-ae^{-ix})$
+的绝对收敛展开，分部积分得
+\[
+\int_0^\pi\frac{x\sin x}{1+a^2-2a\cos x}\,\dd x
+=\frac{\pi}{a}\log(1+a),\qquad |a|<1,
+\]
+其中 $a=0$ 取连续值 $\pi$。
+若 $|a|>1$，令 $b=a^{-1}$ 并利用
+$1+a^2-2a\cos x=a^2(1+b^2-2b\cos x)$，
+得到
+\[
+\int_0^\pi\frac{x\sin x}{1+a^2-2a\cos x}\,\dd x
+=\frac{\pi}{a}\log(1+a^{-1}),\qquad |a|>1.
+\]
+两式的对数均在其括号内的 $1+w$、$|w|<1$ 上
+取 $\log1=0$ 的解析分支。
+当 $|a|=1$ 时，除 $a=1$（原积分具有可去端点，
+取值 $\pi\log2$）外，分母在积分端点或内部为零，
+普通反常积分发散。原题的复参数范围应按此区分，
+不应对全部 $a\in\mathbb C$ 直接采用一个公式。\par}
+
+\item 当 $a>1$ 时，计算
+\[
+\int_0^\pi\frac{x^3\sin x}{1+a^2-2a\cos x}\,\dd x.
+\]
+\end{enumerate}
+
+\noindent{\footnotesize\textbf{习题 3.4(b) 补充完整解答（译者独立推导，非原书内容）：}
+原题条件为实数 $a>1$。记 $b=1/a\in(0,1)$，
+$D_b(x)=1-2b\cos x+b^2>0$。
+因为
+\[
+\frac{\sin x}{1+a^2-2a\cos x}
+=\frac1{2a}\frac{\dd}{\dd x}\log D_b(x),
+\]
+分部积分可得
+\[
+J(a)=\int_0^\pi\frac{x^3\sin x}{1+a^2-2a\cos x}\,\dd x
+=\frac{\pi^3}{a}\log(1+b)
+-\frac3{2a}\int_0^\pi x^2\log D_b(x)\,\dd x.
+\]
+由 $0<b<1$，对数的傅里叶级数在 $[0,\pi]$ 上
+绝对一致收敛：
+\[
+\log D_b(x)=-2\sum_{n=1}^\infty\frac{b^n\cos(nx)}n.
+\]
+故可逐项积分。对任意整数 $n\ge1$，
+\[
+\int_0^\pi x^2\cos(nx)\,\dd x
+=\frac{2\pi(-1)^n}{n^2},
+\]
+从而
+\[
+\int_0^\pi x^2\log D_b(x)\,\dd x
+=-4\pi\sum_{n=1}^\infty\frac{(-b)^n}{n^3}
+=-4\pi\operatorname{Li}_3(-b).
+\]
+因此原题的严格闭式答案为
+\[
+\boxed{\displaystyle J(a)=\frac{\pi^3}{a}\log\!\left(1+\frac1a\right)
++\frac{6\pi}{a}\operatorname{Li}_3\!\left(-\frac1a\right),
+\quad a>1.}
+\]
+这里 $\operatorname{Li}_3(z)=\sum_{n\ge1}z^n/n^3$ 在 $|z|<1$ 内绝对收敛。
+这也保证了上式中所有对数和级数的分支、逐项积分均合法。\par}
+
+\medskip\noindent\textbf{3.5}\quad 当 $p>q$ 时，计算
+\[
+\int_0^\pi\frac{x^2}{p-q\cos x}\,\dd x.
+\]
+\noindent{\footnotesize\textbf{收敛域与精确结果：}
+原题仅要求实参数 $p>q$，但这不能保证积分存在；
+如 $p=-1,q=-2$ 时，分母 $-1+2\cos x$ 在 $x=\pi/3$ 为零。
+若增加充分条件 $p>|q|$，令
+$\Delta=\sqrt{p^2-q^2}>0$，$\rho=q/(p+\Delta)$，
+便有绝对一致收敛的
+\[
+\frac1{p-q\cos x}=
+\frac1\Delta\left[1+2\sum_{n=1}^\infty\rho^n\cos(nx)\right],
+\qquad |\rho|<1.
+\]
+利用 $\int_0^\pi x^2\cos(nx)\,\dd x=2\pi(-1)^n/n^2$，
+可逐项积分得到
+\[
+\boxed{\displaystyle
+\int_0^\pi\frac{x^2}{p-q\cos x}\,\dd x=
+\frac{\pi^3/3+4\pi\operatorname{Li}_2(-\rho)}{\Delta},
+\qquad p>|q|.}
+\]
+这里 $\operatorname{Li}_2(z)=\sum_{n=1}^\infty z^n/n^2$
+在 $|z|<1$ 绝对收敛。其余原题所容许的 $p>q$ 参数，
+必须先检查分母零点，不能直接当作普通积分求值。\par}
+
+\medskip\noindent\textbf{3.6}\quad
+\begin{enumerate}[label=(\alph*)]
+\item 推导式~\eqref{eq:3.96}。
+\item 推导式~\eqref{eq:3.109}。
+\end{enumerate}
+
+\noindent{\footnotesize\textbf{习题 3.6(a) 负实轴支割线与双侧极点绕行的完整推导（译者独立补充，非原书内容）：}
+令
+\[
+z_0=\sqrt2-1,\qquad z_0^{-1}=\sqrt2+1,\qquad
+P(z)=z^4-6z^2+1
+=(z^2-z_0^2)(z^2-z_0^{-2}).
+\]
+取支割线为负实轴，规定 $-\pi<\arg z<\pi$，并设
+$F_\alpha(z)=z^{1+\alpha}/P(z)$，其中 $\alpha>-2$ 为实数。
+在正向单位圆 $C_-$ 上令 $z=e^{ix}$，$-\pi<x<\pi$。
+由于
+\[
+P(e^{ix})=-4e^{2ix}(1+\sin^2x),\qquad
+\dd z=ie^{ix}\,\dd x,
+\]
+有
+\[
+4i\int_{C_-}F_\alpha(z)\,\dd z
+=J(\alpha):=\int_{-\pi}^{\pi}
+ \frac{e^{i\alpha x}}{1+\sin^2x}\,\dd x.
+\]
+被积函数的分母为偶函数，故 $J(\alpha)$ 的虚部为零，
+从而 $J(\alpha)=\operatorname{Re}J(\alpha)$。
+现在把 $C_-$ 向圆内变形，沿负实轴上下两侧绕行；
+同时在支割线上的极点 $-z_0$ 两侧各挖去一个小半圆，
+并在原点挖去半径 $\varepsilon$ 的小圆。
+原点小圆的积分为 $O(\varepsilon^{2+\alpha})$，趋于零；
+变形后的区域只包含正实轴上的极点 $z=z_0$。
+该极点的留数为
+\[
+P'(z_0)=4z_0(z_0^2-3)=-8\sqrt2\,z_0,\qquad
+r_0:=\operatorname{Res}_{z=z_0}F_\alpha(z)
+=-\frac{z_0^\alpha}{8\sqrt2}.
+\]
+在负实轴上写 $z=-x$，$0<x<1$。
+上、下侧的幂函数边界值分别为
+\[
+(-x)^{1+\alpha}_{+}=-x^{1+\alpha}e^{i\pi\alpha},
+\qquad
+(-x)^{1+\alpha}_{-}=-x^{1+\alpha}e^{-i\pi\alpha}.
+\]
+按正向边界的行进方向（上侧从 $-1$ 到 $0$，
+下侧从 $0$ 到 $-1$），两条直线段合计为
+\[
+I_{\rm cut}
+=-2i\sin(\pi\alpha)\,
+ \operatorname{PV}\int_0^1
+ \frac{x^{1+\alpha}}{x^4-6x^2+1}\,\dd x.
+\]
+这里的主值是在 $x=z_0$ 两侧采用相同长度的对称删去区间后取极限。
+还须计算被挖去的两个小半圆，不能把支割线上的极点
+当作普通的内部极点或直接略去。因为
+\[
+P'(-z_0)=8\sqrt2\,z_0,
+\]
+极点在支割线上、上侧和下侧的留数分别是
+\[
+r_\pm
+=\frac{(-z_0)^{1+\alpha}_{\pm}}{P'(-z_0)}
+=-\frac{z_0^\alpha e^{\pm i\pi\alpha}}{8\sqrt2}.
+\]
+两个小半圆均按顺时针方向绕行，因此它们的积分之和为
+\[
+I_{\rm ind}
+=-i\pi(r_++r_-)
+=\frac{i\pi z_0^\alpha}{4\sqrt2}\cos(\pi\alpha).
+\]
+由留数定理，外侧单位圆积分与两条支割线直边、
+两个极点小半圆之和满足
+\[
+\int_{C_-}F_\alpha(z)\,\dd z
++I_{\rm cut}+I_{\rm ind}=2\pi i\,r_0.
+\]
+代入上式并乘以 $4i$，得到
+\[
+\boxed{\displaystyle
+\operatorname{Re}J(\alpha)
+=-8\sin(\pi\alpha)\operatorname{PV}
+ \int_0^1\frac{x^{1+\alpha}}{x^4-6x^2+1}\,\dd x
++\frac{\pi}{\sqrt2}z_0^\alpha
+ (1+\cos(\pi\alpha)),\qquad \alpha>-2.}
+\]
+这正是式~\eqref{eq:3.96}。其中第二项的
+$1+\cos(\pi\alpha)$ 同时来自内部极点 $z_0$
+和支割线极点 $-z_0$ 的两侧半圆贡献；
+漏掉任一侧，都会得到错误的符号或系数。\par}
+
+\noindent{\footnotesize\textbf{习题 3.6(b) 二重对数反演关系的分支严格推导（译者独立补充，非原书内容）：}
+由式~\eqref{eq:3.105}，在避开支割线的区域内
+对积分号下求导可得
+\[
+\operatorname{Li}_2'(z)
+=-\frac{\operatorname{Log}(1-z)}{z}.
+\]
+当 $w>1$ 时，$w$ 落在二重对数的支割线上。
+按主对数的上、下边界值，
+\[
+\operatorname{Log}(1-(w+i0))=\log(w-1)-i\pi,\qquad
+\operatorname{Log}(1-(w-i0))=\log(w-1)+i\pi.
+\]
+故
+\[
+\frac{\dd}{\dd w}\operatorname{Li}_2(w\pm i0)
+=-\frac{\log(w-1)\mp i\pi}{w}.
+\]
+特别地，
+\[
+\frac{\dd}{\dd w}\operatorname{Re}\operatorname{Li}_2(w\pm i0)
+=-\frac{\log(w-1)}{w}.
+\]
+定义
+\[
+H(w)=\operatorname{Re}\operatorname{Li}_2(w+i0)
++\operatorname{Li}_2(1/w)+\frac12\log^2w.
+\]
+因 $0<1/w<1$，第二项是通常的实值二重对数；
+链式法则给出
+\[
+\frac{\dd}{\dd w}\operatorname{Li}_2(1/w)
+=\frac{\log(1-1/w)}{w}
+=\frac{\log(w-1)-\log w}{w}.
+\]
+于是
+\[
+H'(w)
+=-\frac{\log(w-1)}w
++\frac{\log(w-1)-\log w}{w}
++\frac{\log w}w=0.
+\]
+所以 $H$ 在 $(1,\infty)$ 上为常数。
+令 $w\downarrow1$，利用
+$\operatorname{Li}_2(1)=\pi^2/6$ 及
+$\log w\to0$，得到
+\[
+H(w)=\frac{\pi^2}{6}+\frac{\pi^2}{6}
+=\frac{\pi^2}{3}.
+\]
+因此
+\[
+\boxed{\displaystyle
+\operatorname{Re}\operatorname{Li}_2(w\pm i0)
+=\frac{\pi^2}{3}-\frac12\log^2w
+-\operatorname{Li}_2\!\left(\frac1w\right),
+\qquad w>1,}
+\]
+即式~\eqref{eq:3.109} 的实部恒等式。
+同时，从导数的虚部积分还得到
+\[
+\operatorname{Im}\operatorname{Li}_2(w\pm i0)
+=\pm\pi\log w,
+\]
+故完整的两侧边界值为
+\[
+\operatorname{Li}_2(w\pm i0)
+=\frac{\pi^2}{3}-\frac12\log^2w
+-\operatorname{Li}_2(1/w)\pm i\pi\log w.
+\]
+这说明原书将 (3.109) 直接写成无条件的复数等式并不严谨：
+右端是实数，而左端在支割线上有非零虚部；
+译稿现采用的 $\operatorname{Re}\operatorname{Li}_2(w\pm i0)$
+才是对两侧均成立的准确表述。\par}
+
+\medskip\noindent\textbf{3.7}\quad 当 $n>m+1$ 时，计算
+\[
+\int_0^\infty\frac{x^m\log x}{1+x^n}\,\dd x.
+\]
+若把 $\log x$ 换成其更高次幂，还能处理吗？
+\noindent{\footnotesize\textbf{补全收敛域与精确求值：}
+原题只给 $n>m+1$，仍需添加 $m>-1$，
+才能保证 $x\to0^+$ 时 $x^m\log x$ 可积。
+对实参数 $n>m+1>0$，取
+$\theta=\pi(m+1)/n\in(0,\pi)$，
+从 Beta 积分
+\[
+\int_0^\infty\frac{x^m}{1+x^n}\,\dd x
+=\frac{\pi}{n}\csc\theta
+\]
+对 $m$ 求导，便得
+\[
+\boxed{\displaystyle
+\int_0^\infty\frac{x^m\log x}{1+x^n}\,\dd x
+=-\frac{\pi^2}{n^2}\csc\theta\cot\theta.}
+\]
+上述开收敛域中有局部一致的可积支配，
+故参数微分合法；更高次对数幂相应地对 $m$
+求更高阶导数。\par}
+
+\noindent{\footnotesize\textbf{习题 3.7 任意非负整数阶对数矩的递推闭式（译者独立补充）：}
+原题最后一问不只可以形式地继续求导，
+对任何非负整数 $k$ 都有明确而可递归计算的闭式。
+仍设 $n>m+1>0$，固定 $n$，
+并令 $\theta=\pi(m+1)/n$。
+定义实系数多项式
+\[
+R_0(t)=1,\qquad
+R_{k+1}(t)=-tR_k(t)-(1+t^2)R_k'(t),
+\qquad k\ge0.
+\]
+因为 $\frac{\dd}{\dd\theta}\cot\theta
+=-(1+\cot^2\theta)$，
+对 $k$ 归纳可证
+\[
+\frac{\dd^k}{\dd\theta^k}\csc\theta
+=\csc\theta\,R_k(\cot\theta).
+\]
+从而对于所有 $k=0,1,2,\ldots$，
+\[
+\boxed{\displaystyle
+\int_0^\infty\frac{x^m(\log x)^k}{1+x^n}\,\dd x
+=\left(\frac{\pi}{n}\right)^{k+1}
+\csc\theta\,R_k(\cot\theta).}
+\]
+例如
+\[
+\begin{aligned}
+R_1(t)&=-t,\\
+R_2(t)&=1+2t^2,\\
+R_3(t)&=-t(5+6t^2).
+\end{aligned}
+\]
+故二次、三次对数矩不需再做新的围道积分，
+分别为
+\[
+\begin{aligned}
+\int_0^\infty\frac{x^m\log^2x}{1+x^n}\,\dd x
+&=\frac{\pi^3}{n^3}\csc\theta(1+2\cot^2\theta),\\
+\int_0^\infty\frac{x^m\log^3x}{1+x^n}\,\dd x
+&=-\frac{\pi^4}{n^4}\csc\theta\cot\theta
+ (5+6\cot^2\theta).
+\end{aligned}
+\]
+这里的全阶参数微分均严格合法：
+对于任一紧子区间
+$-1+\eta\le m\le n-1-\eta$（$\eta>0$），
+所有有限阶 $m$ 导数的被积函数在 $x\to0^+$
+由 $x^{-1+\eta}|\log x|^k$ 控制，
+在 $x\to\infty$ 由 $x^{-1-\eta}(\log x)^k$
+控制，两者可积。因此这是带明确参数域的
+完整一般化，而不只是对原题第一阶结果作形式替换。\par}
+
+\medskip\noindent\textbf{3.8}\quad 拉普拉斯方程可描述很多物理情形，例如某个区域内的稳态温度。在宽度为 $2a$ 的半无限条带内，温度 $\phi(x,y)$ 满足
+\[
+\frac{\partial^2\phi}{\partial x^2}
++\frac{\partial^2\phi}{\partial y^2}=0,
+\qquad x>0,\quad |y|<a,
+\]
+并具有边界条件
+\[
+\phi(x,\pm a)=1\ (x>0),\qquad
+\phi(0,y)=0\ (|y|<a).
+\]
+变换法给出
+\[
+\phi(x,y)=\frac2\pi\int_0^\infty
+\frac{\sin(kx)\cosh(ky)}{k\cosh(ka)}\,\dd k.
+\]
+请选择合适的复被积函数和围道，把右端积分化为 $\phi$ 的闭式表达。
+
+\noindent{\footnotesize\textbf{习题 3.8 补充完整解答（译者独立推导，非原书内容）：}
+取 $a>0$、$x>0$、$|y|<a$。为避免原积分中的 $1/k$，
+先对 $x$ 求导；因 $\cosh(ky)/\cosh(ka)$ 在
+$k\to+\infty$ 指数衰减，此操作合法，且
+\[
+\frac{\partial\phi}{\partial x}
+=\frac2\pi\int_0^\infty
+ \frac{\cos(kx)\cosh(ky)}{\cosh(ka)}\,\dd k.
+\]
+考察复函数
+$F(z)=e^{ixz}\cosh(yz)/\cosh(az)$，
+沿上半平面避开极点的半圆（或适当矩形）闭合围道。
+由于 $x>0$、$|y|<a$，所需无穷远边积分趋零。
+上半平面的简单极点和留数依次为
+\[
+z_n=\frac{i\pi(2n+1)}{2a},\qquad
+\operatorname{Res}_{z=z_n}F(z)
+=\frac{(-1)^n}{ia}\,
+ e^{-\pi(2n+1)x/(2a)}
+ \cos\!\frac{\pi(2n+1)y}{2a},
+\quad n=0,1,\ldots.
+\]
+因此由留数定理及被积函数的偶性，
+\[
+\frac{\partial\phi}{\partial x}
+=\frac2a\sum_{n=0}^{\infty}(-1)^n
+e^{-(2n+1)t}\cos((2n+1)v),
+\quad
+t=\frac{\pi x}{2a}>0,\quad
+v=\frac{\pi y}{2a}\in(-\pi/2,\pi/2).
+\]
+令 $w=e^{-t+iv}$，上式还等于
+$(2/a)\operatorname{Re}[w/(1+w^2)]$。
+结合原积分所给 $\phi(0,y)=0$，对 $x$ 积分，
+并用 $|v|<\pi/2$ 时
+$\operatorname{Re}\arctan(e^{iv})=\pi/4$，得到
+\[
+\phi(x,y)
+=1-\frac4\pi\operatorname{Re}
+  \arctan(e^{-t+iv}).
+\]
+又由
+$\operatorname{Re}\arctan(e^{-t+iv})
+=\frac12\arctan(\cos v/\sinh t)$（$t>0$），
+从而得到题求闭式
+\[
+\boxed{\displaystyle
+\phi(x,y)=\frac2\pi\arctan\!
+ \left(\frac{\sinh(\pi x/(2a))}
+ {\cos(\pi y/(2a))}\right),
+\qquad x>0,\ |y|<a,\ a>0.}
+\]
+此解具有 $\phi(0,y)=0$、$\phi(x,\pm a)=1$，
+且 $x\to+\infty$ 时 $\phi(x,y)\to1$。
+直接求偏导可检验 $\phi_{xx}+\phi_{yy}=0$；
+角点 $(0,\pm a)$ 的两组原始边界数据并不相容，
+故不要求闭式在角点连续延拓为同一个值。
+以上留数求和对 $x>0$ 绝对收敛，边界取极限即可，
+不把 $x=0$ 时的傅里叶级数擅作绝对收敛级数。\par}
+
+\medskip\noindent\textbf{3.9}\quad
+\begin{enumerate}[label=(\alph*)]
+\item 计算
+\[
+\int_0^\infty
+\frac{\coth^2x-1}{(\coth x+x)^2+\pi^2/4}\,\dd x.
+\]
+难点在于找到合适的复被积函数；围道应该比较容易确定。还需要证明所发现的极点确实是围道内部唯一的极点。最后一项可利用儒歇定理。
+\item 计算
+\[
+\int_0^\infty\frac{\cosh(\pi x)}{\sinh^2(\pi x)}
+\cos(\pi x^2)\,\dd x.
+\]
+\noindent{\footnotesize\textbf{积分存在性：}原书习题 3.9(b) 正是上述表达式，并未附加减去奇部或有限部分约定。然而 $x\to0^+$ 时
+\[
+\frac{\cosh(\pi x)\cos(\pi x^2)}{\sinh^2(\pi x)}
+=\frac1{\pi^2x^2}+O(1).
+\]
+因此以通常反常积分理解，该积分向 $+\infty$ 发散，无法得到有限值。若题目原意是某种正则化积分、有限部分或另一个分子，需要额外明确约定或核对原著勘误；此处保留原题并提示，不擅自补造条件。\par}
+\end{enumerate}
+
+\noindent{\footnotesize\textbf{习题 3.9(a) 支割线跳跃积分与唯一极点的完整解答（译者独立补充，非原书内容）：}
+记原积分为 $I$。先利用
+$\coth^2x-1=\operatorname{csch}^2x$，
+作两次实变量代换。令 $t=\coth x$，则
+$\dd t=-\operatorname{csch}^2x\,\dd x$，
+且 $x=\operatorname{arccoth}t=\operatorname{artanh}(1/t)$，
+所以
+\[
+I=\int_1^\infty
+\frac{\dd t}{(t+\operatorname{artanh}(1/t))^2+\pi^2/4}.
+\]
+再令 $s=1/t$，得到
+\[
+\boxed{\displaystyle
+I=\int_0^1
+\frac{\dd s}
+{(1+s\operatorname{artanh}s)^2+(\pi s/2)^2}.}
+
+\]
+为把这个实积分表示成支割线跳跃，取主支
+\[
+\operatorname{artanh}w
+=\frac12\operatorname{Log}\frac{1+w}{1-w},
+\]
+其支割线为 $(-\infty,-1]\cup[1,\infty)$，并定义
+\[
+F(z)=\frac{1}{z[1+z\operatorname{artanh}(1/z)]}.
+\]
+于是 $F$ 的支割线是 $[-1,1]$。先证明围道内没有遗漏的极点。
+令 $w=1/z$、$q=w^2$。在 $z\notin[-1,1]$ 时，
+$q\notin[1,\infty)$（否则 $w$ 为实数且 $|w|\ge1$，
+与 $z\notin[-1,1]$ 矛盾），且
+\[
+\frac{\operatorname{artanh}w}{w}
+=\int_0^1\frac{\dd u}{1-q u^2}.
+\]
+若 $\operatorname{Im}q\ne0$，则
+\[
+\operatorname{Im}\frac{\operatorname{artanh}w}{w}
+=(\operatorname{Im}q)
+\int_0^1\frac{u^2\,\dd u}{|1-q u^2|^2},
+\]
+其虚部非零；若 $q$ 为实数，则必有 $q<1$，
+上式中的积分为正实数。因此
+$1+\operatorname{artanh}w/w$ 不可能为零，
+即 $F$ 在割线外没有其他极点。
+这一步用 Stieltjes 积分的符号性质直接排除了所有额外极点，
+达到原题提示中用儒歇定理所要完成的唯一性检查。
+在无穷远处，
+\[
+\operatorname{artanh}(1/z)=\frac1z+\frac1{3z^3}
++O(z^{-5}),\qquad
+F(z)=\frac1{2z}+O(z^{-3}),
+\]
+故大圆 $|z|=R$ 的正向积分在 $R\to\infty$ 时趋于
+$\pi i$。在原点两侧则有
+$F(z)=1/z+O(1)$；原点是落在支割线上的极点型奇性，
+其上、下两侧各绕一个顺时针小半圆，
+两段积分合计为 $-2\pi i$。
+支割线端点 $z=\pm1$ 附近 $F(z)=O(1/|\log|z\mp1||)$，
+故端点小圆的积分趋于零。
+现在计算支割线两侧的跳跃。对 $0<x<1$，
+\[
+\operatorname{artanh}\frac1{x+i0}
+=\operatorname{artanh}x-\frac{i\pi}{2},\qquad
+\operatorname{artanh}\frac1{x-i0}
+=\operatorname{artanh}x+\frac{i\pi}{2}.
+\]
+记 $A=1+x\operatorname{artanh}x$、
+$B=\pi x/2$，则
+\[
+F_+(x)=\frac1{x(A-iB)},\qquad
+F_-(x)=\frac1{x(A+iB)},
+\]
+从而
+\[
+F_+(x)-F_-(x)
+=\frac{2iB}{x(A^2+B^2)}
+=\frac{i\pi}{(1+x\operatorname{artanh}x)^2+(\pi x/2)^2}.
+\]
+又因 $F(-z)=-F(z)$，负半轴的上下边界值互换后，
+其跳跃与正半轴相同。因此整个割线的直边贡献为
+\[
+\int_{-1}^{1}(F_+(x)-F_-(x))\,\dd x
+=2i\pi I.
+\]
+对大圆内、挖去支割线及原点小圆后的区域应用柯西定理；
+外圆、两侧直边和原点两个小半圆之和为零。
+令外圆半径趋于无穷，便有
+\[
+0=\pi i+2\pi i I-2\pi i.
+\]
+解得
+\[
+\boxed{\displaystyle
+\int_0^\infty
+\frac{\coth^2x-1}{(\coth x+x)^2+\pi^2/4}\,\dd x
+=\frac12.}
+\]
+此解法同时交代了支割线跳跃、原点两侧绕行、端点极限和
+围道内无其他极点的证明；不是仅凭数值猜出结果。\par}
+
+\medskip\noindent\textbf{3.10}\quad 分别计算
+\begin{enumerate}[label=(\alph*)]
+\item $\displaystyle\int_0^1 x^{-2/3}(1-x)^{-1/3}\log x\,\dd x$；
+\item $\displaystyle\int_0^1 x^{-1/3}(1-x)^{-2/3}\log x\,\dd x$；
+\item $\displaystyle\int_0^1 x^{-3/4}(1-x)^{-1/4}\log x\,\dd x$；
+\item $\displaystyle\int_0^1 x^{-1/4}(1-x)^{-3/4}\log x\,\dd x$。
+\end{enumerate}
+
+\noindent{\footnotesize\textbf{习题 3.10 补充完整解答（译者独立推导，非原书内容）：}
+记四小题积分依次为 $I_{\mathrm a},I_{\mathrm b},I_{\mathrm c},I_{\mathrm d}$。
+对于 $a,b>0$，Beta 积分
+$B(a,b)=\int_0^1x^{a-1}(1-x)^{b-1}\,\dd x$
+可对 $a$ 求导，因为在参数的任一紧邻域内，端点处的
+$x^{a-1}(1-x)^{b-1}|\log x|$ 具有可积支配。故
+\[
+\int_0^1x^{a-1}(1-x)^{b-1}\log x\,\dd x
+=B(a,b)\bigl[\psi(a)-\psi(a+b)\bigr],
+\]
+其中 $\psi=\Gamma'/\Gamma$ 为伽马函数的对数导数，
+$\psi(1)=-\gamma$。
+由欧拉反射公式和 $\Gamma$ 函数的三倍角、二倍角公式，
+\[
+\begin{aligned}
+ \psi(1/3)+\psi(2/3)&=-2\gamma-3\log3,\\
+ \psi(2/3)-\psi(1/3)&=\pi/\sqrt3,\\
+ \psi(1/4)+\psi(3/4)&=-2\gamma-6\log2,\\
+ \psi(3/4)-\psi(1/4)&=\pi.
+\end{aligned}
+\]
+而 $B(a,1-a)=\pi/\sin(\pi a)$，所以四个积分均绝对收敛，
+其精确结果分别为
+\[
+\begin{aligned}
+ I_{\mathrm a}&=-\frac{\pi^2}{3}-\sqrt3\,\pi\log3,\\
+ I_{\mathrm b}&=\phantom{-}\frac{\pi^2}{3}-\sqrt3\,\pi\log3,\\
+ I_{\mathrm c}&=-\frac{\pi^2}{\sqrt2}-3\sqrt2\,\pi\log2,\\
+ I_{\mathrm d}&=\phantom{-}\frac{\pi^2}{\sqrt2}-3\sqrt2\,\pi\log2.
+\end{aligned}
+\]
+两个独立的差值检验为
+$I_{\mathrm b}-I_{\mathrm a}=2\pi^2/3$、
+$I_{\mathrm d}-I_{\mathrm c}=\sqrt2\,\pi^2$。\par}
+
+\medskip\noindent\textbf{3.11}\quad 计算下列级数：
+\begin{enumerate}[label=(\alph*)]
+\item $\displaystyle\sum_{n=1}^{\infty}\frac{\coth(\pi n)}{n^3}$；
+\item $\displaystyle\sum_{n=1}^{\infty}\frac1{n^5\sin(\sqrt2\,\pi n)}$；
+\item $\displaystyle\sum_{n=1}^{\infty}\frac{\cot(\sqrt2\,\pi n)}{n^3}$。
+\end{enumerate}
+
+\noindent{\footnotesize\textbf{习题 3.11(a) 完整留数解答（译者独立推导，非原书内容）：}
+记 $S=\sum_{n=1}^\infty\coth(\pi n)/n^3$；
+因 $\coth(\pi n)$ 有界，此级数绝对收敛。
+构造亚纯函数
+\[
+F(z)=\frac{\pi^2\cot(\pi z)\coth(\pi z)}{z^3}.
+\]
+其非零极点恰为 $z=\pm n,\pm in$，$n=1,2,\ldots$；
+由 $\cot(\pi in)=-i\coth(\pi n)$，可逐一验算
+\[
+\operatorname{Res}_{z=\pm n}F(z)
+=\operatorname{Res}_{z=\pm in}F(z)
+=\frac{\pi\coth(\pi n)}{n^3}.
+\]
+在零点，利用
+$\cot u=u^{-1}-u/3-u^3/45+O(u^5)$ 及
+$\coth u=u^{-1}+u/3-u^3/45+O(u^5)$，有
+\[
+F(z)=\frac1{z^5}-\frac{7\pi^4}{45z}+O(z),
+\qquad
+\operatorname{Res}_{z=0}F=-\frac{7\pi^4}{45}.
+\]
+取顶点为 $\pm(N+\tfrac12)\pm i(N+\tfrac12)$ 的方形
+正向围道 $\Gamma_N$。
+其竖直边上
+$|\cot(\pi z)|=|\tanh(\pi\operatorname{Im}z)|\le1$，
+而 $|\coth(\pi z)|$ 一致有界；水平边上
+$|\coth(\pi z)|=|\tanh(\pi\operatorname{Re}z)|\le1$，
+而 $|\cot(\pi z)|$ 一致有界。
+故 $F(z)=O(N^{-3})$，$\Gamma_N$ 长度为 $O(N)$，
+从而
+$\oint_{\Gamma_N}F(z)\,\dd z=O(N^{-2})\to0$。
+留数定理随即给出
+\[
+0=-\frac{7\pi^4}{45}
+ +4\pi\sum_{n=1}^{\infty}\frac{\coth(\pi n)}{n^3},
+\qquad
+\boxed{\displaystyle S=\frac{7\pi^3}{180}.}
+\]
+\textbf{其余两小题的收敛性补充：}
+令 $m$ 为最接近 $\sqrt2n$ 的整数。
+由于 $|2n^2-m^2|\ge1$ 且 $m\le\sqrt2n+\tfrac12$，
+\[
+\|\sqrt2n\|=|\sqrt2n-m|
+=\frac{|2n^2-m^2|}{\sqrt2n+m}
+\ge\frac1{(2\sqrt2+1/2)n}.
+\]
+又 $|\sin(\pi t)|\ge2\|t\|$，
+可知 (b) 的通项绝对值为 $O(n^{-4})$，
+(c) 的通项绝对值为 $O(n^{-2})$；
+故两级数均绝对收敛。
+
+\textbf{习题 3.11(c) 余切和的完整闭式解答：}
+记 $C=\sum_{n=1}^\infty\cot(\pi\sqrt2\,n)/n^3$，
+并设 $\alpha=1+\sqrt2>1$，
+$\alpha^{-1}=\sqrt2-1$。
+由余切的周期性，对任意正整数 $n$ 都有
+\[
+\cot(\pi\alpha n)
+=\cot(\pi n/\alpha)
+=\cot(\pi\sqrt2\,n).
+\]
+构造第二个亚纯函数
+\[
+G(z)=\frac{\pi^2\cot(\pi z)\cot(\pi\alpha z)}{z^3}.
+\]
+它的非零极点是两族实数 $\pm n$、$\pm m/\alpha$
+（$m,n\ge1$），因 $\alpha$ 无理而互不重合；相应留数为
+\[
+\begin{aligned}
+\operatorname{Res}_{z=\pm n}G
+ &=\frac{\pi\cot(\pi\alpha n)}{n^3},\\
+\operatorname{Res}_{z=\pm m/\alpha}G
+ &=\frac{\pi\alpha^2\cot(\pi m/\alpha)}{m^3}.
+\end{aligned}
+\]
+所以所有非零极点的留数之和为
+$2\pi(1+\alpha^2)C$。
+在原点展开两个余切可得
+\[
+\begin{aligned}
+G(z)={}&\frac1{\alpha z^5}
+-\frac{\pi^2(\alpha+\alpha^{-1})}{3z^3}\\
+&+\frac{\pi^4(5\alpha-\alpha^3-\alpha^{-1})}{45z}
++O(z),
+\end{aligned}
+\]
+而 $\alpha^3-5\alpha+\alpha^{-1}=\alpha$，
+故 $\operatorname{Res}_{z=0}G=-\pi^4\alpha/45$。
+取实部边界为 $\pm R$、虚部边界为 $\pm R$ 的方形，
+选择一列 $R\to\infty$，使两条竖边与整数及
+$m/\alpha$ 两族实极点均保持固定正距离；
+这是因为任一单位长度内两族极点数均有统一上界。
+于是两种余切在方形边界上一致有界，
+$|G(z)|=O(R^{-3})$，围道积分为 $O(R^{-2})\to0$。
+前面已证 $C$ 绝对收敛，因而可令 $R\to\infty$，
+留数定理严格给出
+\[
+2\pi(1+\alpha^2)C-\frac{\pi^4\alpha}{45}=0,
+\qquad
+\boxed{\displaystyle
+C=\frac{\pi^3\alpha}{90(1+\alpha^2)}
+=\frac{\pi^3}{180\sqrt2}.}
+\]
+这里还能进一步求出 \textbf{习题 3.11(b) 的完整闭式}。
+保留 $\alpha=1+\sqrt2$，设
+$B=\sum_{n\ge1}1/[n^5\sin(\pi\sqrt2\,n)]$，
+构造第三个亚纯函数
+\[
+H(z)=\frac{\pi^2\csc(\pi z)\csc(\pi\alpha z)}{z^5}.
+\]
+非零极点仍为 $\pm n,\pm m/\alpha$；
+注意 $\operatorname{Res}_{z=n}\csc(\pi z)=(-1)^n/\pi$，
+故它们的留数分别为
+\[
+\begin{aligned}
+\operatorname{Res}_{z=\pm n}H
+ &=\frac{\pi(-1)^n\csc(\pi\alpha n)}{n^5},\\
+\operatorname{Res}_{z=\pm m/\alpha}H
+ &=\frac{\pi\alpha^4(-1)^m\csc(\pi m/\alpha)}{m^5}.
+\end{aligned}
+\]
+由
+$\sin(\pi\alpha n)=(-1)^n\sin(\pi\sqrt2\,n)$、
+$\sin(\pi m/\alpha)=(-1)^m\sin(\pi\sqrt2\,m)$，
+两族留数分别恰好等于 $\pi$ 倍、$\pi\alpha^4$
+倍的原求和通项。
+全部非零极点的留数和因而是 $2\pi(1+\alpha^4)B$。
+利用
+$\csc u=u^{-1}+u/6+7u^3/360+31u^5/15120+O(u^7)$，
+求得原点留数
+\[
+\operatorname{Res}_{z=0}H
+=\pi^6\left[
+\frac{31(\alpha^5+\alpha^{-1})}{15120}
++\frac{7(\alpha^3+\alpha)}{2160}
+\right].
+\]
+沿前述避开两族实极点的方形围道，
+两种余割在竖边均一致有界，在远离实轴的
+水平边指数衰减，故围道积分为 $O(R^{-4})\to0$。
+已证明 $B$ 的通项绝对值为 $O(n^{-4})$，
+因此留数求和及 $R\to\infty$ 合法，得到
+\[
+B=-\frac{\pi^5}{2(1+\alpha^4)}
+\left[
+\frac{31(\alpha^5+\alpha^{-1})}{15120}
++\frac{7(\alpha^3+\alpha)}{2160}
+\right].
+\]
+将 $\alpha^2=2\alpha+1$ 代入并化简，
+最终
+\[
+\boxed{\displaystyle
+B=-\frac{17\sqrt2\,\pi^5}{7560}.}
+\]
+至此原习题 3.11 的 (a)、(b)、(c) 三小问
+均已严格证明收敛性并完成精确闭式求和。\par}
+
+\medskip\noindent\textbf{3.12}\quad 构造一个用于计算含支点奇性的级数的围道积分。例如，尽可能详细地说明如何计算
+\[
+\sum_{n=1}^{\infty}\frac{f(n)}{\sqrt{n^2+a^2}}.
+\]
+
+
+
+\noindent{\footnotesize\textbf{习题 3.12 含支点级数的完整围道构造（译者独立补充，非原书内容）：}
+原题是开放式问题：若不对 $f$ 指定解析性与衰减条件，
+级数未必收敛，例如 $f(n)\equiv1$ 时通项
+$1/\sqrt{n^2+a^2}\sim1/n$，所以级数发散。
+下面给出一套可执行、保留支点信息的普遍求和方法，
+再完整处理一个具体可收敛的例子。
+
+设 $a>0$，并令
+\[
+g(z)=\frac{f(z)}{\sqrt{z^2+a^2}},\qquad
+K(z)=\pi\cot(\pi z)\,g(z).
+\]
+取 $\sqrt{z^2+a^2}$ 为从正实轴上的正平方根解析延拓
+而来的分支：它在 $\Re z>0$ 解析，并可视为
+复平面挖去连接 $\pm ia$ 的线段 $[-ia,ia]$
+后满足 $\sqrt{z^2+a^2}\sim z$ 的分支。
+支点位于 $z=\pm ia$，因此我们特意把围道
+放在右半平面，避免不加说明地穿过支割线。
+
+先设 $f$ 在 $\Re z\ge\tfrac12$ 的某邻域内解析，
+并在该半平面一致满足
+$f(z)=O((1+|z|)^{-1-\delta})$，其中 $\delta>0$。
+固定整数 $N\ge1$、$T>0$，
+取逆时针矩形
+\[
+\Gamma_{N,T}:\quad
+\Re z=\frac12,\ N+\frac12,\qquad
+\Im z=\pm T.
+\]
+整数 $1,\ldots,N$ 位于矩形内，
+而 $\pi\cot(\pi z)$ 在 $z=n\in\mathbb Z$
+恰有留数 $1$。因此
+\[
+\frac1{2\pi i}\oint_{\Gamma_{N,T}}K(z)\,\dd z
+=\sum_{n=1}^{N}\frac{f(n)}{\sqrt{n^2+a^2}}.
+\]
+此式没有遗漏额外极点：
+$g$ 在所围区域内解析，$\cot(\pi z)$ 的
+全部极点正是矩形内的这些正整数。
+
+当 $T\to\infty$ 时，两个水平边上
+$K(z)=O(|T|^{-2-\delta})$；
+对固定 $N$，它们的积分均趋零。
+再令 $N\to\infty$，右竖边的 $\cot(\pi z)$
+有界，且
+\[
+\int_{-\infty}^{\infty}
+|g(N+\tfrac12+iy)|\,\dd y
+=O(N^{-1-\delta})\longrightarrow0.
+\]
+左竖边按逆时针方向从上往下走，
+故符号必须为负，最终得到严格的围道求和公式
+\[
+\boxed{\displaystyle
+\sum_{n=1}^{\infty}\frac{f(n)}{\sqrt{n^2+a^2}}
+=-\frac1{2\pi i}
+\int_{\frac12-i\infty}^{\frac12+i\infty}
+\frac{\pi\cot(\pi z)\,f(z)}
+{\sqrt{z^2+a^2}}\,\dd z,\qquad a>0.}
+\]
+这里等号右侧积分按\emph{向上}方向取向；
+$\sqrt{z^2+a^2}$ 始终采用前述右半平面的解析分支。
+这既给出了原题所求的确切复积分，也说明
+为什么不能把支点当作通常的简单极点。
+
+\textbf{具体实例与可计算的实积分。}
+取 $f(z)=(z+1)^{-2}$，满足以上全部解析和衰减条件。
+在左边界 $z=\tfrac12+it$ 上有
+$\cot(\pi(\tfrac12+it))=-i\tanh(\pi t)$。
+结合 $g(\bar z)=\overline{g(z)}$ 及
+$\tanh(-\pi t)=-\tanh(\pi t)$，
+可把竖直复积分化为实数积分：
+\[
+\boxed{\begin{aligned}
+S(a)&:=\sum_{n=1}^{\infty}
+\frac{1}{(n+1)^2\sqrt{n^2+a^2}}\\
+&=-\int_0^\infty\tanh(\pi t)\,
+\operatorname{Im}\!\left[
+\frac{1}{
+(\tfrac32+it)^2
+\sqrt{(\tfrac12+it)^2+a^2}}
+\right]\dd t,\qquad a>0.
+\end{aligned}}
+\]
+这是一维快速衰减积分，因复被积函数
+$O(t^{-3})$，可用于直接数值计算。
+作为额外严格核查，
+级数在 $N$ 项后的余项由
+\[
+0<\sum_{n>N}
+\frac1{(n+1)^2\sqrt{n^2+a^2}}
+\le\sum_{n>N}\frac1{n^3}
+\le\frac1{2N^2}
+\]
+控制。此界说明如何在无须相信数值加速算法
+的前提下为直接求和建立可审计的截断误差。
+对于一般 $f$，若衰减条件失败或有其他极点，
+需先加正则化或将那些极点的留数并入公式，
+不能原封不动套用本题结果。\par}

@@ -1,0 +1,123 @@
+% Original PDF pp.216–217 (printed pp.200–201), equations (5.259)–(5.267).
+
+\subsection*{梅林逆变换与卷积}
+
+现在对 $h(x)=\log(1+x)$ 进行梅林反演，以检验 (5.248)。考虑
+\begin{equation}
+\frac1{2\pi i}\int_{\tau_0-i\infty}^{\tau_0+i\infty}
+\frac{\pi}{s\sin(\pi s)}x^{-s}\,\dd s,
+\qquad -1<\tau_0<0.
+\tag{5.259}\label{eq:5.259}
+\end{equation}
+对 $x>1$，沿 $\operatorname{Re}s\to+\infty$ 的方向闭合，
+$x^{-s}$ 提供收敛，右闭合围道为顺时针，
+所以结果为各右侧极点留数和的\emph{负值}。
+\emph{这一步必须限制在 $x>1$；}如果 $0<x<1$，
+$x^{-s}$ 在右半平面增长，不能使用同一闭合方向。
+$s=0$ 为二阶极点，展开 $x^{-s}$ 可得到
+\begin{equation}
+-\operatorname{Res}_{s=0}
+\left[\frac{\pi x^{-s}}{s\sin(\pi s)}\right]
+=\log x.
+\tag{5.260}\label{eq:5.260}
+\end{equation}
+其余极点位于正整数 $s=k$，贡献
+\begin{equation}
+\begin{aligned}
+-\sum_{k=1}^{\infty}\operatorname{Res}_{s=k}
+\left[\frac{\pi x^{-s}}{s\sin(\pi s)}\right]
+&=-\sum_{k=1}^{\infty}\frac{(-1)^k}{k\,x^k}\\
+&=\log\!\left(1+\frac1x\right).
+\end{aligned}
+\tag{5.261}\label{eq:5.261}
+\end{equation}
+于是首先在 $x>1$ 得到
+\begin{equation}
+\begin{aligned}
+\frac1{2\pi i}\int_{\tau_0-i\infty}^{\tau_0+i\infty}
+\frac{\pi}{s\sin(\pi s)}x^{-s}\,\dd s
+&=\log x+\log(1+1/x)\\
+&=\log(1+x).
+\end{aligned}
+\tag{5.262}\label{eq:5.262}
+\end{equation}
+\noindent{\footnotesize\textbf{缺失的 $0<x<1$ 围道情形：}
+原书在 (5.259)—(5.262) 中只向右闭合，
+却把所得级数推广给所有正 $x$。
+但 $\log(1+1/x)$ 的幂级数
+$-\sum_{k\ge1}(-1)^k/(kx^k)$
+只在 $x>1$ 绝对收敛。
+当 $0<x<1$，必须\emph{向左闭合}，
+且只围住 $s=-n$，$n=1,2,\ldots$；
+此时围道为逆时针，留数为
+\[
+\operatorname{Res}_{s=-n}
+\frac{\pi x^{-s}}{s\sin(\pi s)}
+=\frac{(-1)^{n+1}}{n}x^n,
+\]
+于是直接得到
+\[
+\frac1{2\pi i}\int_{\tau_0-i\infty}^{\tau_0+i\infty}
+\frac{\pi x^{-s}}{s\sin(\pi s)}\,\dd s
+=\sum_{n=1}^\infty\frac{(-1)^{n+1}x^n}{n}
+=\log(1+x),\qquad 0<x<1.
+\]
+$x=1$ 可由原反演积分关于 $x$ 的连续性取极限，
+得到 $\log 2$。如此才严格覆盖全部 $x>0$，
+同时保留原书正确的最终答案~\eqref{eq:5.262}。\par}
+
+\subsection*{卷积：圣安德烈亚斯的 Faltung}
+
+傅里叶与拉普拉斯变换都具有卷积性质，梅林变换也不例外。先从逆变换推导 $\delta$ 核的形式表示：
+\begin{equation}
+\begin{aligned}
+g(x)
+&=\frac1{2\pi i}\int_{\tau_0-i\infty}^{\tau_0+i\infty}
+G(s)x^{-s}\,\dd s\\
+&=\frac1{2\pi i}\int_{\tau_0-i\infty}^{\tau_0+i\infty}
+x^{-s}\left[\int_0^\infty y^{s-1}g(y)\,\dd y\right]\dd s\\
+&=\int_0^\infty g(y)
+\left[\frac1{2\pi i}\int_{\tau_0-i\infty}^{\tau_0+i\infty}
+y^{s-1}x^{-s}\,\dd s\right]\dd y .
+\end{aligned}
+\tag{5.263}\label{eq:5.263}
+\end{equation}
+因此，按分布意义理解，
+\begin{equation}
+\frac1{2\pi i}\int_{\tau_0-i\infty}^{\tau_0+i\infty}
+y^{s-1}x^{-s}\,\dd s=\delta(x-y).
+\tag{5.264}\label{eq:5.264}
+\end{equation}
+这可由变量 $u=\log x$ 把它化为傅里叶 $\delta$ 核来严格解释，不能把无穷竖线上的原积分直接当作绝对收敛数值积分。
+
+若 $F=\mathcal M f$，$H=\mathcal M h$，考虑频率参数上的竖线卷积，得
+\begin{equation}
+\begin{aligned}
+&\frac1{2\pi i}\int_{\tau_0-i\infty}^{\tau_0+i\infty}
+F(s')H(s-s')\,\dd s'\\
+&=\int_0^\infty f(x')\,\dd x'\int_0^\infty h(x'')x''^{s-1}\,\dd x''
+\left[\frac1{2\pi i}\int_{\tau_0-i\infty}^{\tau_0+i\infty}
+x'^{s'-1}x''^{-s'}\,\dd s'\right]\\
+&=\int_0^\infty f(x')\,\dd x'\int_0^\infty h(x'')x''^{s-1}
+\delta(x'-x'')\,\dd x''\\
+&=\int_0^\infty f(x)h(x)x^{s-1}\,\dd x .
+\end{aligned}
+\tag{5.265}\label{eq:5.265}
+\end{equation}
+因此得到\emph{梅林卷积定理}：
+\begin{equation}
+\boxed{\displaystyle
+\frac1{2\pi i}\int_{\tau_0-i\infty}^{\tau_0+i\infty}
+F(s')H(s-s')\,\dd s'
+=\int_0^\infty f(x)h(x)x^{s-1}\,\dd x.}
+\tag{5.266}\label{eq:5.266}
+\end{equation}
+若特别取 $s=1$，就得到与帕塞瓦尔公式类似的积分关系：
+\begin{equation}
+\boxed{\displaystyle
+\frac1{2\pi i}\int_{\tau_0-i\infty}^{\tau_0+i\infty}
+F(s)H(1-s)\,\dd s
+=\int_0^\infty f(x)h(x)\,\dd x.}
+\tag{5.267}\label{eq:5.267}
+\end{equation}
+这个结果将在下一章中用于求解原本不容易直接使用留数定理处理的积分。

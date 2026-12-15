@@ -1,0 +1,37 @@
+% Figure 6.3, publication-fix phase 1 of 6; original book PDF p225.
+% 65+ digit mpmath. x points: 1,1.4,2,3,4.5,7,10,15,22,33,50,75,110,165,250,375.
+% X=0.8+1.38*log10(x); Y=0.55+2.6*(log10(error)-(-12.2))/(1.2--12.2).
+% Exact and reference curves use identical mapping and actual tick labels.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\draw[gray!70,->] (0.75,0.47)--(5.22,0.47) node[right] {$\log_{10}x$};
+\draw[gray!70,->] (0.75,0.47)--(0.75,3.35) node[above] {$\log_{10}|\Delta_3|$};
+\draw[gray!60] (0.800,0.47)--(0.800,0.41);
+\node[below,scale=.62] at (0.800,0.41) {$0$};
+\draw[gray!60] (1.490,0.47)--(1.490,0.41);
+\node[below,scale=.62] at (1.490,0.41) {$0.5$};
+\draw[gray!60] (2.180,0.47)--(2.180,0.41);
+\node[below,scale=.62] at (2.180,0.41) {$1$};
+\draw[gray!60] (2.870,0.47)--(2.870,0.41);
+\node[below,scale=.62] at (2.870,0.41) {$1.5$};
+\draw[gray!60] (3.560,0.47)--(3.560,0.41);
+\node[below,scale=.62] at (3.560,0.41) {$2$};
+\draw[gray!60] (4.250,0.47)--(4.250,0.41);
+\node[below,scale=.62] at (4.250,0.41) {$2.5$};
+\draw[gray!18] (0.78,0.589)--(5.02,0.589);
+\node[left,scale=.60] at (0.71,0.589) {$-12$};
+\draw[gray!18] (0.78,1.171)--(5.02,1.171);
+\node[left,scale=.60] at (0.71,1.171) {$-9$};
+\draw[gray!18] (0.78,1.753)--(5.02,1.753);
+\node[left,scale=.60] at (0.71,1.753) {$-6$};
+\draw[gray!18] (0.78,2.335)--(5.02,2.335);
+\node[left,scale=.60] at (0.71,2.335) {$-3$};
+\draw[gray!18] (0.78,2.917)--(5.02,2.917);
+\node[left,scale=.60] at (0.71,2.917) {$0$};
+\draw[blue!65!black,thick] plot[smooth] coordinates { (0.800,3.046) (1.002,2.925) (1.215,2.796) (1.458,2.646) (1.701,2.493) (1.966,2.322) (2.180,2.182) (2.423,2.021) (2.653,1.866) (2.896,1.700) (3.145,1.529) (3.388,1.361) (3.617,1.201) (3.860,1.031) (4.109,0.857) (4.352,0.687) };
+\draw[red!70!black,dashed,thick] plot[smooth] coordinates { (0.800,3.185) (1.002,3.043) (1.215,2.893) (1.458,2.722) (1.701,2.551) (1.966,2.365) (2.180,2.215) (2.423,2.044) (2.653,1.883) (2.896,1.712) (3.145,1.537) (3.388,1.366) (3.617,1.205) (3.860,1.034) (4.109,0.859) (4.352,0.688) };
+\node[anchor=west,scale=.68] at (1.68,3.30) {实线：精确残差；虚线：$24/x^5$};
+\end{tikzpicture}
+\caption{斯蒂尔切斯积分式 (6.11) 与四项截断的误差，和 $24/x^5$ 对照；横纵轴为实际十进对数}
+\label{fig:gordon-ch6-stieltjes-error}
+\end{figure}

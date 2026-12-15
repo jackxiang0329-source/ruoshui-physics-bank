@@ -1,0 +1,216 @@
+% 译者独立原创补充题解；非 McCluskey--McMaster (2022) 原书答案。
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,amsthm,mathtools,geometry,enumitem,hyperref}
+\geometry{margin=23mm}
+\setlist[enumerate]{itemsep=.18em,topsep=.3em,parsep=0pt}
+\hypersetup{colorlinks=true,linkcolor=blue}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\ii}{\mathrm i}
+\title{第9章习题1--15：原创中文严谨题解}
+\author{若水数学资料整理\quad 译者独立增补（非原著答案）}
+\date{2026年11月1日}
+\begin{document}
+\maketitle
+\noindent\textbf{来源与适用性说明：}原题编号、参数和积分围道据原著 PDF 第208--211页核对。本文为独立编写的补充材料，不伪称原著附有答案。所述圆周若无额外说明均按逆时针正向，围道不可通过极点。
+
+\section*{第1题：洛朗展开及留数}
+\begin{enumerate}[label=(\alph*)]
+\item 令 $w=z-\ii$，则
+\[
+\frac{z^4+2z^2+3}{z^2+1}=z^2+1+\frac2{z^2+1}
+=w^2+2\ii w+\frac1{\ii w}\sum_{n=0}^{\infty}\left(-\frac{w}{2\ii}\right)^n.
+\]
+展开在 $0<|w|<2$ 成立；主要部分为 $-\ii/w$，\(\boxed{\Res(f,\ii)=-\ii}\)。
+\item 由 $\sin^2u=(1-\cos2u)/2$ 得
+\[
+\frac{\sin^2(\pi z/4)}{z^2}=\frac{\pi^2}{16}-\frac{\pi^4z^2}{768}
+ +\frac{\pi^6z^4}{92160}+O(z^6).
+\]
+零点为可去奇点，无负幂，\(\boxed{\Res(f,0)=0}\)。
+\item
+\[
+ z^3e^{1/z}=\sum_{n=0}^{\infty}\frac{z^{3-n}}{n!}
+ =z^3+z^2+\frac z{2!}+\frac1{3!}+\frac1{4!z}+\cdots.
+\]
+主要部分为 $\sum_{n=4}^{\infty}z^{3-n}/n!$，零点为本性奇点，\(\boxed{\Res(f,0)=1/24}\)。
+\end{enumerate}
+
+\section*{第2题：奇点类型及留数}
+\begin{enumerate}[label=(\alph*)]
+\item $z/(z^2+100)$ 的唯一奇点 $a=\pm10\ii$ 均为单极点；由分母求导，\(\boxed{\Res(f,\pm10\ii)=1/2}\)。
+\item $e^z/[z^3(z^3+1)]$ 在 $0$ 为三阶极点。由
+$e^z/(1+z^3)=1+z+z^2/2+O(z^3)$，其留数为 $1/2$。另有三个单极点 $a^3=-1$，此时
+\[
+\boxed{\Res(f,0)=\tfrac12,\qquad \Res(f,a)=\frac{e^a}{3a^5}=-\frac{e^a}{3a^2}\quad(a^3=-1).}
+\]
+\item $1/[(z^2+1)^2(z^2-1)^2]$ 在 $\pm1,\pm\ii$ 各为二阶极点。使用
+\(\Res(f,a)=\left.\frac{d}{dz}((z-a)^2f(z))\right|_{z=a}\)
+（其余因子在 $a$ 处不为零），可得
+\[
+\boxed{\Res(f,1)=-\frac3{16},\quad \Res(f,-1)=\frac3{16},\quad
+\Res(f,\ii)=-\frac{3\ii}{16},\quad \Res(f,-\ii)=\frac{3\ii}{16}.}
+\]
+\item $e^{\sin z}/z^3$ 在 $0$ 为三阶极点；$e^{\sin z}=1+z+z^2/2+O(z^3)$，故 \(\boxed{\Res(f,0)=1/2}\)。
+\item $\cos(z^3)/(z^6-1)$ 的六个奇点满足 $a^6=1$，皆为单极点；因 $a^3=\pm1$、$\cos(a^3)=\cos1$，
+\[
+\boxed{\Res(f,a)=\frac{\cos(a^3)}{6a^5}=\frac{a\cos1}{6}\qquad(a^6=1).}
+\]
+\end{enumerate}
+
+\section*{第3题：三角函数的主要部分}
+设 $w=z-\pi/2$。利用 $\cot z=z^{-1}-z/3+O(z^3)$ 及 $\tan(\pi/2+w)=-\cot w$，
+\[
+\boxed{\operatorname{PP}_0(\cot z)=\frac1z,\qquad
+\operatorname{PP}_{\pi/2}(\tan z)=-\frac1w.}
+\]
+又 $\cot^2z=z^{-2}-2/3+O(z^2)$，以及 $\tan^2(\pi/2+w)=\cot^2w$，因此
+\[
+\boxed{\operatorname{PP}_0(\cot^2z)=\frac1{z^2},\qquad
+\operatorname{PP}_{\pi/2}(\tan^2z)=\frac1{w^2}.}
+\]
+
+\section*{第4题：$z^{-5}e^z\cos z$}
+直接乘泰勒级数得 $e^z\cos z=1+z-z^3/3-z^4/6-z^5/30+O(z^6)$，故
+\[
+\boxed{\operatorname{PP}_0\bigl(z^{-5}e^z\cos z\bigr)
+=\frac1{z^5}+\frac1{z^4}-\frac1{3z^2}-\frac1{6z},\qquad
+\Res(f,0)=-\frac16.}
+\]
+
+\section*{第5题：负九次幂、余弦与三个围道积分}
+\[
+ e^{-z^2}\cos(z^3)=1-z^2+\frac{z^4}{2}-\frac{2z^6}{3}+\frac{13z^8}{24}+O(z^{10}).
+\]
+因此
+\[
+\boxed{\operatorname{PP}_0(f)=\frac1{z^9}-\frac1{z^7}
++\frac1{2z^5}-\frac2{3z^3}+\frac{13}{24z}.}
+\]
+分别选取原级数的 $z^0,z^1,z^6$ 系数，乘以 $2\pi\ii$ 即得到三条题设圆周积分：
+\[
+\boxed{\int_C\!z^{-1}e^{-z^2}\cos(z^3)\,dz=2\pi\ii,\quad
+\int_C\!z^{-2}e^{-z^2}\cos(z^3)\,dz=0,\quad
+\int_C\!z^{-7}e^{-z^2}\cos(z^3)\,dz=-\frac{4\pi\ii}{3}.}
+\]
+
+\section*{第6题：三种留数}
+\begin{enumerate}[label=(\alph*)]
+\item 在 $2\ii$ 为单极点，\(\boxed{\Res(e^{\ii z}/(z^2+4),2\ii)=-\ii e^{-2}/4}\)。
+\item $z^3+z^2+z+1=(z+1)(z^2+1)$，故 \(\boxed{\Res(\cos(\pi z)/(z^3+z^2+z+1),-1)=-1/2}\)。
+\item 此时只需取 $e^z\cos z$ 的五次幂系数：
+\[
+e^z\cos z=1+z-\frac{z^3}{3}-\frac{z^4}{6}-\frac{z^5}{30}+O(z^6).
+\]
+除以 $z^6$ 后 $z^{-1}$ 的系数为
+\(\boxed{\Res(e^z\cos z/z^6,0)=-1/30}\)。
+\end{enumerate}
+
+\section*{第7题：两次逆时针、一次顺时针的复合围道}
+第一段 $|z|=2$ 逆时针绕行两周；第二段 $|z-1|=1$ 顺时针绕行一周。分母的极点为 $\pm1,\pm4\ii$，其中 $\pm4\ii$ 在两个圆外；留数为
+\[
+\Res(f,1)=\frac{e}{34},\qquad \Res(f,-1)=-\frac{e^{-1}}{34}.
+\]
+复合绕数在 $1$ 处为 $2-1=1$，在 $-1$ 处为 $2$。若有必要，可将两次同向外圆拆成两个简单闭圆，避免把复合围道错误地当作一次简单绕行。由带绕数的留数求和，
+\[
+\boxed{\int_\gamma\frac{e^{\sin(\pi z/2)}}{(z^2-1)(z^2+16)}\,dz
+=2\pi\ii\left(\frac{e}{34}-\frac{2e^{-1}}{34}\right)
+=\frac{\pi\ii}{17}\left(e-\frac2e\right).}
+\]
+
+\section*{第8题：同一圆周的不同绕行次数}
+分母 $z^4+5z^2+4=(z^2+1)(z^2+4)$；相对于圆心 $3\ii$、半径3，内部极点仅有 $\ii,2\ii$，而 $-\ii,-2\ii$ 在外部。须注意\textbf{两个内部留数符号相反}：
+\[
+\Res(f,\ii)=\frac{e^{-1}}6,\qquad
+\Res(f,2\ii)=-\frac{e^{-2}}6,
+\quad S=\frac{e^{-1}-e^{-2}}6.
+\]
+四条路径相应的绕行次数依次是 $1,3,-1,-5$。据此
+\[
+\boxed{\begin{aligned}
+\int_{\gamma_1}\!f\,dz&=\frac{\pi\ii}{3}(e^{-1}-e^{-2}),\\
+\int_{\gamma_2}\!f\,dz&=\pi\ii(e^{-1}-e^{-2}),\\
+\int_{\gamma_3}\!f\,dz&=-\frac{\pi\ii}{3}(e^{-1}-e^{-2}),\\
+\int_{\gamma_4}\!f\,dz&=-\frac{5\pi\ii}{3}(e^{-1}-e^{-2}).
+\end{aligned}}
+\]
+
+\section*{第9题：三阶极点的通用公式}
+若 $a$ 为 $f$ 的三阶极点，则 $h(z)=(z-a)^3f(z)$ 在 $a$ 邻域正则；将其泰勒展开并除以 $(z-a)^3$，$1/(z-a)$ 的系数是 $h''(a)/2$，所以
+\[
+\boxed{\Res(f,a)=\frac1{2!}\left.\frac{d^2}{dz^2}\bigl((z-a)^3f(z)\bigr)\right|_{z=a}.}
+\]
+对 $f(z)=z^2/(z^2+9)^3$ 取 $a=3\ii$，约去 $(z-3\ii)^3$ 后
+\[
+ h(z)=\frac{z^2}{(z+3\ii)^3},\qquad
+\boxed{\Res(f,3\ii)=\frac12h''(3\ii)=-\frac{\ii}{432}.}
+\]
+
+\section*{第10题：半径改变时的阶梯状围道积分}
+在 $a=\pm3,\pm6$ 有单极点，留数依次为
+\[
+\Res(f,3)=-\frac1{162},\quad \Res(f,6)=\frac1{324},\quad
+\Res(f,-3)=\frac1{162},\quad \Res(f,-6)=-\frac1{324}.
+\]
+以 $2+\ii$ 为圆心，它们按 $3,6,-3,-6$ 的顺序进入扩大的圆周，临界半径依次为
+$\sqrt2,\sqrt{17},\sqrt{26},\sqrt{65}$。在临界值处围道穿极点，原积分无定义。其余情形
+\[
+\boxed{\int_{C(2+\ii,r)}f(z)\,dz=\begin{cases}
+0,&0<r<\sqrt2,\\
+-\pi\ii/81,&\sqrt2<r<\sqrt{17},\\
+-\pi\ii/162,&\sqrt{17}<r<\sqrt{26},\\
+\pi\ii/162,&\sqrt{26}<r<\sqrt{65},\\
+0,&r>\sqrt{65}.
+\end{cases}}
+\]
+
+\section*{第11题：大圆估计与留数和}
+\begin{enumerate}[label=(\alph*)]
+\item 当 $R>R_0$ 时，由 $|f(z)|\le K/R^2$ 和圆周长 $2\pi R$，有
+\[
+\left|\int_{C(0,R)}f(z)\,dz\right|\le\frac K{R^2}(2\pi R)
+=\frac{2\pi K}{R}\longrightarrow0.
+\]
+\item 题给分子最高次数 $n$、分母最高次数 $n+2$，无论低次系数如何，$f(z)=O(z^{-2})$。由于这是有理函数，其有限复奇点只是分母消去公因式后剩余的有限多个极点。取足够大且避开全部极点的正向圆周，留数定理给出
+$2\pi\ii\sum_a\Res(f,a)=\int_{C(0,R)}f(z)\,dz\to0$。
+左侧与 $R$ 无关，故 \(\boxed{\sum_a\Res(f,a)=0}\)。
+\end{enumerate}
+
+\section*{第12题：零点的对数导数}
+因 $f$ 在 $a$ 有单零点，可在充分小圆盘内写 $f(z)=(z-a)g(z)$，其中 $g$ 正则且 $g(a)\ne0$；再缩小圆盘，使 $g$ 在其上处处不为零。于是
+\[
+\frac{zf'(z)}{f(z)}=\frac{z}{z-a}+z\frac{g'(z)}{g(z)}
+=\frac{a}{z-a}+1+z\frac{g'(z)}{g(z)}.
+\]
+后两项在圆盘内正则，由柯西定理积分为零，故
+\(\boxed{\int_C zf'(z)/f(z)\,dz=2\pi\ii a}\)。
+
+\section*{第13题：余切函数的矩形围道}
+$\cot(\pi z)=\cos(\pi z)/\sin(\pi z)$ 在每个整数 $k$ 有单极点，留数为
+$\cos(\pi k)/(\pi\cos(\pi k))=1/\pi$。
+题给矩形内部整数恰为 $-n,-n+1,\ldots,n$，共 $2n+1$ 个；边界实部是半整数，故不穿过整数极点。因此
+\[
+\boxed{\int_{\gamma(n)}\cot(\pi z)\,dz
+=2\pi\ii\frac{2n+1}{\pi}=2(2n+1)\ii.}
+\]
+
+\section*{第14题：本性奇点的值域稠密}
+反证。设 $a$ 为孤立本性奇点，但在它的某个穿孔邻域中，$f$ 的值域漏掉开圆盘 $D(b,r)$，其中 $r>0$。则
+\[
+ g(z)=\frac1{f(z)-b}
+\]
+在该穿孔邻域上正则且 $|g(z)|\le1/r$。由可去奇点定理，$g$ 能正则延拓至 $a$。
+若 $g(a)\ne0$，缩小圆盘使 $g$ 无零点，则 $f=b+1/g$ 也正则延拓到 $a$，从而 $a$ 为可去奇点。
+若 $g(a)=0$，由于 $g$ 在原穿孔邻域不为零且不恒为零，零点分解给出
+$g(z)=(z-a)^m h(z)$，其中整数 $m\ge1$、$h(a)\ne0$。于是
+$f(z)=b+(z-a)^{-m}/h(z)$，所以 $a$ 是极点。两种情形都与本性奇点矛盾。
+因此在\emph{每个充分小的穿孔邻域}内，$f$ 的值域均与复平面每个非空开圆盘相交，特别是在整个定义域上的值域稠密。
+
+\section*{第15题：任意复数均可作为函数值序列的极限}
+固定任意 $b\in\C$。对每个正整数 $n$，在 $a$ 的穿孔圆盘
+$0<|z-a|<\min(r_0,1/n)$ 内应用上一题的局部结论，并取目标圆盘 $D(b,1/n)$。可选 $z_n$ 使
+\[
+0<|z_n-a|<\frac1n,\qquad |f(z_n)-b|<\frac1n.
+\]
+由夹逼法 $z_n\to a$ 且 $f(z_n)\to b$。故\emph{任意} $b\in\C$ 均为沿趋向本性奇点的某列函数值的极限。
+\end{document}

@@ -1,0 +1,189 @@
+% 原 PDF pp.163–167，第 5.1 节卷积实例，公式 (5.35)–(5.52)。
+\noindent\textbf{定理 5.1（傅里叶卷积定理）}\quad
+如果函数 $f,g$ 的傅里叶变换分别为
+\[
+F(k)=\int_{-\infty}^{\infty}f(x)e^{ikx}\,\dd x,\qquad
+G(k)=\int_{-\infty}^{\infty}g(x)e^{ikx}\,\dd x,
+\]
+在足以保证卷积和反演成立的条件下，有
+\begin{equation}
+(f*g)(x):=\int_{-\infty}^{\infty}f(x')g(x-x')\,\dd x'
+=\frac1{2\pi}\int_{-\infty}^{\infty}F(k)G(k)e^{-ikx}\,\dd k.
+\tag{5.35}\label{eq:5.35}
+\end{equation}
+原书把 $f,g\in L^2(\mathbb R)$ 作为定理的假设；严格而言，还须说明卷积及逆变换的存在方式，例如可从 $L^1\cap L^2$ 等适当函数类出发，再以泛函分析延拓。定理的证明留给习题。
+
+\subsection*{洛伦兹型线形及其卷积}
+激光谱线展宽经常来自不同物理机制所产生的线形卷积。均匀展宽的一种常用模型是洛伦兹线形
+\begin{equation}
+ f_a(x)=\frac{a}{\pi(a^2+x^2)},\qquad a>0.
+\tag{5.36}\label{eq:5.36}
+\end{equation}
+当 $k>0$，沿上半平面围道积分，用 $z=ia$ 处的留数得到
+\begin{equation}
+\begin{aligned}
+F_a(k)&=\frac{a}{\pi}\int_{-\infty}^{\infty}
+\frac{e^{ikx}}{a^2+x^2}\,\dd x\\
+&=2ia\,\operatorname{Res}_{z=ia}
+ \frac{e^{ikz}}{a^2+z^2}=e^{-ak}.
+\end{aligned}
+\tag{5.37}\label{eq:5.37}
+\end{equation}
+$k<0$ 时改取下半平面，围住 $-ia$，合并可得
+\begin{equation}
+ F_a(k)=e^{-a|k|}.
+\tag{5.38}\label{eq:5.38}
+\end{equation}
+如果两种展宽机制的宽度为 $a,b$，相应叠加线形就是
+\begin{equation}
+\begin{aligned}
+(f_a*f_b)(x)
+&=\frac{ab}{\pi^2}\int_{-\infty}^{\infty}
+\frac{\dd x'}{(a^2+x'^2)[b^2+(x-x')^2]}\\
+&=\frac{2iab}{\pi}
+\left[
+\operatorname{Res}_{z=ia}
+\frac1{(a^2+z^2)[b^2+(x-z)^2]}
++\operatorname{Res}_{z=x+ib}
+\frac1{(a^2+z^2)[b^2+(x-z)^2]}
+\right]\\
+&=\frac{a+b}{\pi[x^2+(a+b)^2]} .
+\end{aligned}
+\tag{5.39}\label{eq:5.39}
+\end{equation}
+\noindent{\footnotesize\textbf{重合极点的适用域补充：}
+式~\eqref{eq:5.39} 的中间一行写成
+$z=ia$、$z=x+ib$ \emph{两个简单极点的留数和}，
+必须先假定 $(x,a)\ne(0,b)$；
+当 $x=0$ 且 $a=b>0$ 时，这两个极点实际合并为
+$z=ia$ 处的\emph{二阶极点}，不能把两个发散的简单留数
+分别直接代入。可在 $x\ne0$ 或 $a\ne b$ 的区域完成计算，
+再由卷积积分的连续性取 $(x,a-b)\to(0,0)$，
+或直接计算该二阶极点留数。
+正确的最终闭式对 $a=b,\ x=0$ 仍成立，值为 $1/(2\pi a)$。
+这是对原著留数推导适用条件的补足，并非更改原书卷积结果。\par}
+留数计算省去了实变量积分，但中间的代数化简仍颇复杂。用卷积定理则直接得到
+\begin{equation}
+\begin{aligned}
+(f_a*f_b)(x)
+&=\frac1{2\pi}\int_{-\infty}^{\infty}
+e^{-(a+b)|k|}e^{-ikx}\,\dd k\\
+&=\frac1\pi\operatorname{Re}\int_0^\infty
+e^{-(a+b+ix)k}\,\dd k\\
+&=\frac1\pi\operatorname{Re}\frac1{a+b+ix}
+=\frac{a+b}{\pi[x^2+(a+b)^2]} .
+\end{aligned}
+\tag{5.40}\label{eq:5.40}
+\end{equation}
+这验证了卷积定理，并说明洛伦兹线形属于\emph{稳定分布}：两个洛伦兹线形卷积后仍为洛伦兹线形，而宽度相加。高斯分布也具有类似稳定性；洛伦兹与高斯的卷积则称\emph{沃伊特线形}（Voigt profile），一般并不属于相同的稳定分布族。
+
+\subsection*{有限支撑函数：矩形脉冲与三角形脉冲}
+上例中的洛伦兹函数在整个实轴上都不为零，但卷积定理对\emph{有限支撑}函数同样有效。下面把一个高度为 $T$、宽度为 $T$ 的矩形脉冲与一个线性增长的脉冲卷积。设
+\begin{equation}
+ f(t)=
+ \begin{cases}T,&0\le t\le T,\\0,&\text{其他 }t,\end{cases}
+\tag{5.41}\label{eq:5.41}
+\end{equation}
+\begin{equation}
+ g(t)=
+ \begin{cases}t,&0\le t\le2T,\\0,&\text{其他 }t.\end{cases}
+\tag{5.42}\label{eq:5.42}
+\end{equation}
+为研究其时间域卷积，采用
+\begin{equation}
+(f*g)(t)=\int_{-\infty}^{\infty}f(t')g(t-t')\,\dd t'
+=\int_{-\infty}^{\infty}f(t-t')g(t')\,\dd t'.
+\tag{5.43}\label{eq:5.43}
+\end{equation}
+图~\ref{fig:gordon-ch5-pulses} 给出 $T=1$ 时的移动区间示意。
+\input{figures/ch05-pulses.tex}
+第一项决定卷积的有效重叠区间：
+\begin{equation}
+ f(t-t')=
+ \begin{cases}T,&t-T\le t'\le t,\\0,&\text{其他 }t'.\end{cases}
+\tag{5.44}\label{eq:5.44}
+\end{equation}
+对 $t<0$，两个函数的支撑不相交，卷积为零。第一处变化在 $t=0$，此时移动矩形刚开始与斜坡脉冲相交。当 $0\le t\le T$，
+\begin{equation}
+ (f*g)(t)=T\int_0^t t'\,\dd t'=\frac T2t^2.
+\tag{5.45}\label{eq:5.45}
+\end{equation}
+第二处变化发生在 $t=T$。当 $T\le t\le2T$，
+\begin{equation}
+ (f*g)(t)=T\int_{t-T}^t t'\,\dd t'
+ =T^2t-\frac12T^3.
+\tag{5.46}\label{eq:5.46}
+\end{equation}
+第三处变化在 $t=2T$。当 $2T\le t\le3T$，
+\begin{equation}
+\begin{aligned}
+(f*g)(t)
+&=T\int_{t-T}^{2T}t'\,\dd t'
+=\frac T2[4T^2-(t-T)^2]\\
+&=\frac32T^3+T^2t-\frac12Tt^2.
+\end{aligned}
+\tag{5.47}\label{eq:5.47}
+\end{equation}
+在 $t\ge3T$ 时支撑不再相交。合并所得分段公式：
+\begin{equation}
+(f*g)(t)=
+\begin{cases}
+0,&t<0,\\[1mm]
+\frac12Tt^2,&0\le t\le T,\\[1mm]
+T^2t-\frac12T^3,&T\le t\le2T,\\[1mm]
+\frac32T^3+T^2t-\frac12Tt^2,&2T\le t\le3T,\\[1mm]
+0,&t\ge3T.
+\end{cases}
+\tag{5.48}\label{eq:5.48}
+\end{equation}
+\noindent{\footnotesize\textbf{校勘说明：}原书 (5.48) 的第一分段印为 $\frac12t^2$，与 (5.45) 矛盾；应补因子 $T$。按 (5.47) 展开，第三段的常数为 $\frac32T^3$，不能误读为 $\frac12T^3$。校正后各段在 $0,T,2T,3T$ 处连续。\par}
+图~\ref{fig:gordon-ch5-convolution} 表示 $T=1$ 时这个分段函数。
+\input{figures/ch05-convolution.tex}
+现在转向频率域方法。卷积定理表明
+\begin{equation}
+ (f*g)(t)=\frac1{2\pi}\int_{-\infty}^{\infty}
+ F(\omega)G(\omega)e^{-i\omega t}\,\dd\omega .
+\tag{5.49}\label{eq:5.49}
+\end{equation}
+直接计算两函数的傅里叶变换：
+\begin{equation}
+ F(\omega)=\int_0^T Te^{i\omega t}\,\dd t
+ =T\frac{e^{i\omega T}-1}{i\omega};
+\tag{5.50}\label{eq:5.50}
+\end{equation}
+\begin{equation}
+\begin{aligned}
+G(\omega)&=\int_0^{2T}te^{i\omega t}\,\dd t\\
+&=\left(\frac1{\omega^2}-\frac{2iT}{\omega}\right)e^{2i\omega T}
+-\frac1{\omega^2}.
+\end{aligned}
+\tag{5.51}\label{eq:5.51}
+\end{equation}
+\noindent{\footnotesize\textbf{零频率的可去奇点：}
+(5.50) 和 (5.51) 的右端含 $1/\omega$ 与 $1/\omega^2$，
+因此这些分式表达式\emph{首先只对 $\omega\ne0$ 成立}。
+但原始傅里叶积分在 $\omega=0$ 都连续且有确定值：
+\[
+ F(0)=\int_0^T T\,\dd t=T^2,\qquad
+ G(0)=\int_0^{2T}t\,\dd t=2T^2.
+\]
+当频率趋于零时，必须先将 (5.50)、(5.51)
+\emph{作为完整组合}取连续极限，不能把各项
+$\omega^{-2}$ 的发散当作变换本身的奇性。
+以下式~\eqref{eq:5.52} 的四项展开
+亦按共同挖孔、合并后取极限的意义解释。\par}
+将两式相乘并展开为四项：
+\begin{equation}
+\begin{aligned}
+(f*g)(t)=\frac{T}{2\pi i}\int_{-\infty}^{\infty}
+\Bigg\{&
+\left(\frac1{\omega^3}-\frac{2iT}{\omega^2}\right)
+e^{i(3T-t)\omega}
+-\left(\frac1{\omega^3}-\frac{2iT}{\omega^2}\right)
+e^{i(2T-t)\omega}\\
+&-\frac1{\omega^3}e^{i(T-t)\omega}
++\frac1{\omega^3}e^{-i\omega t}\Bigg\}\,\dd\omega .
+\end{aligned}
+\tag{5.52}\label{eq:5.52}
+\end{equation}
+这个表达式直接显示了时间域分段的临界点 $t=0,T,2T,3T$。四个积分单独看都在 $\omega=0$ 附近具有高阶极点，但把原乘积完整展开后，这些奇项必须精确抵消。作者接下来借围道积分逐项处理这一现象，并以发散项相消作为计算的检查。

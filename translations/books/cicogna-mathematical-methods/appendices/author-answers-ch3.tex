@@ -1,0 +1,792 @@
+\section*{第三章}
+\phantomsection
+\addcontentsline{toc}{section}{第三章}
+\markright{第三章·原作者答案}
+
+\subsection*{作者答案（3.4）}
+（1—2）齐次方程 $\dot x_0\pm x_0=0$ 的解
+$x_0=Ae^{\mp t}$，当 $A\ne0$ 时不具有傅里叶变换，
+甚至不能作为 $\mathcal S'$ 中的缓增分布作变换；
+参见 3.69。
+（3）$\widehat G(\omega)=1/(R-i\omega L)$。
+符号差别取决于傅里叶变换定义所选的正负号；
+只要正、逆变换规则一致，便没有实质影响。
+
+\subsection*{作者答案（3.7）}
+只有其中一个格林函数是因果的。
+
+\subsection*{作者答案（3.9）}
+（1）$\pi$。
+（2）$\pi/\sqrt{2n+1}$。
+（3）若 $h$ 的傅里叶变换支集不与
+$|\omega|<1$ 相交，则 $(h,f_n)=0$。
+
+\subsection*{作者答案（3.10）}
+（1）$\lim_{a\to+\infty}I(a)=2\pi$。
+（2）$\pi$。
+
+\subsection*{作者答案（3.11）}
+（4）$I=0$。
+
+\subsection*{作者答案（3.12）}
+（1）原作者针对 $\beta\ne1$ 给出
+\[
+v(t)=\theta(t)\frac{e^{-\beta t}-e^{-t}}{1-\beta}.
+\]
+（3）原作者给出 $W_f=W_\beta=1/(2+2\beta)$。
+\EditorialNote{原书（1）要求
+$\beta\ne1$，（4）才要求 $\beta=1$，且后一情形由
+$v(t)=t e^{-t}\theta(t)$ 得
+$W_f=W_\beta=1/4$。两种参数情形应分开讨论，原作者的相应公式正确。}
+
+\subsection*{作者答案（3.13）}
+（2）利用 帕塞瓦尔，
+\[
+(f,v)=\frac1{2\pi}\int_\R
+(\beta+i\omega)\widehat v^{\,*}(\omega)\widehat v(\omega)d\omega
+=\frac\beta{2\pi}\int_\R
+\widehat v(-\omega)\widehat v(\omega)d\omega
+=\beta(v,v).
+\]
+
+\subsection*{作者答案（3.14）}
+（1）
+$C=\sup_{\omega\in\R}|\widehat G(\omega)|
+\le\|G\|_{L^1(\R)}$。
+（2）两个 $L^2(\R)$ 函数的乘积属于 $L^1(\R)$；
+原作者在此省略后续推导。
+
+\subsection*{作者答案（3.18）}
+（1）$f$ 的傅里叶变换支集包含于
+$|\omega|\le1$ 的子空间。
+（2）$T$ 是对低频 $|\omega|\le1$ 的理想滤波器。
+（3）$g\in C^\infty$，且 $|t|\to\infty$ 时 $g(t)\to0$。
+（4）强收敛到恒等算子。
+
+\subsection*{作者答案（3.19）}
+（1）$\pi$。
+（2）$\operatorname{Ran}T$ 在 $L^2(\R)$ 中稠密，
+但不等于它，闭包为整个 $L^2(\R)$。
+（3）$\rho\notin[0,\pi]$。
+（4）$g\in C^\infty$。
+（5）是。
+（6）强收敛到 $\pi I$，使用勒贝格控制收敛定理。
+
+\subsection*{作者答案（3.20）}
+（1）由 黎曼—勒贝格引理：
+\[
+(g,T_af)\propto\int_{-\infty}^{+\infty}
+e^{ia\omega}\widehat g^{\,*}(\omega)\widehat f(\omega)\,d\omega
+\longrightarrow0,
+\]
+因两个 $L^2$ 函数的乘积属于 $L^1$。
+（2）使用勒贝格控制收敛定理。
+
+\subsection*{作者答案（3.21）}
+（5）线性组合的系数为 $\pm1$、$\pm i$。
+
+\subsection*{作者答案（3.22）}
+对全部 $x\in\R$，逐点极限为零；
+在 $\mathcal S'$ 中的极限是 $2\delta(x)$。
+
+\subsection*{作者答案（3.23）}
+（1）傅里叶变换列的 $\mathcal S'$ 极限为常数函数 $1$，
+故原序列的 $\mathcal S'$ 极限为 $\delta(x)$。
+（2）$\widehat f_n(y)\to2$，
+$f_n(x)\to2\delta(x)$。
+（3）$\widehat f_n(y)\to\sqrt\pi$，
+$f_n(x)\to\sqrt\pi\,\delta(x)$。
+（4）同（3）。
+（5）$g_n(x)\to-(\sqrt\pi/2)\delta'(x)$。
+\EditorialNote{第（5）式为狄拉克分布的一阶导数
+$\delta'$，不应写成无导数的$\delta$。}
+
+\subsection*{作者答案（3.24）}
+$\widehat f_n(y)\to\pi$，
+$f_n(x)\to\pi\delta(x)$。
+
+\subsection*{作者答案（3.25）}
+（1）当 $t_0\to\infty$，
+$f(t)\to e^{-i\omega_0t}$，且
+\[
+\widehat f(\omega)
+=2\,\frac{\sin[(\omega-\omega_0)t_0]}{\omega-\omega_0}
+\longrightarrow2\pi\delta(\omega-\omega_0).
+\]
+即频率贡献集中在 $\omega=\omega_0$。
+
+\subsection*{作者答案（3.29）}
+（1）$\widehat f(k)$ 为
+\[
+\begin{cases}
+-\pi i,&-1<k<0,\\
+\pi i,&0<k<1,\\
+0,&\text{其余}.
+\end{cases}
+\]
+
+\subsection*{作者答案（3.30）}
+$a=n\pi$，$n\in\mathbb Z$；
+支集为 $|\omega|\le1$。
+
+\subsection*{作者答案（3.31）}
+（1）第一行中的极限为
+$\operatorname{PV}(1/x)\mp\pi i\,\delta(x)$，等等。
+（2）$\mp i\pi$。
+
+\subsection*{作者答案（3.32）}
+（1）
+\[
+\lim_{a\to\infty}\widehat u_a(\omega)
+=\mathcal F[\theta(t)]
+=i\operatorname{PV}(1/\omega)+\pi\delta(\omega).
+\]
+（2）$\pi$。此极限不能用普通的勒贝格控制收敛定理或复平面积分直接得到。
+（3）$i\pi$。
+
+\subsection*{作者答案（3.33）}
+（2）$\widehat u_a(y)=2i e^{iay}\operatorname{PV}(1/y)
+\to-2\pi\delta(y)$。
+（3）$i\pi$。
+（4）$-\pi/2$。
+
+\subsection*{作者答案（3.34）}
+（3）$-2\sqrt\pi$ 和 $i\pi$。
+
+\subsection*{作者答案（3.35）}
+（2）$T=-D\,\operatorname{PV}(1/x)$。
+（3）分别为 $-2\sqrt\pi$ 和 $0$。
+
+\subsection*{作者答案（3.37）}
+（a）
+$f(x)=-\frac14\operatorname{sgn}x
++\frac12\delta'(x)+\text{常数}$。
+（b）$f(x)=\frac34-x^2e^{-x^2}+\text{常数}$。
+（c）
+$f(x)=c_1\cos(\omega_1x)+c_2\sin(\omega_2x)$，
+其中 $c_1,c_2$ 为常数，
+$\omega_{1,2}=\sqrt{2\pm\sqrt3}$（原印压排）。
+（d）$f(x)=0$。
+
+\subsection*{作者答案（3.38）}
+（1）$g_a\to f$ 于 $L^2(\R)$ 范数。
+（2）$g_a\to\operatorname{PV}(1/x)$ 于 $\mathcal S'$。
+（3）$g_a\to\delta(x)$ 于 $\mathcal S'$。
+
+\subsection*{作者答案（3.39）}
+（1）$\pi i(e^{iax}-1)/x$。
+（2）$|F_a(x)|\le\|\widehat F_a\|_{L^1}=a$；
+$F_a\in L^2$，但 $F_a\notin L^1$。
+（3b）$F_a(x)=(\cos ax-1)/x$。
+（4）$(1-\cos ax)/x\to\operatorname{PV}(1/x)$。
+
+\subsection*{作者答案（3.41）}
+（1）$F^{(+)}(t)=\theta(t)\sin t$。
+（3）否。
+
+\subsection*{作者答案（3.42）}
+（1）
+\[
+F^{(+)}(t)=\frac1{2i}
+\bigl[\theta(-t)e^{-it}+\theta(t)e^{it}\bigr].
+\]
+$F^{(+)}$ 与 $F^{(-)}$ 不相同。
+
+\subsection*{作者答案（3.43）}
+（1—3）
+$\widehat F_n(\omega)=\pi\delta(\omega)
++i\operatorname{PV}(1/\omega)-1/(n-i\omega)$，
+其极限为 $\mathcal F[\theta]$，等等。
+
+\subsection*{作者答案（3.44）}
+（1）在 $\mathcal S'$ 中极限为 $-i\omega$。
+（2）
+$f_a(x)=a^{-2}$（$-a<x<0$），
+$-a^{-2}$（$0<x<a$），其余为零。
+（3）极限为 $\delta'(x)$。
+
+\subsection*{作者答案（3.45）}
+（3）$-2\pi i\,\delta'(\omega)$。
+\EditorialNote{本式涉及狄拉克分布导数，其撇号须与习题所用分布导数符号一致；参见相应独立解答。}
+
+\subsection*{作者答案（3.46）}
+（1）$\widehat G(\omega)
+=i\widehat g(\omega)\operatorname{PV}(1/\omega)
++C\delta(\omega)$。
+（2）原作者列出的函数傅里叶变换为
+\[
+\mathcal F[F(x)](\omega)
+=\frac{e^{i\omega}-1-i\omega e^{i\omega}}{\omega^2}.
+\]
+
+\subsection*{作者答案（3.47）}
+（1）
+$\mathcal F[\arctan x]
+=i\pi e^{-|\omega|}\operatorname{PV}(1/\omega)$。
+（2）$\frac\pi2\operatorname{sgn}x$，以及后续省略部分。
+
+\subsection*{作者答案（3.48）}
+（2）
+\[
+\mathcal F[\operatorname{erf}t](\omega)
+=i\sqrt\pi\,e^{-\omega^2/4}\operatorname{PV}(1/\omega)
++\pi^{3/2}\delta(\omega).
+\]
+（3）原书指出积分的傅里叶变换可写为
+$\mathcal F[\arctan t+\pi/2]$
+$=\mathcal F[\arctan t]+\pi^2\delta(\omega)$，
+其后继续使用
+$i\operatorname{PV}(1/\omega)+\pi\delta(\omega)$
+与 $\pi e^{-|\omega|}$ 相乘，等等。
+
+\subsection*{作者答案（3.49）}
+（3）是。
+（4）$i\operatorname{PV}(1/\omega)+\pi\delta(\omega)$。
+
+\subsection*{作者答案（3.51）}
+当 $a=\pm1$ 时，卷积积未定义。
+
+\subsection*{作者答案（3.52）}
+（1）
+$v_\varepsilon(x)=2[-1+e^{\varepsilon x}]/\varepsilon$
+（$x<0$）；
+$2[1-e^{-\varepsilon x}]/\varepsilon$（$x>0$），
+按原印分段表给出。
+（2）$u_\varepsilon(x)\to1$，
+$v_\varepsilon(x)\to2x$。
+
+\subsection*{作者答案（3.53）}
+（1）$(1)''=0$、$(y)''=0$、$(y^2)''=2$。
+
+\subsection*{作者答案（3.54）}
+（d）
+$T=-\frac d{dy}\operatorname{PV}(1/y)
++c_0\delta(y)+c_1\delta'(y)$。
+（g）
+$T=(\sin y)/y+c\delta(y)$。
+（2）只有（g）有非零的 $L^2(\R)$ 解，
+此时选 $c=0$。
+
+\subsection*{作者答案（3.55）}
+（b）
+$T=\operatorname{PV}[1/(y-1)]+c\delta(y-1)$；
+（c）$T=0$；
+（d）$T=1/(y\pm i)$。
+
+\subsection*{作者答案（3.56）}
+（b）
+$T=\operatorname{PV}[1/(y-1)]-\operatorname{PV}(1/y)
++c_0\delta(y)+c_1\delta(y-1)$；
+（d）
+$T=\frac12\bigl(\operatorname{PV}[1/(y-1)]
+-\operatorname{PV}[1/(y+1)]\bigr)
++c_1\delta(y-1)+c_2\delta(y+1)$；
+（h）$T=1/(1+y^2)$。
+只有最后一式有非零 $L^2$ 解。
+
+\subsection*{作者答案（3.57）}
+（a）
+$T=\sum_{n\in\mathbb Z}c_n\delta(y-n\pi)$，
+其中 $c_n$ 可以“几乎任意”，不要求属于 $\ell^2$，
+例如允许多项式增长。
+（c）
+$T=\sum_{n\in\mathbb Z}c_n\delta(y-2n\pi)
++\sum_{m\in\mathbb Z}c_m\delta'(y-2m\pi)$。
+（e）$T$ 可为 $\delta^{(n)}(y)$
+（$n=0,1,2,\ldots$）的任意有限线性组合。
+
+\subsection*{作者答案（3.58）}
+（a）、（b）
+$u(x)=c_1\cos x+c_2\sin x$。
+（c）$u$ 是 $e^{2\pi inx/a}$（$n\in\mathbb Z$）
+的任意线性组合。
+（d）$u=c_0+c_1x+c_2x^2$。
+
+\subsection*{作者答案（3.59）}
+（a）$T=-\delta'(x)+c\delta(x)$；
+（b）$T=-\delta(x)+c\delta(x-1)$；
+（c）$T=\tfrac12\delta''(x)+c_0\delta(x)+c_1\delta'(x)$。
+
+\subsection*{作者答案（3.60）}
+原作者并列给出
+$T=c\delta(x)$ 和
+$T=i\operatorname{PV}(1/x)+c\delta(x)$，
+照原印记载。
+\noindent\textit{严格数学补注（原书习题PDF p.~106，
+作者答案PDF p.~176）：本题题干实际上只有
+$x\,DT+T=0$ 一个方程，不是两道独立小问。
+由分布 Leibniz 公式
+$D(xT)=x\,DT+T$ 可得 $xT=C$，
+因而在 $\mathcal D'$ 与 $\mathcal S'$ 中的
+\emph{全部解}为
+\[
+\boxed{T=C\,\operatorname{PV}\frac1x+D\delta(x)},
+\qquad C,D\in\mathbb C.
+\]
+原作者所列两个式子只是此通解的特例
+（分别选$C=0$与$C=i$），
+不能把两个特例误当成全部解。详见独立补解3.60。}
+
+\subsection*{作者答案（3.64）}
+（2）在傅里叶空间
+$\widehat{Tf}(\omega)=e^{i\omega}\widehat f(\omega)
+=\lambda\widehat f(\omega)$，等等。
+若 $\lambda=1$，
+$\widehat f$ 是 $\delta(\omega-2n\pi)$
+（$n\in\mathbb Z$）的组合，
+$T$ 的广义本征向量恰是周期 $1$ 的函数；见 3.57(a)。
+
+\subsection*{作者答案（3.65）}
+（2）$L^2(\R)$ 中没有本征向量，
+但在 $\mathcal S'$ 中对 $|\lambda|\le2$
+有广义本征向量（见前题）。
+（3）$\ker T=\{0\}$，
+值域在 $L^2(\R)$ 中稠密，但不等于整个空间。
+
+\subsection*{作者答案（3.66）}
+（1）$G(t)=2\theta(-t)e^t$，非因果。
+（2）$\|T\|=2$，$L^2(\R)$ 中无本征函数。
+（3）$b=G*a$ 保证系统时间不变：
+知道 $Ta(t)=b(t)$，
+便知道对任何 $\tau\in\R$，
+$T[a(t+\tau)]=b(t+\tau)$。
+因此只须输入的所有平移
+$\{a(t+\tau)\}$ 包含 $L^2$ 中一个完备系，……。
+
+\subsection*{作者答案（3.67）}
+（a）$G(t)$ 唯一确定，属于 $\mathcal S'$，
+但不属于 $L^2$。
+（b）只能推知 $\widehat G(\omega)=0$
+（$|\omega|<1$）。
+（c）$|\omega|<1$ 时 $\widehat G=1$；
+$1<|\omega|<2$ 时 $\widehat G=0$；
+$|\omega|>2$ 时未定。
+（d）不可能。
+（e）$G$ 只确定到任意可加常数；
+其中恰有一个 $G\in L^2(\R)$。
+（f）存在与（e）相同的不确定性，
+但不存在 $L^2$ 的 $G$。
+（g）若要求 $G\in L^2$ 则唯一；
+否则 $\widehat G$ 可包含任意狄拉克组合，
+时域对应的函数参见 3.57(a)。
+（h）同（g），但这时唯一的 $L^2$ 格林函数为 $G=0$。
+
+\subsection*{作者答案（3.68）}
+（2）
+$\|T\|=\sup_\omega|\widehat G(\omega)|
+\le\|G\|_{L^1}$；见 3.14。
+（3）$C=\|T\|$。
+（5）算子 $T$ 无界，故……。
+
+\subsection*{作者答案（3.69）}
+（1）
+$G(t)=\theta(t)e^{-at}+ce^{-at}$；
+$e^{-at}\notin\mathcal S'$，
+但属于普通施瓦茨分布空间 $\mathcal D'$。
+（4）对（1）的方程，答案为“是”。
+（3）的 $L^2$ 格林函数是“反因果”的，
+即 $t>0$ 时 $G(t)=0$。
+
+\subsection*{作者答案（3.70）}
+（1）两个极限分别为
+$\theta(t)$ 和 $-\theta(-t)$，
+属于 $\mathcal S'$，且解（1c）的方程。
+（2）最一般解为 $x(t)=\theta(t)+c$；
+选定常数 $c$ 可恢复（1a）的那些解。
+
+\subsection*{作者答案（3.73）}
+（2a）可选 $C=2/a$；
+（2b）$C=2$。
+（3）$x_a\in L^2(\R)$，例如用 $C=2/a$；
+但当 $a\downarrow0$ 时，其极限一般不属于 $L^2(\R)$。
+\EditorialNote{本题与独立补解在低频问题上的判别
+应以明确输入条件逐项对照，不把原文简答视为普遍强收敛结论。}
+
+\subsection*{作者答案（3.74）}
+（1）$C=1/a$。
+（3）两种输出依次为
+$x(t)=\delta(t)-\theta(t)e^{-t}$；
+$x(t)=\theta(t)e^{-t}$。
+
+\subsection*{作者答案（3.75）}
+（1）$v^{(0)}(t)=\theta(t)(1-e^{-t})$。
+极限不属于 $L^2(\R)$，但属于 $\mathcal S'$。
+（2）$v^{(0)}(+\infty)=1$。
+（3）$W_f^{(0)}=1/2$。
+
+\subsection*{作者答案（3.76）}
+（2）作者以帕塞瓦尔恒等式写出
+\[
+(f,v)=\frac1{2\pi}\int_{-\infty}^{+\infty}
+\frac{|\widehat f(\omega)|^2}{\beta-i\omega}\,d\omega
+\longrightarrow \frac{\widehat f(0)^2}{2}=W_f^{(0)}
+\]
+（原书印式）。
+（3）
+$v^{(0)}(+\infty)=\int_\R f(t)\,dt=\widehat f(0)$。
+（4）$f$ 必须是零平均值函数。
+
+\subsection*{作者答案（3.77）}
+（1）$a=2n\pi$，$n\in\mathbb Z$。
+（3）$a=(2n+1)\pi$，$n\in\mathbb Z$。
+
+\subsection*{作者答案（3.78）}
+（1）因果格林函数
+$G(t)=\theta(t)\sin t\in\mathcal S'$。
+
+\subsection*{作者答案（3.79）}
+$G(t)=c+c_1t+\tfrac12|t|$；
+因果解 $G(t)=t\theta(t)\in\mathcal S'$。
+
+\subsection*{作者答案（3.80）}
+傅里叶方法对第一方程求得一个格林函数，
+对第二方程求得无穷多个。
+还应加入齐次方程解才能得到全部格林函数。
+第一方程的齐次解是
+$Ae^t+Be^{-t}$，
+只有 $A=B=0$ 时属于 $\mathcal S'$。
+第二方程齐次解是
+$A+Be^{\mp t}$，
+只有 $B=0$ 时属于 $\mathcal S'$；
+注意 $e^{\pm t}\in\mathcal D'$。
+
+\subsection*{作者答案（3.81）}
+（2）满足因果性条件的解为
+\[
+x(t)=\theta(t)\bigl(-1+t+e^{-t}\bigr).
+\]
+
+\subsection*{作者答案（3.82）}
+满足因果性的解是
+\[
+x(t)=\theta(t)
+\left[-\frac12e^{-t}+\frac13e^{-2t}+\frac16e^{t}\right].
+\]
+它不属于 $L^2$，也不属于 $\mathcal S'$。
+另有 $L^2$ 解
+\[
+x(t)=-\tfrac16\theta(-t)e^t
++\theta(t)\left[-\tfrac12e^{-t}+\tfrac13e^{-2t}\right].
+\]
+
+\subsection*{作者答案（3.83）}
+满足因果性的解为
+$x(t)=\theta(t)(1-e^{-t}-te^{-t})$，
+不属于 $L^2$，但属于 $\mathcal S'$。
+
+\subsection*{作者答案（3.84）}
+因果解
+$x(t)=\tfrac12\theta(t)(e^{-t}-\cos t+\sin t)$，
+不属于 $L^2$，属于 $\mathcal S'$。
+
+\subsection*{作者答案（3.85）}
+（1a）$x(t)=ce^{-it}+e^{-i\alpha t}/(\alpha-1)$
+（原书印式）。
+（2）$\alpha=1$ 时，
+$x(t)=c_1\cos t+c_2\sin t-\tfrac12t\cos t$。
+\EditorialNote{原题为
+$\dot x+ix=e^{-i\alpha t}$。直接代入指数特解得
+非共振系数 $1/[i(1-\alpha)]$；
+它与作者所列 $1/(\alpha-1)$ 不同，
+后者遗漏了复数因子。作者原印在上文保留。}
+
+\subsection*{作者答案（3.86）}
+（3）两个极限分别为 $0$ 和
+$i\pi[\delta(\omega-1)-\delta(\omega+1)]$。
+
+\subsection*{作者答案（3.87）}
+\[
+u(x)=\begin{cases}
+x(1-x_1),&0\le x\le x_1,\\
+x_1(1-x),&x_1\le x\le1.
+\end{cases}
+\]
+
+\subsection*{作者答案（3.88）}
+最一般解为
+$u(x)=-\tfrac12\operatorname{sgn}x
++\tfrac12|x|+\theta(x)e^{-x}+c_1+c_2x$。
+满足 $x\to+\infty$ 时 $u\to0$ 的解为
+$u=\theta(-x)(1-x)+\theta(x)e^{-x}$。
+
+\subsection*{作者答案（3.89）}
+满足所给边值条件的解为
+\[
+u(x)=\tfrac12\theta(x)(e^{-x}-\cos x+\sin x)
+-\tfrac12(1+e^{-\pi/2})\sin x.
+\]
+
+\subsection*{作者答案（3.90）}
+（1）令
+$\widehat G(\omega)=A(\omega)e^{i\Phi(\omega)}$，
+则
+$\widehat b(\omega)
+=2\pi\widehat G(\omega)\delta(\omega-\omega_0)
+=2\pi A(\omega_0)e^{i\Phi(\omega_0)}\delta(\omega-\omega_0)$，等等。
+（2）输出是振幅不同、通常发生相位畸变的两个波的叠加：
+\[
+b(t)=e^{i\Phi_1}
+\left[A_1e^{-i\omega_1t}
++A_2e^{-i\omega_2t+i(\Phi_2-\Phi_1)}\right],
+\]
+其中 $\Phi_j=\Phi(\omega_j)$、$A_j=A(\omega_j)$；
+通常 $A_1\ne A_2$、$\Phi_1\ne\Phi_2$。
+
+\subsection*{作者答案（3.91）}
+（2）$n$ 为偶数。
+
+\subsection*{作者答案（3.92）}
+（1）$b(t)=\delta(t)$。
+（2）$b_\varepsilon(t)\to\delta(t)$。
+
+\subsection*{作者答案（3.93）}
+（1）$b_\tau\in L^2(\R)$。
+（2）$|t|\to\infty$ 时 $b_\tau$ 快速趋零。
+（3）将 $b_\tau$ 看作分布，$\tau\to\infty$ 时
+它在 $\mathcal S'$ 及 $L^2$ 弱意义下趋零，
+但不按 $L^2$ 范数收敛。
+
+\subsection*{作者答案（3.94）}
+原作者的时域式为
+\[
+b_T(t)=\tfrac12[e^{-(t-T)^2}-e^{-t^2}]
+\longrightarrow-\tfrac12e^{-t^2}.
+\]
+原书 PDF p.~179／原印 p.~172 另印
+$\widehat b_T(\omega)
+=\tfrac12(e^{i\omega T}-1)\widehat a(\omega)$，
+并声称它在 $\mathcal S'$ 而非 $L^2$ 范数下趋于
+$-\tfrac12\widehat a$。以上频域乘子及其极限
+\emph{按原印照录，不是经过数学验证的正确等式}。
+
+\noindent\textbf{校勘说明：}
+原题的 $a(t)=te^{-t^2}$ 与
+$G_T(t)=\mathbf1_{(0,T)}(t)$ 满足
+$b_T=G_T*a$，故在本书正号傅里叶约定下
+\[
+\begin{aligned}
+\widehat a(\omega)
+ &=\frac{i\sqrt\pi\,\omega}{2}e^{-\omega^2/4},&
+\widehat G_T(\omega)
+ &=\frac{e^{i\omega T}-1}{i\omega},\\
+\boxed{\widehat b_T(\omega)}
+ &=\frac{e^{i\omega T}-1}{i\omega}\widehat a(\omega)
+ =\frac{\sqrt\pi}{2}(e^{i\omega T}-1)e^{-\omega^2/4}.
+\end{aligned}
+\]
+$\omega=0$ 按连续延拓理解。原书频域式漏掉
+$1/(i\omega)$，且原书写出的频域极限
+$-\widehat a/2$ 也与时域极限矛盾。正确的分布极限是
+\[
+\boxed{\widehat b_T\longrightarrow
+-\frac{\sqrt\pi}{2}e^{-\omega^2/4}
+=\mathcal F[-\tfrac12e^{-t^2}]}
+\qquad(T\to+\infty).
+\]
+由于高斯的傅里叶变换属于施瓦茨空间，
+使用 黎曼—勒贝格引理检验平移项的
+$\mathcal S'$ 极限为零；时域计算亦给同一结果。
+不发生强 $L^2$ 收敛，因为平移高斯的范数恒正。
+本处是\emph{原作者附录公式错误}，
+不应静默替换为作者的“正确原文”。
+
+\subsection*{作者答案（3.95）}
+（1）是：若 $\widehat a$ 的支集不与 $|\omega|<c$
+相交，则 $b_c=0$。
+（2）$\widehat b_c$ 一般不连续，
+所以 $b_c$ 一般不属于 $L^1$；
+但 $b_c\in L^2$，有界，无穷远趋零
+（不一定快速），且无限可微。
+（3）$b_c\to a$，也按 $L^2$ 范数收敛。
+
+\subsection*{作者答案（3.96）}
+（1）$L^2$ 中没有非零核；若允许分布则有，
+例如傅里叶变换是
+$\sum_{n\ne0}c_n\delta(\omega-n\pi/T)$，
+见 3.57(a)。
+（2）$\widehat b_T$ 一般不连续，
+因而 $b_T$ 一般不属于 $L^1$；
+但属于 $L^2$，有界、无穷远趋零且连续，
+一般不具可微性。
+（4）
+$\widehat b_T\to2\pi\widehat a(0)\delta(\omega)$，
+$b_T(t)\to\widehat a(0)=\int_\R a(t)dt$。
+
+\subsection*{作者答案（3.97）}
+（1）三个格林函数依次为
+\[
+G(t)=\delta(t)-\theta(t)e^{-2t};\quad
+\delta(t)+\theta(t)+\text{常数};\quad
+\delta(t)-2\theta(-t)e^{t}.
+\]
+（2）$\beta=1$。
+（3）因果格林函数
+$G(t)=\delta(t)+2\theta(t)e^t\notin\mathcal S'$。
+
+\subsection*{作者答案（3.98）}
+（1）$G(t)=1$（$0<t<1$），其他为零；
+可再加任意常数。
+
+\subsection*{作者答案（3.99）}
+（1）属于 $L^2(\R)$ 的格林函数是
+\[
+G(t)=\begin{cases}
+-t-1,&-1<t<0,\\
+t-1,&0<t<1,\\
+0,&\text{其他}.
+\end{cases}
+\]
+
+\subsection*{作者答案（3.100）}
+（2）$G(t,t')=M(t')\delta(t-t')$。
+
+\subsection*{作者答案（3.101）}
+（1）
+$\mathcal F^{-1}[-\operatorname{PV}(1/\omega)*g]
+=\pi i(\operatorname{sgn}t)f(t)=\pi i f(t)$，
+因此 $t<0$ 时 $f(t)=0$。
+（3）仅一个满足（1）的性质，见 3.7。
+（4）
+$G_2(\omega)=\omega/(1+\omega^2)$、
+$G(t)=\theta(t)e^{-t}$。
+此例中实、虚部的关联也可由
+$\widehat G(\omega)=1/(1-i\omega)$
+在实轴及除 $\omega=-i$ 外的复平面解析来理解……。
+
+\subsection*{作者答案（3.102）}
+（3）极限为 $\delta(x)$，
+因为 $f*\delta=f$。
+（4）$f(x)=c_1\cos x+c_2\sin x\in\mathcal S'$。
+
+\subsection*{作者答案（3.103）}
+（2）强收敛到零，但不按算子范数收敛。
+（3）强收敛到恒等算子，但不按算子范数收敛。
+
+\subsection*{作者答案（3.104）}
+（1）$u(\cdot,t)\in L^2$，
+$x\to\pm\infty$ 时趋零但不快速衰减，
+且 $u\notin L^1$；
+因为 $\widehat u(k,t)$ 不连续。
+（3）三个解分别为
+$u=1,\ u=x,\ u=x^2+2t$。
+
+\subsection*{作者答案（3.105）}
+（3）是。
+
+\subsection*{作者答案（3.106）}
+（3）极限为零，按 $\mathcal S'$ 与弱 $L^2$ 意义。
+（4）极限为 $u(x,0)$，按 $L^2$ 范数：
+\[
+\|\widehat f(k)(\cos kt-1)\|_{L^2}\to0,
+\]
+可用勒贝格控制收敛定理。
+
+\subsection*{作者答案（3.107）}
+（1）
+$G(x,t)=1/2$（$|x|<t$），其他为零。
+（2）$\widehat G_t(k,t)=\cos kt$；
+时域 $G_t$ 由逆变换给出。
+$G$ 恰是令 $g(x)=\delta(x)$ 时的解。
+（3）波的传播速度是多少？（原作者以反问作提示。）
+
+\subsection*{作者答案（3.108）}
+（1）原书将
+$u(x,t)=|x-vt|$ 加任意
+$f(x-ct)+g(x+ct)$ 写为解。
+（2）作者写 $u(x,t)=\tfrac12\operatorname{sgn}(x-t)+\cdots$，
+如（1）。
+\EditorialNote{原印此处的点源特解省略了
+与 $v,c$ 有关的系数。对原题
+$L=\partial_x^2-c^{-2}\partial_t^2$，
+$L[|x-vt|]=2(1-v^2/c^2)\delta(x-vt)$，
+故非共振特解应为
+$|x-vt|/[2(1-v^2/c^2)]$；要求 $v\ne\pm c$。
+当 $v=\pm c$，须用包含线性因子的共振解；
+严谨分布验算见独立解析 3.108。作者原印未静默更改。}
+
+\subsection*{作者答案（3.109）}
+（1）$\widehat u(k,t)
+=e^{ikt}\{\widehat f(k)(1-ikt)+t\widehat g(k)\}$。
+（2）否。
+（4）
+$u(x,t)=(1-t)\theta(x-t)e^{t-x}+t\delta(x-t)$。
+
+\subsection*{作者答案（3.110）}
+（2）$G(x,y)=(y/\pi)/(x^2+y^2)$。
+（3）极限为 $\delta(x)$。
+
+\subsection*{作者答案（3.112）}
+（2）解与 $y,xy,\ldots$ 成比例。
+
+\subsection*{作者答案（3.113）}
+（1）
+$\widehat f(k_1,k_2,k_3)=
+-8i\pi^2(1+k_1^2)^{-1}\delta'(k_2)\delta(k_3)$。
+（2）$\mathcal F(1/r^2)=2\pi^2/k$。
+
+\subsection*{作者答案（3.114）}
+（1）$\mathcal F(1/r)=4\pi/k^2$。
+
+\subsection*{作者答案（3.116）}
+（1）收敛横坐标依次为
+$0,-\infty,\beta$；
+若 $\alpha\le-1$，函数在原点附近不可积。
+（2）依次为 $0,\operatorname{Re}\gamma,0$。
+
+\subsection*{作者答案（3.117）}
+（3）$\lambda=-1$。
+
+\subsection*{作者答案（3.118）}
+$f(x)=\sin x$（$0\le x\le\pi$），
+其他位置为零；$\lambda=-\infty$。
+
+\subsection*{作者答案（3.119）}
+（1）$\widehat f(\omega)$ 由拉普拉斯变换
+$\widetilde f(s)$ 代入 $s=-i\omega$ 得到。
+（2）$f(x)=x$（$0\le x<1$），其余为零；
+$\lambda=-\infty$。
+（4）
+$f(x)=x$（$0\le x\le1$），
+$x\ge1$ 时 $f=1$，$x<0$ 时 $f=0$；
+$\lambda=0$。
+\[
+\widehat f(\omega)=
+\operatorname{PV}\left(\frac{e^{i\omega}-1}{\omega^2}\right)
++\pi\delta(\omega).
+\]
+
+\subsection*{作者答案（3.122）}
+（1）$a-b=2n\pi$，$n\in\mathbb Z$。
+（3）逆傅里叶变换的支集是
+$1+2\pi m\le x\le1+2\pi n$。
+
+\subsection*{作者答案（3.124）}
+（2）若 $c=2n\pi$（$n\ge1$），
+则 $t\ge c$ 时 $y(t)=0$。
+（3）若 $c=(2n-1)\pi$（$n\ge1$），
+同样在 $t\ge c$ 后消失。
+
+\subsection*{作者答案（3.125）}
+两项拉普拉斯变换为
+$\log[(s-b)/(s-a)]$；
+$\frac\pi2-\arctan s$。
+
+\subsection*{作者答案（3.126）}
+（1）$\widetilde J_0(s)=1/\sqrt{1+s^2}$。
+
+\subsection*{作者答案（3.127）}
+（a）
+$\mathcal L f=(1-e^{-s})^2/
+[s(1-e^{-2s})]=s^{-1}\tanh(s/2)$。
+（b）$f(x)=n$（$n-1<x<n$），
+$n=1,2,\ldots$；$x<0$ 时 $f=0$。
+（c）$f(x)=\theta(x)|\sin x|$。
+
+\subsection*{作者答案（3.128）}
+（3）
+$\widetilde u(x,s)=\widetilde\varphi(s)e^{-sx}$，
+故
+$u(x,t)=\theta(t-x)\varphi(t-x)$。
+
+\subsection*{作者答案（3.130）}
+$f(x)=1/\sqrt{\pi x}$（$x>0$）。

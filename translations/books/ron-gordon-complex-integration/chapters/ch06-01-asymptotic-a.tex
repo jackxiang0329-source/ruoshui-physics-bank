@@ -1,0 +1,216 @@
+% Source: Ron Gordon (2023), PDF pp.221–227, chapter 6 §6.1, eqs (6.1)–(6.26).
+\chapter{渐近方法}
+\noindent\textbf{摘要}\quad 本章讨论由积分定义的函数在无穷远及其他极限邻域中的行为。首先回顾渐近展开，使用双对数坐标图解释误差的阶；继而介绍分部积分、沃森引理与拉普拉斯方法。它们为 Bleistein 和 Handelsman 的 $h$ 变换作准备。该变换借助第五章的梅林变换，把复积分方法推广到更多难以求值的实积分。最后引入欧拉--麦克劳林求和公式，研究积分与求和之间的渐近关系，并展示渐近分析如何帮助得到\emph{精确}的积分或级数值。
+
+\section{渐近展开}
+\subsection*{展开与双对数坐标图}
+熟悉的微积分极限是
+\begin{equation}
+\lim_{x\to\infty}\left(1+\frac1x\right)^x=e.
+\tag{6.1}\label{eq:6.1}
+\end{equation}
+极限的定义说明，对于给定误差 $\epsilon>0$，存在足够大的 $x_0$，使 $x>x_0$ 时函数值与 $e$ 的差小于 $\epsilon$。若希望误差小到 $10^{-3}$、$10^{-7}$ 或 $10^{-16}$，如何估计所需的 $x$？渐近展开能够回答。
+
+把幂写作指数：
+\begin{equation}
+\left(1+\frac1x\right)^x
+=\exp\!\left[x\log\left(1+\frac1x\right)\right].
+\tag{6.2}\label{eq:6.2}
+\end{equation}
+对对数部分作泰勒展开：
+\begin{equation}
+x\log\left(1+\frac1x\right)
+=1+\sum_{k=1}^{\infty}\frac{(-1)^k}{(k+1)x^k}.
+\tag{6.3}\label{eq:6.3}
+\end{equation}
+于是
+\begin{equation}
+\left(1+\frac1x\right)^x
+=e\,e^{-1/(2x)}e^{1/(3x^2)}e^{-1/(4x^3)}\cdots.
+\tag{6.4}\label{eq:6.4}
+\end{equation}
+将各指数函数展开，并合并同阶项：
+\begin{equation}
+\begin{aligned}
+\left(1+\frac1x\right)^x
+&=e\left(1-\frac1{2x}+\frac1{2!(2x)^2}+\cdots\right)
+\left(1+\frac1{3x^2}+\cdots\right)\cdots\\
+&=e\left(1-\frac1{2x}+\frac{11}{24x^2}-\cdots\right).
+\end{aligned}
+\tag{6.5}\label{eq:6.5}
+\end{equation}
+用大 $O$ 记号更精确地表示未写出的高阶项：
+\begin{equation}
+\left(1+\frac1x\right)^x
+=e-\frac{e}{2x}+\frac{11e}{24x^2}
++O(x^{-3}).
+\tag{6.6}\label{eq:6.6}
+\end{equation}
+也可以只保留首阶：
+\begin{equation}
+\left(1+\frac1x\right)^x
+=e-\frac{e}{2x}+O(x^{-2}).
+\tag{6.7}\label{eq:6.7}
+\end{equation}
+因此
+\begin{equation}
+\left|\left(1+\frac1x\right)^x-e\right|
+=\frac{e}{2x}+O(x^{-2}).
+\tag{6.8}\label{eq:6.8}
+\end{equation}
+图~\ref{fig:gordon-ch6-loglog-basic} 的双对数图上，该误差的曲线在大 $x$ 时趋近斜率 $-1$ 的直线；横坐标是 $\log_{10}x$，纵坐标是误差的常用对数。它让渐近阶数的数值核验变得直观。
+\input{figures/ch06-loglog-basic.tex}
+扣除首阶误差后，
+\begin{equation}
+\left|\left(1+\frac1x\right)^x-e+\frac{e}{2x}\right|
+=\frac{11e}{24x^2}+O(x^{-3}).
+\tag{6.9}\label{eq:6.9}
+\end{equation}
+见图~\ref{fig:gordon-ch6-loglog-next}，此时双对数曲线的渐近斜率为 $-2$。
+\input{figures/ch06-loglog-next.tex}
+逐次相减可以得到一般的渐近系数序列：
+\begin{equation}
+\left|\left(1+\frac1x\right)^x-\sum_{n=0}^{N-1}\frac{a_n}{x^n}\right|
+=\frac{|a_N|}{x^N}+O(x^{-N-1}).
+\tag{6.10}\label{eq:6.10}
+\end{equation}
+本例中的展开在相应变量范围内可以收敛，但\emph{渐近级数不必收敛}。
+
+考虑斯蒂尔切斯型积分：
+\begin{equation}
+f(x)=\int_0^\infty\frac{e^{-t}}{x+t}\,\dd t.
+\tag{6.11}\label{eq:6.11}
+\end{equation}
+反复分部积分得到形式渐近级数
+\begin{equation}
+f(x)\sim\sum_{n=0}^{\infty}(-1)^n\frac{n!}{x^{n+1}},
+\qquad x\to+\infty.
+\tag{6.12}\label{eq:6.12}
+\end{equation}
+\noindent{\footnotesize\textbf{严格性说明：}原书式~\eqref{eq:6.12} 使用等号，但该级数除特殊退化情形外发散，应使用渐近符号 $\sim$，表示每次截取有限项后的余项阶，不是无穷级数之和。\par}
+斯特林公式是
+\begin{equation}
+\lim_{n\to\infty}\frac{n!}{\sqrt{2\pi}\,n^ne^{-n}}=1,
+\tag{6.13}\label{eq:6.13}
+\end{equation}
+所以级数的收敛半径为零。尽管如此，有限截断仍能作精度很高的渐近近似：
+\begin{equation}
+\left|\int_0^\infty\frac{e^{-t}}{x+t}\,\dd t
+-\frac1x+\frac1{x^2}-\frac2{x^3}+\frac6{x^4}\right|
+=\frac{24}{x^5}+O(x^{-6}).
+\tag{6.14}\label{eq:6.14}
+\end{equation}
+图~\ref{fig:gordon-ch6-stieltjes-error} 比较了精确积分与截断误差，尾项的双对数斜率对应 $-5$。
+\input{figures/ch06-stieltjes-error.tex}
+
+\subsection*{沃森引理}
+以前的渐近展开多取整数幂形式：
+\begin{equation}
+f(x)=\sum_{n=0}^{N-1}\frac{a_n}{x^n}
++O(x^{-N}).
+\tag{6.15}\label{eq:6.15}
+\end{equation}
+但是分支点常常带来\emph{分数次幂}。例如求 $f(t)=\sin\sqrt t$ 的拉普拉斯变换，令 $t=u^2$：
+\begin{equation}
+\int_0^\infty e^{-st}\sin\sqrt t\,\dd t
+=2\int_0^\infty u\,e^{-su^2}\sin u\,\dd u .
+\tag{6.16}\label{eq:6.16}
+\end{equation}
+通过高斯积分的矩形围道或对高斯 Fourier 变换求导，可得
+\begin{equation}
+2\int_0^\infty u\,e^{-su^2}\sin u\,\dd u
+=\frac{e^{-1/(4s)}}{2s}\operatorname{Re}
+\left[\int_{-\infty}^{\infty}
+e^{-s(x-i/(2s))^2}\,\dd x\right].
+\tag{6.17}\label{eq:6.17}
+\end{equation}
+\noindent{\footnotesize\textbf{原书系数勘误：}英文原书第 225 页式~\eqref{eq:6.17} 右侧的系数误印为 $1/s$，而左侧为 $2\int_0^\infty u e^{-su^2}\sin u\,\dd u$。对高斯 Fourier 变换求导可得其精确值为 $\sqrt{\pi}\,e^{-1/(4s)}/(2s^{3/2})$，故正确系数为 $1/(2s)$；该修正同时与后文 (6.19) 的高斯积分结果一致。\par}
+再把水平路径平移至实轴：
+\begin{equation}
+\operatorname{Re}\int_{-\infty}^{\infty}
+e^{-s(x-i/(2s))^2}\,\dd x
+=\int_{-\infty}^{\infty}e^{-sx^2}\,\dd x
+=\sqrt{\frac\pi s}.
+\tag{6.18}\label{eq:6.18}
+\end{equation}
+由此
+\begin{equation}
+\int_0^\infty e^{-st}\sin\sqrt t\,\dd t
+=\frac{\sqrt\pi}{2}s^{-3/2}e^{-1/(4s)}.
+\tag{6.19}\label{eq:6.19}
+\end{equation}
+当 $s\to+\infty$，展开指数即可得到
+\begin{equation}
+\int_0^\infty e^{-st}\sin\sqrt t\,\dd t
+\sim\frac{\sqrt\pi}{2}s^{-3/2}
+\sum_{n=0}^{\infty}\frac{(-1)^n}{4^nn!s^n}.
+\tag{6.20}\label{eq:6.20}
+\end{equation}
+每一项的阶为 $s^{-n-3/2}$，而不是简单的 $s^{-n}$。
+
+也可以直接展开被积函数：
+\begin{equation}
+\begin{aligned}
+\int_0^\infty e^{-st}\sin\sqrt t\,\dd t
+&\sim\int_0^\infty e^{-st}\sum_{n=0}^{\infty}
+\frac{(-1)^nt^{n+1/2}}{(2n+1)!}\,\dd t\\
+&\sim\sum_{n=0}^{\infty}
+\frac{(-1)^n\Gamma(n+3/2)}{(2n+1)!s^{n+3/2}}.
+\end{aligned}
+\tag{6.21}\label{eq:6.21}
+\end{equation}
+这里逐项积分应理解为渐近展开的操作，不是直接交换无穷求和与积分。使用勒让德倍增公式
+\begin{equation}
+\Gamma(2z)=\frac{2^{2z-1}}{\sqrt\pi}\Gamma(z)\Gamma(z+1/2),
+\tag{6.22}\label{eq:6.22}
+\end{equation}
+取 $z=n+1$，便重得 (6.20)。关键在于：当 $s$ 很大时，拉普拉斯核 $e^{-st}$ 将积分的主要贡献压缩到 $t=0$ 附近，所以函数的局部展开已足以决定渐近行为。
+
+\noindent\textbf{定理 6.1（沃森引理，按原书表述）}\quad
+若 $t=0$ 附近
+\[
+f(t)=t^\alpha\sum_{n=0}^{N-1}a_nt^{\beta n}
++O(t^{\alpha+\beta N}),
+\]
+其中 $\alpha,\beta$ 为实数，并另有保证积分收敛的适当条件，则
+\begin{equation}
+\int_0^\infty f(t)e^{-st}\,\dd t
+\sim\sum_{n=0}^{\infty}
+a_n\frac{\Gamma(\alpha+\beta n+1)}
+{s^{\alpha+\beta n+1}},\qquad s\to+\infty.
+\tag{6.23}\label{eq:6.23}
+\end{equation}
+这里需要 $\alpha>-1$、$\beta>0$ 及远端适当增长控制；无穷号只是渐近级数的缩写，不表示它总是收敛。
+
+作为例子，回到第五章含贝塞尔函数的积分：
+\begin{equation}
+\int_0^1\sin\!\sqrt{x(1-x)}\,e^{-tx}\,\dd x
+=\frac{\pi}{2}e^{-t/2}
+\frac{I_1(\tfrac12\sqrt{t^2-1})}{\sqrt{t^2-1}} .
+\tag{6.24}\label{eq:6.24}
+\end{equation}
+从 $x=0$ 附近展开正弦部分：
+\begin{equation}
+\begin{aligned}
+\frac{\sin\sqrt{x(1-x)}}{\sqrt x}
+&=(1-x)^{1/2}
+-\frac x{3!}(1-x)^{3/2}
++\frac{x^2}{5!}(1-x)^{5/2}+O(x^3)\\
+&=1-\frac23x+\frac2{15}x^2+O(x^3).
+\end{aligned}
+\tag{6.25}\label{eq:6.25}
+\end{equation}
+由沃森引理：
+\begin{equation}
+\begin{aligned}
+\int_0^1\sin\!\sqrt{x(1-x)}\,e^{-tx}\,\dd x
+&=\frac{\Gamma(3/2)}{t^{3/2}}
+-\frac{2\Gamma(5/2)}{3t^{5/2}}
++\frac{2\Gamma(7/2)}{15t^{7/2}}
++O(t^{-9/2})\\
+&=\frac{\sqrt\pi}{2}t^{-3/2}
+\left(1-\frac1t+\frac1{2t^2}+O(t^{-3})\right).
+\end{aligned}
+\tag{6.26}\label{eq:6.26}
+\end{equation}
+与贝塞尔函数直接展开对照，下一页将验证相同的误差阶。

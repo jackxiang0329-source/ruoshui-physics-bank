@@ -1,0 +1,147 @@
+% 原PDF第148–151页：§6.7全15题；第3、6、12、14题已核对PDF页图以修复抽取符号。
+\section{习题}
+\begin{enumerate}
+\item （关于 6.2.2）设 $\gamma:A\to\C$ 是定义在实数集 $A$ 上的复值函数，$p\in A$。证明：$\gamma(t)$ 在 $p$ 处连续，当且仅当 $\operatorname{Re}\gamma(t)$ 和 $\operatorname{Im}\gamma(t)$ 都在 $p$ 处连续。
+\item （关于 6.2.4）设 $\gamma:A\to\C$ 是定义在实数集 $A$ 上的复值函数，$p$ 是 $A$ 的内点。证明：$\gamma(t)$ 在 $p$ 处可导，当且仅当 $\operatorname{Re}\gamma(t)$ 和 $\operatorname{Im}\gamma(t)$ 都在 $p$ 处可导。并验证在这些条件成立时，
+\[
+ \gamma'(p)=\left.(\operatorname{Re}\gamma(t))'\right|_{t=p}
+ +i\left.(\operatorname{Im}\gamma(t))'\right|_{t=p}.
+\]
+\item 对下面定义的每条路径，画出曲线草图并求其长度；还要判断它是否光滑、分段光滑、闭合、简单：
+\[
+ \gamma_1(t)=
+ \begin{cases}
+ t-i,&0\le t\le2,\\
+ 2+(t-3)i,&2\le t\le4,\\
+ 6-t+i,&4\le t\le6,\\
+ (7-t)i,&6\le t\le8;
+ \end{cases}
+\]
+\footnote{原书此处将第三段参数区间误印为 \(4\le y\le6\)；按路径参数统一应为 \(4\le t\le6\)，本译稿据此校正。}
+\[
+ \gamma_2(t)=
+ \begin{cases}
+ e^{it},&0\le t\le\pi,\\
+ -1+i+e^{i(t-3\pi/2)},&\pi\le t\le2\pi;
+ \end{cases}
+ \qquad
+ \gamma_3(t)=
+ \begin{cases}
+ 1+2e^{-it},&-\pi\le t\le0,\\
+ 3-2it,&0\le t\le5/2.
+ \end{cases}
+\]
+\item 计算
+\[
+ \int_{-\pi/2}^{\pi/2}(1+i\sin t)(1+i\cos t)\,dt.
+\]
+\item 计算
+\[
+ \int_0^{\pi/2}t^2e^{it}\,dt.
+\]
+\item 画出路径 $\gamma$ 的草图：
+\[
+ \gamma(t)=
+ \begin{cases}
+ 3i+e^{\pi i(1-t)},&0\le t\le3/2,\\
+ \bigl(\frac72-t\bigr)i,&3/2\le t\le7/2.
+ \end{cases}
+\]
+求 $\gamma$ 的长度以及积分
+\[
+ \int_\gamma\bigl(z\cos(2z)-z^2\sin(2z)\bigr)\,dz.
+\]
+还要找出一个常数 $K$（无论多大），使你能够确信
+\[
+ \left|\int_\gamma z^6e^{\cos z}\,dz\right|\le K.
+\]
+（双曲函数在本题中也可能有用。）
+\item 设 $f(z)$ 是定义在（连通）区域 $G$ 上的连续复函数，且 $g(z)=e^{f(z)}$ 在 $G$ 上恒为常数。证明 $f(z)$ 在 $G$ 上也恒为常数。注意复指数函数并非单射，例如对任意 $x,y$，
+\[
+ e^{x+iy}=e^{x+i(y+2\pi)}.
+\]
+\emph{提示：}若 $f$ 不恒定，则可选 $z_0,z_1\in G$ 使 $f(z_0)\ne f(z_1)$。再取 $G$ 中一条从 $z_0$ 到 $z_1$ 的路径 $\gamma:[0,1]\to G$，考虑 $g(z)$ 沿 $\gamma$ 轨迹如何变化。
+\item 画出路径
+\[
+ \gamma(t)=
+ \begin{cases}
+ e^{-\pi it},&0\le t\le1,\\
+ -1+i(t-1),&1\le t\le2,\\
+ t-3+i,&2\le t\le3
+ \end{cases}
+\]
+的草图。沿该路径计算：
+\begin{enumerate}
+\item 按围道积分定义计算 $\displaystyle\int_\gamma(3iz+7)\,dz$；
+\item 用定理 6.6.6 计算 $\displaystyle\int_\gamma(3iz+7)\,dz$；
+\item 用定理 6.6.6 计算 $\displaystyle\int_\gamma(z^2+\cos z)\,dz$。
+\end{enumerate}
+\item \begin{enumerate}
+\item 求 $\gamma(t)=(1+\cos t)e^{it}$、$0\le t\le\pi/2$ 的路径长度。
+\item 估计沿 $\gamma$ 积分 $z^{10}$ 的模。
+\end{enumerate}
+\item 粗略画出
+\[
+ \gamma(t)=e^{(1+i)t},\qquad t\in[0,2\pi]
+\]
+的轨迹，并求其长度。
+\item 设 $\gamma(t)=t^2e^{2\pi it}$，$1\le t\le2$。
+\begin{enumerate}
+\item 求 $\gamma$ 的长度；
+\item 注意沿 $\gamma$ 的轨迹始终有 $|z|\ge1$，据此给出 $\displaystyle\left|\int_\gamma z^{-1}\,dz\right|$ 的一个（粗略）上界；
+\item 计算上一积分的精确值。
+\end{enumerate}
+\item 设 $a,b$ 是正实常数，考虑路径
+\[
+ \gamma(t)=a\cos t+ib\sin t,\qquad t\in[0,\pi].
+\]
+\begin{enumerate}
+\item 分别在 $a=2,b=3$ 以及 $a=3,b=2$ 时画出 $\gamma$ 的大致图形；
+\item 计算 $\displaystyle\int_0^\pi\gamma(t)\,dt$；
+\item 计算 $\displaystyle\int_\gamma1\,dz$；
+\item 计算 $\displaystyle\int_\gamma z\,dz$；
+\item 计算 $\displaystyle\int_\gamma\overline z\,dz$；
+\item 上述计算中，哪些（如果有）用 6.6.6 会更简单？
+\end{enumerate}
+\item 设 $\gamma:[a,c]\to\C$ 是一条路径，$a<b<c$，并且已知 $\gamma$ 在 $[a,b]$、$[b,c]$ 上分别光滑。定义
+\[
+ \gamma_L:[a,b]\to\C,\quad\gamma_L(t)=\gamma(t)\ (a\le t\le b),
+\]
+\[
+ \gamma_R:[b,c]\to\C,\quad\gamma_R(t)=\gamma(t)\ (b\le t\le c).
+\]
+证明：对任何在 $\gamma$ 的轨迹上连续的 $f$，不论 $\gamma$ 在整个 $[a,c]$ 上是否光滑，都有
+\[
+ \int_\gamma f(z)\,dz
+ =\int_{\gamma_L}f(z)\,dz+\int_{\gamma_R}f(z)\,dz.
+\]
+\item 求路径
+\[
+ \gamma(t)=t+\frac{i}{2a}(e^{at}+e^{-at}),
+ \qquad-\lambda\le t\le\lambda
+\]
+的长度，其中 $a,\lambda$ 是正常数。（如愿意，可以使用双曲函数，参见第 2 章习题 13。）用 $\lambda$ 表示使路径长度恰好等于
+\[
+ \frac{2\sqrt2}{a}
+\]
+的 $a$ 值（一个或多个）。
+\item 对以下每个断言，要么证明它正确，要么举出反例说明它错误。（若断言为假，清晰的示意图通常可以作为反例。）
+\begin{enumerate}
+\item 若两个星形集的交集非空，则交集是星形集。
+\item 若两个连通集的交集非空，则交集连通。
+\item 若两个星形集的交集非空，则它们的并集是星形集。
+\item 若两个连通集的交集非空，则它们的并集连通。
+\item 递增的无限连通集序列
+\[
+ A_1\subseteq A_2\subseteq A_3\subseteq\cdots
+ \subseteq A_n\subseteq A_{n+1}\subseteq\cdots
+\]
+的并集连通。
+\item 【这一问有点难！】递增的无限星形集序列
+\[
+ A_1\subseteq A_2\subseteq A_3\subseteq\cdots
+ \subseteq A_n\subseteq A_{n+1}\subseteq\cdots
+\]
+的并集是星形集。
+\end{enumerate}
+\end{enumerate}

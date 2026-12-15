@@ -1,0 +1,164 @@
+\chapter{希尔伯特空间}
+\section{完备系与傅里叶展开}
+本节研究希尔伯特空间的基本性质，不涉及线性算子。除其他内容外，§1.1.1 的前几道题强调稠密子空间的概念，以及线性子空间与闭子空间（即希尔伯特子空间）之间的区别。随后介绍向量完备系（或完全集）这一基本概念，并明确区分完备系与标准正交（或正交）完备系；为避免混淆，本书始终不使用“基”这一术语。
+下一小节讨论傅里叶展开。众所周知，傅里叶展开是计算和应用中的基本工具。书中安排了许多习题，涉及抽象希尔伯特空间、序列空间 $\ell^2$，以及具体的平方可积函数空间 $L^2$。傅里叶展开的一项特殊应用，是若干狄利克雷问题和诺伊曼问题的例子（见 §1.1.3）。
+
+\subsection{预备概念、子空间与完备系}
+
+\Pb{1.1} \textbf{（1）} 在 $[0,\pi]$ 上定义
+\[
+f_n(x)=\begin{cases}n\sin(nx),&0\le x\le\pi/n,\\0,&\pi/n\le x\le\pi,\end{cases}\qquad n=1,2,\ldots .
+\]
+证明 $f_n(x)$ 对每个 $x\in[0,\pi]$ 逐点趋于 $0$，但 $\int_0^\pi f_n(x)\,dx$ 不趋于 $0$。
+
+\textbf{（2）} 设 $x\in\R$，$f_n(x)=c_n$ 当 $0<x<n$，其他处为 $0$。选择常数 $c_n$，使 $f_n\to0$ 在 $\R$ 上一致成立，而 $\int_{-\infty}^{\infty}f_n(x)\,dx$ 不趋于 $0$。\footnote{关于函数列积分的收敛，可参见原著第 1.2 节导言中的勒贝格收敛定理。}
+
+\textbf{（3）} 对（2）同样形式的函数列，分别研究是否能选取 $c_n$，使得：（a）$f_n$ 在 $L^2(\R)$ 范数下趋于 $0$，但在 $L^1(\R)$ 范数下不趋于 $0$；（b）$f_n$ 在 $L^1$ 范数下趋于 $0$，但在 $L^2$ 范数下不趋于 $0$。
+
+\textbf{（4）} 改设 $f_n(x)=c_n$ 当 $0<x<1/n$，其他处为 $0$。证明（a）$f_n\to0$ 几乎处处逐点成立；（b）重新讨论（3）的（a）、（b）两种情形。
+
+\Pb{1.2} \textbf{（1）} 若 $I$ 是长度 $\mu(I)<\infty$ 的区间，证明 $f\in L^2(I)$ 蕴含 $f\in L^1(I)$。反之成立吗？两种范数之间有何关系？
+
+\textbf{（2）} 若 $I=\R$，结论有何变化？
+
+\textbf{（3）} 若 $I=(-1,1)$，能否找到 $f\in L^2(I)$，使得 $\sup_{x\in I}|f(x)|=\varepsilon\ll1$ 而 $\norm f_{L^2(I)}=1$？反过来，能否使 $\norm f_{L^2(I)}=\varepsilon$ 而 $\sup_{x\in I}|f(x)|=1$？
+
+\textbf{（4）} 若 $I=\R$，（3）的两个问题答案如何？
+
+\Pb{1.3} \textbf{（1）} 给定 $f\in L^2(\R)$，定义截断函数
+\[
+f_n(x)=\begin{cases}f(x),&|x|<n,\\0,&|x|>n,\end{cases}\qquad n=1,2,\ldots .
+\]
+证明 $f_n\in L^1(\R)\cap L^2(\R)$ 且 $\norm{f-f_n}_{L^2}\to0$。由此判断 $L^1(\R)\cap L^2(\R)$ 是否在 $L^2(\R)$ 中稠密。对具有紧支集的 $L^2$ 函数子空间进行同样讨论。这两类子空间是 $L^2(\R)$ 的希尔伯特子空间吗？
+
+\textbf{（2）} 缓增分布的测试函数空间 $\Sp$（即函数及各阶导数都在无穷远处快速衰减的光滑函数组成的空间）是否在 $L^2(\R)$ 中稠密？
+
+\Pb{1.4} \textbf{（1）} 设 $g\in L^1(\R)\cap L^2(\R)$ 且 $\int_{-\infty}^{\infty}g(x)\,dx=M\ne0$。定义
+\[
+w_n(x)=\begin{cases}M/n,&0<x<n,\\0,&\text{其他},\end{cases}
+\qquad z_n(x)=g(x)-w_n(x).
+\]
+证明 $\int_{\R}z_n(x)\,dx=0$ 且 $\norm{g-z_n}_{L^2}\to0$。
+
+\textbf{（2）} 由此判断 $L^1(\R)\cap L^2(\R)$ 中积分为 $0$ 的函数组成的集合是否在 $L^2(\R)$ 中稠密。（另见原书习题 3.8。）
+
+\Pb{1.5} \textbf{（1）} 在 $L^2(-a,a)$（先设 $0<a<\infty$）中，考虑满足 $\int_{-a}^a f(x)\,dx=0$ 的函数集合。它是否为希尔伯特子空间？其正交补是什么？二者维数各为多少？分别选取一个标准正交完备系。
+
+\textbf{（2）} 若 $a=\infty$，结论如何变化？参看前题。
+
+\textbf{（3）} 对满足上述零积分条件的\emph{偶函数}集合，重复（1）、（2）的问题。
+
+\Pb{1.6} \textbf{（1）} 在 $L^2(-1,1)$ 中取 $u(x)\equiv1$，并定义
+\[
+g_n(x)=\begin{cases}n|x|,&|x|\le1/n,\\1,&1/n\le|x|\le1.\end{cases}
+\]
+证明 $\norm{g_n-u}_{L^2}\to0$。
+
+\textbf{（2）} 对区间 $I$ 内固定点 $x_0$，证明在 $x_0$ 的一个邻域连续且满足 $g(x_0)=0$ 的 $L^2(I)$ 函数组成的子空间在 $L^2(I)$ 中稠密。若进一步要求在该邻域内 $C^\infty$，且 $g^{(k)}(x_0)=0$ 对每个 $k\ge0$ 成立，是否仍稠密？
+
+\Pb{1.7} \textbf{（1）} 对 $f\in L^2(\R)$，研究极限
+\[
+\lim_{N\to\infty}\frac1{2N}\int_{-N}^Nf(x)\,dx.
+\]
+它是否对所有这样的 $f$ 存在，且取相同值？
+
+\textbf{（2）} 再研究
+\[
+\lim_{N\to\infty}\frac1{2N}\int_{-N}^Nxf(x)\,dx.
+\]
+是否存在一个稠密的函数集合，使此极限为 $0$？分别举出使极限等于 $1$、等于 $+\infty$ 的 $L^2(\R)$ 函数；最后证明当 $f(x)=\sin(x^{1/3})/x^{2/3}$（采用实立方根）时该极限不存在。
+
+\Pb{1.8} \textbf{（1）} 构造 $f\in L^1(\R)$，使 $|x|\to\infty$ 时 $f(x)$ 不趋于 $0$。提示：可在每个 $(n,n+\delta_n)$（$n\in\mathbb Z$，$0<\delta_n<1$）上取值 $1$，其他处取 $0$，并适当选择 $\delta_n$。改变参数还能构造无穷远处无界的可积函数。
+
+\textbf{（2）} 对 $L^2(\R)$ 作同样构造；还应理解，此类函数可以改为连续甚至 $C^\infty$。
+
+\textbf{（3）} 证明：若 $f,f'\in L^1(\R)$，则 $f(x)\to0$ 当 $|x|\to\infty$。提示：对 $x_1,x_2$ 足够大，利用
+$f(x_2)-f(x_1)=\int_{x_1}^{x_2}f'(y)\,dy$ 验证柯西准则。
+
+\textbf{（4）} 证明：若 $f,f'\in L^2(\R)$，则 $f(x)\to0$ 当 $|x|\to\infty$。提示：对于实函数考虑 $f(x_2)^2-f(x_1)^2=\int_{x_1}^{x_2}(f^2)'(y)\,dy$。
+
+\Pb{1.9} \textbf{（1）} 证明希尔伯特空间中的任一标准正交序列 $(x_n)_{n\ge1}$ 不可能在范数下收敛（检验柯西条件），却在弱意义下收敛。弱极限是什么？
+
+\textbf{（2）} 对任意向量列 $(x_n)$：（a）若 $x_n\rightharpoonup x$ 且 $\norm{x_n}\to\norm{x}$，证明 $x_n\to x$（范数收敛）；（b）若 $x_n\to x$，证明 $(x_n)$ 有界。
+
+\Pb{1.10} 在 $L^2(-1,1)$ 中考虑四个线性子空间：
+\[
+\begin{aligned}
+V_1&=\bigl\{\text{所有偶多项式 }\sum_{n=0}^N a_nx^{2n}\bigr\},\\
+V_2&=\{\text{所有偶的 }C^\infty\text{ 函数}\},\\
+V_3&=\bigl\{g:\int_0^1 g(x)\,dx=0\bigr\},\\
+V_4&=\{g\in C^0:g(0)=0\}.
+\end{aligned}
+\]
+哪些是希尔伯特子空间？它们的正交补（或其闭包的正交补）分别是什么？
+
+\Pb{1.11} 已知 $\{x^n:n=0,1,2,\ldots\}$ 是 $L^2(-1,1)$ 的完全集。
+\textbf{（1）} 多项式空间是否稠密？是否为希尔伯特子空间？
+\textbf{（2）} 证明 $\{x^{2n}\}$ 与 $\{x^{2n+1}\}$ 均为 $L^2(0,1)$ 的完全集。
+\textbf{（3）} 对任意固定整数 $N>0$，证明 $\{x^N,x^{N+1},\ldots\}$ 在 $L^2(-1,1)$ 中完备。
+
+\Pb{1.12} 设 $\{e_n:n\ge1\}$ 是希尔伯特空间 $\Hil$ 中的标准正交完备系。
+\textbf{（1）} $\{v_n=e_n-e_1:n\ge2\}$ 是否完备？
+\textbf{（2）} 给定任意 $w\in\Hil$，$\{v_n=e_n-w:n\ge1\}$ 是否完备？
+\textbf{（3）} 设 $w\ne0$，对哪些复数列 $(\alpha_n)$，集合 $\{v_n=e_n-\alpha_nw:n\ge1\}$ 不是完全集？
+\textbf{（4）} 对 $\alpha,\beta\in\C$，在何种条件下 $\{\alpha e_n-\beta e_{n+1}:n\ge1\}$ 完备？
+
+\Pb{1.13} 设 $\{e_n:n\in\mathbb Z\}$ 是 $\Hil$ 的标准正交完备系。
+\textbf{（1）} $\{e_n-e_{n+1}\}$ 是否完备？$\{\alpha e_n-\beta e_{n+1}\}$（$\alpha,\beta\in\C$）又如何？
+\textbf{（2）} 特别取 $\Hil=L^2(0,2\pi)$、$e_n(x)=e^{inx}/\sqrt{2\pi}$，利用函数形式验证结论。
+
+\Pb{1.14} \textbf{（1）} 判断下列函数系在 $L^2(-\pi,\pi)$ 中的完备性，其中 $n=1,2,\ldots$：
+\[
+\begin{array}{ll}
+\mathrm{(a)}\ \{x,x\cos nx,x\sin nx\},&
+\mathrm{(b)}\ \{P,P\cos nx,P\sin nx\},\\
+\mathrm{(c)}\ \{1,x\cos nx,\sin nx\},&
+\mathrm{(d)}\ \{x,\cos nx,\sin nx\},\\
+\mathrm{(e)}\ \{x^2,\cos nx,\sin nx\},&
+\mathrm{(f)}\ \{x,x\cos nx,\sin(n|x|)\},\\
+\mathrm{(g)}\ \{x\cos nx,x\sin nx\},&
+\mathrm{(h)}\ \{x^{1/3}\cos nx,x^{1/3}\sin nx\}.
+\end{array}
+\]
+在（b）中，$P(x)$ 为多项式；答案是否依赖 $P$ 的具体形式？
+
+\textbf{（2）} 若 $\{e_n\}$ 是 $\Hil=L^2(I)$ 的完全集，函数 $h$ 应满足哪些条件，才能保证 $\{h e_n\}$ 仍为完全集？
+
+\Pb{1.15} \textbf{（1）} 若复数列 $(a_n)\in\ell^1$，即 $\sum_{n=1}^\infty|a_n|<\infty$，证明 $(a_n)\in\ell^2$，即 $\sum|a_n|^2<\infty$。反之成立吗？
+\textbf{（2）} 证明 $\ell^1$ 在 $\ell^2$ 中稠密。
+
+\Pb{1.16} 在 $\ell^2$ 中定义
+\[
+ w_1=\frac{(1,-1,0,\ldots)}{\sqrt2},\quad
+ w_2=\frac{(1,1,-2,0,\ldots)}{\sqrt6},\quad
+ w_n=\frac{(\underbrace{1,\ldots,1}_{n},-n,0,\ldots)}{\sqrt{n(n+1)}}.
+\]
+\textbf{（1）} 证明 $(w_n)$ 是标准正交完备系。
+\textbf{（2）} 推出所有满足级数 $\sum_{k=1}^{\infty}a_k$ 收敛且其和为 $0$ 的 $\ell^2$ 序列所组成的空间（原书记作 $\ell^{(0)}$）在 $\ell^2$ 中稠密。
+\textbf{（3）} 证明 $z_n=(1,\underbrace{-1/n,\ldots,-1/n}_{n},0,\ldots)\in\ell^{(0)}$，且 $z_n\to e_1$。
+
+\Pb{1.17} \textbf{（1）} 在 $\Hil=L^2(0,\infty)$ 中，定义
+\[
+u_n(x)=\begin{cases}1,&n-1<x<n,\\0,&\text{其他}.\end{cases}
+\]
+这一标准正交系是否完备？以下论证何者正确？
+\begin{enumerate}[label=(\Alph*)]
+\item 若 $(u_n,f)=0$，则 $\int_{n-1}^nf\,dx=0$；这只能由 $f=0$ 满足，故完备。
+\item $f(x)=\sin2\pi x$（$x\ge0$）正交于所有 $u_n$，故不完备。
+\item $f(x)=\sin2\pi x$ 当 $0<x<1$，其他处为 $0$；它正交于所有 $u_n$，故不完备。
+\end{enumerate}
+\textbf{（2）} 同一空间中，$v_n(x)=\sin x$ 当 $(n-1)\pi\le x\le n\pi$，其他处为 $0$。这一正交系完备吗？
+\textbf{（3）} 定义 $w_n(x)=\sin nx$ 当 $0\le x\le n\pi$，$x\ge n\pi$ 时为 $0$。判断（a）它们是否正交；（b）是否完备。
+
+\Pb{1.18} \textbf{（1）} $\{x\sin nx:n\ge1\}$ 在 $L^2(0,\pi)$ 中完备吗？若只取 $n\ge2$ 呢？
+\textbf{（2）} 将 $x$ 替换为 $x^2$，重新回答两个问题。
+
+\Pb{1.19} 判断各集合的完备性：
+\textbf{（a）} $\{e^{-nx}:n\ge1\}$ 在 $L^2(0,\infty)$ 中（提示 $y=e^{-x}$）；
+\textbf{（b）} $\{e^{inx}:n\in\mathbb Z\}$ 在 $L^2(-2\pi,2\pi)$ 中；
+\textbf{（c）} 同一集合在 $L^2(0,\pi)$ 中；
+\textbf{（d）} $\{\sin nx\sin ny:n\ge1\}$ 在 $L^2(Q)$ 中，$Q=(0,\pi)^2$；
+\textbf{（e）} $\{e^{-nx}\sin ny:n\ge1\}$ 在 $L^2(\Omega)$ 中，$\Omega=\{(x,y):0<x<\pi,y>0\}$；
+\textbf{（f）} $\{e^{-x^2}e^{inx}:n\in\mathbb Z\}$ 在 $L^2(\R)$ 中。
+
+原书另指出：习题 3.131 将借助拉普拉斯变换的性质证明 $L^2(0,\infty)$ 中另一个函数系的完备性。

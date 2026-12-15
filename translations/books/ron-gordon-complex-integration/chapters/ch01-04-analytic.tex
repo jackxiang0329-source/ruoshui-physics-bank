@@ -1,0 +1,200 @@
+% 原 PDF 第 35--39 页；原书第 18--22 页，式 (1.87)--(1.102)。
+\section{解析函数}
+
+这里假定读者至少学习过一个学期的复分析入门课程。因此，我们不会深入讲解解析函数理论，而只回顾后文需要的一些有趣结论。
+
+设复变函数 $f:\mathbb C\to\mathbb C$，其中 $z=x+iy$。可将它分解为实部和虚部：
+\[
+f(x+iy)=u(x,y)+iv(x,y).
+\]
+与实函数一样，我们也可以定义复函数 $f$ 的导数和积分。不过，这些定义更加微妙，因为我们研究的是复平面上函数的行为，而不像实数情形那样只沿一条直线变化。考虑函数 $f$ 的导数定义：
+\begin{equation}
+f'(z)=\lim_{h\to0}\frac{f(z+h)-f(z)}{h}.
+\tag{1.87}\label{eq:1.87}
+\end{equation}
+这里的 $h$ 是一个复数，因此它在复平面上取值。这样一来，问题就出现了：我们应当沿复平面的哪个方向令 $h\to0$？从右边？左边？上方？下方？还是沿着与实轴夹角 $23^\circ$ 的方向？
+
+对于实函数，如果从左侧和右侧趋向某个点 $x$ 时的极限一致，并且函数在该点取值与此相符，那么函数就在 $x$ 处连续；若定义导数的左右极限一致，则该点处导数存在。例如，$|x|$ 在 $x=0$ 处没有导数，原因正是左右导数不同。
+
+由此类推，复函数的导数必须与 $h$ 的趋近方式无关：无论沿实轴、虚轴，还是沿任意曲线趋向零，差商都应有同一个极限。仅核对每条直线上的方向极限一致，通常还不足以证明复导数存在。满足在一个开邻域内处处复可微这一条件的函数称作\emph{解析函数}（全纯函数）。
+
+为了解析性究竟意味着什么，考察 $f$ 对实变量与虚变量的偏导数：
+\begin{equation}
+\frac{\partial f}{\partial x}
+=\frac{\partial u}{\partial x}
++i\frac{\partial v}{\partial x},
+\tag{1.88}\label{eq:1.88}
+\end{equation}
+\begin{equation}
+\frac{\partial f}{\partial y}
+=\frac{\partial u}{\partial y}
++i\frac{\partial v}{\partial y}.
+\tag{1.89}\label{eq:1.89}
+\end{equation}
+令 $h=h_r+ih_i$，则
+\begin{equation}
+\frac{f(z+h)-f(z)}{h}
+\approx
+\frac{
+\left(\frac{\partial u}{\partial x}+i\frac{\partial v}{\partial x}\right)h_r
++\left(\frac{\partial u}{\partial y}+i\frac{\partial v}{\partial y}\right)h_i
+}{
+h_r+ih_i}.
+\tag{1.90}\label{eq:1.90}
+\end{equation}
+当 $h_r\ne0$ 时，可整理为含有方向比 $h_i/h_r$ 的形式：
+\begin{equation}
+\frac{f(z+h)-f(z)}{h}
+\approx
+\frac{
+\frac{\partial u}{\partial x}+i\frac{\partial v}{\partial x}
++\frac{h_i}{h_r}\left(\frac{\partial u}{\partial y}
++i\frac{\partial v}{\partial y}\right)
+}{
+1+i\frac{h_i}{h_r}}.
+\tag{1.91}\label{eq:1.91}
+\end{equation}
+原印 (1.91) 进一步提出 $\partial f/\partial x$ 作公因子，并在方括号内除以该量；
+当 $\partial f/\partial x=0$ 时，该分式并无定义，例如 $f(z)=z^2$ 在 $z=0$。
+上式改用没有这一额外除法的形式；对 $h_r=0$ 的纯虚方向，则应直接使用式~\eqref{eq:1.90}。
+
+严格推出必要条件时，分别令 $h=t$ 与 $h=it$（$t\in\mathbb R$，$t\to0$）。
+若复导数存在，则两条方向的极限相等，即
+\[
+ f'(z)=u_x+iv_x=\frac{u_y+iv_y}{i}=v_y-iu_y.
+\]
+比较实部和虚部，便得到\emph{柯西--黎曼方程}：
+\begin{equation}
+\frac{\partial u}{\partial x}=\frac{\partial v}{\partial y},
+\tag{1.92}\label{eq:1.92}
+\end{equation}
+\begin{equation}
+\frac{\partial u}{\partial y}=-\frac{\partial v}{\partial x}.
+\tag{1.93}\label{eq:1.93}
+\end{equation}
+因此，在开集上解析的函数必满足柯西--黎曼方程；反过来，若 $u,v$ 在所讨论的开集内具有连续一阶偏导数，且满足式~\eqref{eq:1.92}—\eqref{eq:1.93}，则 $f=u+iv$ 在该开集内解析。
+只在某一个点满足这两式不足以断言邻域解析：例如 $f(z)=z\overline z=|z|^2$ 在原点满足柯西--黎曼方程，但在原点的任何邻域都不解析。
+这一区别也可参见 P. Morse 与 H. Feshbach 的 \emph{Methods of Theoretical Physics}（2005），第 4.2 节。
+
+如果函数在点 $z$ 的邻域内解析，它不仅具有一阶导数，而且具有任意阶导数。因此，可以利用以该点为中心的泰勒级数表征它，因为那里各阶导数都存在。有些函数在特定点不解析。例如，$f(z)=\sqrt z$ 在 $z=0$ 处导数不存在（或发散）；$f(z)=\log z$ 在 $z=0$ 处也是如此。这些奇点称作\emph{支点}，与\emph{极点}有所不同。
+
+复积分也更加复杂：在复平面上，两点之间可用无穷多条不同的路径连接，而实直线上只有一条直线段。在这种潜在的复杂性中，解析函数再次提供了秩序。
+
+考虑复平面上的一条闭合围道：它由从 $z_1$ 到 $z_2$ 的一条任意路径，以及从 $z_2$ 返回 $z_1$ 的另一条不同路径组成。如果 $z_1$ 到 $z_2$ 的积分与路径无关，那么两条路径合成的闭合围道 $C$ 上的积分必为零。把围道积分分为实部和虚部：
+\begin{equation}
+\begin{split}
+\oint_Cf(z)\,\dd z
+&=\oint_C(u+iv)(\dd x+i\,\dd y)\\
+&=\oint_C(u\,\dd x-v\,\dd y)
++i\oint_C(v\,\dd x+u\,\dd y).
+\end{split}
+\tag{1.94}\label{eq:1.94}
+\end{equation}
+对于围道 $C$ 所围区域 $D$，分别对上式应用格林定理，得到
+\begin{equation}
+\oint_Cf(z)\,\dd z
+=-\iint_D\left(\frac{\partial v}{\partial x}
++\frac{\partial u}{\partial y}\right)\dd x\,\dd y
++i\iint_D\left(\frac{\partial u}{\partial x}
+-\frac{\partial v}{\partial y}\right)\dd x\,\dd y .
+\tag{1.95}\label{eq:1.95}
+\end{equation}
+由柯西--黎曼方程，两项积分果然都为零。因此，在 $f$ 于所围区域及其边界的邻域内解析、且边界足够规则时，积分为零。
+这里不能把结论扩展为「只要 $f$ 在曲线附近解析，任意闭合围道积分便为零」：
+例如 $f(z)=1/z$ 在单位圆附近解析，但 $\oint_{|z|=1}f(z)\,\dd z=2\pi i$，
+因为原点位于内部却不是解析点。
+
+原书将格林定理所要求的偏导连续性称为比解析性更强的条件，这一理由不准确：
+全纯函数自动具有连续偏导数，事实上还具有任意阶导数。
+对上述格林定理证明，需要另外明确的是围道正则性和函数在闭区域邻域内的解析性。
+一般形式的\emph{柯西定理}可在适当的同伦或同调条件下推广到更广泛的闭曲线；
+这里先叙述简单闭围道的常用版本。
+
+\medskip
+\noindent\textbf{定理 1.3（柯西定理）}\quad
+设 $C$ 为分段光滑的简单闭围道，$f$ 在 $C$ 及其所围闭区域的一个开邻域内解析，则
+\begin{equation}
+\oint_Cf(z)\,\dd z=0.
+\tag{1.96}\label{eq:1.96}
+\end{equation}
+反向的相关结论是\emph{莫雷拉定理}：若 $f$ 在开区域 $\Omega$ 上连续，
+且沿 $\Omega$ 内每个闭三角形边界的积分均为零，则 $f$ 在 $\Omega$ 上解析。
+原书只提到「某条闭合围道的积分为零」，漏掉了对所有三角形的要求和连续性前提。
+甚至「沿所有闭合围道积分为零」若没有连续性条件也不足以推出解析性。
+
+作为例子，注意解析函数的实部（或虚部）未必解析。取单位圆上的实函数 $x=\operatorname{Re}z$，则
+\begin{equation}
+\begin{split}
+\oint_{|z|=1}x\,\dd z
+&=i\int_0^{2\pi}\e^{i\theta}\cos\theta\,\dd\theta\\
+&=-\int_0^{2\pi}\sin\theta\cos\theta\,\dd\theta
++i\int_0^{2\pi}\cos^2\theta\,\dd\theta\\
+&=i\pi\ne0.
+\end{split}
+\tag{1.97}\label{eq:1.97}
+\end{equation}
+当然，我们更关注在闭合围道内部的\emph{亚纯函数}：除有限或离散的孤立极点外，这些函数都是解析的。例如，设 $f$ 在 $C$ 内恰有一个极点。如果想继续使用柯西定理，就可以把围道 $C$ 变形为绕开极点的新围道 $C'$，从而得到一个排除极点的新区域 $D'$。本书将大量使用这类变形，既用于处理极点，也用于处理支点。
+
+然而，后文学习留数定理时，我们会看到，即使不简单地把极点排除在外，也能得到有趣的结论。先看\emph{柯西积分公式}。
+
+\medskip
+\noindent\textbf{定理 1.4（柯西积分公式）}\quad
+设 $C$ 为逆时针定向的分段光滑简单闭围道，
+$f$ 在 $C$ 及其所围闭区域的一个开邻域内解析，复数 $a$ 位于 $C$ 内部，则
+\begin{equation}
+f(a)=\frac{1}{2\pi i}\oint_C\frac{f(z)}{z-a}\,\dd z.
+\tag{1.98}\label{eq:1.98}
+\end{equation}
+为了理解它，取充分小的 $\varepsilon>0$，将 $C$ 与绕 $a$ 的逆时针小圆之间的区域应用柯西定理，
+使两个边界积分相等。将小圆参数化为 $z=a+\varepsilon\e^{i\theta}$，于是
+\begin{equation}
+\oint_C\frac{f(z)}{z-a}\,\dd z
+=i\int_0^{2\pi}f(a+\varepsilon\e^{i\theta})\,\dd\theta.
+\tag{1.99}\label{eq:1.99}
+\end{equation}
+由于 $f$ 在围道内部、特别是在 $a$ 附近解析，可令 $\varepsilon\to0$ 来计算该积分。
+
+利用柯西积分公式与柯西定理，还能够推导出许多有趣且有用的结论，例如\emph{辐角原理}。
+
+\medskip
+\noindent\textbf{定理 1.5（辐角原理）}\quad
+设 $C$ 为逆时针定向的分段光滑简单闭围道，$f$ 在包含 $C$ 及其内部的开集上亚纯且不恒为零；
+$f$ 在 $C$ 上既没有零点也没有极点。若内部的零点与极点数分别为 $N_z,N_p$
+（均按重数计算），则
+\begin{equation}
+\frac{1}{2\pi i}\oint_C\frac{f'(z)}{f(z)}\,\dd z
+=N_z-N_p.
+\tag{1.100}\label{eq:1.100}
+\end{equation}
+要说明这一结论，先考虑特殊的函数
+\begin{equation}
+f(z)=(z-z_0)^{N_z}(z-z_1)^{-N_p}g(z),
+\tag{1.101}\label{eq:1.101}
+\end{equation}
+其中 $g$ 在 $C$ 上及其内部解析且没有零点。由此
+\begin{equation}
+\frac{f'(z)}{f(z)}
+=\frac{N_z}{z-z_0}-\frac{N_p}{z-z_1}
++\frac{g'(z)}{g(z)}.
+\tag{1.102}\label{eq:1.102}
+\end{equation}
+对上式最后一项应用柯西定理，对前两项应用柯西积分公式，即得到辐角原理。零点和极点互不相同的情形可以类似处理。
+
+辐角原理可以用来证明\emph{儒歇定理}。其表述如下：
+
+\medskip
+\noindent\textbf{定理 1.6（儒歇定理）}\quad
+设 $C$ 为分段光滑简单闭围道，$f,g$ 在包含 $C$ 及其内部的开集上解析。
+若在 $C$ 上处处满足 $|g(z)|<|f(z)|$，则 $f$ 与 $f+g$ 在 $C$ 内部具有相同数目的零点（按重数计）。
+
+我们不在此证明儒歇定理，但可以展示其用法。例如，函数
+\[
+h(z)=z^8+15z^4+7z+1
+\]
+在 $|z|<2$ 内恰有八个根。事实上，取 $f(z)=z^8$、$g(z)=15z^4+7z+1$。当 $|z|=2$ 时，
+\[
+|f(z)|=2^8=256,
+\qquad
+|g(z)|\le15\cdot2^4+7\cdot2+1=255.
+\]
+于是 $|g(z)|<|f(z)|$，而 $z^8$ 在 $|z|<2$ 内显然具有八个零点（计入重数）。因此，根据儒歇定理，$h$ 在该圆盘内也有八个根。

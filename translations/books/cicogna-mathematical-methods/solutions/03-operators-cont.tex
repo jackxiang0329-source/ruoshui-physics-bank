@@ -1,0 +1,234 @@
+\section*{第 3.2.2 节：习题 3.63—3.65 的解答}
+
+\Sol{3.63}
+（1a）由于
+$\mathcal F[\sin(nx)/(\pi x)]=\mathbf1_{(-n,n)}$，所以
+\[
+\widehat{T_nf}=\mathbf1_{[-n,n]}\widehat f,\qquad
+\|(T_n-I)f\|_2^2=\frac1{2\pi}\int_{|\omega|>n}|\widehat f(\omega)|^2\,d\omega
+\longrightarrow0.
+\]
+故 $T_n\to I$ \emph{强算子}收敛（也弱收敛），但
+$\|T_n-I\|=1$ 对每个有限 $n$ 成立，故并非算子范数收敛。
+它是核 $g_n=\sin(nx)/(\pi x)\to\delta$ 的合适算子版本；对任意施瓦茨测试函数，可由傅里叶变换中的截断和控制收敛验证该分布极限。
+（1b）高通滤波器为
+$S_n=I-T_n$，即
+\[
+\boxed{\widehat{S_nf}=\mathbf1_{\{|\omega|\ge n\}}\widehat f}.
+\]
+当 $n\to\infty$，$S_n\to0$ 强、弱算子收敛；但
+$\|S_n\|=1$，不在算子范数下收敛。
+（2）直接傅里叶变换得到
+\[
+\mathcal F\left[\frac{a}{a^2+x^2}\right](\omega)
+=\pi e^{-a|\omega|}.
+\]
+所以对任意 $f\in L^2$，
+\[
+\boxed{\widehat{T_af}=\pi e^{-a|\omega|}\widehat f,\qquad
+T_a\longrightarrow\pi I\quad\text{强算子}}.
+\]
+然而 $\|T_a-\pi I\|=\pi$ 对所有 $a>0$，并非范数收敛。
+\textbf{归一化核验：}本题原核积分为 $\pi$，
+$[a/(a^2+x^2)]\to\pi\delta$ 于 $\mathcal S'$；真正趋于 $\delta$ 的核是
+$a/[\pi(a^2+x^2)]$，它诱导的算子强收敛到 $I$。
+相似的单位质量的高斯核与指数核都可产生强收敛到 $I$ 的卷积算子；除非另有一致频谱上界，通常不是范数收敛。
+
+\Sol{3.64}
+（1）令 $T$ 为缓增分布，特征方程
+$(\sin x-\lambda)T=0$。若 $\lambda\notin[-1,1]$，实轴没有零点，故 $T=0$。
+当 $-1<\lambda<1$，实零点 $x_j$ 均为简单零点，所以
+\[
+\boxed{T=\sum_{\sin x_j=\lambda}c_j\delta(x-x_j)}.
+\]
+当 $\lambda=\pm1$，各实零点为二阶零点，故除 $\delta$ 外还允许一阶导数：
+\[
+\boxed{T=\sum_{\sin x_j=\pm1}
+[c_j\delta(x-x_j)+d_j\delta'(x-x_j)]}.
+\]
+为成为缓增分布，系数应满足相应的至多多项式增长约束。
+因此广义特征值集合恰为 $[-1,1]$；在 $L^2(\R)$ 中任一水平集零测度，故没有非零特征向量。
+（2a）$\mathcal F[f(x-1)]=e^{i\omega}\widehat f(\omega)$。
+若 $\lambda\ne0$ 且 $|\lambda|=1$，写 $\lambda=e^{i\vartheta}$，
+则 $(e^{i\omega}-\lambda)\widehat f=0$，
+$\operatorname{supp}\widehat f\subset\{\vartheta+2\pi k:k\in\mathbb Z\}$。
+根均为简单根，故
+\[
+\boxed{\widehat f(\omega)=
+\sum_{k\in\mathbb Z}c_k\delta(\omega-\vartheta-2\pi k)}.
+\]
+其逆变换为相差相位 $e^{-i\vartheta x}$ 的周期分布；
+若 $\lambda=1$，则是任意周期 $1$ 的缓增分布。
+若 $|\lambda|\ne1$，则只有零解。移位算子在 $L^2$ 中无非零特征向量。
+（2b）更一般地，若 $f(x-\tau)=f(x)$，
+$\tau>0$，则
+\[
+\boxed{\widehat f(\omega)=2\pi
+\sum_{k\in\mathbb Z}c_k\,
+\delta\!\left(\omega-\frac{2\pi k}{\tau}\right)},
+\quad
+f(x)=\sum_{k\in\mathbb Z}c_k e^{-2\pi ikx/\tau}.
+\]
+对通常周期函数，这是傅里叶系数展开；对周期缓增分布，系数可有多项式增长，等式按分布意义成立。
+
+\Sol{3.65}
+（1）$\widehat T$ 是乘子
+$\boxed{m(\omega)=1-e^{i\omega}}$，其伴随 $T^\dagger$ 对应
+$\overline m=1-e^{-i\omega}$。若 $Tf_0=T^\dagger f_0$，
+则 $\sin\omega\,\widehat f_0=0$；实零点为离散集合，因此
+$\boxed{f_0=0}$ 是唯一 $L^2$ 解。
+（2）若 $m(\omega)=\lambda$，相应零点集合在实轴至多离散，故没有非零 $L^2$ 特征向量。在 $\mathcal S'$ 中，所有
+$\lambda=1-e^{i\vartheta}$（$\vartheta\in\R$）都有非零广义特征分布
+$\widehat f=\sum_k c_k\delta(\omega-\vartheta-2\pi k)$；圆周
+$\{1-e^{i\vartheta}\}$ 以外没有广义特征值。
+（3）$m=0$ 仅在 $\omega=2\pi k$，故
+$\boxed{\ker_{L^2}T=\{0\}}$。
+精确值域为
+\[
+\boxed{\operatorname{Ran}T=
+\left\{g\in L^2:
+\frac{\widehat g(\omega)}{1-e^{i\omega}}\in L^2(\R)\right\}}.
+\]
+因为 $m\ne0$ 几乎处处，$\overline{\operatorname{Ran}T}=L^2$；
+但在每个 $2\pi k$ 邻域 $m$ 趋零，逆乘子不有界，故值域不是整个空间。
+在缓增分布中 $\ker T$ 为所有周期 $1$ 的缓增分布。
+（4）对 $T_{\alpha,\beta}f=\alpha f(x)+\beta f(x-1)$，乘子
+$m_{\alpha,\beta}=\alpha+\beta e^{i\omega}$，伴随乘子为其共轭。
+若 $\beta\ne0$，乘子任何水平集都为离散集合，故没有非零 $L^2$ 特征向量；
+缓增分布的广义特征值是圆周
+$\{\alpha+\beta e^{i\vartheta}:\vartheta\in\R\}$。
+其 $L^2$ 核为 $\{0\}$；当 $|\alpha|\ne|\beta|$ 时
+$\inf|m|=||\alpha|-|\beta||>0$，故值域是整个 $L^2$；
+当 $|\alpha|=|\beta|\ne0$ 时，值域稠密但不满。
+若 $\beta=0,\alpha\ne0$，算子为 $\alpha I$，所有非零向量都是特征值 $\alpha$ 的特征向量，值域为全空间；若 $\alpha=\beta=0$，核为全空间、值域为 $\{0\}$。
+另外 $T_{\alpha,\beta}f=T_{\alpha,\beta}^\dagger f$ 在 $\beta\ne0$ 时仅有零 $L^2$ 解；当 $\beta=0$ 且 $\alpha\in\R$ 时任意 $f$ 均满足，非实 $\alpha$ 则仅零解。
+
+\Sol{3.66}
+（1）由原书正号傅里叶约定，
+\[
+\widehat a(\omega)=\frac1{1-i\omega},\qquad
+\widehat b(\omega)=\frac2{1+\omega^2}.
+\]
+若 $b=G*a$，则
+\[
+\boxed{\widehat G=\frac{\widehat b}{\widehat a}
+=\frac2{1+i\omega}},\qquad
+\boxed{G(t)=2\theta(-t)e^t}.
+\]
+因为 $\widehat a$ 在整个实轴上非零，频域比值几乎处处唯一；它属于 $L^2$，逆变换属于 $L^1\cap L^2$，因此满足题定存在性与唯一性。
+（2）$\widehat T$ 是乘法算子
+$\boxed{\widehat{Tf}(\omega)=2(1+i\omega)^{-1}\widehat f(\omega)}$，
+\[
+\boxed{\|T\|=\operatorname*{ess\,sup}_{\omega\in\R}
+\left|\frac{2}{1+i\omega}\right|=2}.
+\]
+这里乘子模为 $2/\sqrt{1+\omega^2}$，在原点
+连续达到最大值；原点任何邻域都有正测度的点使模
+任意接近 $2$，故本性上确界仍确为 $2$，不是仅凭
+一个零测度点作推断。
+若 $Tf=\lambda f$，则
+$[2/(1+i\omega)-\lambda]\widehat f=0$。
+给定 $\lambda$，乘子水平集至多一个实频率点，零测度，故在 $L^2(\R)$ 中只有零解：\emph{没有非零特征向量}。
+（3）对平移不变卷积系统，一个输入—输出对在 $\widehat a\ne0$ 几乎处处时可逐频率求出唯一乘子 $\widehat G$。如果 $\widehat a$ 在正测度集合上为零，则这些频率的 $\widehat G$ 不受该实验约束；若 $\widehat b$ 在同一集合不为零，则甚至不存在这样的 $G$。下一题列出这些情形。
+
+\Sol{3.67}
+在以下（1）中，除注明外，先要求 $G\in L^2$，即 $\widehat G\in L^2$；傅里叶乘积成立时解由
+$\widehat G=\widehat b/\widehat a$ 在 $\widehat a\ne0$ 的地方确定。
+（a）$\widehat a=2/(1+\omega^2)$，
+$\widehat b=1/(1-i\omega)$，故必须
+\[
+\widehat G=\frac{1+i\omega}{2}.
+\]
+它不属于 $L^2$，\emph{不存在} $L^2$ 格林函数；
+但在 $\mathcal S'$ 中有唯一解
+$\boxed{G=(\delta-\delta')/2}$。
+（b）$\widehat a=\pi\mathbf1_{(-1,1)}$，$\widehat b=0$。
+因此可任取 $\widehat G\in L^2$ 支撑于
+$\R\setminus(-1,1)$，解不唯一。
+（c）$\widehat a=\pi\mathbf1_{(-2,2)}$，
+$\widehat b=\pi\mathbf1_{(-1,1)}$。要求 $\widehat G=1$ 于 $(-1,1)$、在 $1<|\omega|<2$ 为零，而 $|\omega|>2$ 可任取 $L^2$ 函数。
+存在无穷多 $L^2$ 格林函数，例如
+$\boxed{G(t)=\sin t/(\pi t)}$。
+（d）$\widehat a=\pi\mathbf1_{(-1,1)}$，
+$\widehat b=\pi\mathbf1_{(-2,2)}$。
+在 $1<|\omega|<2$，输入频谱为零但输出不为零，故\emph{没有}这样的卷积格林函数。
+（e）记 $a(t)=e^{-|t|}\operatorname{sgn}t$，则
+$\widehat a=2i\omega/(1+\omega^2)$；
+$\widehat b=4i\sin\omega/(1+\omega^2)$。
+在 $\omega\ne0$ 的比值为 $2\sin\omega/\omega$，
+零点可以连续延拓，故唯一 $L^2$ 解为
+$\boxed{G=\mathbf1_{(-1,1)}}$。
+（f）同一输入、但
+$\widehat b=4\cos\omega/(1+\omega^2)$。
+比值在零点附近为
+$2\cos\omega/(i\omega)$，不在 $L^2$，
+所以没有 $L^2$ 格林函数。在 $\mathcal S'$ 中，可取
+$\widehat G=-2i\cos\omega\,\operatorname{PV}(1/\omega)$，
+并可再加任意 $C\delta(\omega)$；分布解不唯一。
+（g）$\widehat a=2\sin\omega/\omega$，
+$\widehat b=4i\sin\omega/(1+\omega^2)$。
+在除离散非零点以外的频域，
+$\widehat G=2i\omega/(1+\omega^2)$。
+零点构成零测集，故唯一 $L^2$ 解为
+$\boxed{G(t)=e^{-|t|}\operatorname{sgn}t}$。
+（h）$\widehat a=2\sin\omega/\omega$，$\widehat b=0$；
+因 $\widehat a\ne0$ 几乎处处，唯一 $L^2$ 解为
+$\boxed{G=0}$。
+但若允许缓增分布 $\widehat G$ 集中在
+$\omega=k\pi$（$k\in\mathbb Z\setminus\{0\}$）的零点上，会出现非零分布解。因此应明确函数空间。
+（2）$\widehat a=-i\omega$。
+对于 $b=\delta(t+1)-\delta(t-1)$，
+$\widehat b=e^{-i\omega}-e^{i\omega}=-2i\sin\omega$，故
+$\widehat G=2\sin\omega/\omega$，其唯一 $L^2$ 逆变换是
+$\boxed{G=\mathbf1_{(-1,1)}}$。
+对于加号 $b=\delta(t+1)+\delta(t-1)$，
+$\widehat b=2\cos\omega$，形式商为
+$2i\cos\omega/\omega$，它不在 $L^2$；可在
+$\mathcal S'$ 中取
+$\widehat G=2i\cos\omega\,\operatorname{PV}(1/\omega)+C\delta(\omega)$，
+因 $\omega\delta=0$ 而存在非唯一性。
+说明：这里讨论的是分布输入对应的卷积方程，不能未经额外定义就把任意两个缓增分布相乘。
+
+\Sol{3.68}
+（1）Young 不等式给出
+\[
+\boxed{\|b\|_2=\|G*a\|_2\le\|G\|_1\|a\|_2}.
+\]
+因此任意 $a\in L^2$ 均有 $b\in L^2$。
+（2）$\mathcal F[G*a]=\widehat G\,\widehat a$，故
+$\boxed{\widehat T=M_{\widehat G}}$。
+由 $G\in L^1$，
+$\|\widehat G\|_\infty\le\|G\|_1$；实际上有严格的精确等式
+\[
+\boxed{\|T\|=\operatorname*{ess\,sup}_{\omega\in\R}
+|\widehat G(\omega)|}.
+\]
+上界由普朗歇雷尔和乘法算子估计得到；
+要证下界，设本性上确界为 $M$，对任意
+$\epsilon>0$，集合
+$E_\epsilon=\{\omega:|\widehat G(\omega)|>M-\epsilon\}$
+有正测度；可从中取有限正测度的可测子集 $E$，
+并令归一化输入满足
+$\widehat a=\mathbf1_E/\sqrt{|E|}$（按酉傅里叶标度
+等价地归一化），则
+$\|Ta\|_2/\|a\|_2\ge M-\epsilon$。
+令 $\epsilon\downarrow0$，得到精确的算子范数；
+这一步确保不是只求一个可能偏大的Young上界。
+（3）因此
+\[
+\|b-\widetilde b\|_2
+\le\|\widehat G\|_\infty\|a-\widetilde a\|_2
+< C\varepsilon
+\]
+可取 $C=\|\widehat G\|_\infty$（若 $C=0$ 则输出差恒零），或统一取 $C=\|G\|_1$。
+（4）即使没有 $G\in L^1$，只要有
+$\widehat G\in L^\infty$，就可以直接定义
+$Tf=\mathcal F^{-1}(\widehat G\,\widehat f)$
+为 $L^2$ 上有界算子；（1）—（3）的乘子形式与估计仍然成立，常数可取
+$C=\|\widehat G\|_\infty$。此时 $G$ 可能仅是缓增分布，不必是普通可积函数。
+（5）若 $\widehat G$ 可测、有限几乎处处但本性无界，则其最大乘法算子通常只能定义在
+\[
+\boxed{D(T)=\{f\in L^2:\widehat G\,\widehat f\in L^2\}},
+\]
+它稠密、闭，但不是定义在全体 $L^2$ 上的有界算子；不存在适用于任意输入的统一常数 $C$。
+若乘子在正测度集合上根本未定义或有真正的非函数型奇性，还须先指定分布乘法或另外的算子实现，不能自动套用上述结论。

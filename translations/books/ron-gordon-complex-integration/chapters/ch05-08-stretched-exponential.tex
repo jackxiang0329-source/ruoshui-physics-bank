@@ -1,0 +1,162 @@
+% Source PDF pp.201–205, printed pp.185–189. Equations (5.191)–(5.208).
+\subsection*{伸缩指数函数的历险}
+
+计算拉普拉斯逆变换
+\begin{equation}
+f(t)=\frac1{2\pi i}\int_{\tau_0-i\infty}^{\tau_0+i\infty}
+s^{-(1+a)}e^{-s^a}e^{st}\,\dd s,\qquad 0<a<1.
+\tag{5.191}\label{eq:5.191}
+\end{equation}
+作者提醒，这个例子需要对发散积分采取一种非常规、但可以由解析延拓和减去奇异项解释的做法。考虑沿图~\ref{fig:gordon-ch5-bromwich-branch} 的围道
+\begin{equation}
+\oint_Cz^{-(1+a)}e^{-z^a}e^{zt}\,\dd z.
+\tag{5.192}\label{eq:5.192}
+\end{equation}
+大圆两段在适当极限中消失，而竖直段是目标逆变换的 $2\pi i$ 倍。负实轴上、下两侧为
+\begin{equation}
+\int_{\gamma_3}z^{-(1+a)}e^{-z^a}e^{zt}\,\dd z
+=e^{i\pi}\int_\infty^{\varepsilon_R}
+e^{-i\pi(1+a)}x^{-(1+a)}
+e^{-e^{i\pi a}x^a}e^{-xt}\,\dd x;
+\tag{5.193}\label{eq:5.193}
+\end{equation}
+\begin{equation}
+\int_{\gamma_5}z^{-(1+a)}e^{-z^a}e^{zt}\,\dd z
+=e^{-i\pi}\int_{\varepsilon_R}^\infty
+e^{i\pi(1+a)}x^{-(1+a)}
+e^{-e^{-i\pi a}x^a}e^{-xt}\,\dd x.
+\tag{5.194}\label{eq:5.194}
+\end{equation}
+绕原点的小圆为
+\begin{equation}
+\int_{\gamma_4}z^{-(1+a)}e^{-z^a}e^{zt}\,\dd z
+=i\varepsilon_R^{-a}\int_\pi^{-\pi}
+e^{-ia\phi}e^{-\varepsilon_R^ae^{ia\phi}}
+e^{t\varepsilon_Re^{i\phi}}\,\dd\phi.
+\tag{5.195}\label{eq:5.195}
+\end{equation}
+将两个指数展开，利用 $0<a<1$ 保留非消失项：
+\begin{equation}
+\int_{\gamma_4}z^{-(1+a)}e^{-z^a}e^{zt}\,\dd z
+=-\frac{2i\sin(\pi a)}{a}\varepsilon_R^{-a}
++2\pi i+o(1).
+\tag{5.196}\label{eq:5.196}
+\end{equation}
+两侧支割线相加：
+\begin{equation}
+\int_{\gamma_3+\gamma_5}z^{-(1+a)}e^{-z^a}e^{zt}\,\dd z
+=2i\operatorname{Im}\!\left[
+e^{i\pi a}\int_{\varepsilon_R}^\infty
+x^{-(1+a)}e^{-e^{-i\pi a}x^a}e^{-xt}\,\dd x\right].
+\tag{5.197}\label{eq:5.197}
+\end{equation}
+设 $u=xt$，得到
+\begin{equation}
+\int_{\gamma_3+\gamma_5}z^{-(1+a)}e^{-z^a}e^{zt}\,\dd z
+=2it^a\operatorname{Im}\!\left[
+e^{i\pi a}\int_{\varepsilon_Rt}^\infty
+u^{-(1+a)}e^{-u}e^{-e^{-i\pi a}t^{-a}u^a}\,\dd u\right].
+\tag{5.198}\label{eq:5.198}
+\end{equation}
+为分离端点发散，先将最后一个指数展开至一次：
+\begin{equation}
+\begin{aligned}
+\int_{\varepsilon_Rt}^\infty
+u^{-(1+a)}e^{-u}e^{-e^{-i\pi a}t^{-a}u^a}\,\dd u
+&=\int_{\varepsilon_Rt}^\infty u^{-(1+a)}e^{-u}\,\dd u\\
+&\quad-e^{-i\pi a}t^{-a}
+\int_{\varepsilon_Rt}^\infty\frac{e^{-u}}u\,\dd u+\cdots.
+\end{aligned}
+\tag{5.199}\label{eq:5.199}
+\end{equation}
+第一项可以借加减同一个奇异积分进行形式分解：
+\begin{equation}
+\int_{\varepsilon_Rt}^\infty u^{-(1+a)}e^{-u}\,\dd u
+=\int_0^\infty u^{-(1+a)}e^{-u}\,\dd u
+-\int_0^{\varepsilon_Rt}u^{-(1+a)}e^{-u}\,\dd u.
+\tag{5.200}\label{eq:5.200}
+\end{equation}
+第一个积分在通常反常积分意义下\emph{不收敛}，但解析延拓的伽马函数给出
+\begin{equation}
+\Gamma(-a)=-\frac{\pi}{\sin(\pi a)\Gamma(1+a)}.
+\tag{5.201}\label{eq:5.201}
+\end{equation}
+\noindent{\footnotesize\textbf{严格性说明：}源书把此式写作 $\int_0^\infty u^{-(1+a)}e^{-u}\dd u=\Gamma(-a)$；左侧普通积分实际上正向发散，不可能等于负数。这里用独立的解析延拓记号 $\Gamma(-a)$ 表示有限部分，不能误读为未正则化的积分。\par}
+将截断端点展开并保留奇异部分：
+\begin{equation}
+\int_{\varepsilon_Rt}^\infty u^{-(1+a)}e^{-u}\,\dd u
+=\Gamma(-a)+\frac{t^{-a}\varepsilon_R^{-a}}a+o(1).
+\tag{5.202}\label{eq:5.202}
+\end{equation}
+第二项与 $e^{-i\pi a}$ 相乘后是实数，因而在 (5.198) 的虚部中不贡献。将两个泰勒项减去再加回，可写成有限收敛积分加显式发散项：
+\begin{equation}
+\begin{aligned}
+\int_{\gamma_3+\gamma_5}z^{-(1+a)}e^{-z^a}e^{zt}\,\dd z
+&=\frac{2i\sin(\pi a)}{a}\varepsilon_R^{-a}
+-\frac{2\pi i\,t^a}{\Gamma(1+a)}\\
+&\quad+2it^a\operatorname{Im}\!\left[
+e^{i\pi a}\int_0^\infty
+\frac{e^{-u}}{u^{1+a}}
+\bigl(e^{-e^{-i\pi a}t^{-a}u^a}
+-1+e^{-i\pi a}t^{-a}u^a\bigr)\,\dd u\right].
+\end{aligned}
+\tag{5.203}\label{eq:5.203}
+\end{equation}
+与 (5.196) 相加后，$\varepsilon_R^{-a}$ 项恰好抵消。利用柯西定理，得到
+\begin{equation}
+\begin{aligned}
+f(t)&=\frac{t^a}{\Gamma(1+a)}-1\\
+&\quad+\frac{t^a}{\pi}\operatorname{Im}\!\left[
+e^{i\pi a}\int_0^\infty
+\frac{e^{-u}}{u^{1+a}}
+\bigl(e^{-e^{-i\pi a}t^{-a}u^a}
+-1+e^{-i\pi a}t^{-a}u^a\bigr)\,\dd u\right].
+\end{aligned}
+\tag{5.204}\label{eq:5.204}
+\end{equation}
+该表示虽复杂，却有利于进一步化简。取 $a=1/2$：
+\begin{equation}
+\begin{aligned}
+\mathcal L^{-1}[s^{-3/2}e^{-\sqrt s}](t)
+&=\frac{\sqrt t}{\Gamma(3/2)}-1\\
+&\quad+\frac{\sqrt t}{\pi}\operatorname{Im}\!\left[
+i\int_0^\infty\frac{e^{-u}}{u^{3/2}}
+\bigl(e^{it^{-1/2}\sqrt u}-1-it^{-1/2}\sqrt u\bigr)\,\dd u\right].
+\end{aligned}
+\tag{5.205}\label{eq:5.205}
+\end{equation}
+令 $u=x^2$，取实部后可表达为高斯函数乘 sinc 平方的积分：
+\begin{equation}
+\operatorname{Im}\!\left[
+i\int_0^\infty\frac{e^{-u}}{u^{3/2}}
+\bigl(e^{it^{-1/2}\sqrt u}-1-it^{-1/2}\sqrt u\bigr)\,\dd u\right]
+=-2\int_{-\infty}^{\infty}
+e^{-x^2}\frac{\sin^2(\beta x)}{x^2}\,\dd x,
+\quad\beta=\frac{1}{2\sqrt t}.
+\tag{5.206}\label{eq:5.206}
+\end{equation}
+\noindent{\footnotesize\textbf{数学核验提示：}原印式~\eqref{eq:5.206} 的右侧为正号，但 $\operatorname{Im}[i(e^{2i\beta x}-1-2i\beta x)]=\cos(2\beta x)-1=-2\sin^2(\beta x)$，换元之后应为负号。译稿修正为负号，并独立核对最终反演式~\eqref{eq:5.208}。\par}
+采用傅里叶变换与帕塞瓦尔等式，
+\begin{equation}
+\begin{aligned}
+2\int_{-\infty}^{\infty}e^{-x^2}
+\frac{\sin^2(\beta x)}{x^2}\,\dd x
+&=2\sqrt\pi\,\beta\int_0^{2\beta}
+e^{-k^2/4}\left(1-\frac{k}{2\beta}\right)\dd k\\
+&=2\pi\beta\,\operatorname{erf}(\beta)
+-2\sqrt\pi(1-e^{-\beta^2}).
+\end{aligned}
+\tag{5.207}\label{eq:5.207}
+\end{equation}
+整理后得到
+\begin{equation}
+\boxed{\displaystyle
+\mathcal L^{-1}\!\left[s^{-3/2}e^{-\sqrt s}\right](t)
+=\frac{2}{\sqrt\pi}\sqrt t\,e^{-1/(4t)}
+-\operatorname{erfc}\!\left(\frac1{2\sqrt t}\right)}.
+\tag{5.208}\label{eq:5.208}
+\end{equation}
+这是一个可以直接检验的结果：因为
+$\mathcal L^{-1}[e^{-\sqrt s}/s](t)
+=\operatorname{erfc}(1/(2\sqrt t))$，
+对它作适当的分数阶积分（或先对参数积分）可独立推出 (5.208)。

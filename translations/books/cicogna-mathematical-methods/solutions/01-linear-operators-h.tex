@@ -1,0 +1,146 @@
+\section*{其他问题：习题 1.112—1.121 的解答}
+\Sol{1.112}
+（1）若 $x\in V^\perp$、$v\in V$，则
+$\langle v,T^*x\rangle=\langle Tv,x\rangle=0$，因 $Tv\in V$，故 $T^*x\in V^\perp$。
+（2）例如 $T=\begin{psmallmatrix}1&1\\0&2\end{psmallmatrix}$，$e_1$ 为特征值 $1$ 的特征向量，而
+$T^*e_1=(1,1)^{\mathsf T}$ 并非其倍数。
+（3a）若 $T$ 正规，则 $T-\lambda I$ 亦正规，且
+$\norm{(T^*-\overline\lambda I)v}
+=\norm{(T-\lambda I)v}=0$；所以 $T^*v=\overline\lambda v$。
+（3b）若 $Tv=\lambda v$、$Tw=\mu w$，$\lambda\ne\mu$，则由伴随关系
+$\langle w,Tv\rangle=\langle T^*w,v\rangle$ 推出
+$(\lambda-\mu)\langle w,v\rangle=0$，故正交。
+（4）在完整标准正交特征基下 $T$ 对角，$T^*$ 的特征值为 $\overline{\lambda_n}$；于是自伴当且仅当 $\lambda_n\in\R$，酉当且仅当 $|\lambda_n|=1$ 对所有 $n$ 成立。
+
+\Sol{1.113}
+（1）对有限线性组合 $x=\sum_{k=1}^N a_ke_k$，若 $Te_k=v_k$，则
+$\norm{Tx}^2=\sum|a_k|^2=\norm x^2$。在 $T$ 连续、定义于全空间的前提下，可以把等距性质推广到全 $\Hil$；因 $\{v_k\}$ 完备，其闭值域为全空间，而等距算子的值域闭，所以 $T$ 满射、酉。
+\textbf{原印逆命题在无限维空间缺少连续性假设，严格反例：}
+取 $\Hil=\ell^2(\mathbb N)$ 且 $v_n=e_n$。
+令 $D=\operatorname{span}\{e_n:n\ge1\}$，
+取 $x_0=\sum_{n\ge1}2^{-n}e_n\notin D$。
+由哈梅尔基扩张可构造一个处处定义的
+\emph{不连续}线性泛函 $L:\Hil\to\mathbb C$，
+满足 $L|_D=0$、$L(x_0)=1$。
+定义 $Tx=x+L(x)e_1$。则
+$Te_n=e_n$ 对每个 $n$ 成立，故将完整标准正交基
+映为完整标准正交基；但
+$Tx_0=x_0+e_1\ne x_0$，且 $T$ 不保持内积，
+因此不是酉算子。事实上 $L(e_1)=0$ 导致
+$(I+e_1L)^{-1}=I-e_1L$，说明即使 $T$ 在全空间
+\emph{双射}也无法取代连续性。
+反之，只要假定 $T$ 有界或连续，有限支集稠密性使
+$T$ 与由 $e_n\mapsto v_n$ 唯一确定的酉算子相同，
+原书要证明的命题才成立。
+（2）$\sum_k\langle e_k,x\rangle v_k$ 在 $\Hil$ 中由帕塞瓦尔不等式收敛，在 $T$ 有界的前提下，其极限正是 $Tx$；
+若不加连续性条件，上述反例中取 $x=x_0$，
+该级数极限为 $x_0$，却有 $Tx_0=x_0+e_1$，
+故原印第（2）问的“极限为 $Tx$”也不能无条件成立。
+（3）对 1.16 的 $w_n=(\sum_{k=1}^ne_k-ne_{n+1})/\sqrt{n(n+1)}$，
+$T^*e_j=\sum_{n\ge1}\langle w_n,e_j\rangle e_n$，其中
+\[
+\langle w_n,e_j\rangle=
+\begin{cases}
+0,&n<j-1,\\
+-(j-1)/\sqrt{(j-1)j},&n=j-1,\ j\ge2,\\
+1/\sqrt{n(n+1)},&n\ge j.
+\end{cases}
+\]
+因此 $T^{-1}e_j=T^*e_j$ 正是这一显式平方可和级数（$j=1$ 时没有负项）。
+
+\Sol{1.114}
+（1）若 $P_1+P_2$ 是投影，则
+$(P_1+P_2)^2-(P_1+P_2)=P_1P_2+P_2P_1=0$。
+对 $x\in\operatorname{Ran}P_1$ 取内积，得
+$2\norm{P_2x}^2=0$，于是 $P_2P_1=0$，从而 $P_1P_2=0$。反之若 $P_1P_2=0$，二者互相正交，和是到 $H_1\oplus H_2$ 的正交投影。
+（2）若 $P_1P_2$ 是正交投影，必自伴，所以
+$P_1P_2=P_2P_1$；反之两个正交投影交换时乘积自伴且幂等，是到 $H_1\cap H_2$ 的正交投影。
+
+\Sol{1.115}
+（1）正交投影 $P$ 紧当且仅当 $\operatorname{Ran}P$ 有限维；若值域无限维，可在其中选取标准正交列，其像无收敛子列。
+（2）\emph{有界}且值域有限维的算子必紧，但仅有“值域有限维”不保证有界。例如在无限维希尔伯特空间上存在不连续线性泛函 $\ell$，算子 $Tx=\ell(x)e_1$ 值域一维却无界，因此不紧。若题目的“算子”约定为处处定义且有界的，则自然得到紧性。
+（3）若 $x_n\rightharpoonup x$，对任意 $y$，
+$\langle y,Bx_n\rangle=\langle B^*y,x_n\rangle\to\langle y,Bx\rangle$。
+若 $C$ 紧、$B$ 有界，$BC$ 将相对紧集有界连续映到相对紧集，故紧；$CB$ 将有界集先映成有界集再由 $C$ 映为相对紧集，也紧。
+
+\Sol{1.116}
+设 $P_nP_m=\delta_{nm}P_n$，相互正交。部分和 $T_N=\sum_{n=1}^N\lambda_nP_n$ 对尾段有
+\[
+\norm{\sum_{n=N+1}^{M}\lambda_nP_n}
+=\max_{N<n\le M:\,P_n\ne0}|\lambda_n|.
+\]
+若 $\lambda_n\to0$，该最大值趋零，故部分和在算子范数下柯西，从而范数收敛。若仅有 $\sup|\lambda_n|\le M_0$，对于固定 $x$，
+\[
+\norm{\sum_{n=N+1}^{M}\lambda_nP_nx}^2
+=\sum_{n=N+1}^{M}|\lambda_n|^2\norm{P_nx}^2
+\le M_0^2\sum_{n>N}\norm{P_nx}^2\to0
+\]
+（贝塞尔不等式），因此强收敛。不能从有界特征值直接推断范数收敛。
+
+\Sol{1.117}
+（1）形式 $\langle u,v\rangle_A=\langle u,Av\rangle$ 要成为整个 $\Hil$ 上的内积，必须 $A$ 具有全空间定义域、厄米对称性
+$\langle u,Av\rangle=\overline{\langle v,Au\rangle}$，以及严格正性
+$\langle u,Au\rangle>0$（$u\ne0$）。此类处处定义的正对称算子在自然的完备希尔伯特空间条件下由 黑林格—特普利茨定理（Hellinger--Toeplitz 定理）有界；若考虑无界 $A$，其形式只能在较小定义域中使用。
+（2）若 $0<A\le M I$，则 $\norm x_A^2=\langle x,Ax\rangle\le M\norm x^2$，所以原范数下柯西蕴含 $A$-范数下柯西。反命题需要额外的 $A\ge mI$（$m>0$）条件；否则可能不成立。例：$\Hil=\ell^2$，$Ae_n=n^{-1}e_n$，取 $x_N=\sum_{n=1}^Nn^{-1/2}e_n$，则 $x_N$ 在 $A$-范数下柯西，因为尾和 $\sum n^{-2}$ 收敛，但在原范数下不柯西，因为 $\sum n^{-1}$ 发散。
+若 $A$ 无界，原范数下柯西一般也不蕴含形式范数下柯西，且必须先限定在 $A$ 的合适形式域上。
+
+\Sol{1.118}
+（1）$T_a=I-2P_{(-\infty,a)}$，是自伴酉对合；$-1$ 特征子空间为 $L^2(-\infty,a)$，$+1$ 为 $L^2(a,\infty)$，均无限维。
+（2）对固定 $f$，
+$\norm{(T_a+I)f}^2=4\int_a^\infty|f(x)|^2\,dx\to0$，所以 $T_a$ 强收敛到 $-I$；但 $\norm{T_a+I}=2$，不范数收敛。
+（3）不失一般性设 $a<b$，则乘子 $T_aT_b$ 在 $(a,b)$ 为 $-1$、其他处为 $+1$，所以
+$T_aT_b=I-2P_{(a,b)}$。
+（4）$T_a,T_b$ 均是实值乘子，因而交换。将 $\R$ 分为 $(-\infty,\min\{a,b\})$、$(\min\{a,b\},\max\{a,b\})$、$(\max\{a,b\},\infty)$，在三个子空间各取标准正交完备系，合并后即为共同特征完备系。
+
+\Sol{1.119}
+（1）取 $v_n=e^{inx}$。$n=0$ 时 $Tv_0=v_0$，特征值为 $1$；$n\ne0$ 时
+\[
+Tv_n=\lambda_nv_n,\qquad
+\lambda_n=\frac{e^{in\pi}-1}{i\pi n}
+=\begin{cases}
+0,&n\text{ 非零偶数},\\
+2i/(\pi n),&n\text{ 奇数}.
+\end{cases}
+\]
+零特征值对应全部非零偶频，具有无限重数；每个奇数频特征值不重合；常数模态为特征值 $1$ 的向量。
+（2）若 $f$ 的傅里叶系数 $a_n$ 平方可和，则
+$\sum_{n\ne0}|a_n\lambda_n|
+\le(\sum|a_n|^2)^{1/2}(\sum|\lambda_n|^2)^{1/2}<\infty$，故 $Tf$ 的级数绝对一致收敛，有连续代表元。
+（3）$|\lambda_n|\to0$，所以截断傅里叶乘子按范数逼近 $T$，故紧。
+（4）因常数模态的特征值为 $1$，其余模态 $|\lambda_n|\le2/\pi<1$，
+$\norm{T^N}=1$（所有 $N\ge1$）。
+（5）$T^N$ 在算子范数下收敛到常数投影 $P_0$，并且
+$\norm{T^N-P_0}=(2/\pi)^N$。
+
+\Sol{1.120}
+令 $Rf(x)=f(-x)$，$R^2=I$，其偶、奇函数空间分别为特征值 $\pm1$ 的无限维子空间。于是
+\[
+T=(\alpha+\beta)P_{\mathrm{even}}+(\alpha-\beta)P_{\mathrm{odd}},
+\qquad
+\norm T=\max\{|\alpha+\beta|,|\alpha-\beta|\}.
+\]
+（2）相应的两个特征值为 $\alpha+\beta$、$\alpha-\beta$；偶、奇空间各取标准正交完备系合并，即为 $T$ 的共同正交特征基（即使两特征值偶然相同，也仍成立）。
+（3）$T$ 酉当且仅当
+$|\alpha+\beta|=|\alpha-\beta|=1$，等价于
+$|\alpha|^2+|\beta|^2=1$ 且
+$\operatorname{Re}(\alpha\overline\beta)=0$。若 $\alpha=1/\sqrt2$，可取 $\beta=\pm i/\sqrt2$，且这是全部可能值。
+（4）$\alpha=2/3,\beta=1/3$ 时
+$T=P_{\mathrm{even}}+\frac13P_{\mathrm{odd}}$，所以
+$T^n=P_{\mathrm{even}}+3^{-n}P_{\mathrm{odd}}$，在算子范数下趋于偶函数投影。
+
+\Sol{1.121}
+（1）$T_n,S_n$ 都是实值乘法算子与区间投影的乘积，它们交换且自伴。对 $n\ge1$，
+$\norm{T_n}=\sup_{0<x<n}x/(1+x^2)=1/2$，
+$\norm{S_n}=\sup_{0<x<n}|\sin\pi x|=1$。
+（2）$T_nf=g$ 可解当且仅当 $g=0$ 在 $(n,\infty)$ 上，且
+$\frac{1+x^2}{x}g\in L^2(0,n)$；此时 $f$ 在 $(0,n)$ 由该表达式唯一确定，$(n,\infty)$ 上可任意取 $L^2$ 函数，所以一般不唯一。
+$\ker T_n=L^2(n,\infty)$；$\operatorname{Ran}T_n$ 在 $L^2(0,n)$ 中稠密但不闭（因权在零附近趋零），故
+$\Hil=\ker T_n\oplus\overline{\operatorname{Ran}T_n}$，不能去掉闭包。
+（3）$S_ng$ 的候选逆像在 $(0,n)$ 为
+\[
+f(x)=\frac{1+x^2}{x}\sin(\pi x)\,g(x).
+\]
+由于该乘子在有限区间 $(0,n)$ 上有界（零点处可延拓），任意 $g\in L^2$ 都有解，且核方向仍可任意加入。
+（4）$T_n\to M_{x/(1+x^2)}$ 按算子范数收敛，因为
+$\norm{T_n-M_{x/(1+x^2)}}=\sup_{x>n}x/(1+x^2)\to0$。
+$S_n\to M_{\sin\pi x}$ 强收敛，由尾部 $L^2$ 范数控制；但尾部乘子绝对值本性上确界一直为 $1$，所以不按范数收敛。

@@ -1,0 +1,446 @@
+\section*{习题 3.114—3.120：泊松方程及拉普拉斯初步}
+\Sol{3.114}
+（1）本书三维傅里叶正变换是 $e^{i\mathbf k\cdot\mathbf x}$、
+逆变换含 $(2\pi)^{-3}$。
+径向反演或使用正则化
+$(k^2+\varepsilon^2)^{-1}$ 后令 $\varepsilon\downarrow0$ 得
+\[
+\boxed{\mathcal F^{-1}_{\R^3}\frac1{k^2}
+=\frac1{4\pi r}},\qquad
+\boxed{\mathcal F_{\R^3}\frac1r=\frac{4\pi}{k^2}},
+\]
+均按三维缓增分布解释，$r=|\mathbf x|$、$k=|\mathbf k|$。
+（2）$-\Delta(1/r)=4\pi\delta(\mathbf x)$。
+对 $\Delta V=-4\pi\rho$ 作傅里叶变换，
+$-k^2\widehat V=-4\pi\widehat\rho$，
+故在规定远场衰减并排除调和齐次项后
+\[
+\boxed{V(\mathbf x)=\int_{\R^3}
+\frac{\rho(\mathbf y)}{|\mathbf x-\mathbf y|}\,d^3y}.
+\]
+对于分布电荷应在卷积有意义的条件下使用该公式；
+若没有衰减等条件，可再加满足 $\Delta h=0$ 的调和函数。
+
+\Sol{3.115}
+在二维
+$\mathcal F[x^n]=2\pi(-i)^n\delta^{(n)}(k_1)\,2\pi\delta(k_2)$；
+类似处理含 $y$ 的项。
+对 $u_1=x^2-y^2$，
+\[
+\widehat u_1=-(2\pi)^2
+[\delta''(k_1)\delta(k_2)-\delta(k_1)\delta''(k_2)].
+\]
+因 $k^2\delta''(k)=2\delta(k)$，
+$(k_1^2+k_2^2)\widehat u_1=0$，故 $\Delta u_1=0$。
+对 $u_2=x^3-3xy^2$，
+\[
+\widehat u_2=(2\pi)^2 i
+[\delta'''(k_1)\delta(k_2)
+-3\delta'(k_1)\delta''(k_2)].
+\]
+由 $k^2\delta'''=6\delta'$、
+$k^2\delta''=2\delta$ 和 $k^2\delta'=0$，
+可见 $(k_1^2+k_2^2)\widehat u_2=0$，故 $\Delta u_2=0$。
+这里正号傅里叶约定下
+$\mathcal F[x^3]=2\pi i\delta'''$，因此不能漏掉 $i$。
+
+\Sol{3.116}
+（1）近原点 $x^\alpha$ 局部可积当且仅当 $\alpha>-1$。
+在无穷远处：
+\[
+\boxed{\lambda(x^\alpha)=0,\quad
+\lambda(x^\alpha e^{-x^2})=-\infty,\quad
+\lambda(x^\alpha e^{\beta x})=\beta}.
+\]
+（2）当 $c>0$ 时分母在 $x\ge0$ 无零点，函数在零点局部可积。
+由多项式衰减、指数因子和振荡有界性得
+\[
+\boxed{\lambda((x+c)^{-1})=0,\quad
+\lambda(e^{\gamma x}/(x+c))=\operatorname{Re}\gamma,\quad
+\lambda(\sin(x^2)/(x+c)^2)=0}.
+\]
+无穷远半平面的绝对可积界与可能在边界线的条件收敛应区别；
+这里 $\lambda$ 表示收敛半平面的横坐标。
+
+\Sol{3.117}
+将
+$e^{-s}+s-1$ 在 $s=0$ 展开：
+$e^{-s}+s-1=\frac12s^2-\frac16s^3+\cdots$；
+因此 $s=0$ 是可去奇点，极限 $g(0)=1/2$。
+在 $s=-1$ 分子为 $e-2\ne0$，故为唯一真正的有限简单极点。
+用
+\[
+\frac1{s^2(s+1)}=-\frac1s+\frac1{s^2}+\frac1{s+1},
+\quad
+\frac{s-1}{s^2(s+1)}=\frac2s-\frac1{s^2}-\frac2{s+1}
+\]
+及 $\mathcal L^{-1}[e^{-s}F(s)]=\theta(x-1)f(x-1)$，
+得到
+\[
+\boxed{f(x)=
+\begin{cases}
+0,&x<0,\\
+2-x-2e^{-x},&0\le x<1,\\
+(e-2)e^{-x},&x\ge1.
+\end{cases}}
+\]
+在 $x=1$ 两支连续，曲线先上升再衰减。
+因尾部为非零常数乘 $e^{-x}$，$\boxed{\lambda=-1}$。
+
+\Sol{3.118}
+$\widetilde f(s)=(1+e^{-\pi s})/(s^2+1)$。
+潜在极点 $s=\pm i$ 处，分子
+$1+e^{\mp i\pi}=0$，全部可去；故 $g$ 为整函数。
+逆变换
+\[
+f(x)=\theta(x)\sin x+
+\theta(x-\pi)\sin(x-\pi)
+=\boxed{\begin{cases}
+\sin x,&0<x<\pi,\\
+0,&x<0\text{ 或 }x>\pi.
+\end{cases}}
+\]
+图像是 $[0,\pi]$ 上的单个正弦脉冲。
+因为紧支撑，$\boxed{\lambda=-\infty}$，其拉普拉斯变换在全平面解析。
+
+\Sol{3.119}
+（1）若 $\lambda<0$，则
+$\widehat f(\omega)=\int_0^\infty f(x)e^{i\omega x}dx
+=\boxed{\widetilde f(-i\omega)}$，
+该替换落在解析半平面内。
+例如 $f=\theta e^{-x}$ 时
+$\widetilde f(s)=1/(s+1)$，
+$\widehat f(\omega)=1/(1-i\omega)$。
+（2）由移位规则
+\[
+\frac{1-e^{-s}-se^{-s}}{s^2}
+=\frac1{s^2}-e^{-s}\left(\frac1{s^2}+\frac1s\right)
+\]
+得到
+$\boxed{f(x)=x\,\mathbf1_{(0,1)}(x)}$，
+故 $\lambda=-\infty$，
+$\widehat f(\omega)=\int_0^1xe^{i\omega x}dx
+=e^{i\omega}/(i\omega)+(e^{i\omega}-1)/\omega^2$
+（$\omega=0$ 取 $1/2$）。
+（3）$\mathcal L[\theta](s)=1/s$（$\operatorname{Re}s>0$）。
+而
+$\mathcal F[\theta e^{-\varepsilon x}]
+=1/(\varepsilon-i\omega)$，
+所以 Sokhotski--Plemelj 公式给
+\[
+\boxed{\mathcal F[\theta]=
+\pi\delta(\omega)+i\operatorname{PV}(1/\omega)}
+\]
+于 $\mathcal S'$；不能直接代 $s=-i\omega$ 而省去狄拉克项。
+（4）
+$(1-e^{-s})/s^2$ 的逆变换为
+$\boxed{f(x)=x\theta(x)-(x-1)\theta(x-1)}$，
+即 $0<x<1$ 时为 $x$，$x\ge1$ 时恒为 $1$；
+$\lambda=0$，不属于 $L^1$ 或 $L^2$。
+用 $f=\theta-(1-x)\mathbf1_{(0,1)}$ 可得
+\[
+\boxed{\widehat f(\omega)=
+\pi\delta(\omega)+
+\operatorname{PV}\frac{e^{i\omega}-1}{\omega^2}},
+\]
+其中商在 $\omega=0$ 有 $i/\omega$ 型简单奇性，故采用主值解释。
+此频域表达式与拉普拉斯式的边界值一致，不可忽略 $\pi\delta$。
+
+\Sol{3.120}
+这五个函数在 $x\to\infty$ 均不具有确定的严格负指数衰减，
+但对任意 $\operatorname{Re}s>0$ 均可拉普拉斯积分，故
+$\boxed{\lambda=0}$。
+按所给顺序，第一项 $\theta/(1+x^2)$ 属于 $L^1\cap L^2$；
+第二项 $\theta x/(1+x^2)$ 属于 $L^2$ 而不属于 $L^1$；
+第三项 $\theta x^2/(1+x^2)$ 既不属于 $L^1$ 也不属于 $L^2$，
+但有界，故定义缓增分布；
+第四项 $\theta e^{-\sqrt x}$ 属于 $L^1\cap L^2$；
+第五项 $\theta e^{+\sqrt x}$ 超过任何多项式增长，不属于 $L^1,L^2$，
+而且\emph{不定义通常意义上的缓增分布}，
+尽管其拉普拉斯变换在 $\operatorname{Re}s>0$ 存在。
+这说明拉普拉斯可变换与傅里叶在 $\mathcal S'$ 中可变换并非等价。
+
+\section*{习题 3.121—3.126：解析性、移位、RLC 电路及 贝塞尔}
+\Sol{3.121}
+（1）若 $\operatorname{supp}f\subset[a,b]$ 且 $f\in L^2$，则
+$f\in L^1$（柯西—施瓦茨），对任意复数 $z$，
+$F(z)=\int_a^b f(x)e^{izx}dx$ 绝对收敛。
+在任意紧的 $z$ 集合上，指数及其任意导数有一致可积控制，
+所以
+$F^{(n)}(z)=\int_a^b(ix)^nf(x)e^{izx}dx$，
+故 $\boxed{F\text{ 是整函数}}$。
+（2）若 $f$ 不几乎处处为零，则傅里叶单射性保证
+$F\not\equiv0$；整函数的零点若有有限聚点则恒等零，
+故所有零点孤立。若 $F$ 在实轴有紧支集，
+则在某个开区间恒零，按恒等定理必恒零，矛盾。
+（3）$\theta(x)e^{-x^2}$、$\theta(x)e^{-x^4}$、
+$e^{-x^4}$ 对任意复 $z$ 都满足
+$|e^{izx}|\le e^{|\operatorname{Im}z|\,|x|}$
+而仍被高斯/四次指数压倒，且导数可逐项积分，
+所以同样具有整函数延拓；非零时其零点也孤立，
+其傅里叶变换不可能有紧实轴支撑。
+
+\Sol{3.122}
+（1）单边移位规则在 $a,b\ge0$ 时给
+\[
+f(x)=\theta(x-a)\sin(x-a)-\theta(x-b)\sin(x-b).
+\]
+若 $a=b$，函数恒零、变换恒零；
+若 $a\ne b$，为了有限时间后完全抵消，须
+$\sin(x-a)=\sin(x-b)$ 对所有大 $x$ 成立，
+等价于 $\boxed{b-a=2\pi k,\ k\in\mathbb Z}$。
+在这个条件下 $f$ 紧支，故 $\lambda=-\infty$；
+若不满足，则尾部持续振荡，$\lambda=0$。
+若任意负延迟也允许，$e^{-as}$ 不能直接解释为从
+$x=0$ 出发的普通单边平移脉冲，必须先说明延拓规范；本题按标准因果移位规则分析。
+（2）$a=0$ 时
+$f_b(x)=\theta(x)\sin x-\theta(x-b)\sin(x-b)$。
+$b=\pi$ 时，$0<x<\pi$ 为 $\sin x$，$x>\pi$ 为 $2\sin x$，
+故 $\lambda=0$；当 $b=2\pi$ 或 $4\pi$ 时，
+在 $(0,b)$ 内为 $\sin x$，外面为零，故 $\lambda=-\infty$。
+（3）置 $A=1+2\pi m$、$B=1+2\pi n$（$B>A$），
+\[
+\boxed{\mathcal F^{-1}g_{n,m}(x)=
+\sin(x-A)\mathbf1_{(A,B)}(x)}.
+\]
+因为该函数在两端连续且一阶导数跳跃，
+其傅里叶变换是所给商；
+在 $\omega=\pm1$ 分子同时为零，奇点可去。
+实际上逆变换紧支，故 $g_{n,m}$ 可延拓为整函数，
+特别是 $\boxed{g_{n,m}\in C^\infty(\R)}$；
+支集为 $\boxed{[A,B]}$。
+
+\Sol{3.123}
+对 $I(0)=0$ 取单边拉普拉斯变换，
+\[
+\left(Ls+R+\frac1{Cs}\right)\widetilde I(s)
+=\widetilde V(s).
+\]
+因此按\emph{原题所写方向}的阻抗传递函数是
+\[
+\boxed{\widetilde G_Z(s)=Ls+R+\frac1{Cs}},
+\]
+在因果分布卷积意义下
+$\boxed{G_Z=L\delta'+R\delta+C^{-1}\theta}$。
+三个部分分别来自电感、电阻和电容；严格说含狄拉克
+及其导数，不能直接作为普通连续曲线绘图。
+若问电压输入产生电流的普通\emph{响应}核，则应取导纳
+\[
+\boxed{H(s)=\frac1{\widetilde G_Z(s)}
+=\frac{s/L}{s^2+(R/L)s+1/(LC)}}.
+\]
+令 $\gamma=R/(2L)$、$\omega_0^2=1/(LC)$：
+当 $\gamma<\omega_0$，$\Omega=\sqrt{\omega_0^2-\gamma^2}$，
+\[
+\boxed{h(t)=\frac{\theta(t)}L e^{-\gamma t}
+\left(\cos\Omega t-\frac{\gamma}{\Omega}\sin\Omega t\right)}.
+\]
+当 $\gamma=\omega_0$，
+$\boxed{h(t)=L^{-1}\theta(t)e^{-\gamma t}(1-\gamma t)}$；
+当 $\gamma>\omega_0$，
+$\nu=\sqrt{\gamma^2-\omega_0^2}$，
+$\boxed{h(t)=L^{-1}\theta(t)e^{-\gamma t}
+[\cosh(\nu t)-(\gamma/\nu)\sinh(\nu t)]}$。
+这些分别为欠阻尼、临界阻尼和过阻尼响应，满足
+$\widetilde I=H\widetilde V$。
+必须区分 $G_Z$（原书阻抗关系）与其倒数的电流格林函数。
+
+\Sol{3.124}
+（1）$s^2Y-sa-b+Y=0$，故
+$Y=(as+b)/(s^2+1)$；
+$\boxed{y(t)=a\cos t+b\sin t}$。
+（2）零初值时
+$\widetilde f(s)=(1-e^{-cs})/s$，
+\[
+\boxed{y(t)=
+\theta(t)(1-\cos t)
+-\theta(t-c)[1-\cos(t-c)]}.
+\]
+当 $t\ge c$，它等于
+$\cos(t-c)-\cos t$，因此仅当
+$\boxed{c=2\pi n,\ n\in\mathbb N}$ 才在有限时刻后恒零。
+$c=\pi$ 时尾部 $-2\cos t$，$c=2\pi$ 时尾部为零。
+（3）$\widetilde f(s)=1+e^{-cs}$，因此
+$\boxed{y(t)=\theta(t)\sin t+\theta(t-c)\sin(t-c)}$。
+当 $t\ge c$ 为 $2\cos(c/2)\sin(t-c/2)$，
+故尾部恒零当且仅当
+$\boxed{c=(2n+1)\pi,\ n=0,1,\ldots}$。
+$c=\pi$ 时响应在 $t\ge\pi$ 后消失，
+$c=2\pi$ 时仍为 $2\sin t$。
+
+\Sol{3.125}
+令 $F(s)=\mathcal L[(e^{ax}-e^{bx})/x]$，
+则
+$F'(s)=-[1/(s-a)-1/(s-b)]$，
+并以 $\operatorname{Re}s\to+\infty$ 时 $F(s)\to0$ 固定积分常数：
+\[
+\boxed{\mathcal L\left[\frac{e^{ax}-e^{bx}}x\right](s)
+=\log\frac{s-b}{s-a}},\qquad
+\operatorname{Re}s>\max(\operatorname{Re}a,\operatorname{Re}b).
+\]
+对 $\mathcal L[\sin x/x]$，
+求导得 $F'(s)=-1/(s^2+1)$，
+由同一无穷远条件
+\[
+\boxed{\mathcal L[\sin x/x](s)=\arctan(1/s)}
+\quad(\operatorname{Re}s>0),
+\]
+解析分支按正实 $s$ 时的值连续选择。
+
+\Sol{3.126}
+（1）设 $Y(s)=\mathcal L[J_0](s)$。
+$\mathcal L[J_0']=sY-1$，
+$\mathcal L[J_0'']=s^2Y-s$（$J_0'(0)=0$）。
+把 $xJ_0''+J_0'+xJ_0=0$ 变换得
+$-(s^2Y-s)'+(sY-1)-Y'=0$，
+整理为
+\[
+(s^2+1)Y'+sY=0.
+\]
+故 $Y=C(s^2+1)^{-1/2}$。
+由于 $\lim_{s\to+\infty}sY(s)=J_0(0)=1$，
+$\boxed{Y(s)=1/\sqrt{s^2+1}}$（$\operatorname{Re}s>0$）。
+（2）单边卷积变换为
+$Y(s)^2=1/(s^2+1)$，因此
+\[
+\boxed{\int_0^x J_0(t)J_0(x-t)dt=\sin x,\qquad x\ge0}.
+\]
+
+\section*{习题 3.127—3.131：周期信号、布罗姆维奇反演与完备性}
+\Sol{3.127}
+（a）令 $f(x)$ 是从 $x=0$ 起每单位长度正负交替的方波，
+其一个周期的拉普拉斯积分为
+$(1-e^{-s})^2/s$；把周期 $2$ 的重复相加，
+\[
+\boxed{\widetilde f(s)=
+\frac{1-e^{-s}}{s(1+e^{-s})}
+=\frac{\tanh(s/2)}s},
+\quad \operatorname{Re}s>0.
+\]
+（b）将几何级数按 $e^{-ns}$ 展开，
+\[
+\frac1{s(1-e^{-s})}
+=\sum_{n=0}^\infty \frac{e^{-ns}}s.
+\]
+由延迟定理，
+\[
+\boxed{f(x)=\sum_{n=0}^\infty\theta(x-n)
+=\lfloor x\rfloor+1\quad(x\ge0,\ x\notin\mathbb Z)}.
+\]
+在整数点取值约定不影响拉普拉斯变换。
+（c）因为
+$(1+e^{-\pi s})/(1-e^{-\pi s})
+=1+2\sum_{n\ge1}e^{-n\pi s}$，
+\[
+f(x)=\theta(x)\sin x+
+2\sum_{n\ge1}\theta(x-n\pi)\sin(x-n\pi).
+\]
+对每个有限 $x$ 该和仅有有限项。
+若 $m\pi<x<(m+1)\pi$，利用
+$\sin(x-n\pi)=(-1)^n\sin x$，
+系数 $1+2\sum_{n=1}^m(-1)^n=(-1)^m$，
+因此
+\[
+\boxed{f(x)=\theta(x)|\sin x|}.
+\]
+这也可直接对每个长为 $\pi$ 的正弦半波求拉普拉斯变换验证。
+
+\Sol{3.128}
+（1）设 $U(x,s)=\mathcal L_tu(x,t)$。
+$\mathcal L_tu_{tt}=s^2U-sf(x)-g(x)$，
+故波动方程转成
+\[
+\boxed{U_{xx}-s^2U=-sf(x)-g(x)}.
+\]
+（2）当 $f=g=0$，
+\[
+\boxed{U(x,s)=A(s)e^{sx}+B(s)e^{-sx}}.
+\]
+在全直线若同时要求 $U$ 对 $x\to\pm\infty$ 有界，
+两个指数系数均应消失，故只能有零解；
+但不加双侧有界限制时有两个自由函数。
+（3）在半直线 $x\ge0$ 且 $\operatorname{Re}s>0$，
+排除增长的 $e^{sx}$，
+再由边界 $U(0,s)=\Phi(s)$ 得
+\[
+\boxed{U(x,s)=e^{-sx}\Phi(s)},\qquad
+\boxed{u(x,t)=\theta(t-x)\varphi(t-x)}.
+\]
+公式表达从 $x=0$ 出发向右以速度 $1$ 传播的边界位移；
+这里假定因果边界函数及零初值兼容。
+
+\Sol{3.129}
+（1）布罗姆维奇公式
+\[
+f(x)=\frac1{2\pi i}\int_{a-i\infty}^{a+i\infty}
+\widetilde f(s)e^{sx}ds,\qquad a>\lambda.
+\]
+在两条合法垂直线之间，$\widetilde f$ 解析且有足以令水平连接边贡献消失的衰减，
+柯西定理保证可左右平移积分路径而不改变积分。
+对 $x<0$，$e^{sx}$ 在右半平面趋零；若变换在该区域足够衰减，可向右封闭轮廓且内部无奇点，得 $f(x)=0$。
+\textbf{条件：}对一般仅条件收敛的拉普拉斯变换，路径平移/闭合应按广义傅里叶反演或适当正则化处理，不能不说明无穷远界。
+（2）$\widetilde f(s)=1/(s^2+1)$ 在 $s=\pm i$ 有简单极点。
+$x>0$ 时向左闭合，围住两极点，留数之和
+$(e^{ix}-e^{-ix})/(2i)=\sin x$；
+$x<0$ 时向右闭合无极点。
+故
+$\boxed{\mathcal L^{-1}[1/(s^2+1)]=\theta(x)\sin x}$。
+
+\Sol{3.130}
+令 $\sqrt s$ 取主值分支
+$-\pi<\arg s<\pi$，割线为负实轴。
+在布罗姆维奇积分中将垂直线变形为绕负实轴的汉克尔围道。
+对 $r>0$，割线两侧
+\[
+\frac1{\sqrt{-r+i0}}=-\frac i{\sqrt r},
+\qquad
+\frac1{\sqrt{-r-i0}}=\frac i{\sqrt r}.
+\]
+两侧的跳跃产生
+\[
+f(x)=\frac1\pi\int_0^\infty e^{-rx}r^{-1/2}dr
+=\frac{\Gamma(1/2)}{\pi\sqrt x}
+=\frac1{\sqrt{\pi x}}
+\quad(x>0).
+\]
+故
+\[
+\boxed{\mathcal L^{-1}[s^{-1/2}](x)
+=\frac{\theta(x)}{\sqrt{\pi x}}}.
+\]
+它在原点局部可积，不属于整条正半轴 $L^1$ 或 $L^2$
+（分别因远端 $x^{-1/2}$ 与原点 $x^{-1}$ 的平方），
+但属于适当局部可积函数及缓增分布类；
+直接代回拉普拉斯积分得 $\Gamma(1/2)s^{-1/2}/\sqrt\pi=s^{-1/2}$。
+
+\Sol{3.131}
+取任意 $f\in L^2(0,\infty)$。
+当 $\operatorname{Re}s=\sigma>0$ 时，
+\[
+|\widetilde f(s)|
+=\left|\int_0^\infty f(x)e^{-sx}dx\right|
+\le\|f\|_2\left(\int_0^\infty e^{-2\sigma x}dx\right)^{1/2}
+=\frac{\|f\|_2}{\sqrt{2\sigma}},
+\]
+因此 $\widetilde f$ 在右半平面全纯，收敛横坐标不大于 $0$。
+若 $f$ 与每个 $u_n(x)=x^n e^{-x}$ 正交，则
+（以实值基函数为准）
+\[
+0=\langle u_n,f\rangle
+=\int_0^\infty x^n e^{-x}f(x)dx
+=(-1)^n\widetilde f^{(n)}(1)
+\quad\forall n\ge0.
+\]
+故 $\widetilde f$ 在 $s=1$ 的 泰勒 系数全部为零，
+由全纯恒等定理
+$\widetilde f(s)\equiv0$（$\operatorname{Re}s>0$）。
+对任意固定 $\sigma>0$，
+$\widetilde f(\sigma-i\omega)$ 是
+$e^{-\sigma x}f(x)\mathbf1_{(0,\infty)}$ 的傅里叶变换，
+其恒零由傅里叶唯一性推出 $f=0$ 几乎处处。
+所以这些向量的正交补为 $\{0\}$，即
+\[
+\boxed{\overline{\operatorname{span}}\{x^n e^{-x}:n\ge0\}
+=L^2(0,\infty)}.
+\]
+此证明不声称该系正交，只证明完备。

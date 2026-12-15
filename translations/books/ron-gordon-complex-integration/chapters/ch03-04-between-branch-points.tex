@@ -1,0 +1,161 @@
+% Source PDF pp.101–107, original pages 85–91.
+% Section 3.4 and last display just before §3.5; (3.168)–(3.185).
+
+\section{支点之间的定积分}
+
+我们常常遇到积分上下限恰是复被积函数的两个支点的情形，例如非整数参数下的 Beta 函数积分。有些复分析入门教材会让读者使用绕过区间的「狗骨形围道」，再引用无穷远处的留数公式。可是，被积函数真正的支割线不一定仅限于积分区间；如果把区间以外的支割线影响全部略去，就会失去计算更一般积分的机会。本节用两个例子仔细说明这一点。关于远处路径的复杂渐近估计，留待后面讨论。
+
+\subsection*{耐心处理支点}
+
+先看一个常见的积分：
+\begin{equation}
+I=\int_0^1 x^{3/2}(1-x)^{-1/2}\,\dd x .
+\tag{3.168}\label{eq:3.168}
+\end{equation}
+这是 Beta 函数
+\begin{equation}
+B\!\left(\frac52,\frac12\right)
+=\frac{\Gamma(5/2)\Gamma(1/2)}{\Gamma(3)}.
+\tag{3.169}\label{eq:3.169}
+\end{equation}
+在常见解法中，取围绕 $0$ 与 $1$ 之间支割线的狗骨形围道 $C$，并考虑
+\begin{equation}
+\oint_C z^{3/2}(z-1)^{-1/2}\,\dd z .
+\tag{3.170}\label{eq:3.170}
+\end{equation}
+图~\ref{fig:gordon-ch3-dogbone-compact} 为这一记法的示意。必须注意：它的方向取法对应绕区间外侧的边界，因而研究无穷远留数时要格外小心。
+\input{figures/ch03-dogbone-compact.tex}
+作者将无穷远处留数定义为
+\begin{equation}
+\operatorname{Res}_{z=\infty}f(z)
+=-\operatorname{Res}_{w=0}\!\left[\frac{1}{w^2}f(1/w)\right].
+\tag{3.171}\label{eq:3.171}
+\end{equation}
+这个恒等式来自变量替换 $z=1/w$，$\dd z=-w^{-2}\dd w$。
+选定使 $(z-1)^{-1/2}$ 沿区间上下两侧取不同分支的复函数后，我们要计算的仍是
+\begin{equation}
+\oint_C z^{3/2}(z-1)^{-1/2}\,\dd z .
+\tag{3.172}\label{eq:3.172}
+\end{equation}
+这里 $z^{3/2}$ 的支割线位于 $(-\infty,0)$，而 $(z-1)^{-1/2}$ 的支割线延伸到 $(-\infty,1)$。所以若图示只画 $(0,1)$ 周围的狗骨形，而不考虑 $0$ 左侧的支割线，严格来说并不完整。但对本例而言，两个指数合起来产生的相位跳跃恰好为整数倍的 $2\pi$，区间左侧的两条积分会相消。
+
+在积分区间上侧，$\arg z=0$、$\arg(z-1)=\pi$；下侧则取 $\arg(z-1)=-\pi$。因此当端点绕行半径 $\varepsilon_R\to0$ 时，
+\begin{equation}
+\begin{split}
+\oint_C z^{3/2}(z-1)^{-1/2}\,\dd z
+&=\int_{\varepsilon_R}^{1-\varepsilon_R}
+x^{3/2}e^{-i\pi/2}(1-x)^{-1/2}\,\dd x\\
+&\quad-\int_{\varepsilon_R}^{1-\varepsilon_R}
+x^{3/2}e^{i\pi/2}(1-x)^{-1/2}\,\dd x\\
+&=-2i\int_{\varepsilon_R}^{1-\varepsilon_R}
+x^{3/2}(1-x)^{-1/2}\,\dd x .
+\end{split}
+\tag{3.173}\label{eq:3.173}
+\end{equation}
+按书中的无穷远留数约定，可以利用
+\begin{equation}
+\begin{split}
+\oint_C z^{3/2}(z-1)^{-1/2}\,\dd z
+&=-2\pi i\operatorname{Res}_{w=0}
+\left[w^{-3}(1-w)^{-1/2}\right]\\
+&=-2\pi i\cdot\frac38 .
+\end{split}
+\tag{3.174}\label{eq:3.174}
+\end{equation}
+于是
+\begin{equation}
+\boxed{\displaystyle\int_0^1 x^{3/2}(1-x)^{-1/2}\,\dd x=\frac{3\pi}{8}}.
+\tag{3.175}\label{eq:3.175}
+\end{equation}
+
+这一解法在初级教材里很常见。可是，不妨把刚才略去的路径真正画出来，见图~\ref{fig:gordon-ch3-dogbone-full}。把远处的大圆与两个支点附近的小圆一并计入，分别沿区间上、下方和负实轴上、下方参数化。收缩两端小圆后，得到
+\input{figures/ch03-dogbone-full.tex}
+\begin{equation}
+\begin{split}
+\oint_C z^{3/2}(z-1)^{-1/2}\,\dd z
+={}&e^{i\pi}\int_R^0
+e^{3\pi i/2}x^{3/2}e^{-\pi i/2}(x+1)^{-1/2}\,\dd x\\
+&+\int_0^1x^{3/2}e^{-\pi i/2}(1-x)^{-1/2}\,\dd x\\
+&-\int_0^1x^{3/2}e^{\pi i/2}(1-x)^{-1/2}\,\dd x\\
+&+e^{-i\pi}\int_0^R
+e^{-3\pi i/2}x^{3/2}e^{\pi i/2}(x+1)^{-1/2}\,\dd x\\
+&+iR\int_{-\pi}^\pi e^{i\theta}
+ (Re^{i\theta})^{3/2}(Re^{i\theta}-1)^{-1/2}\,\dd\theta.
+\end{split}
+\tag{3.176}\label{eq:3.176}
+\end{equation}
+前面和后面两段负实轴上的积分恰好抵消，因而
+\begin{equation}
+\begin{split}
+\oint_C z^{3/2}(z-1)^{-1/2}\,\dd z
+={}&-2i\int_0^1x^{3/2}(1-x)^{-1/2}\,\dd x\\
+&+iR^2\int_{-\pi}^\pi e^{2i\theta}
+\left(1-\frac{1}{Re^{i\theta}}\right)^{-1/2}\,\dd\theta .
+\end{split}
+\tag{3.177}\label{eq:3.177}
+\end{equation}
+当 $R>1$ 时，可将圆周积分中的因子按 $1/R$ 展开：
+\begin{equation}
+\left(1-\frac1{Re^{i\theta}}\right)^{-1/2}
+=1+\frac{1}{2Re^{i\theta}}
++\frac{3}{8R^2e^{2i\theta}}+O(R^{-3}).
+\tag{3.178}\label{eq:3.178}
+\end{equation}
+角积分中只留下与 $e^{2i\theta}$ 抵消的 $1/R^2$ 项，因此
+\begin{equation}
+\oint_C z^{3/2}(z-1)^{-1/2}\,\dd z
+=-2i\int_0^1x^{3/2}(1-x)^{-1/2}\,\dd x
++\frac{3\pi i}{4}.
+\tag{3.179}\label{eq:3.179}
+\end{equation}
+柯西定理再次得到式~\eqref{eq:3.175}。有趣的是，这里只需 $R>1$，并不一定要让 $R\to\infty$。这一方法之所以简洁，是因为区间左侧的支割线两边恰好相消。若 Beta 函数的两个指数之和不是整数，这一幸运情形未必发生。
+
+\subsection*{对数因子的进一步例子}
+
+接下来考虑一个简单但更具有启发性的积分：
+\begin{equation}
+I=\int_0^1\frac{\log x}{\sqrt{x(1-x)}}\,\dd x.
+\tag{3.180}\label{eq:3.180}
+\end{equation}
+它事实上可以由 Beta 函数对参数求导得到，但我们要试验刚才的完整围道思路。考虑
+\begin{equation}
+\oint_C\frac{\log z}{\sqrt{z(z-1)}}\,\dd z,
+\tag{3.181}\label{eq:3.181}
+\end{equation}
+其中 $C$ 是图 3.6 所示的完整围道。两个支点附近的指数大于 $-1$，所以小圆积分可在半径收缩时消失。对完整路径参数化并合并上下两侧的相位，得到
+\begin{equation}
+\begin{split}
+\oint_C\frac{\log z}{\sqrt{z(z-1)}}\,\dd z
+={}&-2\pi i\int_0^R\frac{\dd x}{\sqrt{x(x+1)}}\\
+&-2i\int_0^1\frac{\log x}{\sqrt{x(1-x)}}\,\dd x\\
+&+i\log R\int_{-\pi}^\pi
+\left(1-\frac1{Re^{i\theta}}\right)^{-1/2}\,\dd\theta\\
+&-\int_{-\pi}^\pi\theta
+\left(1-\frac1{Re^{i\theta}}\right)^{-1/2}\,\dd\theta .
+\end{split}
+\tag{3.182}\label{eq:3.182}
+\end{equation}
+当 $R\to\infty$，最后一个角积分消失。第一个实积分可以直接求出：
+\begin{equation}
+\int_0^R\frac{\dd x}{\sqrt{x(x+1)}}
+=2\int_0^{\sqrt R}\frac{\dd u}{\sqrt{1+u^2}}
+=2\log(\sqrt R+\sqrt{R+1}).
+\tag{3.183}\label{eq:3.183}
+\end{equation}
+当 $R$ 变大，它的非消失部分是 $\log R+2\log 2$；第三项的非消失部分则是 $2\pi i\log R$。因此
+\begin{equation}
+\begin{split}
+\oint_C\frac{\log z}{\sqrt{z(z-1)}}\,\dd z
+={}&-2\pi i(\log R+2\log 2)
+-2i\int_0^1\frac{\log x}{\sqrt{x(1-x)}}\,\dd x\\
+&+2\pi i\log R+o(1).
+\end{split}
+\tag{3.184}\label{eq:3.184}
+\end{equation}
+两项对数发散恰好抵消。由柯西定理得到
+\begin{equation}
+\boxed{\displaystyle
+\int_0^1\frac{\log x}{\sqrt{x(1-x)}}\,\dd x=-2\pi\log2}.
+\tag{3.185}\label{eq:3.185}
+\end{equation}
+这再次说明：常规方法忽略的支割线部分恰好提供了所需的值；即便这一部分与无穷远大圆各自发散，它们仍可能在总围道积分中相消。更复杂的例子还会用到这一思想。

@@ -1,0 +1,183 @@
+% 原著 Ron Gordon (2023), 原 PDF 119--124 页（原书 103--108 页）。
+% 第四章第 4.1 节前半：原编号 (4.1)--(4.27)。
+\chapter{柯西主值}
+\noindent\textbf{摘要}\quad 上一章已经定义了积分的柯西主值。它通常出现在为绕开本应位于围道内部的奇点而设置微小绕行的情形。本章更系统地研究\emph{围道本身经过奇点}时会发生什么。首先讨论可去奇点；虽然被积函数在那里可能有有限极限，设计围道时仍须谨慎。随后把柯西主值推广到一般曲线积分，并讨论围道上的极点及其留数。最后将这些思想应用于希尔伯特变换，说明如何用上半平面解析函数在实轴上的实部确定虚部，反之亦然，并引入信号分析和物理中的解析信号与狄拉克 δ 函数。
+
+\section{可去奇点}
+设 $p$ 与 $q$ 在 $z_0$ 同时为零，且在该点附近有
+$p(z)=p_0(z-z_0)^m+\cdots$、
+$q(z)=q_0(z-z_0)^n+\cdots$，其中主系数非零。如果 $m\ge n$，商函数 $p/q$ 的奇性有时可以通过延拓而消除，称为\emph{可去奇点}。在一般解析函数的情形，零点的阶数是非负整数；原书这里将分数指数的分支奇性也放入统一的讨论框架，因此后文需特别留意分支的选择。
+
+\subsection*{用一道简单题揭示全部问题}
+
+为说明这种特殊情况，先计算
+\begin{equation}
+I=\int_0^\infty\frac{\log x}{x^2-1}\,\dd x .
+\tag{4.1}\label{eq:4.1}
+\end{equation}
+通过 $x\mapsto1/u$ 和分母的几何级数展开，很容易得到 $I=\pi^2/4$。不过本书的目的不是寻找最短解法，而是探讨用复积分处理更困难情形时会遇到的细节。
+
+尽管分母在 $x=1$ 为零，但由于 $\lim_{x\to1}\log x/(x^2-1)=1/2$，该点的奇性可去。初看似乎只需采用图 3.1 的简单钥匙孔围道，考察
+\begin{equation}
+\oint_C\frac{\log^2z}{z^2-1}\,\dd z .
+\tag{4.2}\label{eq:4.2}
+\end{equation}
+取支割线为正实轴，严格地说应在\emph{删去正实轴}
+的割开区域内取 $0<\arg z<2\pi$，
+再分别沿切口上唇和下唇趋向 $\arg z=0^+$ 与 $2\pi^-$，
+而不是把 $\arg z\in[0,2\pi)$ 当作横跨切口的解析分支。
+以下所有沿「切口」的公式均按两岸边界极限解释；
+有限围道先绕开支割线上真实的复极点，再讨论小圆半径及外圆半径的极限。
+四段路径的积分依次为
+\begin{equation}
+\int_{\gamma_1}\frac{\log^2z}{z^2-1}\,\dd z
+=\int_{\varepsilon}^{R}\frac{\log^2x}{x^2-1}\,\dd x;
+\tag{4.3}\label{eq:4.3}
+\end{equation}
+\begin{equation}
+\int_{\gamma_2}\frac{\log^2z}{z^2-1}\,\dd z
+=iR\int_0^{2\pi}\frac{e^{i\theta}(\log R+i\theta)^2}{R^2e^{2i\theta}-1}\,\dd\theta;
+\tag{4.4}\label{eq:4.4}
+\end{equation}
+\begin{equation}
+\int_{\gamma_3}\frac{\log^2z}{z^2-1}\,\dd z
+=-\int_\varepsilon^R\frac{(\log x+2\pi i)^2}{x^2-1}\,\dd x;
+\tag{4.5}\label{eq:4.5}
+\end{equation}
+\begin{equation}
+\int_{\gamma_4}\frac{\log^2z}{z^2-1}\,\dd z
+=i\varepsilon\int_{2\pi}^0\frac{e^{i\phi}(\log\varepsilon+i\phi)^2}{\varepsilon^2e^{2i\phi}-1}\,\dd\phi .
+\tag{4.6}\label{eq:4.6}
+\end{equation}
+仅合并支割线两侧，便出现麻烦：
+\begin{equation}
+\int_{\gamma_1+\gamma_3}\frac{\log^2z}{z^2-1}\,\dd z
+=-4\pi i\int_\varepsilon^R\frac{\log x}{x^2-1}\,\dd x
++4\pi^2\int_\varepsilon^R\frac{\dd x}{x^2-1}.
+\tag{4.7}\label{eq:4.7}
+\end{equation}
+右侧第二个积分在穿过 $x=1$ 时发散。能否简单地把它称为柯西主值？不行：主值意味着在奇点两侧采用同一对称绕行的极限，而当前的路径并未绕过该点。即使原积分的奇性可去，所构造的\emph{复被积函数}仍必须围绕 $z=1$ 设置缺口。
+
+于是按图 3.2 所示方法，把路径拆为八段；仍将绕行小圆半径记为 $\varepsilon$：
+\begin{equation}
+\int_{\gamma_1}\frac{\log^2z}{z^2-1}\,\dd z
+=iR\int_0^{2\pi}\frac{e^{i\theta}(\log R+i\theta)^2}{R^2e^{2i\theta}-1}\,\dd\theta;
+\tag{4.8}\label{eq:4.8}
+\end{equation}
+\begin{equation}
+\int_{\gamma_2}\frac{\log^2z}{z^2-1}\,\dd z
+=-\int_{1+\varepsilon}^{R}\frac{(\log x+2\pi i)^2}{x^2-1}\,\dd x;
+\tag{4.9}\label{eq:4.9}
+\end{equation}
+\begin{equation}
+\int_{\gamma_3}\frac{\log^2z}{z^2-1}\,\dd z
+=i\varepsilon\int_{2\pi}^{\pi}
+\frac{e^{i\phi}\bigl[\log(1+\varepsilon e^{i\phi})+2\pi i\bigr]^2}
+{(1+\varepsilon e^{i\phi})^2-1}\,\dd\phi;
+\tag{4.10}\label{eq:4.10}
+\end{equation}
+\begin{equation}
+\int_{\gamma_4}\frac{\log^2z}{z^2-1}\,\dd z
+=-\int_{\varepsilon}^{1-\varepsilon}\frac{(\log x+2\pi i)^2}{x^2-1}\,\dd x;
+\tag{4.11}\label{eq:4.11}
+\end{equation}
+\begin{equation}
+\int_{\gamma_5}\frac{\log^2z}{z^2-1}\,\dd z
+=i\varepsilon\int_{2\pi}^{0}\frac{e^{i\phi}(\log\varepsilon+i\phi)^2}{\varepsilon^2e^{2i\phi}-1}\,\dd\phi;
+\tag{4.12}\label{eq:4.12}
+\end{equation}
+\begin{equation}
+\int_{\gamma_6}\frac{\log^2z}{z^2-1}\,\dd z
+=\int_\varepsilon^{1-\varepsilon}\frac{\log^2x}{x^2-1}\,\dd x;
+\tag{4.13}\label{eq:4.13}
+\end{equation}
+\begin{equation}
+\int_{\gamma_7}\frac{\log^2z}{z^2-1}\,\dd z
+=i\varepsilon\int_0^\pi
+\frac{e^{i\phi}\log^2(1+\varepsilon e^{i\phi})}{(1+\varepsilon e^{i\phi})^2-1}\,\dd\phi;
+\tag{4.14}\label{eq:4.14}
+\end{equation}
+\begin{equation}
+\int_{\gamma_8}\frac{\log^2z}{z^2-1}\,\dd z
+=\int_{1+\varepsilon}^R\frac{\log^2x}{x^2-1}\,\dd x.
+\tag{4.15}\label{eq:4.15}
+\end{equation}
+为什么花这么多工夫研究一个用初等方法几乎立即能算出的积分？因为在真正复杂的例子中，可去奇点与多值对数相遇时，同样必须计算这些绕行。
+
+把上侧的两段直线合并，在 $\varepsilon\to0$ 时。
+为避免有限围道积分与极限主值相混淆，
+下面式~\eqref{eq:4.16}—\eqref{eq:4.19} 的左端统一理解为
+相应分段积分的 $\varepsilon\to0^+$ 极限，
+不是固定 $\varepsilon$ 时等于整个区间的主值。
+\begin{equation}
+\int_{\gamma_6+\gamma_8}\frac{\log^2z}{z^2-1}\,\dd z
+=\operatorname{PV}\int_0^R\frac{\log^2x}{x^2-1}\,\dd x;
+\tag{4.16}\label{eq:4.16}
+\end{equation}
+类似地
+\begin{equation}
+\int_{\gamma_2+\gamma_4}\frac{\log^2z}{z^2-1}\,\dd z
+=-\operatorname{PV}\int_0^R\frac{(\log x+2\pi i)^2}{x^2-1}\,\dd x.
+\tag{4.17}\label{eq:4.17}
+\end{equation}
+因此
+\begin{equation}
+\begin{split}
+\int_{\gamma_2+\gamma_4+\gamma_6+\gamma_8}\frac{\log^2z}{z^2-1}\,\dd z
+&=\operatorname{PV}\int_0^R\frac{\log^2x-(\log x+2\pi i)^2}{x^2-1}\,\dd x\\
+&=-4\pi i\operatorname{PV}\int_0^R\frac{\log x}{x^2-1}\,\dd x
++4\pi^2\operatorname{PV}\int_0^R\frac{\dd x}{x^2-1}.
+\end{split}
+\tag{4.18}\label{eq:4.18}
+\end{equation}
+第一项因为奇性可去，可以直接去掉 $\operatorname{PV}$；第二项仍必须保留：
+\begin{equation}
+\int_{\gamma_2+\gamma_4+\gamma_6+\gamma_8}\frac{\log^2z}{z^2-1}\,\dd z
+=-4\pi i\int_0^R\frac{\log x}{x^2-1}\,\dd x
++4\pi^2\operatorname{PV}\int_0^R\frac{\dd x}{x^2-1}.
+\tag{4.19}\label{eq:4.19}
+\end{equation}
+还需计算绕行的小圆，其中位于支割线下方的 $\gamma_3$ 有额外的 $2\pi i$ 相位。展开后
+\begin{equation}
+\lim_{\varepsilon\to0}\int_{\gamma_3}\frac{\log^2z}{z^2-1}\,\dd z
+=\frac{i}{2}\int_{2\pi}^{\pi}(-4\pi^2)\,\dd\phi
+=2\pi^3i.
+\tag{4.20}\label{eq:4.20}
+\end{equation}
+而另一半小圆上
+\begin{equation}
+\lim_{\varepsilon\to0}\int_{\gamma_7}\frac{\log^2z}{z^2-1}\,\dd z=0.
+\tag{4.21}\label{eq:4.21}
+\end{equation}
+当 $R\to\infty$ 时，两端圆弧积分也消失：
+\begin{equation}
+\lim_{R\to\infty}\int_{\gamma_1}\frac{\log^2z}{z^2-1}\,\dd z=0;
+\tag{4.22}\label{eq:4.22}
+\end{equation}
+\begin{equation}
+\lim_{\varepsilon\to0}\int_{\gamma_5}\frac{\log^2z}{z^2-1}\,\dd z=0.
+\tag{4.23}\label{eq:4.23}
+\end{equation}
+所以全部路径的极限贡献为
+\begin{equation}
+\oint_C\frac{\log^2z}{z^2-1}\,\dd z
+=2\pi^3i-4\pi i\int_0^\infty\frac{\log x}{x^2-1}\,\dd x
++4\pi^2\operatorname{PV}\int_0^\infty\frac{\dd x}{x^2-1}.
+\tag{4.24}\label{eq:4.24}
+\end{equation}
+此时不能把左端设为零：围道内还包含 $z=-1$ 处的简单极点！在 $\arg(-1)=\pi$ 的分支下，其留数为 $(i\pi)^2/(-2)=\pi^2/2$。因此
+\begin{equation}
+\oint_C\frac{\log^2z}{z^2-1}\,\dd z
+=2\pi i\cdot\frac{\pi^2}{2}=i\pi^3.
+\tag{4.25}\label{eq:4.25}
+\end{equation}
+比较实部与虚部，分别得到
+\begin{equation}
+\boxed{\displaystyle\int_0^\infty\frac{\log x}{x^2-1}\,\dd x=\frac{\pi^2}{4}};
+\tag{4.26}\label{eq:4.26}
+\end{equation}
+\begin{equation}
+\boxed{\displaystyle\operatorname{PV}\int_0^\infty\frac{\dd x}{x^2-1}=0}.
+\tag{4.27}\label{eq:4.27}
+\end{equation}
+这说明：一个原本可去的实奇点，经过引入对数分支后仍可能要求绕行；而主值积分往往还会作为附带结果出现。

@@ -1,0 +1,149 @@
+% 原 PDF 第 180–184 页，原编号 (5.100)–(5.115)。
+\subsection*{奇妙的泊松求和公式}
+
+我们已经用留数定理处理了许多亚纯函数的级数。现在从前述分成正、负半轴的傅里叶反演出发，研究更一般函数的格点采样和求和。令 $\alpha>0$，目标是求
+$P=\sum_{n\in\mathbb Z}f(\alpha n)$。为了利用两个半平面的解析性，把它分成
+\begin{equation}
+ P_+=\sum_{n=0}^{\infty}f_+(\alpha n);
+\tag{5.100}\label{eq:5.100}
+\end{equation}
+\begin{equation}
+ P_-=\sum_{n=-\infty}^{-1}f_-(\alpha n).
+\tag{5.101}\label{eq:5.101}
+\end{equation}
+\noindent{\footnotesize\textbf{第六轮严格性提示：}原书此前 (5.93)、(5.94) 的 $f_\pm$ 含指数权重，故 (5.100)、(5.101) 的两和一般\emph{并不}相加为未加权的 $P=\sum_{n\in\mathbb Z}f(\alpha n)$；而且 $f_\pm(0)$ 尚未定义。以下 (5.102)--(5.106) 只可视为形式性启发，不是任意 $L^2$ 函数的严格证明。正确的泊松公式~\eqref{eq:5.107} 可直接从 Schwartz 函数的周期化傅里叶级数推出，见下文说明。\par}
+按前一小节的两条积分线反演，形式上
+\begin{equation}
+ P_+=\frac1{2\pi}\sum_{n=0}^{\infty}
+ \int_{-\infty+i\tau_0}^{\infty+i\tau_0}
+ F_+(k)e^{-i\alpha kn}\,\dd k.
+\tag{5.102}\label{eq:5.102}
+\end{equation}
+当选取 $\tau_0<0$ 且函数的解析、衰减和收敛条件允许时，几何级数可在积分路径上一致求和：
+\begin{equation}
+\begin{aligned}
+P_+&=\frac1{2\pi}\int_{-\infty+i\tau_0}^{\infty+i\tau_0}
+ F_+(k)\sum_{n=0}^{\infty}e^{-i\alpha kn}\,\dd k\\
+&=\frac1{2\pi}\int_{-\infty+i\tau_0}^{\infty+i\tau_0}
+ \frac{F_+(k)}{1-e^{-i\alpha k}}\,\dd k.
+\end{aligned}
+\tag{5.103}\label{eq:5.103}
+\end{equation}
+\noindent{\footnotesize\textbf{收敛带说明：}为使 $\sum_{n\ge0}e^{-i\alpha kn}$ 收敛，需 $\operatorname{Im}k=\tau_0<0$；但 (5.93) 原先选 $\tau_0>0$ 以保证正半轴的指数加权可积，二者不可直接混同。必须另外证明 $F_+$ 在负虚部积分线上存在并可合法换序，否则 (5.103) 不成立。\par}
+为了将积分转化为留数和，考虑
+\begin{equation}
+ \frac1{2\pi}\oint_C
+ \frac{F_+(z)}{1-e^{-i\alpha z}}\,\dd z .
+\tag{5.104}\label{eq:5.104}
+\end{equation}
+分母在 $z=2\pi m/\alpha$（$m\in\mathbb Z$）有简单极点。围道必须在收敛及解析性的许可区域内逐渐扩张，才能使用留数定理。其计算给出
+\begin{equation}
+\begin{aligned}
+ P_+&=i\sum_{m=-\infty}^{\infty}
+ \operatorname{Res}_{z=2\pi m/\alpha}
+ \frac{F_+(z)}{1-e^{-i\alpha z}}\\
+&=\frac1\alpha\sum_{m=-\infty}^{\infty}
+ F_+\!\left(\frac{2\pi m}{\alpha}\right).
+\end{aligned}
+\tag{5.105}\label{eq:5.105}
+\end{equation}
+对负半轴部分，在相应下方解析区及围道方向下得到类似结果：
+\begin{equation}
+ P_-=\frac1\alpha\sum_{m=-\infty}^{\infty}
+ F_-\!\left(\frac{2\pi m}{\alpha}\right).
+\tag{5.106}\label{eq:5.106}
+\end{equation}
+将两部分合并，便得到
+\begin{equation}
+ \boxed{\displaystyle
+ \sum_{n=-\infty}^{\infty}f(\alpha n)
+ =\frac1\alpha\sum_{m=-\infty}^{\infty}
+ F\!\left(\frac{2\pi m}{\alpha}\right)}.
+\tag{5.107}\label{eq:5.107}
+\end{equation}
+这就是\emph{泊松求和公式}。该式须附加使两边求和、变换与交换极限合法的条件；它并非对任意平方可积函数的所有格点采样都自动成立。
+\noindent{\footnotesize\textbf{严格证明的替代途径：}对 Schwartz 函数 $f$，周期化 $Q(x)=\sum_{n\in\mathbb Z}f(x+\alpha n)$ 是光滑 $\alpha$-周期函数。依本书正变换约定，其 Fourier 系数为 $c_m=\alpha^{-1}\int_{\mathbb R}f(t)e^{2\pi imt/\alpha}\,\dd t=\alpha^{-1}F(2\pi m/\alpha)$，故 $Q(x)=\sum_m c_m e^{-2\pi imx/\alpha}$；取 $x=0$ 即得 (5.107)。这一证明不依赖上面存在加权与零点分配问题的形式性分拆。\par}图~\ref{fig:gordon-ch5-poisson-strip} 示意本书使用的上下解析区域。
+\input{figures/ch05-poisson-strip.tex}
+
+\subsection*{奇怪的 sinc 幂级数现象}
+
+先求
+\begin{equation}
+ S_1=\sum_{n=-\infty}^{\infty}\frac{\sin n}{n}.
+\tag{5.108}\label{eq:5.108}
+\end{equation}
+这里 $n=0$ 时按 $\sin x/x\to1$ 取连续值。我们已经知道 $f_1(x)=\sin x/x$ 的傅里叶变换在 $|k|<1$ 等于 $\pi$，其他地方为零。由于采样频率为 $2\pi m$，除 $m=0$ 外所有项消失，故 $S_1=F_1(0)=\pi$。
+类似地
+\begin{equation}
+ S_2=\sum_{n=-\infty}^{\infty}\frac{\sin^2 n}{n^2}
+ =\pi.
+\tag{5.109}\label{eq:5.109}
+\end{equation}
+对更高次幂，$f_p(x)=(\sin x/x)^p$ 的傅里叶变换仅在 $|k|\le p$ 支撑。因此当 $1\le p\le6$ 时，$2\pi>p$，右侧的求和也只有 $m=0$ 一项。于是
+\begin{equation}
+\boxed{\displaystyle
+ S_p=\sum_{n=-\infty}^{\infty}\frac{\sin^p n}{n^p}
+ =\int_{-\infty}^{\infty}\frac{\sin^p x}{x^p}\,\dd x,
+ \qquad 1\le p\le6.}
+\tag{5.110}\label{eq:5.110}
+\end{equation}
+$p=1$ 时左右两边需要按对称求和或相应振荡主值理解；其余情形具有更好的收敛性。已经得到 $S_3=3\pi/4$、$S_4=2\pi/3$。为计算五、六次幂，先求 $f_3(x)=\sin^3x/x^3$ 的傅里叶变换（推导留作习题）：
+\begin{equation}
+F_3(k)=
+\begin{cases}
+0,&k<-3,\\[1mm]
+\frac{\pi}{8}(3+k)^2,&-3<k<-1,\\[1mm]
+\frac{\pi}{4}(3-k^2),&-1<k<1,\\[1mm]
+\frac{\pi}{8}(3-k)^2,&1<k<3,\\[1mm]
+0,&k>3.
+\end{cases}
+\tag{5.111}\label{eq:5.111}
+\end{equation}
+应用广义帕塞瓦尔等式：
+\begin{equation}
+\begin{aligned}
+S_5&=\int_{-\infty}^{\infty}
+\frac{\sin^3x}{x^3}\frac{\sin^2x}{x^2}\,\dd x\\
+&=\frac{\pi}{4}\int_0^1(1-k/2)(3-k^2)\,\dd k
++\frac{\pi}{8}\int_1^2(1-k/2)(3-k)^2\,\dd k\\
+&=\frac{115\pi}{192}.
+\end{aligned}
+\tag{5.112}\label{eq:5.112}
+\end{equation}
+类似地
+\begin{equation}
+\begin{aligned}
+S_6&=\int_{-\infty}^{\infty}
+\left(\frac{\sin^3x}{x^3}\right)^2\,\dd x\\
+&=\frac{\pi}{16}\int_0^1(3-k^2)^2\,\dd k
++\frac{\pi}{64}\int_1^3(3-k)^4\,\dd k\\
+&=\frac{11\pi}{20}.
+\end{aligned}
+\tag{5.113}\label{eq:5.113}
+\end{equation}
+当 $p=7$ 时情况改变，因为 $7>2\pi$；除 $m=0$ 之外，$m=\pm1$ 对应的傅里叶频率也落在支撑区间内。因此
+$S_7=F_7(0)+2F_7(2\pi)$，不能再简单等同于对应的实积分。原书给出
+\begin{equation}
+\begin{aligned}
+F_7(k)=\frac{\pi}{92160}\big[&
+(k+7)^6\operatorname{sgn}(k+7)
+-7(k+5)^6\operatorname{sgn}(k+5)\\
+&+21(k+3)^6\operatorname{sgn}(k+3)
+-35(k+1)^6\operatorname{sgn}(k+1)\\
+&+35(k-1)^6\operatorname{sgn}(k-1)
+-21(k-3)^6\operatorname{sgn}(k-3)\\
+&+7(k-5)^6\operatorname{sgn}(k-5)
+-(k-7)^6\operatorname{sgn}(k-7)\big].
+\end{aligned}
+\tag{5.114}\label{eq:5.114}
+\end{equation}
+\noindent{\footnotesize\textbf{校勘提示：}原印 (5.114) 的分母是 $92120$，但将 $k=0$ 代入括号得 $47096$，要满足 (5.115) 中 $F_7(0)=5887\pi/11520$，分母必须为 $92160$。已用精确整数代数核对并更正，原印差异留作勘误。\par}
+最终
+\begin{equation}
+ \boxed{\displaystyle S_7=\sum_{n=-\infty}^{\infty}
+ \frac{\sin^7n}{n^7}
+ =\frac{5887\pi}{11520}
+ +\frac{\pi}{23040}(7-2\pi)^6}.
+\tag{5.115}\label{eq:5.115}
+\end{equation}
+与 $p\le6$ 的情形不同，这里出现了由 $m=\pm1$ 两项带来的附加贡献。泊松公式解释了为什么一组看似任意的 sinc 幂级数会在若干次幂处与积分完全相等，而到更高次幂又出现新的项。

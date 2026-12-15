@@ -1,0 +1,136 @@
+% !TeX program = xelatex
+% Aisling McCluskey & Brian McMaster (2022): Chinese translation manuscript.
+\documentclass[UTF8,a4paper,11pt,oneside,openany]{ctexbook}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry,enumitem,booktabs,microtype,xcolor,multicol}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!55!black]{hyperref}
+\geometry{left=28mm,right=25mm,top=27mm,bottom=27mm,headheight=15pt}
+\IfFontExistsTF{Noto Serif CJK SC}{\setCJKmainfont{Noto Serif CJK SC}}{\setCJKmainfont{FandolSong-Regular}}
+\IfFontExistsTF{TeX Gyre Pagella}{\setmainfont{TeX Gyre Pagella}}{}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.2ex}
+\linespread{1.2}
+% 排印阶段的孤行/寡行控制；未改变正文数学含义。
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\setcounter{tocdepth}{1}
+\setlist[enumerate]{itemsep=0.4em,topsep=0.5em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\eps}{\varepsilon}
+\renewcommand{\contentsname}{目\quad 录}
+\hypersetup{pdftitle={借助复数的积分：复分析初阶},pdfauthor={Aisling McCluskey; Brian McMaster},pdfsubject={中文翻译校勘稿},bookmarksnumbered=true,pdfdisplaydoctitle=true,pdfstartview=FitH}
+\title{\Huge\bfseries 借助复数的积分\\[8pt]
+\Large 复分析初阶\\[22pt]
+\normalfont\large Integration with Complex Numbers\\
+\small A Primer on Complex Analysis}
+\author{Aisling McCluskey、Brian McMaster 著\\中文翻译与校勘}
+\date{原著 Oxford University Press，2022}
+\begin{document}
+\frontmatter
+\maketitle
+\thispagestyle{empty}
+\vspace*{\fill}
+\noindent\textbf{原著信息：}\emph{Integration with Complex Numbers: A Primer on Complex Analysis},\\
+\mbox{Aisling McCluskey} and Brian McMaster, Oxford University Press, 2022.\\[5pt]
+\textbf{原版作者署名：}Aisling McCluskey（爱尔兰国立大学戈尔韦分校数学教授；
+原书职衔 \emph{Personal Professor in Mathematics}）；
+Brian McMaster（贝尔法斯特女王大学荣誉高级讲师）。\\[5pt]
+\textbf{出版信息：}牛津大学出版社（Oxford University Press），
+英国 Oxford, Great Clarendon Street, OX2 6DP；
+美国纽约 Madison Avenue 198 号，NY 10016。原版第1次印刷。\\[5pt]
+\textbf{版权：}\textcopyright{} Brian McMaster and Aisling McCluskey, 2022；
+原书声明作者享有精神权利，且保留全部权利。\\[5pt]
+\textbf{ISBN：}978-0-19-284607-5（精装）；978-0-19-284643-3（平装）。\\
+\textbf{DOI：}\url{https://doi.org/10.1093/oso/9780192846075.001.0001}\\
+\textbf{书目记录：}美国国会图书馆控制号（LCCN）2021949554；
+英国图书在版编目资料可查。\\
+\textbf{印制及封面：}英国 CPI Group (UK) Ltd（Croydon，CR0 4YY）承印装订；
+原版封面图片来自 Fedor Selivanov/Shutterstock.com。\\[5pt]
+\textbf{出版社声明（译述）：}牛津大学出版社为牛津大学下属部门，通过面向全球的出版活动促进研究、学术与教育；
+“Oxford”为其在英国及部分其他国家的注册商标。\\[5pt]
+\textbf{原书版权条件（译述）：}未经牛津大学出版社事先书面许可，除法律、许可协议或经授权的复制权管理机构准许的情形外，
+不得以任何形式复制、存储于检索系统或传播本书的任何部分。超出许可范围的复制申请应向出版社版权部门提出。
+原书还要求不得以其他形式流通，并须对任何后续取得者附加相同限制。\\[5pt]
+\textbf{第三方网页：}原书说明出版社仅出于善意提供第三方网站链接供参考，
+不对被引第三方网站上的材料承担责任。\\[8pt]
+\textbf{权利说明：}上述原版书目信息依据原书PDF第4--5页整理，
+并非中文版出版授权。原著版权与翻译权归相关权利人所有；
+本译稿仅用于私人研究、翻译与校勘，未经授权不得公开出版、发行或传播。
+\clearpage
+\input{frontmatter/preface}
+\tableofcontents
+\mainmatter
+% 对中文版全部带编号的节建立稳定的可点击主题导航标签。
+% 保留 \section 的星号/可选短标题语义；不改动正文作者的小节编号。
+\let\originalsection\section
+\RenewDocumentCommand{\section}{s o m}{%
+  \IfBooleanTF{#1}{\originalsection*{#3}}{%
+    \IfNoValueTF{#2}{\originalsection{#3}}{\originalsection[#2]{#3}}%
+    \label{idxsec:\thesection}%
+  }%
+}
+
+\input{chapters/ch01-background-a}
+\input{chapters/ch02-what-are-complex-numbers}
+\input{chapters/ch02-complex-plane}
+\input{chapters/ch02-series-de-moivre}
+\input{chapters/ch02-exercises}
+\input{chapters/ch03-background-b}
+\input{chapters/ch03-limits}
+\input{chapters/ch03-continuity}
+\input{chapters/ch03-differentiation}
+\input{chapters/ch03-partials-exercises}
+\input{chapters/ch04-intro-limits}
+\input{chapters/ch04-continuity-topology}
+\input{chapters/ch04-derivatives-cr}
+\input{chapters/ch04-surprises-exercises}
+\input{chapters/ch05-integration-basics}
+\input{chapters/ch05-improper-integrals}
+\input{chapters/ch05-principal-values}
+\input{chapters/ch05-exercises}
+\input{chapters/ch06-intro-real-complex}
+\input{chapters/ch06-paths-contours}
+\input{chapters/ch06-combining-domains}
+\input{chapters/ch06-contour-integration}
+\input{chapters/ch06-exercises}
+\input{chapters/ch07-baby-triangle}
+\input{chapters/ch07-star}
+\input{chapters/ch07-general-integral}
+\input{chapters/ch07-exercises}
+\input{chapters/ch08-intro-taylor}
+\input{chapters/ch08-examples}
+\input{chapters/ch08-zeros-part1}
+\input{chapters/ch08-zeros-part2}
+\input{chapters/ch08-exercises}
+\input{chapters/ch09-laurent-part1}
+\input{chapters/ch09-laurent-part2}
+\input{chapters/ch09-residue-theorem-tools}
+\input{chapters/ch09-exercises}
+\input{chapters/ch10-unit-circle-part1}
+\input{chapters/ch10-unit-circle-part2}
+\input{chapters/ch10-infinite-semicircle-part1}
+\input{chapters/ch10-infinite-semicircle-part2}
+\input{chapters/ch10-rational-exercises-trig-lemma}
+\input{chapters/ch10-trig-examples-jordan-ineq}
+\input{chapters/ch10-jordan-lemma-examples}
+\input{chapters/ch10-indented-contours-part1}
+\input{chapters/ch10-indented-contours-part2}
+\input{chapters/ch10-indented-contours-part3}
+\input{chapters/ch10-gaussian-integral}
+\input{chapters/ch10-exercises}
+\input{chapters/ch11-field-lhopital}
+\input{chapters/ch11-uniform-examples}
+\input{chapters/ch11-uniform-series}
+\input{chapters/ch11-smoothness}
+\input{backmatter/further-reading}
+\input{backmatter/index-chinese-pages}
+\input{backmatter/index-original-pages}
+\end{document}

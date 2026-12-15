@@ -1,0 +1,225 @@
+% Original PDF pp.111–115 (printed pp.95–99), (3.205)–(3.224).
+\subsection*{上下左右的极点}
+
+要求和
+\[
+S=\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n^3\sinh(\pi n)}.
+\]
+虽然可以直接使用式~\eqref{eq:3.194}，不妨回到最初的围道思想，考虑
+\begin{equation}
+\oint_C\frac{\pi\,\dd z}{z^3\sinh(\pi z)\sin(\pi z)}.
+\tag{3.205}\label{eq:3.205}
+\end{equation}
+这个被积函数在 $z=\pm1,\pm2,\ldots$ 与 $z=\pm i,\pm2i,\ldots$ 处均有简单极点，在 $z=0$ 处则有五阶极点。对非零整数 $n$，留数为
+\begin{equation}
+\operatorname{Res}_{z=n}
+\frac{\pi}{z^3\sinh(\pi z)\sin(\pi z)}
+=\frac{(-1)^n}{n^3\sinh(\pi n)},
+\tag{3.206}\label{eq:3.206}
+\end{equation}
+\begin{equation}
+\operatorname{Res}_{z=in}
+\frac{\pi}{z^3\sinh(\pi z)\sin(\pi z)}
+=\frac{(-1)^n}{n^3\sinh(\pi n)}.
+\tag{3.207}\label{eq:3.207}
+\end{equation}
+这表明，四个方向 $\pm n,\pm in$ 上的留数完全相同。因此，把围道内留数和除以 $2\pi i$，得到
+\begin{equation}
+\frac{1}{2\pi i}\oint_C
+\frac{\pi\,\dd z}{z^3\sinh(\pi z)\sin(\pi z)}
+=-4\sum_{n=1}^{N}\frac{(-1)^{n+1}}{n^3\sinh(\pi n)}
++\operatorname{Res}_{z=0}
+\frac{\pi}{z^3\sinh(\pi z)\sin(\pi z)}.
+\tag{3.208}\label{eq:3.208}
+\end{equation}
+\noindent{\footnotesize\textbf{校勘说明：}原书式~\eqref{eq:3.208} 左端印为不带 $1/(2\pi i)$ 的围道积分，但文字中已说明应先除以 $2\pi i$ 才等于留数和。译稿补出此因子，后式~\eqref{eq:3.211} 同样采用归一化积分。\par}
+
+五阶极点不必使用冗长的高阶留数公式。直接把正弦、双曲正弦展开：
+\begin{equation}
+\begin{split}
+\frac{\pi}{z^3\sinh(\pi z)\sin(\pi z)}
+&=\frac{1}{\pi z^5}
+\frac{1}{1+\frac{\pi^2z^2}{6}+\frac{\pi^4z^4}{120}+\cdots}
+\frac{1}{1-\frac{\pi^2z^2}{6}+\frac{\pi^4z^4}{120}+\cdots}\\
+&=\frac{1}{\pi z^5}\left(1+\frac{\pi^4z^4}{90}+O(z^6)\right).
+\end{split}
+\tag{3.209}\label{eq:3.209}
+\end{equation}
+于是
+\begin{equation}
+\operatorname{Res}_{z=0}
+\frac{\pi}{z^3\sinh(\pi z)\sin(\pi z)}
+=\frac{\pi^3}{90}.
+\tag{3.210}\label{eq:3.210}
+\end{equation}
+因此
+\begin{equation}
+\frac1{2\pi i}\oint_C
+\frac{\pi\,\dd z}{z^3\sinh(\pi z)\sin(\pi z)}
+=-4\sum_{n=1}^{N}\frac{(-1)^{n+1}}{n^3\sinh(\pi n)}
++\frac{\pi^3}{90}.
+\tag{3.211}\label{eq:3.211}
+\end{equation}
+取以原点为中心、边长为 $2N+1$ 的正方形 $C_N$，
+记半边长为 $R=N+\tfrac12$。沿竖边 $z=\pm R+iy$，
+由 $|\sinh(\pi z)|^2=\sinh^2(\pi R)+\sin^2(\pi y)$ 及
+$|\sin(\pi z)|=\cosh(\pi y)\ge1$，
+两个分母因子模的乘积至少为 $\sinh(\pi R)$；
+沿横边 $z=x\pm iR$，由
+$|\sin(\pi z)|\ge\sinh(\pi R)$、
+$|\sinh(\pi z)|^2=\sinh^2(\pi x)+1\ge1$，
+得到相同结论。
+又 $|z|\ge R$、方形周长为 $8R$，所以严格的
+$ML$ 估计给出
+\begin{equation}
+\left|\oint_{C_N}\frac{\pi\,\dd z}
+{z^3\sinh(\pi z)\sin(\pi z)}\right|
+\le\frac{8\pi}{R^2\sinh(\pi R)}
+=O\!\left(\frac{\e^{-\pi R}}{R^2}\right)
+\longrightarrow0,\quad R=N+\tfrac12.
+\tag{3.212}\label{eq:3.212}
+\end{equation}
+\noindent{\footnotesize\textbf{原印数值上界勘误：}
+原书 (3.212) 右端印成
+$\exp[-(2N+1)\pi/2]/(2N+1)^2$，未写常数或足够大的 $N$
+限制；如果按每个正整数 $N$ 的不等式理解，它并不成立。
+例如 $N=1$ 时，由五个极点的精确留数和
+$|\oint_{C_1}|=0.01158597\ldots$，
+而原印上界仅为 $0.00099814\ldots$。
+译稿采用上述对所有 $N\ge1$ 均成立的显式上界，
+既避免错误常数，也充分证明所需的零极限。\par}
+因此得到
+\begin{equation}
+\boxed{\displaystyle
+\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n^3\sinh(\pi n)}
+=\frac{\pi^3}{360}}.
+\tag{3.213}\label{eq:3.213}
+\end{equation}
+这样的做法让我们为下一例的非常规级数求和做好了准备。
+
+\subsection*{一种含无理数的求和方法}
+
+目标是
+\begin{equation}
+S=\sum_{n=1}^{\infty}\frac{1}{n^3\sin(\sqrt2\,\pi n)}.
+\tag{3.214}\label{eq:3.214}
+\end{equation}
+因为 $\sqrt2$ 是无理数，分母的正弦不会在正整数 $n$ 上等于零。
+不过\emph{这还不足以证明级数收敛}，必须排除过小分母。
+对任意 $n\ge1$，取最接近 $\sqrt2\,n$ 的整数 $m$，
+则 $|2n^2-m^2|$ 是非零整数，故
+\[
+ \|\sqrt2\,n\|=|\sqrt2\,n-m|
+ =\frac{|2n^2-m^2|}{\sqrt2\,n+m}
+ \ge\frac1{4n}.
+\]
+由于 $|\sin(\pi t)|\ge2\|t\|$，得
+$|\sin(\sqrt2\,\pi n)|\ge1/(2n)$，从而
+\[
+ \sum_{n=1}^\infty\left|
+ \frac1{n^3\sin(\sqrt2\,\pi n)}
+ \right|\le 2\sum_{n=1}^\infty\frac1{n^2}<\infty.
+\]
+这是利用\emph{二次无理数的丢番图性质}建立的绝对收敛，
+不能仅由「$\sqrt2$ 无理」这一个事实推出。
+首先考虑由标准余切求和公式启发的积分：
+\begin{equation}
+\oint_C\frac{\pi\cot(\pi z)}{z^3\sin(\sqrt2\,\pi z)}\,\dd z .
+\tag{3.215}\label{eq:3.215}
+\end{equation}
+但是被积函数除了在整数 $z=n$ 处有极点，还在 $z=n/\sqrt2$ 处有极点，因此留数和包含另一组难以处理的级数。把余切改成余割只会产生交错和，也仍然不理想。
+
+作者于是引入一个待选参数 $a$：
+\begin{equation}
+\oint_C\frac{\pi\cot(\pi z)}{z^3\sin(a\pi z)}\,\dd z .
+\tag{3.216}\label{eq:3.216}
+\end{equation}
+新的极点 $z=n/a$ 仍会带来另一项级数，但这些极点的留数具有 $(-1)^n$ 因子。为了消去它，再尝试
+\begin{equation}
+\oint_C\frac{\pi\,\dd z}{z^3\sin(a\pi z)\sin(\pi z)} .
+\tag{3.217}\label{eq:3.217}
+\end{equation}
+先假设 $a>0$ 且 $a$ 无理，使两组非零实极点
+$z=\pm n$ 与 $z=\pm n/a$ 不会重合。
+选择以原点为中心、半边长为 $R$ 的正向方形围道 $C_R$，
+并要求边界避开这两组极点。严格的\emph{有限围道}
+留数恒等式应写为
+\begin{equation}
+\begin{aligned}
+&\frac{1}{2\pi i}\oint_{C_R}
+ \frac{\pi\,\dd z}{z^3\sin(a\pi z)\sin(\pi z)}\\
+&=2\sum_{1\le n<R}\frac{(-1)^n}{n^3\sin(a\pi n)}
+ +2a^2\sum_{1\le n<aR}
+   \frac{(-1)^n}{n^3\sin(\pi n/a)}\\
+&\quad+\operatorname{Res}_{z=0}
+ \frac{\pi}{z^3\sin(a\pi z)\sin(\pi z)} .
+\end{aligned}
+\tag{3.218}\label{eq:3.218}
+\end{equation}
+本式先只含\emph{有限留数和}；
+只有在适当参数下两组级数收敛、且围道积分有极限时，
+才可以让 $R\to\infty$。
+原印 (3.218) 将固定围道的左端直接等同两个无穷级数，
+对一般无理参数 $a$ 还没有足够收敛依据。
+目前还没有直接成功。不过，一个平凡的三角恒等式提供了突破：
+\begin{equation}
+(-1)^n\sin(a\pi n)
+=\sin(a\pi n)\cos(\pi n)
+=\sin((a\pm1)\pi n),
+\qquad n\in\mathbb Z.
+\tag{3.219}\label{eq:3.219}
+\end{equation}
+于是只需设法使
+\begin{equation}
+\sin((a\pm1)\pi n)=\sin(\sqrt2\,\pi n).
+\tag{3.220}\label{eq:3.220}
+\end{equation}
+我们可以选 $a=\sqrt2-1$。神奇的是，另一个多余的级数也化为了同一个目标：
+\begin{equation}
+\begin{split}
+a^2\sum_{n=1}^{\infty}
+\frac{(-1)^n}{n^3\sin(\pi n/a)}
+&=(\sqrt2-1)^2
+\sum_{n=1}^{\infty}
+\frac{(-1)^n}{n^3\sin((\sqrt2+1)\pi n)}\\
+&=(\sqrt2-1)^2
+\sum_{n=1}^{\infty}\frac{1}{n^3\sin(\sqrt2\,\pi n)} .
+\end{split}
+\tag{3.221}\label{eq:3.221}
+\end{equation}
+\noindent{\footnotesize\textbf{校勘说明：}本式原印使用双边求和，分母在 $n=0$ 无定义；即使去掉 $n=0$，双边和还应比对应的单边和多出因子 $2$。为与式~\eqref{eq:3.218}、(3.222) 的单边求和严格一致，这里将 (3.221) 的求和下标改为 $n\ge1$，并在独立勘误记录中说明。\par}
+故对 $a=\sqrt2-1$，可沿 $C_N$（半边长 $N+1/2$）
+令 $N\to\infty$。这条围道不会恰好穿过整数或 $n/a$ 极点；
+由于 $a$ 是二次无理数，在竖边上的 $\sin(\pi az)$
+有不小于常数乘以 $1/N$ 的模下界，横边则具有指数增长的
+正弦模下界。加上 $z^{-3}$ 及另一正弦因子，
+整个方形积分为 $O(N^{-1})\to0$，因此
+\begin{equation}
+\begin{aligned}
+&\lim_{N\to\infty}\frac{1}{2\pi i}
+ \oint_{C_N}\frac{\pi\,\dd z}
+ {z^3\sin((\sqrt2-1)\pi z)\sin(\pi z)}\\
+&\quad=2[1+(\sqrt2-1)^2]
+ \sum_{n=1}^{\infty}
+ \frac1{n^3\sin(\sqrt2\,\pi n)}
+ +\operatorname{Res}_{z=0}
+ \frac{\pi}{z^3\sin((\sqrt2-1)\pi z)\sin(\pi z)} .
+\end{aligned}
+\tag{3.222}\label{eq:3.222}
+\end{equation}
+作者把高阶极点留数的求取留给读者：
+\begin{equation}
+\operatorname{Res}_{z=0}
+\frac{\pi}{z^3\sin((\sqrt2-1)\pi z)\sin(\pi z)}
+=\frac{13\pi^3}{90}(\sqrt2-1).
+\tag{3.223}\label{eq:3.223}
+\end{equation}
+此处可以通过洛朗级数独立核对，结果正确。方形围道外移时积分趋于零，故得到令人惊讶的精确和：
+\begin{equation}
+\boxed{\displaystyle
+\sum_{n=1}^{\infty}
+\frac1{n^3\sin(\sqrt2\,\pi n)}
+=-\frac{13\pi^3}{360\sqrt2}} .
+\tag{3.224}\label{eq:3.224}
+\end{equation}
+整章始终贯穿一个想法：不要把复积分等同于机械套用标准公式；从奇点结构出发，选择围道及复被积函数，有时能把看来毫无希望的实积分与级数转化为简洁闭式。

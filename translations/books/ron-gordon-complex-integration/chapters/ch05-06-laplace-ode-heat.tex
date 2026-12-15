@@ -1,0 +1,249 @@
+% Ron Gordon, source PDF pp.189–195, printed pp.173–179.
+% Chapter 5 §5.2, numbered displays (5.135)–(5.166).
+
+上一节将拉普拉斯变换看作复频率上的单边傅里叶变换，进而得到布罗姆维奇反演公式~\eqref{eq:5.134}。这里 $\tau_0>0$ 对应选定的反演竖线位置；由于我们关心的是 $t>0$ 的因果响应，不需要另外考虑负半轴变换 $F_-$。
+
+把拉普拉斯变换代回其逆变换，可形式地得到
+\begin{equation}
+\begin{aligned}
+f(t)&=\frac1{2\pi i}\int_{\tau_0-i\infty}^{\tau_0+i\infty}
+F(s)e^{st}\,\dd s\\
+&=\frac1{2\pi i}\int_{\tau_0-i\infty}^{\tau_0+i\infty}
+\left[\int_0^\infty f(t')e^{-st'}\,\dd t'\right]e^{st}\,\dd s\\
+&=\int_0^\infty f(t')
+\left[\frac1{2\pi i}\int_{\tau_0-i\infty}^{\tau_0+i\infty}
+e^{s(t-t')}\,\dd s\right]\dd t' .
+\end{aligned}
+\tag{5.135}\label{eq:5.135}
+\end{equation}
+于是，在分布意义下，可把中括号理解为 $\delta(t-t')$，并写作
+\begin{equation}
+\delta(t)=\frac1{2\pi i}\int_{\tau_0-i\infty}^{\tau_0+i\infty}
+e^{st}\,\dd s .
+\tag{5.136}\label{eq:5.136}
+\end{equation}
+\noindent{\footnotesize\textbf{严格性说明：}这里的反演核不是普通绝对收敛积分，$\delta$ 表示分布意义下的极限。拉普拉斯变换与其逆变换的核也不像傅里叶变换那样互为厄米共轭，因此不能无条件期待相同形式的帕塞瓦尔等式。\par}
+
+\subsection*{卷积：谁也别抢我的 Faltung}
+
+考虑两个因果函数 $f,g$ 的拉普拉斯变换 $F,G$。由 (5.136) 的形式核与因果延拓，逆变换乘积为
+\begin{equation}
+\begin{aligned}
+\mathcal L^{-1}[FG](t)
+&=\frac1{2\pi i}\int_{\tau_0-i\infty}^{\tau_0+i\infty}
+F(s)G(s)e^{st}\,\dd s\\
+&=\int_{-\infty}^{\infty}f(t')\Theta(t')\,\dd t'
+  \int_{-\infty}^{\infty}g(t'')\Theta(t'')\,\dd t''\,
+  \delta(t-t'-t'')\\
+&=\int_{-\infty}^{\infty}f(t')\Theta(t')g(t-t')\Theta(t-t')\,\dd t'\\
+&=\int_0^t f(t')g(t-t')\,\dd t' .
+\end{aligned}
+\tag{5.137}\label{eq:5.137}
+\end{equation}
+这里 $\Theta$ 为单位阶跃函数。右端就是\emph{拉普拉斯卷积定理}，在常微分方程与偏微分方程求解中尤为重要。
+
+\subsection*{为常微分方程作一首颂歌}
+
+拉普拉斯变换把微分算子转化为代数式。考虑二阶方程
+\begin{equation}
+a\ddot x+b\dot x+cx=f(t),
+\tag{5.138}\label{eq:5.138}
+\end{equation}
+初值为 $x(0)=x_0$、$\dot x(0)=\dot x_0$。一次分部积分给出
+\begin{equation}
+\begin{aligned}
+\int_0^\infty\dot x(t)e^{-st}\,\dd t
+&=[x(t)e^{-st}]_0^\infty
++s\int_0^\infty x(t)e^{-st}\,\dd t\\
+&=sX(s)-x_0 .
+\end{aligned}
+\tag{5.139}\label{eq:5.139}
+\end{equation}
+\noindent{\footnotesize\textbf{原印勘误：}式~\eqref{eq:5.139} 最后一行原印为 $X(s)-x_0$，漏掉不可缺少的 $s$；前一行分部积分及后面的 (5.140)、(5.141) 都要求 $sX(s)-x_0$。译稿作数学更正。\par}
+同理，
+\begin{equation}
+\begin{aligned}
+\int_0^\infty\ddot x(t)e^{-st}\,\dd t
+&=[\dot x(t)e^{-st}]_0^\infty
++s\int_0^\infty\dot x(t)e^{-st}\,\dd t\\
+&=s^2X(s)-sx_0-\dot x_0.
+\end{aligned}
+\tag{5.140}\label{eq:5.140}
+\end{equation}
+于是原微分方程变为
+\begin{equation}
+(as^2+bs+c)X(s)-ax_0s-(a\dot x_0+bx_0)=F(s).
+\tag{5.141}\label{eq:5.141}
+\end{equation}
+令 $A=ax_0$、$B=a\dot x_0+bx_0$，则
+\begin{equation}
+X(s)=\frac{F(s)+As+B}{as^2+bs+c}.
+\tag{5.142}\label{eq:5.142}
+\end{equation}
+通过逆拉普拉斯变换恢复解：
+\begin{equation}
+x(t)=\frac1{2\pi i}\int_{\tau_0-i\infty}^{\tau_0+i\infty}
+X(s)e^{st}\,\dd s .
+\tag{5.143}\label{eq:5.143}
+\end{equation}
+可把这条竖直积分路径与向左闭合的大圆弧合成\emph{布罗姆维奇围道}（图~\ref{fig:gordon-ch5-bromwich-no-branch}）。
+\input{figures/ch05-bromwich-no-branch.tex}
+用半径 $R$ 的大圆截断反演竖线，得到
+\begin{equation}
+x(t)=\frac1{2\pi i}\lim_{R\to\infty}
+\int_{\tau_0-i\sqrt{R^2-\tau_0^2}}^{\tau_0+i\sqrt{R^2-\tau_0^2}}
+\frac{F(s)+As+B}{as^2+bs+c}e^{st}\,\dd s.
+\tag{5.144}\label{eq:5.144}
+\end{equation}
+先研究齐次方程 $F(s)=0$。沿闭合围道 $C$ 考察
+\begin{equation}
+\frac1{2\pi i}\oint_C\frac{Az+B}{az^2+bz+c}e^{zt}\,\dd z.
+\tag{5.145}\label{eq:5.145}
+\end{equation}
+它分为竖直线段 $\gamma_1$ 与左侧圆弧 $\gamma_2$：
+\begin{equation}
+\int_{\gamma_1}\frac{Az+B}{az^2+bz+c}e^{zt}\,\dd z
+=\int_{\tau_0-i\sqrt{R^2-\tau_0^2}}^{\tau_0+i\sqrt{R^2-\tau_0^2}}
+\frac{As+B}{as^2+bs+c}e^{st}\,\dd s;
+\tag{5.146}\label{eq:5.146}
+\end{equation}
+\begin{equation}
+\int_{\gamma_2}\frac{Az+B}{az^2+bz+c}e^{zt}\,\dd z
+=iR\int_{\pi/2-\arcsin(\tau_0/R)}^{3\pi/2+\arcsin(\tau_0/R)}
+\frac{(ARe^{i\theta}+B)e^{i\theta}e^{tRe^{i\theta}}}
+{aR^2e^{2i\theta}+bRe^{i\theta}+c}\,\dd\theta.
+\tag{5.147}\label{eq:5.147}
+\end{equation}
+对 $t>0$，弧上指数在左半平面衰减。令
+\[
+M_R=\frac{R(|A|R+|B|)}{|a|R^2-|b|R-|c|}=O(1)
+\quad(R\to\infty,\ a\ne0),
+\]
+其中分母对充分大的 $R$ 为正；应用若尔当引理一类的估计：
+\begin{equation}
+\begin{aligned}
+\left|\int_{\gamma_2}\frac{Az+B}{az^2+bz+c}e^{zt}\,\dd z\right|
+&\le M_R
+\int_{\theta_R}^{2\pi-\theta_R}e^{tR\cos\theta}\,\dd\theta\\
+&\le M_R
+\left(\frac{\pi}{tR}
++2e^{t\tau_0}\arcsin\frac{\tau_0}{R}\right)
+\longrightarrow0,\qquad R\to\infty,
+\end{aligned}
+\tag{5.148}\label{eq:5.148}
+\end{equation}
+\noindent{\footnotesize\textbf{第七轮源文与数学校勘：}取 $a\ne0$、$t>0$、固定 $\tau_0>0$，令 $\theta_R=\arccos(\tau_0/R)=\pi/2-\arcsin(\tau_0/R)$。原 PDF (5.147) 的上下限误用了反号，所得弧端点实部为 $-\tau_0$，无法与 $\Re z=\tau_0$ 的直线段连接；且将参数积分中的 $e^{tRe^{i\theta}}$ 错写为其模 $e^{tR\cos\theta}$。上式恢复完整复指数及正确端点。(5.148) 的原印估计又漏掉 $\theta_R$ 至 $\pi/2$ 和 $3\pi/2$ 至 $2\pi-\theta_R$ 两小段弧。这里使用 $|az^2+bz+c|\ge|a|R^2-|b|R-|c|>0$，中心左半圆积分至多 $\pi/(tR)$，两端小段总长 $2\arcsin(\tau_0/R)$ 且 $e^{tR\cos\theta}\le e^{t\tau_0}$，得到合法的趋零估计。原书结论仍成立，但原印中间步骤不成立。\par}
+因此直线段成为原反演积分：
+\begin{equation}
+\lim_{R\to\infty}\frac1{2\pi i}\int_{\gamma_1}
+\frac{Az+B}{az^2+bz+c}e^{zt}\,\dd z
+=\frac1{2\pi i}\int_{\tau_0-i\infty}^{\tau_0+i\infty}
+\frac{As+B}{as^2+bs+c}e^{st}\,\dd s.
+\tag{5.149}\label{eq:5.149}
+\end{equation}
+闭合在左侧对应 $t>0$；对 $t<0$ 则向右闭合。若要求零时刻以前响应为零，应选择反演竖线在所有相关奇点右侧：
+\begin{equation}
+\tau_0>\max_{1\le k\le N}\operatorname{Re}z_k.
+\tag{5.150}\label{eq:5.150}
+\end{equation}
+假设特征根 $z_\pm$ 不同，留数定理给出齐次解
+\begin{equation}
+x_{\rm h}(t)=
+\frac{(Az_++B)e^{z_+t}}{2az_++b}
++\frac{(Az_-+B)e^{z_-t}}{2az_-+b},
+\qquad t>0,
+\tag{5.151}\label{eq:5.151}
+\end{equation}
+其中
+\begin{equation}
+z_\pm=\frac{-b\pm\sqrt{b^2-4ac}}{2a}.
+\tag{5.152}\label{eq:5.152}
+\end{equation}
+\noindent{\footnotesize\textbf{原印勘误：}式~\eqref{eq:5.151} 的分母在原印中是 $az_\pm^2+bz_\pm+c$，而 $z_\pm$ 正是该多项式的根，分母为零。这不可能是留数结果。简单根的留数分母应是多项式导数 $2az_\pm+b$。上式为数学更正版；重根情况须另行使用二阶极点公式。\par}
+
+若初值为零、外力 $f(t)\ne0$，则
+\begin{equation}
+x_{\rm p}(t)=\frac1{2\pi i}\int_{\tau_0-i\infty}^{\tau_0+i\infty}
+\frac{F(s)}{as^2+bs+c}e^{st}\,\dd s.
+\tag{5.153}\label{eq:5.153}
+\end{equation}
+令 $G(s)=(as^2+bs+c)^{-1}$，其逆变换由简单极点留数表示为
+\begin{equation}
+g(t)=\frac1{2\pi i}\int_{\tau_0-i\infty}^{\tau_0+i\infty}
+\frac{e^{st}}{as^2+bs+c}\,\dd s
+=\frac{e^{z_+t}}{2az_++b}+\frac{e^{z_-t}}{2az_-+b}.
+\tag{5.154}\label{eq:5.154}
+\end{equation}
+\noindent{\footnotesize\textbf{原印勘误：}原书 (5.154) 也把两个分母印为 $az_\pm^2+bz_\pm+c=0$。译稿按简单极点留数公式更正。\par}
+卷积定理便给出特解
+\begin{equation}
+x_{\rm p}(t)=\int_0^t g(t-t')f(t')\,\dd t'.
+\tag{5.155}\label{eq:5.155}
+\end{equation}
+完整解是齐次解与特解之和。
+
+\subsection*{热方程与支点}
+
+从常微分方程转向偏微分方程。设一根半无限长杆的温度为 $u(x,t)$，满足一维热方程
+\begin{equation}
+\frac{\partial u}{\partial t}
+=\kappa\frac{\partial^2u}{\partial x^2},
+\qquad x>0,\ t>0,\ \kappa>0,
+\tag{5.156}\label{eq:5.156}
+\end{equation}
+初始条件和边界条件为
+\begin{equation}
+u(x,0)=0,\quad x>0;
+\tag{5.157}\label{eq:5.157}
+\end{equation}
+\begin{equation}
+u(0,t)=\alpha(t),\quad t>0.
+\tag{5.158}\label{eq:5.158}
+\end{equation}
+对时间 $t$ 作拉普拉斯变换，利用初值：
+\begin{equation}
+\begin{aligned}
+\int_0^\infty e^{-st}\frac{\partial u}{\partial t}\,\dd t
+&=[u(x,t)e^{-st}]_0^\infty+s\int_0^\infty u(x,t)e^{-st}\,\dd t\\
+&=-u(x,0)+sU(x,s)=sU(x,s).
+\end{aligned}
+\tag{5.159}\label{eq:5.159}
+\end{equation}
+对空间二阶导数，可在适当正则性下交换微分与积分：
+\begin{equation}
+\int_0^\infty e^{-st}\frac{\partial^2u}{\partial x^2}\,\dd t
+=\frac{\partial^2U(x,s)}{\partial x^2}.
+\tag{5.160}\label{eq:5.160}
+\end{equation}
+于是原偏微分方程化为关于 $x$ 的常微分方程
+\begin{equation}
+\kappa\frac{\dd^2U}{\dd x^2}=sU;
+\tag{5.161}\label{eq:5.161}
+\end{equation}
+\begin{equation}
+U(0,s)=A(s),
+\tag{5.162}\label{eq:5.162}
+\end{equation}
+其中
+\begin{equation}
+A(s)=\int_0^\infty\alpha(t)e^{-st}\,\dd t.
+\tag{5.163}\label{eq:5.163}
+\end{equation}
+通解为
+\begin{equation}
+U(x,s)=P(s)e^{-x\sqrt{s/\kappa}}
++Q(s)e^{x\sqrt{s/\kappa}}.
+\tag{5.164}\label{eq:5.164}
+\end{equation}
+若反演竖线位于 $\operatorname{Re}s>0$，并选主值平方根，使 $\operatorname{Re}\sqrt s>0$，则后一个指数项随 $x\to\infty$ 增长。要求温度有界，得到 $Q=0$：
+\begin{equation}
+U(x,s)=P(s)e^{-x\sqrt{s/\kappa}}.
+\tag{5.165}\label{eq:5.165}
+\end{equation}
+由 $U(0,s)=A(s)$ 可知 $P=A$，所以
+\begin{equation}
+u(x,t)=\frac1{2\pi i}\int_{\tau_0-i\infty}^{\tau_0+i\infty}
+A(s)e^{-x\sqrt{s/\kappa}}e^{st}\,\dd s.
+\tag{5.166}\label{eq:5.166}
+\end{equation}
+下一步令 $x=\sqrt\kappa\,y$ 且取恒定边界温度 $\alpha(t)=\alpha_0$，使 $A(s)=\alpha_0/s$，然后借带支点的布罗姆维奇围道反演。

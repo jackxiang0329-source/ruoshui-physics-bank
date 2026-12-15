@@ -1,0 +1,26 @@
+% QC4: source PDF p.104, Fig. 3.6; outer circle and two sides of negative-real cut.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=1.05]
+\draw[gray!60] (-3.3,0)--(3.3,0);
+\draw[gray!60] (0,-3.2)--(0,3.2);
+% The large circle omits the narrow negative-real slit at its left intersection.
+\draw[very thick] ({3*cos(178.472)},{3*sin(178.472)})
+ arc[start angle=178.472,end angle=-178.472,radius=3];
+% Upper/lower slit edges and the two branch-point detours are connected.
+\draw[very thick]
+ (-2.9989,.08)--(-.13856,.08)
+ arc[start angle=150,end angle=30,radius=.16]
+ -- (.86144,.08)
+ arc[start angle=150,end angle=-150,radius=.16]
+ -- (.13856,-.08)
+ arc[start angle=-30,end angle=-150,radius=.16]
+ -- (-2.9989,-.08);
+\fill (0,0) circle (1.8pt);
+\fill (1,0) circle (1.8pt);
+\node[below] at (0,-.28) {$0$};
+\node[below] at (1,-.28) {$1$};
+\node[above right] at (2.1,2.1) {$R$};
+\end{tikzpicture}
+\caption{完整版狗骨形围道，包含负实轴支割线两侧、两处小圆绕行与外侧大圆。}
+\label{fig:gordon-ch3-dogbone-full}
+\end{figure}

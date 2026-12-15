@@ -1,0 +1,232 @@
+% 原 PDF 163--170 页：§7.5--7.6.5，中文初译。保留原书定理、注、例题及脚注。
+\section{一般情形}
+前一节的技术大概足以应付多数实际遇到的柯西定理应用，但还有一种更一般的版本值得掌握。它的优点是：一方面，它是发展其他定理与理论时通常使用的版本；另一方面，它往往比第 7.4 节的方法更容易直接应用。缺点则是证明远比 7.2、7.3，尤其是 7.4 的证明困难。为了兼顾两方面，我们将解释它并在适当场合使用它，但不尝试给出完整严格的证明。
+
+\subsection{若尔当曲线定理}
+对每条简单闭围道 $\gamma:[a,b]\to\C$，其轨迹的补集
+\[
+ \C\setminus\gamma([a,b])
+\]
+恰由两个互不相交的连通开集组成：其中一个有界，称为 $\gamma$ 的\emph{内部}；另一个无界，称为 $\gamma$ 的\emph{外部}。换言之，每条简单闭围道都把复平面分为两个互不相交的连通开区域。
+
+\begin{center}
+\begin{tikzpicture}[x=.86cm,y=.86cm,>=stealth]
+% 原PDF164：若尔当曲线定理原来三张独立图（非闭合/非简单/简单闭曲线）。
+\begin{scope}
+\draw[gray!50,thin](-.36,-.60)rectangle(4.36,3.12);
+\draw[very thick] (.42,.05)..controls (.12,2.55)and(1.12,2.98)..(1.80,2.02)
+ ..controls (2.15,1.01)and(2.58,2.79)..(2.97,1.87)
+ ..controls (3.25,2.92)and(4.42,2.50)..(3.88,1.62)
+ ..controls(3.50,.93)and(2.83,.44)..(2.35,.05);
+\node[font=\scriptsize]at(2.25,-.36){非闭合围道};
+\end{scope}
+\begin{scope}[xshift=5.25cm]
+\draw[gray!50,thin](-.36,-.60)rectangle(4.36,3.12);
+\draw[very thick] (.42,.05)..controls (.12,2.55)and(1.12,2.98)..(1.80,2.02)
+ ..controls (2.15,1.01)and(2.58,2.79)..(2.97,1.87)
+ ..controls (3.25,2.92)and(4.42,2.50)..(3.88,1.62)
+ ..controls(3.30,.81)and(2.1,.28)..(.55,.25)
+ ..controls(1.45,1.05)and(2.6,1.05)..(3.10,.28)
+ ..controls(2.38,-.04)and(1.66,-.10)..(1.00,-.08);
+\node[font=\scriptsize]at(2.25,-.36){非简单围道};
+\draw[red!75!black,->,thin](2.23,1.42)--(2.23,.83);
+\node[red!75!black,font=\scriptsize]at(2.23,1.57){!};
+\end{scope}
+\begin{scope}[xshift=2.62cm,yshift=-4.40cm]
+\draw[gray!50,thin](-.36,-.60)rectangle(4.36,3.12);
+\draw[very thick] (.42,.35)..controls (.12,2.55)and(1.12,2.98)..(1.80,2.02)
+ ..controls (2.15,1.01)and(2.58,2.79)..(2.97,1.87)
+ ..controls (3.25,2.92)and(4.42,2.50)..(3.88,1.62)
+ ..controls(3.42,.85)and(2.82,.35)..(2.34,.08)
+ ..controls(1.64,.30)and(1.10,.96)..(.42,.35);
+\node[blue!60!black,font=\scriptsize]at(2.17,1.16){内部};
+\node[blue!60!black,font=\scriptsize]at(.48,2.79){外部};
+\node[font=\scriptsize]at(2.25,-.36){简单闭围道};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+随手画几条简单闭曲线，可能会觉得这个结论显然成立、因而应该容易证明。实际上，它既非真正显然，也绝非容易证明。
+
+\noindent\textbf{记号约定}\quad 对简单闭围道 $\gamma$，说“$f$ 在 $\gamma$ 的内部及其轨迹上正则”（regular in and on $\gamma$），是指存在某个开集同时包含 $\gamma$ 的轨迹与内部，并且 $f$ 在该开集上正则。
+
+\begin{center}
+\begin{tikzpicture}[x=.84cm,y=.84cm,>=stealth]
+% 原PDF165：开集同时包围整个简单闭围道及其内部，而非只包围曲线。
+\draw[gray!50,thin](-.70,-.70)rectangle(5.60,4.03);
+\draw[gray!70,densely dotted] (2.40,1.70)ellipse(2.82 and 2.05);
+\draw[thick] (.40,.52)..controls(.10,3.30)and(1.12,3.44)..(1.79,2.41)
+ ..controls(2.20,1.50)and(2.49,3.45)..(2.86,2.40)
+ ..controls(3.24,3.47)and(4.53,3.21)..(4.63,2.42)
+ ..controls(4.69,1.36)and(3.67,.58)..(3.05,.23)
+ ..controls(2.08,.50)and(1.15,1.31)..(.40,.52);
+\node[font=\scriptsize]at(2.46,1.51){$\gamma$ 的内部};
+\node[font=\scriptsize]at(4.55,3.73){开集};
+\node[font=\scriptsize]at(4.45,1.12){$\gamma([a,b])$};
+\end{tikzpicture}
+\end{center}
+
+
+\subsection{柯西定理——一般情形}
+若函数 $f$ 在简单闭围道 $\gamma$ 的内部及其轨迹上正则，则
+\[
+ \boxed{\int_\gamma f(z)\,dz=0.}
+\]
+\noindent\emph{本书此处陈述定理但不提供严格证明，遵循 7.5 节开头的约定。}
+
+\subsection{说明}
+\begin{itemize}
+\item 三角形围道定理 7.3.1 就是 7.5.2 中 $\gamma=\Delta$ 的特殊情形。
+\item 对简单闭围道而言，星形区域定理 7.4.2 也直接由 7.5.2 推出。
+\item 对 7.4.3 的第三例，如果采用一般版本，就无需将图形分割：原来的多边形是简单闭围道，且 $0$ 不在其内部；$1/z$ 的定义域 $\C\setminus\{0\}$ 是包含围道及其内部的开集，因此积分直接为零。
+\item 一般版本在证明下一节的 7.6.1 等结论时尤其有力。
+\end{itemize}
+
+\section{柯西积分公式}
+至此，我们已对本章开头提出的第一个问题——“哪些函数沿哪些闭围道积分必为零？”——给出了相当全面的回答。现在考虑第二个问题：“如果不为零，怎样预测积分值？”当 $\gamma$ 为简单闭围道时，若 $f$ 在围道内部及其轨迹上正则，则柯西定理保证 $\int_\gamma f(z)\,dz=0$。因此，要出现非零积分，就必须让某处的正则性失效。最简单的办法是把 $f(z)$ 改成 $f(z)/(z-a)$，其中 $a$ 是 $\gamma$ 内部的一个点。这个积分有一个简单而实用的表达式，且可由柯西定理证明。本章最后研究这一结果；关于第二个问题更全面的答案，见第 9 章。
+
+\subsection{引理}
+设 $\gamma$ 为逆时针的简单闭围道，函数 $F$ 除了 $\gamma$ 内部的一点 $a$ 外，在 $\gamma$ 的内部及轨迹上都正则。取以 $a$ 为圆心、半径为 $\delta$ 的圆周 $C$，其中 $\delta$ 足够小，使整个 $C$ 位于 $\gamma$ 的内部。若 $C$ 也逆时针绕行一周，则
+\[
+ \boxed{\int_\gamma F(z)\,dz=\int_C F(z)\,dz.}
+\]
+圆周逆时针的约定与 6.3.5(4) 一致。
+\begin{center}
+\begin{tikzpicture}[scale=.8]
+\draw[very thick,->] (0,1)..controls (.1,-.4) and (2,-1)..(4,0)..controls (6,1) and (6,3.4)..(3.8,3.6)..controls (1,4) and (-.6,3)..cycle;
+\draw[very thick,->] (4.68,.45)..controls (4.78,.54) and (4.85,.62)..(4.92,.70);
+\draw[thick,->] (2.8,1.6) circle(.65);
+\fill (2.8,1.6) circle(2pt) node[below]{$a$};
+\draw[red,dashed] (2.25,1.2)--(.45,.6);
+\draw[red,dashed] (3.35,1.9)--(5.25,2.2);
+\node at (1.2,2.3){$\gamma_1$};\node at (4.7,1.3){$\gamma_2$};
+\node at (2.2,2.5){$C$};\node at (5.8,3.2){$\gamma$};
+\end{tikzpicture}
+\end{center}
+\noindent\textbf{证明}\quad 如图所示，以两条线段把圆周 $C$ 上的两个点与 $\gamma$ 轨迹上的两个点相连。$\gamma$ 所围区域因此被分成三个部分，按逆时针方向记它们的边界为 $\gamma_1,\gamma_2,C$。在整个区域内，$a$ 是 $F$ 唯一可能不正则的点，所以柯西定理可分别用于 $\gamma_1,\gamma_2$：
+\[
+ \int_{\gamma_1}F(z)\,dz=0,\qquad
+ \int_{\gamma_2}F(z)\,dz=0.
+\]
+把两式相加，外边界 $\gamma$ 恰好逆时针绕行一周，连接线段各以相反方向走过两次而抵消，内边界 $C$ 则顺时针绕行。由于反向积分改变符号，得到
+\[
+ \int_\gamma F(z)\,dz-\int_C F(z)\,dz=0,
+\]
+即所求。这展示了一般柯西定理的威力：我们把难以控制的任意围道上的积分，转化成一个可以任意缩小的圆周上的积分；这正是一般版本对进一步发展理论特别有用的原因。
+
+\subsection{柯西积分公式}
+设 $\gamma$ 为逆时针的简单闭围道，$f$ 在 $\gamma$ 的内部及轨迹上正则，$a$ 是 $\gamma$ 内部的一点。则
+\[
+ \boxed{\int_\gamma\frac{f(z)}{z-a}\,dz=2\pi i\,f(a).}
+\]
+\noindent\textbf{证明}\quad 取 7.6.1 所述的小圆周 $C$，由该引理，沿 $\gamma$ 的积分等于沿 $C$ 的积分。利用 6.6.3 的公式
+$\int_C(z-a)^{-1}\,dz=2\pi i$，得
+\[
+\begin{aligned}
+\int_C\frac{f(z)}{z-a}\,dz-2\pi if(a)
+&=\int_C\frac{f(z)}{z-a}\,dz-f(a)\int_C\frac{1}{z-a}\,dz\\
+&=\int_C\frac{f(z)-f(a)}{z-a}\,dz.
+\end{aligned}
+\]
+当 $z\to a$ 时，最后一个被积函数趋于 $f'(a)$。因此可把圆周半径 $\delta$ 选得足够小，使整个 $C$ 上都有
+\[
+ \left|\frac{f(z)-f(a)}{z-a}\right|\le 1+|f'(a)|.
+\]
+由 6.6.16，
+\[
+ \left|\int_C\frac{f(z)-f(a)}{z-a}\,dz\right|
+ \le (1+|f'(a)|)L(C)
+ =2\pi\delta(1+|f'(a)|).
+\]
+所以对于任意充分小的 $\delta>0$，
+\[
+ \left|\int_\gamma\frac{f(z)}{z-a}\,dz-2\pi if(a)\right|
+ \le2\pi\delta(1+|f'(a)|).
+\]
+左边不依赖 $\delta$，右边随 $\delta\to0$ 趋于零，故左边必为零，证毕。
+
+\subsection{说明}
+\begin{enumerate}
+\item 若柯西积分公式中的围道改为顺时针绕行，积分变为 $-2\pi i f(a)$。在讨论积分为零的柯西定理时，我们无须特别强调方向，因为 $-0=0$。
+\item 柯西积分公式还表明：若能算出边界 $\gamma$ 上的积分，就能求得内部的 $f(a)$。因此，正则函数在区域内部的值，完全由它在简单闭边界上的取值决定！
+\end{enumerate}
+
+\subsection{例题}
+利用柯西积分公式计算下列积分，均将围道视为简单、逆时针：
+\begin{enumerate}
+\item $\displaystyle\int_{|z-1|=2}\frac{\sin z}{2z-\pi}\,dz$。
+\item $\displaystyle\int_{|z-2i|=2}\frac{z^3}{z^2+9}\,dz$。
+\item $\displaystyle\int_{|z+3|=4}\frac{\sin(\pi z)e^{iz}}{(z+1)^2}\,dz$。
+\end{enumerate}
+\noindent\textbf{解}\quad
+\begin{enumerate}
+\item 奇点 $\pi/2$ 在圆 $|z-1|=2$ 内。取 $f(z)=\sin z/2$、$a=\pi/2$，积分等于
+\[
+ 2\pi if(\pi/2)=2\pi i\cdot\frac12=\pi i.
+\]
+\item 因为 $z^2+9=(z+3i)(z-3i)$，$3i$ 在 $|z-2i|=2$ 内，而 $-3i$ 在外。将积分写成
+\[
+ \int_{|z-2i|=2}\frac{z^3/(z+3i)}{z-3i}\,dz,
+\]
+取 $f(z)=z^3/(z+3i)$、$a=3i$，得到
+\[
+ 2\pi if(3i)=2\pi i\frac{-27i}{6i}=-9\pi i.
+\]
+\item 分母为平方，乍看不适于直接使用积分公式。先考虑
+\[
+ g(z)=\frac{\sin(\pi z)}{z+1}.
+\]
+洛必达法则\footnote{关于熟悉的实变量洛必达法则为什么也适用于复函数，见 11.2.1。}说明 $z\to-1$ 时 $g(z)\to-\pi$。令 $G$ 在 $z\ne-1$ 时等于 $g$，并设 $G(-1)=-\pi$，则 $G$ 在 $-1$ 连续，也在其他各点连续。以后将看到\footnote{关于这样“补上”可去奇点后仍正则的更完整讨论，见第 9 章，特别是 9.1.6。}，这样的补定义还使 $G$ 在 $-1$ 正则。于是原积分为
+\[
+ \int_{|z+3|=4}\frac{G(z)e^{iz}}{z+1}\,dz.
+\]
+由于 $-1$ 位于该圆内部，柯西积分公式给出
+\[
+ 2\pi i\,G(-1)e^{-i}
+ =-2\pi^2i\,e^{-i}
+ =-2\pi^2(\sin1+i\cos1).
+\]
+\end{enumerate}
+引理 7.6.1 是一系列“简单闭围道积分在某种程度上不依赖围道自身”的结果之一。下面再给出一个供后文使用的结论。
+
+\subsection{引理（附必要条件的译者校勘）}
+原书 §7.6.5 的陈述是：若 $f$ 在区域 $G$ 上除一点 $a\in G$ 外正则，
+而 $\gamma,\beta$ 是 $G$ 中两个内部均包含 $a$ 的简单闭围道，
+则两者的积分相等。原文未限定围道的方向，也未要求各围道所围的
+内部（除 $a$ 外）落在函数的正则区域中。按如此宽泛的条件，结论并不成立。
+为避免误用，下面明确写出可以由 7.6.1 严格推出的版本。
+
+\noindent\textbf{严格版本}\quad
+设 $f$ 在区域 $G\setminus\{a\}$ 上正则，其中 $a\in G$。
+若 $\gamma,\beta$ 均为\emph{逆时针}的简单闭围道，
+$a$ 在两者的内部，并且\emph{两条围道的轨迹及其各自围住的整个内部均包含在 $G$ 中}，则
+\[
+ \boxed{\int_\gamma f(z)\,dz=\int_\beta f(z)\,dz.}
+\]
+\noindent\textbf{证明（在补充条件下）}\quad
+选取以 $a$ 为圆心、半径足够小的逆时针圆周 $C$，
+使 $C$ 的轨迹及内部位于 $G$ 且 $C$ 同时被 $\gamma,\beta$ 所包围。
+由 7.6.1，分别对 $\gamma$ 与 $\beta$ 应用柯西定理的围道缩小引理，得到
+\[
+ \int_\gamma f(z)\,dz=\int_C f(z)\,dz
+ =\int_\beta f(z)\,dz.
+\]
+这里必须用到两个围道的\emph{同向性}以及围道内部除 $a$ 以外的正则性。
+
+\noindent\textbf{为何不能省略条件（译者反例）}\quad
+令
+\[
+G=\C\setminus\{2\},\qquad a=0,\qquad
+f(z)=\frac1z+\frac1{z-2}.
+\]
+那么 $a\in G$，且 $f$ 在 $G\setminus\{a\}$ 上正则。
+取 $\gamma(t)=e^{it}$、$\beta(t)=3e^{it}$（$0\le t\le2\pi$），
+两围道都位于 $G$ 中、都逆时针且都把 $a=0$ 围在内部。
+但是
+\[
+\int_\gamma f(z)\,dz=2\pi i,\qquad
+\int_\beta f(z)\,dz=4\pi i,
+\]
+因为较大的圆还围住位于 $G$ 之外的另一个奇点 $2$。
+故\emph{原书原句若不补充内部正则性条件，确实存在反例}。
+即使内部正则性成立，若将其中一条围道改成顺时针，积分也会改变符号。
+上述说明是译者的严格性校勘；原著引理及其原始论证的事实已保存在勘误记录中。

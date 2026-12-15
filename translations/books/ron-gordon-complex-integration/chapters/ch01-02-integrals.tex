@@ -1,0 +1,152 @@
+% 原 PDF 第 28--30 页；原书 11--13 页。式 (1.52)--(1.65)。
+\section{积分}
+
+积分是本书研究的基础。概括地说，积分就是赋予一个集合某个数值，以刻画它的某种度量。最简单的例子，也是我们在这里集中考察的例子，是黎曼积分。在一维区间上，黎曼积分表示定义在该区间上的函数曲线下方的面积。事实上，黎曼积分可以定义在任意维数的集合上；下一节我们就会研究二维集合。不过在本节以及本书的大多数内容中，我们将主要讨论一维的复形或流形。
+
+函数 $f$ 在区间 $[a,b]$ 上的定积分，可以通过以下极限定义：
+\begin{equation}
+\int_a^b f(x)\,\dd x
+=\lim_{n\to\infty}\frac{b-a}{n}
+\sum_{k=0}^{n-1}
+f\!\left(a+(b-a)\frac{k}{n}\right).
+\tag{1.52}\label{eq:1.52}
+\end{equation}
+这里假设 $f$ 在 $[a,b]$ 上黎曼可积。上式按 $n$ 等分、每段取左端点，
+因此恰有 $n$ 个采样项。\emph{原印勘误：}原书式 (1.52)
+在步长 $(b-a)/n$ 下却从 $k=0$ 加到 $k=n$，多取了一个右端点；
+对有界的黎曼可积函数，额外一项趋于零，极限虽不变，但它不再是标准的 $n$ 段左端点黎曼和。
+右端点取样也可以，不过此时应从 $k=1$ 加到 $k=n$。
+例如，
+\begin{equation}
+\begin{split}
+\int_0^1x^2\,\dd x
+&=\lim_{n\to\infty}\frac1{n^3}\sum_{k=1}^{n}k^2\\
+&=\lim_{n\to\infty}\frac{n(n+1)(2n+1)}{6n^3}
+=\frac13.
+\end{split}
+\tag{1.53}\label{eq:1.53}
+\end{equation}
+利用归纳法，可以证明更一般的公式
+\begin{equation}
+\int_0^1x^m\,\dd x=\frac{1}{m+1},\qquad m>-1\quad(m\in\R).
+\tag{1.54}\label{eq:1.54}
+\end{equation}
+\emph{原书证明范围校勘：}当 $m$ 为非负整数时，可借助幂次和与数学归纳法证明；
+但公式标注的范围是任意实数 $m>-1$，不能只靠对整数 $m$ 的归纳法证明。
+对一般实数 $m>-1$，先在 $[\delta,1]$ 上积分，再令 $\delta\downarrow0$：
+\[
+ \int_0^1x^m\,\dd x
+ =\lim_{\delta\downarrow0}\frac{1-\delta^{m+1}}{m+1}
+ =\frac{1}{m+1}.
+\]
+当 $-1<m<0$ 时，此积分是端点 $0$ 处的反常积分，不能把 $x^m$ 在 $x=0$ 处当作有定义且有界的函数。
+
+再看一个例子：
+\begin{equation}
+\begin{split}
+\int_0^1 \e^x\,\dd x
+&=\lim_{n\to\infty}\frac1n\sum_{k=1}^{n}\e^{k/n}\\
+&=\lim_{n\to\infty}\frac1n\frac{\e^{1+1/n}-\e^{1/n}}{\e^{1/n}-1}\\
+&=\lim_{n\to\infty}\frac{(\e-1)\e^{1/n}}{n(\e^{1/n}-1)}
+=\e-1.
+\end{split}
+\tag{1.55}\label{eq:1.55}
+\end{equation}
+\noindent{\footnotesize\textbf{公式勘误：}原书 (1.55) 把有限等比和 $\sum_{k=1}^{n}e^{k/n}$ 的分子误印为 $e^{1+1/n}-1$；正确分子是 $e^{1+1/n}-e^{1/n}$。例如 $n=1$ 时，前者比原和多 $1$；原印后续化简还遗漏了因子 $e^{1/n}$。现同时订正有限和及其化简，末尾极限 $e-1$ 不变。\par}
+还有一个例子。若直接在 $x=1$ 代入几何级数，
+$\sum_{m\ge0}(-1)^m x^{2m}$ 并不收敛；因此先引入
+$0<r<1$，在 $0\le x\le1$ 上一致展开，再使 $r\uparrow1$：
+\begin{equation}
+\begin{aligned}
+\int_0^1\frac{\dd x}{1+x^2}
+&=\lim_{r\uparrow1}\lim_{n\to\infty}
+\frac1n\sum_{k=1}^n
+\frac1{1+r^2k^2/n^2}\\
+&=\lim_{r\uparrow1}\int_0^1
+\sum_{m=0}^{\infty}(-1)^m r^{2m}x^{2m}\,\dd x\\
+&=\lim_{r\uparrow1}\sum_{m=0}^{\infty}
+\frac{(-1)^m r^{2m}}{2m+1}\\
+&=\lim_{r\uparrow1}\frac{\arctan r}{r}
+=\frac{\pi}{4}.
+\end{aligned}
+\tag{1.56}\label{eq:1.56}
+\end{equation}
+这里第一行由连续函数的黎曼和收敛及 $r\uparrow1$ 时的一致收敛得到；
+第二行对每个固定 $r<1$ 使用一致收敛的几何级数，
+第三行合法逐项积分，最后一行可直接计算。
+
+\subsection*{微积分基本定理}
+
+回忆离散微积分基本定理：如果 $f_k=g_{k+1}-g_k$，则有
+\begin{equation}
+\sum_{k=0}^{n-1} f_k=g_n-g_0.
+\tag{1.57}\label{eq:1.57}
+\end{equation}
+等价地，可写成
+\begin{equation}
+\frac{b-a}{n}\sum_{k=0}^{n-1}
+\frac{g_{k+1}-g_k}{(b-a)/n}=g_n-g_0.
+\tag{1.58}\label{eq:1.58}
+\end{equation}
+令 $\Delta x=(b-a)/n$、$x_k=a+k\Delta x$、$g_k=g(x_k)$。
+于是 $g_n=g(b)$、$g_0=g(a)$，而不是原印中的 $g_{n+1}=g(b)$。
+若 $g\in C^1([a,b])$，则差商与导数相容，令 $n\to\infty$，便得到
+\begin{equation}
+\int_a^b g'(x)\,\dd x=g(b)-g(a).
+\tag{1.59}\label{eq:1.59}
+\end{equation}
+这里 $g'$ 是 $g$ 的一阶导数。这就是\emph{微积分基本定理}。利用它计算积分，需要知道被积函数存在原函数。它的局限性在于，我们不总能找到这样的原函数。
+
+与此类似，也可以从离散的分部求和公式推导积分分部公式。
+令 $f_k=f(x_k)$；对于任意 $n\ge1$，有限分部求和恒等式为
+\[
+ \sum_{k=0}^{n-1}f_k(g_{k+1}-g_k)
+ =f_{n-1}g_n-f_0g_0-
+ \sum_{k=1}^{n-1}g_k(f_k-f_{k-1}).
+\]
+注意 $g_n=g(b)$、$f_0=f(a)$，但只有 $f_{n-1}\to f(b)$，
+不能像原印那样同时断言 $f_n=f(b)$ 与 $g_{n+1}=g(b)$，却仍使用步长 $(b-a)/n$。
+若 $f,g\in C^1([a,b])$，于是
+\begin{equation}
+\begin{split}
+\lim_{n\to\infty}\frac{b-a}{n}\sum_{k=0}^{n-1}
+ f_k\frac{g_{k+1}-g_k}{(b-a)/n}
+={}&\lim_{n\to\infty}\bigl(f_{n-1}g_n-f_0g_0\bigr)\\
+&-\lim_{n\to\infty}\frac{b-a}{n}
+\sum_{k=1}^{n-1}g_k\frac{f_k-f_{k-1}}{(b-a)/n}.
+\end{split}
+\tag{1.60}\label{eq:1.60}
+\end{equation}
+按照定积分的定义，得到
+\begin{equation}
+\int_a^b f(x)g'(x)\,\dd x
+=f(b)g(b)-f(a)g(a)-\int_a^b g(x)f'(x)\,\dd x.
+\tag{1.61}\label{eq:1.61}
+\end{equation}
+
+当积分下限取 $-\infty$，或者上限取 $+\infty$ 时，可通过相应极限定义某些反常积分：
+\begin{equation}
+\int_{-\infty}^{b}f(x)\,\dd x
+=\lim_{a\to-\infty}\int_a^{b}f(x)\,\dd x,
+\tag{1.62}\label{eq:1.62}
+\end{equation}
+\begin{equation}
+\int_a^{\infty}f(x)\,\dd x
+=\lim_{b\to\infty}\int_a^{b}f(x)\,\dd x.
+\tag{1.63}\label{eq:1.63}
+\end{equation}
+另一类反常积分来自被积函数在积分区间内存在较弱的奇性。例如
+\begin{equation}
+I=\int_0^b x^{-c}f(x)\,\dd x,
+\tag{1.64}\label{eq:1.64}
+\end{equation}
+这里取 $b>0$、$0<c<1$，并假设 $f$ 在 $[0,b]$ 上连续（更一般地，在零点附近有界且远离零点局部可积即可）。
+\emph{原书条件缺漏：}仅要求 $f(0)$ 有限并不足以确保反常积分收敛：
+例如令 $f(0)=0$、$f(x)=x^{c-1}$（$x>0$），
+虽然 $f(0)$ 有限，但 $x^{-c}f(x)=1/x$，积分发散。
+在上述充分条件下，可作变量替换 $x=u^{-1/c}$，将积分变换为
+\begin{equation}
+I=\frac1c\int_{b^{-c}}^{\infty}
+u^{-1/c}f(u^{-1/c})\,\dd u.
+\tag{1.65}\label{eq:1.65}
+\end{equation}

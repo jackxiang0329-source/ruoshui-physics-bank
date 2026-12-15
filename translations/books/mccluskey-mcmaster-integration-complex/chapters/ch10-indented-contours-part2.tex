@@ -1,0 +1,148 @@
+% 对照原 PDF 251--254 页；§10.4.6 续、§10.4.7--10.4.8。
+% 译文保持原书的例题编号，严禁将柯西主值写作通常的反常积分。
+\noindent\textbf{例 10.4.6（续）}\quad
+当大半圆半径趋于无穷大、凹口半径趋于零时，沿实轴剩余区间
+\[
+[-R,-1-\varepsilon]\cup[-1+\varepsilon,1-\varepsilon]
+\cup[1+\varepsilon,R]
+\]
+的积分趋于
+\[
+\frac{\pi}{2}+\pi i\bigl(\operatorname{Res}(f,-1)+\operatorname{Res}(f,1)\bigr)
+=\frac{\pi}{2}+\pi i\left(\frac14-\frac14\right)=\frac{\pi}{2}.
+\]
+因而，在\emph{柯西主值}的意义下，
+\[
+\operatorname{CPV}\int_0^\infty\frac{dx}{1-x^4}=\frac{\pi}{4}.
+\]
+必须强调：我们只确定了全实轴积分与半轴积分的柯西主值；若仔细考察，两者作为通常反常积分事实上均发散。例如，对 $0\le x<1$，
+\[
+\frac1{1-x^4}
+=\frac1{2(1+x^2)}+\frac1{4(1+x)}+\frac1{4(1-x)},
+\]
+因此
+\[
+\int\frac{dx}{1-x^4}
+=\frac12\arctan x+\frac14\log\frac{1+x}{1-x}.
+\]
+取很小的 $\varepsilon>0$，便有
+\[
+\int_0^{1-\varepsilon}\frac{dx}{1-x^4}
+=\frac12\arctan(1-\varepsilon)+\frac14\log\frac{2-\varepsilon}{\varepsilon},
+\]
+当 $\varepsilon\downarrow0$ 时显然趋于正无穷。
+
+\subsection*{变体三：在方框内思考}
+有时，与其围绕一个巨大的半圆积分，不如选择长度趋于无穷大的长方形。自然必须证明另外三条边上的积分趋于零，或以某种方式得到可控制的表达式；这一步往往需要耐心和细致估计。
+
+\subsection{例题（第一部分）}
+设实数 $a$ 满足 $0<a<1$。利用代换 $x=e^t$ 证明：
+\[
+\int_0^\infty\frac{x^{a-1}}{x+1}\,dx,\qquad
+\int_{-\infty}^\infty\frac{e^{at}}{e^t+1}\,dt
+\]
+是等价的：若其中一个积分存在，另一个也存在，并且二者相等。\footnote{实际上不难证明两积分确实收敛；参见第 5 章习题 7。}
+
+\noindent\textbf{解}\quad 令 $R$ 为很大的正数，$\varepsilon$ 为很小的正数。对
+\[
+\int_\varepsilon^R\frac{x^{a-1}}{x+1}\,dx
+\]
+作代换 $x=e^t$，由于 $dx/dt=e^t$，便得到
+\[
+\int_{\log\varepsilon}^{\log R}
+\frac{e^{at-t}e^t}{e^t+1}\,dt
+=\int_{\log\varepsilon}^{\log R}\frac{e^{at}}{e^t+1}\,dt.
+\]
+令 $\varepsilon\to0^+$ 等价于令 $\log\varepsilon\to-\infty$；令 $R\to\infty$ 等价于令 $\log R\to\infty$。这就证明了所说的等价性。
+
+\subsection{例题（第二部分）}
+令 $f(z)=e^{az}/(e^z+1)$，沿顶点按逆时针顺序为
+\[
+R,\quad R+2\pi i,\quad -S+2\pi i,\quad -S
+\]
+的长方形 $B$ 积分，研究
+\[
+\int_{-\infty}^\infty f(x)\,dx,
+\]
+如有必要，可采用柯西主值。
+\begin{center}
+\begin{tikzpicture}[scale=.72]
+\draw[->](-4,0)--(4.5,0) node[right]{$\Re z$};
+\draw[->](0,-.4)--(0,3.9)node[above]{$\Im z$};
+\draw[very thick,blue!65!black,->](-3.3,0)--(.2,0);
+\draw[very thick,blue!65!black](.2,0)--(3.5,0)--(3.5,3.25)--(-3.3,3.25)--(-3.3,0);
+\fill (0,1.625) circle(.07) node[right]{$\pi i$};
+\node[below] at (-3.3,0){$-S$};\node[below]at(3.5,0){$R$};
+\node[above]at(-3.3,3.25){$-S+2\pi i$};
+\node[above]at(3.5,3.25){$R+2\pi i$};
+\node at(1.5,2.4){$B$};
+\end{tikzpicture}
+\end{center}
+\noindent\textbf{解}\quad 在长方形内部，$f$ 仅在 $\pi i$ 有一个简单极点，其留数为
+\[
+\operatorname{Res}(f,\pi i)=\frac{e^{\pi ia}}{e^{\pi i}}=-e^{\pi ia}.
+\]
+故留数定理给出
+\[
+\int_Bf(z)\,dz=-2\pi i e^{\pi ia},
+\]
+与 $R,S$ 无关。右侧竖边用 $\gamma(t)=R+it$（$0\le t\le2\pi$）参数化，得
+\[
+I_{\mathrm{right}}(R)
+=i\int_0^{2\pi}\frac{e^{aR+iat}}{e^{R+it}+1}\,dt,
+\qquad
+|I_{\mathrm{right}}(R)|\le\frac{2\pi e^{aR}}{e^R-1}\longrightarrow0.
+\]
+对左侧竖边也需明确检查指数衰减方向。
+令 $z=-S+it$，$0\le t\le2\pi$。因 $0<a<1$，
+\[
+|e^{az}|=e^{-aS},\qquad
+|e^z+1|\ge1-e^{-S},
+\]
+故
+\[
+\left|I_{\mathrm{left}}(S)\right|
+\le\frac{2\pi e^{-aS}}{1-e^{-S}}
+\longrightarrow0\quad(S\to\infty).
+\]
+这是译者补出的估计，说明左右竖边虽均消失，所利用的
+指数衰减原因并不相同。
+
+记底边的实积分为
+\[
+I(R,S)=\int_{-S}^{R}\frac{e^{ax}}{e^x+1}\,dx.
+\]
+上边从右向左，取 $\gamma(t)=-t+2\pi i$，$-R\le t\le S$，则
+\[
+\begin{aligned}
+\int_{\mathrm{top}}f(z)\,dz
+&=\int_{-R}^S\frac{e^{a(-t+2\pi i)}}{e^{-t+2\pi i}+1}(-dt)\\
+&=e^{2\pi ia}\int_R^{-S}\frac{e^{ax}}{e^x+1}\,dx
+=-e^{2\pi ia}I(R,S).
+\end{aligned}
+\]
+四边积分相加可得
+\[
+(1-e^{2\pi ia})I(R,S)
++I_{\mathrm{right}}(R)+I_{\mathrm{left}}(S)
+=-2\pi ie^{\pi ia},
+\]
+从而
+\[
+I(R,S)=
+\frac{-2\pi ie^{\pi ia}-I_{\mathrm{right}}(R)-I_{\mathrm{left}}(S)}
+{1-e^{2\pi ia}}.
+\]
+让 $R,S$ 独立趋于无穷大（这里是通常收敛，而非柯西主值），得到
+\[
+\int_{-\infty}^\infty f(x)\,dx
+=\frac{-2\pi ie^{\pi ia}}{1-e^{2\pi ia}}
+=\frac{-2\pi i}{e^{-\pi ia}-e^{\pi ia}}
+=\frac{\pi}{\sin(\pi a)}.
+\]
+\noindent\textbf{结论}\quad 当 $0<a<1$ 时，
+\[
+\boxed{\int_0^\infty\frac{x^{a-1}}{x+1}\,dx
+=\int_{-\infty}^\infty\frac{e^{at}}{e^t+1}\,dt
+=\frac{\pi}{\sin(\pi a)}.}
+\]

@@ -1,0 +1,80 @@
+\subsection{乘法算子 $Tf(x)=\varphi(x)f(x)$}
+\Pb{1.74}
+（1）在 $\Hil=L^2(0,a)$（$0<a<\infty$）中定义 $Tf(x)=xf(x)$。
+（a）求 $\norm T$，证明不存在非零 $f_0$ 使 $\norm{Tf_0}=\norm T\norm{f_0}$。
+（b）构造函数族 $f_\varepsilon$，使 $\norm{Tf_\varepsilon}/\norm{f_\varepsilon}\to\norm T$。
+（2）$T$ 是否有特征向量？核是否平凡？
+（3）求 $T$ 的谱；这里谱是使 $T-\sigma I$ 无有界逆的复数集合。
+
+\Pb{1.75}
+在 $\Hil=L^2(\R)$ 中定义 $Tf(x)=xf(x)$。
+（1）自然定义域是否等于整个空间？是否稠密？
+（2）构造 $f_n$ 使 $\norm{Tf_n}/\norm{f_n}\to\infty$，说明无界。
+（3）值域是否为整个空间？是否稠密？
+（4）对于 $Tf(x)=x^af(x)$（$a>0$）讨论同样的问题；若 $a$ 非整数且 $x<0$，应先明确实数幂的定义（通常以 $|x|^a$ 表示所需权重）。
+
+\Pb{1.76}
+在 $\Hil=L^2(\R)$ 中考虑上一题算子的倒数权重：
+$(Tf)(x)=f(x)/x$。
+（1）证明无界，构造使比值 $\norm{Tf_n}/\norm{f_n}\to\infty$ 的函数列。
+（2）求定义域和值域，并与上一题比较。
+
+\Pb{1.77}
+在 $\Hil=L^2(\R)$ 中，分别研究乘法算子 $Tf=\varphi f$ 的核、定义域和值域，判断这些集合是否等于整个 $\Hil$ 或至少在其中稠密：
+\[
+\begin{array}{lll}
+\mathrm{(a)}\ \varphi=\dfrac1{1+x^2},&
+\mathrm{(b)}\ \varphi=\dfrac{x+i}{x-i},&
+\mathrm{(c)}\ \varphi=x+|x|,\\[2mm]
+\mathrm{(d)}\ \varphi=\sin x,&
+\mathrm{(e)}\ \varphi=\sin(x^4),&
+\mathrm{(f)}\ \varphi=e^{-x^2},\\[1mm]
+\mathrm{(g)}\ \varphi=e^{-1/x^2}.&&
+\end{array}
+\]
+（g）在 $x=0$ 的值可任意定义，不影响 $L^2$ 算子。
+
+\Pb{1.78}
+在 $\Hil=L^2(\R)$ 中考虑一般乘法算子 $Tf=\varphi f$（$\varphi$ 可取实值或复值）。
+分别找出使 $T$（a）有界并求范数，（b）为投影，（c）具有有界逆并求逆算子范数，（d）为酉算子的条件。注意所有条件均按几乎处处意义解释。
+
+\Pb{1.79}
+在 $\Hil=L^2(\R)$ 中取
+\[
+Tf(x)=\frac{x^2}{1+x^2}f(x).
+\]
+（1）求范数并判断是否可达到范数。（2）有无特征向量？是否紧？
+（3）值域是否为全空间或至少稠密？定义域呢？
+（4）研究 $N\to\infty$ 时 $T^N$ 的范数、强及弱算子收敛。
+
+\Pb{1.80}
+对 $\Hil=L^2(\R)$ 中下列乘法算子重复习题 1.79：
+\[
+Tf=\varphi f,\qquad
+\varphi(x)=\begin{cases}
+0,&x<0,\\1,&0<x<1,\\1/x,&x>1.
+\end{cases}
+\]
+特别判断 $\operatorname{Ran}T$ 是否为闭的希尔伯特子空间、是否与 $\ker T$ 正交，以及
+$\Hil=\ker T\oplus\operatorname{Ran}T$ 是否成立。
+
+\Pb{1.81}
+（1）在 $\Hil=L^2(0,\pi)$ 中定义 $Tf(x)=e^{ix}f(x)$：
+（a）哪些 $\rho\in\C$ 使 $T-\rho I$ 有有界逆？
+（b）求 $\norm{(T+2iI)^{-1}}$；
+（c）研究 $T^N$ 的收敛。
+（2）改为 $L^2(0,2\pi)$，重复以上问题。
+（3）改为 $L^2(\R)$，重复以上问题。
+
+\Pb{1.82}
+在 $L^2(0,2\pi)$ 中取
+$Tf(x)=(1-\alpha e^{ix})f(x)$，其中 $\alpha\in\C$。
+（1）求 $T^*$ 并判断正规性。
+（2）求 $\norm T$ 及具有有界逆的条件。
+（3）讨论函数级数 $\sum_{n=0}^\infty \alpha^ne^{inx}$ 在 $L^2$ 中的收敛、和函数及是否一致收敛。
+（4）令 $S=I-T$（即 $Sf=\alpha e^{ix}f$）。证明当 $|\alpha|<1$ 时，
+\[
+A_N=T\sum_{n=0}^{N}S^n=(I-S)\sum_{n=0}^{N}S^n
+\]
+在算子范数下趋于恒等算子，并推出
+$\sum_{n\ge0}S^n=(I-S)^{-1}$。

@@ -1,0 +1,119 @@
+% 对照原 PDF 62--65 页（印刷页 49--52），第 3.3 节。
+\section{实函数的连续性}
+非常非正式地说，如果函数 $f(x)$ 的图像经过点 $(p,f(p))$ 时没有任何中断，那么就称 $f$ 在 $x=p$ 处\emph{连续}。进一步，如果对定义域中每个点都是如此，就称这个函数\emph{连续}；换句话说，图像在函数有定义的任何点都没有中断。
+
+这种描述仍然太模糊，不能据此建立严谨的数学理论；但它与第 3.2 节的联系，已经强烈暗示我们如何给出逻辑上严密的定义。先想想：按照刚才的非正式标准，$f$ 在 $x=p$ 处可能因为什么原因不连续？
+
+\begin{itemize}
+\item $f(p)$ 可能根本没有定义，也就是说，$p$ 不在 $f$ 的定义域中。
+\begin{center}
+\begin{tikzpicture}[x=.9cm,y=.7cm,>=stealth]
+\draw[gray!45] (-2.25,-.8) rectangle (2.85,3.55);
+\draw[->] (-2,2.5)--(2.5,2.5) node[right] {$x$};
+\draw[->] (1.6,-.2)--(1.6,3.1) node[above] {$y$};
+\draw[densely dotted] (0,0)--(0,2.5);
+\draw[thick] plot[smooth] coordinates {(-1.8,-.05)(-1.1,.55)(-.4,1.15)(0,1.45)(.6,1.62)(1.6,1.65)};
+\draw[fill=white] (0,1.45) circle (2pt);
+\node[above] at (0,2.5) {$p$};
+\node[font=\scriptsize] at (0,-.48) {$f$ 的图像};
+\end{tikzpicture}
+\end{center}
+\item 当 $x\to p$ 时，$f(x)$ 可能根本没有极限，例如下面两种图像。
+\begin{center}
+\begin{tikzpicture}[x=.67cm,y=.55cm,>=stealth]
+\draw[gray!45] (-.7,-1.55) rectangle (4.7,4.85);
+\draw[->] (-.3,0)--(4.4,0);\draw[->] (0,-.3)--(0,4.4);
+\draw[densely dotted] (2.2,0)--(2.2,3.3);
+\draw[thick] plot[smooth] coordinates {(.6,.25)(1.2,.45)(1.8,.75)(2.2,1.05)};
+\draw[thick] plot[smooth] coordinates {(2.2,2.05)(2.8,2.8)(3.7,4)};
+\node[below] at (2.2,0) {$p$};
+\node[font=\scriptsize] at (2.2,-1.18) {$f$ 的图像};
+\begin{scope}[xshift=5cm]
+\draw[gray!45] (-.7,-1.55) rectangle (4.7,4.85);
+\draw[->] (-.3,0)--(4.4,0);\draw[->] (0,-.3)--(0,4.4);
+\draw[densely dotted] (2.2,0)--(2.2,4.0);
+\draw[thick] (.3,.9)--(2.2,.9);
+\draw[thick] plot[smooth] coordinates {(2.4,4)(2.55,2.65)(2.8,1.8)(3.3,1.4)(4,1.15)};
+\node[below] at (2.2,0) {$p$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\item $f(p)$ 与 $\lim_{x\to p}f(x)$ 可能都存在，却是不同的数。
+\begin{center}
+\begin{tikzpicture}[x=.72cm,y=.78cm,>=stealth]
+\draw[gray!45] (-4.45,-.80) rectangle (4.5,2.66);
+\draw[->] (-4,0)--(4,0);
+\draw[densely dashed] (0,.0)--(0,2.3);
+\draw[thick] plot[smooth] coordinates {(-3.8,.1)(-2.8,-.16)(-1.8,.15)(-.8,.83)(0,1.05)(.8,.83)(1.8,.15)(2.8,-.16)(3.8,.1)};
+\draw[fill=white,thick] (0,1.05) circle (2pt);\fill (0,2.05) circle (2pt);
+\node[below] at (0,0) {$p$};
+\end{tikzpicture}
+\end{center}
+\end{itemize}
+
+我们要排除的正是这些情况，于是连续性的严格定义几乎呼之欲出。
+
+\subsection{定义}
+函数 $f:A\to B$ 在 $A$ 中的点 $p$ 处\emph{连续}\footnote{这个定义并非在所有情况下都通用。如果 $p$ 是 $A$ 的孤立点，即某个以 $p$ 为中心的小开区间 $(p-h,p+h)$ 内，$A$ 的元素只有 $p$，那么即使 $x\to p$ 时 $f$ 的极限没有意义，我们仍然认为 $f$ 在 $p$ 连续。后续章节不涉及这种“极端”的连续性，因此这里忽略这一可能性。}，是指
+\[
+ \lim_{x\to p}f(x)=f(p),
+\]
+也可以写成 $f(x)\to f(p)$（当 $x\to p$）。
+
+\begin{center}
+\begin{tikzpicture}[x=.73cm,y=.7cm,>=stealth]
+\begin{scope}
+\draw[->] (-2,2.5)--(2.3,2.5);\draw[->] (1.5,-.2)--(1.5,3.1);
+\draw[densely dotted] (0,0)--(0,2.5);
+\draw[thick] plot[smooth] coordinates {(-1.8,-.05)(-1.1,.55)(-.4,1.15)(0,1.45)(.6,1.62)(1.5,1.65)};
+\fill (0,1.45) circle (2.3pt);\node[above] at (0,2.5) {$p$};
+\end{scope}
+\begin{scope}[xshift=5.1cm]
+\draw[->] (-3.6,0)--(3.6,0);\draw[->] (0,-.3)--(0,2.3);
+\draw[densely dashed] (0,0)--(0,1.1);
+\draw[thick] plot[smooth] coordinates {(-3.4,.1)(-2.5,-.13)(-1.5,.23)(-.7,.82)(0,1.1)(.7,.82)(1.5,.23)(2.5,-.13)(3.4,.1)};
+\fill (0,1.1) circle (2.3pt);\node[below] at (0,0) {$p$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+因为定义 3.2.1 与 3.2.3 分别给出了两种识别函数极限的方法，它们也相应提供了两种定义和研究连续性的方式。
+
+\subsection{等价定义 1}
+函数 $f:A\to B$ 在 $p\in A$ 处连续，是指对于 $A$ 中任意满足 $x_n\to p$ 的数列 $(x_n)_{n\in\N}$，都有 $f(x_n)\to f(p)$。
+
+\subsection{等价定义 2}
+函数 $f:A\to B$ 在 $p\in A$ 处连续，是指对每个 $\varepsilon>0$，都存在 $\delta>0$，使得
+\[
+ x\in A,\quad |x-p|<\delta
+ \quad\Longrightarrow\quad |f(x)-f(p)|<\varepsilon.
+\]
+
+\subsection{定义}
+若函数 $f:A\to B$ 在 $A$ 的每一点都连续，就称 $f$ \emph{连续}（或者为强调起见，称它\emph{在 $A$ 上连续}）。
+
+\subsection{说明}
+\begin{itemize}
+\item 实际经验表明，条件 3.3.2 通常最便于使用。它经常被简写为
+\[
+ x_n\to p\quad(\text{在 }A\text{ 中})
+ \quad\Longrightarrow\quad f(x_n)\to f(p),
+\]
+并被口头表述为“$f$ 保持数列的极限”。
+\item 从连续性的这些定义可以推导出许多（大多相当符合预期的）结果。下面列出以后要用到的三个。
+\end{itemize}
+
+\subsection{定理：连续函数的代数运算}
+\begin{enumerate}
+\item 对连续函数作加、减、数乘、乘法和除法，仍得到连续函数；除法当然必须避开除数为零的情况。
+\item 两个（或更多）连续函数的复合仍然连续。
+\end{enumerate}
+
+\subsection{定理：闭有界区间上的连续性}
+\begin{enumerate}
+\item 若函数 $f$ 在区间 $[a,b]$ 上连续，则 $f$ 必有界：存在常数 $K$，使得每个 $x\in[a,b]$ 都满足 $|f(x)|<K$。
+\item 而且，任何这样的函数都必然在该区间上实际取得最大值和最小值。
+\end{enumerate}
+
+\subsection{介值定理}
+若 $J$ 是任意类型的实区间，且 $f:J\to B$ 连续，则它的值域 $f(J)$ 也必然是一个区间。

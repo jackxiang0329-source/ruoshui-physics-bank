@@ -1,0 +1,173 @@
+% Source PDF pp.233–236, §6.2 first part, eqs (6.45)–(6.62).
+\section{单调 \texorpdfstring{$h$}{h} 变换与新的复积分技巧}
+
+上一节的拉普拉斯方法依赖指数核。但很多积分并不具有这样的核，例如
+\begin{equation}
+f(x)=\int_0^\infty\frac{e^{-t}}{1+xt}\,\dd t.
+\tag{6.45}\label{eq:6.45}
+\end{equation}
+我们希望研究 $x\to+\infty$ 的行为。分母 $(1+xt)^{-1}$ 没有拉普拉斯方法所需的指数型集中效果。Bleistein 和 Handelsman 提出的一种方法恰好适用于此类问题：它借助第五章的梅林变换，将渐近系数化为复平面上的留数。
+
+\subsection*{单调的 \texorpdfstring{$h$}{h} 变换}
+定义
+\begin{equation}
+\mathcal H[f;\lambda]=\int_0^\infty f(t)h(\lambda t)\,\dd t.
+\tag{6.46}\label{eq:6.46}
+\end{equation}
+设 $f,h$ 的梅林变换分别为 $F,H$，回忆梅林版的帕塞瓦尔公式：
+\begin{equation}
+\int_0^\infty f(t)h(t)\,\dd t
+=\frac1{2\pi i}\int_{\tau_0-i\infty}^{\tau_0+i\infty}
+F(1-s)H(s)\,\dd s.
+\tag{6.47}\label{eq:6.47}
+\end{equation}
+由 $\mathcal M[h(\lambda\cdot)](s)=\lambda^{-s}H(s)$，得到
+\begin{equation}
+\boxed{\displaystyle
+\int_0^\infty f(t)h(\lambda t)\,\dd t
+=\frac1{2\pi i}\int_{\tau_0-i\infty}^{\tau_0+i\infty}
+\lambda^{-s}F(1-s)H(s)\,\dd s.}
+\tag{6.48}\label{eq:6.48}
+\end{equation}
+设 $F$ 在 $\alpha<\operatorname{Re}s<\beta$ 内解析，$H$ 在 $\gamma<\operatorname{Re}s<\delta$ 内解析；反演线须位于 $H(s)$ 与 $F(1-s)$ 的公共解析带，亦即
+$\max(\gamma,1-\beta)<\tau_0<\min(\delta,1-\alpha)$。
+原书紧接式~\eqref{eq:6.51} 写成一个以 $\max$ 组成的区间，易引起上端点误读；以这条交集条件为准。
+
+记 $G(s)=F(1-s)H(s)$，若它可以亚纯延拓到 $\operatorname{Re}s>\tau_0$，且在所选矩形内只含有限个极点（每个有界矩形内孤立极点数有限），并允许把积分直线右移到 $\operatorname{Re}s=R$，则留数定理给出
+\begin{equation}
+\begin{aligned}
+\int_0^\infty f(t)h(\lambda t)\,\dd t
+={}&-\sum_{\tau_0<\operatorname{Re}z_j<R}
+\operatorname{Res}_{s=z_j}
+\left[\lambda^{-s}F(1-s)H(s)\right]\\
+&+\frac1{2\pi i}\int_{R-i\infty}^{R+i\infty}
+\lambda^{-s}F(1-s)H(s)\,\dd s.
+\end{aligned}
+\tag{6.49}\label{eq:6.49}
+\end{equation}
+负号源于右移直线所用矩形的顺时针取向。须确保两条水平边在极限下可忽略，右边竖线不经过极点。
+
+最后的积分可参数化：
+\begin{equation}
+\frac1{2\pi i}\int_{R-i\infty}^{R+i\infty}
+\lambda^{-s}G(s)\,\dd s
+=\frac1{2\pi}\int_{-\infty}^{\infty}
+\lambda^{-R-iy}G(R+iy)\,\dd y.
+\tag{6.50}\label{eq:6.50}
+\end{equation}
+若 $G$ 沿这条竖线绝对可积并具有适当一致控制，则最后一项为 $O(\lambda^{-R})$，从而
+\begin{equation}
+\boxed{\displaystyle
+\mathcal H[f;\lambda]
+=-\sum_{\tau_0<\operatorname{Re}z_j<R}
+\operatorname{Res}_{s=z_j}\left[\lambda^{-s}F(1-s)H(s)\right]
++O(\lambda^{-R}).}
+\tag{6.51}\label{eq:6.51}
+\end{equation}
+作者明确指出，这不是一个附带全部假设的严格证明；完整论证可参考 Bleistein 与 Handelsman 的《Asymptotic Expansions of Integrals》第 4.4 节。
+
+是否能够从这里重得沃森引理？考虑
+\begin{equation}
+\int_0^\infty f(t)e^{-xt}\,\dd t,
+\tag{6.52}\label{eq:6.52}
+\end{equation}
+其中
+\begin{equation}
+f(t)=\sum_{n=0}^{N-1}a_nt^{\alpha+\beta n}
++O(t^{\alpha+\beta N}).
+\tag{6.53}\label{eq:6.53}
+\end{equation}
+此时 $h(t)=e^{-t}$，所以 $H(s)=\Gamma(s)$。
+由于式~\eqref{eq:6.53} 只给出 $f$ 在原点附近的
+\emph{前 $N$ 项}局部展开，
+因而只能从这些条件推出有限阶渐近关系；
+要取得所有阶的渐近系数，还须另行假设任意阶局部展开。
+单个幂函数的形式 Dirac $\delta$ 型梅林表达式
+也不能直接充当通常函数的梅林变换。
+在 $\alpha>-1$、$\beta>0$，且 $f$ 在无穷远满足适当指数增长界
+以保证拉普拉斯积分存在时，严格可得如下有限阶版本：
+\begin{equation}
+\begin{aligned}
+\frac1{2\pi i}\int_{\tau_0-i\infty}^{\tau_0+i\infty}
+x^{-s}F(1-s)\Gamma(s)\,\dd s
+={}&\sum_{n=0}^{N-1}
+a_n\frac{\Gamma(\alpha+\beta n+1)}{x^{\alpha+\beta n+1}}\\
+&+O\!\left(x^{-\alpha-\beta N-1}\right),
+\qquad x\to+\infty .
+\end{aligned}
+\tag{6.54}\label{eq:6.54}
+\end{equation}
+\noindent{\footnotesize\textbf{适用范围：}
+式~\eqref{eq:6.54} 左侧的梅林积分要求式~\eqref{eq:6.48}
+中的公共解析带与反演条件均成立。
+在只具备局部展开及拉普拉斯收敛假设时，
+沃森引理首先保证的是
+$\int_0^\infty f(t)e^{-xt}\,\dd t$
+的有限阶渐近式。
+幂函数 $t^{\alpha+\beta n}$ 在 $(0,\infty)$
+上通常不存在非空的绝对收敛梅林带，
+故不可把形式上的 Dirac $\delta$ 操作当作通常变换公式。
+若另有任意阶局部渐近展开，才能进一步使用无限阶渐近记号。\par}
+
+回到 (6.45)：$f(t)=e^{-t}$，$F(s)=\Gamma(s)$；$h(t)=1/(1+t)$，而
+\begin{equation}
+H(s)=\int_0^\infty\frac{t^{s-1}}{1+t}\,\dd t
+=\frac{\pi}{\sin(\pi s)},\qquad0<\operatorname{Re}s<1.
+\tag{6.55}\label{eq:6.55}
+\end{equation}
+由 (6.51)，需要研究右移积分线穿过的留数：
+\begin{equation}
+-\sum_{\tau_0<\operatorname{Re}z_j<R}
+\operatorname{Res}_{s=z_j}
+\left[x^{-s}\Gamma(1-s)\frac{\pi}{\sin(\pi s)}\right].
+\tag{6.56}\label{eq:6.56}
+\end{equation}
+由于 $F(1-s)$ 的原收敛域要求 $\operatorname{Re}s<1$，而 $H$ 的原收敛带为 $0<\operatorname{Re}s<1$，初始直线可取 $0<\tau_0<1$。接下来把 $G(s)=\Gamma(1-s)\pi/\sin\pi s$ 亚纯延拓到右侧；其正整数处均为二阶极点。对 $x\to\infty$，最右移时第一个极点 $s=1$ 决定主项。
+
+利用 Gamma 函数在非正整数点的洛朗展开：
+\begin{equation}
+\Gamma(1-n+\epsilon)
+=\frac{(-1)^{n-1}}{(n-1)!}
+\left[\frac1\epsilon+H_{n-1}-\gamma+O(\epsilon)\right],
+\tag{6.57}\label{eq:6.57}
+\end{equation}
+其中 $H_n$ 为调和数、$\gamma$ 为欧拉常数。还有
+\begin{equation}
+\frac{\pi}{\sin[\pi(n+\epsilon)]}
+=\frac{(-1)^n}{\epsilon}+O(\epsilon).
+\tag{6.58}\label{eq:6.58}
+\end{equation}
+当 $s=1+\epsilon$ 时，
+\begin{equation}
+x^{-(1+\epsilon)}\Gamma(-\epsilon)
+\frac{\pi}{\sin[\pi(1+\epsilon)]}
+=\frac1{x\epsilon^2}
+-\frac{\log x-\gamma}{x\epsilon}+O(1).
+\tag{6.59}\label{eq:6.59}
+\end{equation}
+\noindent{\footnotesize\textbf{双极点符号：}原书 (6.59) 的双极点项印作 $-1/\epsilon^2$，但由 $\Gamma(-\epsilon)\sim-1/\epsilon$ 和 $\pi/\sin(\pi+\pi\epsilon)\sim-1/\epsilon$ 相乘应为正号；一阶项同时决定 (6.60) 的留数。\par}
+所以
+\begin{equation}
+-\operatorname{Res}_{s=1}
+\left[x^{-s}\Gamma(1-s)\frac{\pi}{\sin\pi s}\right]
+=\frac{\log x-\gamma}{x}.
+\tag{6.60}\label{eq:6.60}
+\end{equation}
+下一个极点 $s=2$ 的贡献是
+\begin{equation}
+-\operatorname{Res}_{s=2}
+\left[x^{-s}\Gamma(1-s)\frac{\pi}{\sin\pi s}\right]
+=\frac{\log x+1-\gamma}{x^2}.
+\tag{6.61}\label{eq:6.61}
+\end{equation}
+\noindent{\footnotesize\textbf{下一阶渐近系数：}原书 (6.61) 印作 $(\log x-1+\gamma)/x^2$。由 $\Gamma(1-z)\pi/\sin\pi z$ 在 $z=2$ 的二阶留数，或直接展开 $e^{1/x}E_1(1/x)/x$，正确结果是 $(\log x+1-\gamma)/x^2$。\par}
+因此
+\begin{equation}
+\boxed{\displaystyle
+\int_0^\infty\frac{e^{-t}}{1+xt}\,\dd t
+=\frac{\log x-\gamma}{x}
++O\!\left(\frac{\log x}{x^2}\right),\quad x\to+\infty.}
+\tag{6.62}\label{eq:6.62}
+\end{equation}
+图~\ref{fig:gordon-ch6-stieltjes-h} 用半对数曲线比较了精确值与这一首项渐近式，说明最靠近原反演线的右侧极点通常主导主项。
+\input{figures/ch06-stieltjes-h.tex}

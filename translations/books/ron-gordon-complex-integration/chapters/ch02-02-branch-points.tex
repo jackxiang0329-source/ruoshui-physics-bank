@@ -1,0 +1,197 @@
+% 原 PDF 第 50--54 页；原书第 34--38 页。公式 (2.23)--(2.36)。
+\section{支点}
+
+前面已经说明，留数定理之所以能够作为一条捷径，是因为通向极点的往返绕行积分相互抵消。因此，在只有极点时，可以用围绕各极点的小圆，代替原来包含凹入路径的繁复围道。然而，极点只是奇点的一种。多值函数的支点及为使其单值而引入的\emph{支割线}，同样不能放在应用柯西定理的解析区域内。为什么即使 $\sqrt z$ 在 $z=0$ 处的函数值有限，我们仍然要把它排除？
+
+如前章所述，$\sqrt z$ 在零点处并不解析，因为其复导数在那里不有限。多值性也带来额外问题：将 $-1$ 分别写成 $\e^{i\pi}$ 与 $\e^{-i\pi}$，
+相应的平方根为 $\e^{i\pi/2}=i$ 与 $\e^{-i\pi/2}=-i$。
+\emph{原书印刷错误：}PDF 第 50 页把第二种结果误写成 $-1$；
+事实上 $(-1)^2=1$，根本不是 $-1$ 的平方根。
+这两个分支值应为 $\pm i$，与选定的辐角连续分支有关。这一现象可以用黎曼曲面形象地表示：$\sqrt z$ 所对应的曲面好比有两层的旋转台，绕原点走两圈才回到原来的一层；对无理指数的 $z^\alpha$ 或 $\log z$，这个「旋转台」则可以无限螺旋延伸。虽然黎曼曲面很漂亮，但本书计算积分时并不需要直接使用它。
+
+我们采取一种实用得多的办法：从支点向某个方向作支割线，在其余区域选择单值的解析分支。支割线一般可以是曲线，但本书主要用直线。例如，对 $\sqrt z$，可以选择负实轴为支割线，并限制辐角的取值范围。这样的选择使我们能够在除去支点及支割线的区域中讨论解析函数。
+
+现在会出现与极点情形互补的现象：沿支割线两侧往返的积分\emph{不再相消}；它们的差反而是围道积分的重要贡献。相比之下，支点附近收缩的小圆通常不提供贡献。换言之，极点与支点好像一对互补的角色。
+
+本书还将讨论同时具有极点与支点性质的奇性。不过先研究一个仅需关注支点绕行的例子，计算
+\begin{equation}
+ I=\int_{-\infty}^{\infty}
+ \frac{\log(1+x^2)}{(1-ix)^2}\,\dd x .
+ \tag{2.23}\label{eq:2.23}
+\end{equation}
+自然想到复围道积分
+\begin{equation}
+ \oint_C\frac{\log(1+z^2)}{(1-iz)^2}\,\dd z .
+ \tag{2.24}\label{eq:2.24}
+\end{equation}
+被积函数在 $z=\pm i$ 具有支点。如果照搬图 2.1 的围道，就会穿过由 $z=i$ 向正虚轴延伸的支割线
+$\{z=it:t\in[1,\infty)\}$，因而不能使用。我们必须沿支割线两侧接近支点，围道如图~\ref{fig:gordon-branch-contour} 所示。\emph{原著图注勘误：}原 PDF 第 51 页图 2.2 的英文图注将这里所绕开的奇点称为「极点」（pole），但本图实际处理的是对数函数在 $z=i$ 的\emph{支点}（branch point）。中文图题已经按数学对象正确标注。
+对本图有限参数的完整围道，除
+$0<\varepsilon_A<\varepsilon_R<1$ 外，还需取
+$R>1+\varepsilon_R$，确保凹入小圆完全处于外侧大圆内，
+左右竖直边均确实连接到外圆，而非交叉或倒置；
+仅要求 $R>1$ 并不足够。
+\input{figures/branch-contour.tex}
+
+\begin{table}[htbp]
+\centering
+\caption{围道 $C_R$ 的六段参数范围}\label{tab:gordon-branch-segments}
+\small\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}cl@{}}\toprule
+段 & 参数化或参数范围\\\midrule
+$\gamma_1$ & $z=x,\ -R\le x\le R$\\
+$\gamma_2$ & $z=R\e^{i\theta},\quad0\le\theta\le\frac\pi2-\arcsin(\varepsilon_A/R)$\\
+$\gamma_3$ & $z=\varepsilon_A+iy,\quad \sqrt{R^2-\varepsilon_A^2}\ge y\ge1+\sqrt{\varepsilon_R^2-\varepsilon_A^2}$\\
+$\gamma_4$ & $z=i+\varepsilon_R\e^{i\phi},\quad
+\frac\pi2-\arcsin(\varepsilon_A/\varepsilon_R)\ge\phi
+\ge-\frac{3\pi}2+\arcsin(\varepsilon_A/\varepsilon_R)$\\
+$\gamma_5$ & $z=-\varepsilon_A+iy,\quad
+1+\sqrt{\varepsilon_R^2-\varepsilon_A^2}\le y\le\sqrt{R^2-\varepsilon_A^2}$\\
+$\gamma_6$ & $z=R\e^{i\theta},\quad\frac\pi2+\arcsin(\varepsilon_A/R)\le\theta\le\pi$\\
+\bottomrule\end{tabular}
+\end{table}
+
+仍将完整积分拆成六段，依次用参数表示。原 PDF 第 52 页在表 2.2 后误写「From Table 2.1」，应改为表 2.2；下面按正确的表号引用。这里将原书表 2.2 和式~\eqref{eq:2.27}、(2.29) 中竖直线与外圆的交点高度从近似的 $R$ 更正为精确值 $\sqrt{R^2-\varepsilon_A^2}$；其余路径不变。这在 $R\to\infty$ 的极限中不改变最后的积分结果，但有限围道的参数式应当相互吻合：
+\begin{equation}
+ \int_{\gamma_1}\frac{\log(1+z^2)}{(1-iz)^2}\,\dd z
+ =\int_{-R}^{R}\frac{\log(1+x^2)}{(1-ix)^2}\,\dd x .
+ \tag{2.25}\label{eq:2.25}
+\end{equation}
+\begin{equation}
+ \int_{\gamma_2}\frac{\log(1+z^2)}{(1-iz)^2}\,\dd z
+ =iR\int_0^{\frac\pi2-\arcsin(\varepsilon_A/R)}
+ \frac{\e^{i\theta}\log(1+R^2\e^{2i\theta})}
+ {(1-iR\e^{i\theta})^2}\,\dd\theta .
+ \tag{2.26}\label{eq:2.26}
+\end{equation}
+\begin{equation}
+ \int_{\gamma_3}\frac{\log(1+z^2)}{(1-iz)^2}\,\dd z
+ =i\int_{\sqrt{R^2-\varepsilon_A^2}}^{1+\sqrt{\varepsilon_R^2-\varepsilon_A^2}}
+ \frac{\log[1+(\varepsilon_A+iy)^2]}
+ {[1-i(\varepsilon_A+iy)]^2}\,\dd y .
+ \tag{2.27}\label{eq:2.27}
+\end{equation}
+\begin{equation}
+ \int_{\gamma_4}\frac{\log(1+z^2)}{(1-iz)^2}\,\dd z
+ =i\varepsilon_R
+ \int_{\frac\pi2-\arcsin(\varepsilon_A/\varepsilon_R)}
+ ^{-\frac{3\pi}2+\arcsin(\varepsilon_A/\varepsilon_R)}
+ \frac{\e^{i\phi}\log[1+(i+\varepsilon_R\e^{i\phi})^2]}
+ {[1-i(i+\varepsilon_R\e^{i\phi})]^2}\,\dd\phi .
+ \tag{2.28}\label{eq:2.28}
+\end{equation}
+\begin{equation}
+ \int_{\gamma_5}\frac{\log(1+z^2)}{(1-iz)^2}\,\dd z
+ =i\int_{1+\sqrt{\varepsilon_R^2-\varepsilon_A^2}}^{\sqrt{R^2-\varepsilon_A^2}}
+ \frac{\log[1+(-\varepsilon_A+iy)^2]}
+ {[1-i(-\varepsilon_A+iy)]^2}\,\dd y .
+ \tag{2.29}\label{eq:2.29}
+\end{equation}
+\begin{equation}
+ \int_{\gamma_6}\frac{\log(1+z^2)}{(1-iz)^2}\,\dd z
+ =iR\int_{\frac\pi2+\arcsin(\varepsilon_A/R)}^\pi
+ \frac{\e^{i\theta}\log(1+R^2\e^{2i\theta})}
+ {(1-iR\e^{i\theta})^2}\,\dd\theta .
+ \tag{2.30}\label{eq:2.30}
+\end{equation}
+
+先令 $\varepsilon_A\to0$。大圆弧 $\gamma_2$、$\gamma_6$ 合起来给出
+\begin{equation}
+ iR\int_0^\pi
+ \frac{\e^{i\theta}\log(1+R^2\e^{2i\theta})}
+ {(1-iR\e^{i\theta})^2}\,\dd\theta .
+ \tag{2.31}\label{eq:2.31}
+\end{equation}
+原书在此使用 $2\pi R\log R/(R^2-1)$ 量级作估计。
+要作为可逐点核验的严格上界，须同时控制\emph{复对数的辐角}。
+事实上，对 $R\ge2$、$z=R\e^{i\theta}$（$0\le\theta\le\pi$），
+\[
+ |1-iz|^2=1+R^2+2R\sin\theta\ge1+R^2,
+ \qquad
+ |\log(1+z^2)|\le\log(1+R^2)+\pi.
+\]
+这里的对数取沿两条外圆弧连续的主值分支，其虚部绝对值不超过 $\pi$。
+利用 $ML$ 不等式，对这两段弧的积分模有统一估计
+\[
+ \left|\int_{\gamma_2+\gamma_6}
+       \frac{\log(1+z^2)}{(1-iz)^2}\,\dd z\right|
+ \le\frac{\pi R\,\bigl[\log(1+R^2)+\pi\bigr]}{1+R^2}
+ \xrightarrow[R\to\infty]{}0.
+\]
+这不仅说明它为 $O(\log R/R)$，还明确给出了足以保证极限成立的常数与条件。
+
+再看支点附近的圆弧 $\gamma_4$。其积分方向顺时针，辐角从近似 $\pi/2$ 变到近似 $-3\pi/2$，总共减少 $2\pi$；这表示沿支割线两侧的对数值必须相差 $2\pi i$。由于
+\begin{equation}
+\begin{split}
+ \int_{\gamma_4}\frac{\log(1+z^2)}{(1-iz)^2}\,\dd z
+ &=i\varepsilon_R\int_{\frac\pi2-\arcsin(\varepsilon_A/\varepsilon_R)}
+ ^{-\frac{3\pi}2+\arcsin(\varepsilon_A/\varepsilon_R)}
+ \frac{\e^{i\phi}\log[1+(i+\varepsilon_R\e^{i\phi})^2]}
+ {[1-i(i+\varepsilon_R\e^{i\phi})]^2}\,\dd\phi\\
+ &\sim i\varepsilon_R
+ \int_{\pi/2}^{-3\pi/2}
+ \frac{\e^{i\phi}\log(2i\varepsilon_R\e^{i\phi}
+ +\varepsilon_R^2\e^{2i\phi})}
+ {(2-i\varepsilon_R\e^{i\phi})^2}\,\dd\phi ,
+\qquad\varepsilon_A\to0,
+\end{split}
+\tag{2.32}\label{eq:2.32}
+\end{equation}
+再令 $\varepsilon_R\to0$ 就能使这部分积分趋于零。对于支点，环绕它的小圆弧在这里仅起到连接支割线两侧路径的作用；这与极点附近的小圆贡献留数截然不同。
+
+现在处理支割线右侧的 $\gamma_3$。在 $\varepsilon_A\to0$ 时，
+\begin{equation}
+ \int_{\gamma_3}\frac{\log(1+z^2)}{(1-iz)^2}\,\dd z
+ \longrightarrow
+ i\int_R^{1+\varepsilon_R}
+ \frac{\log(1-y^2)}{(1+y)^2}\,\dd y .
+ \tag{2.33}\label{eq:2.33}
+\end{equation}
+因为 $y>1$，所以 $1-y^2<0$。沿支割线的一侧，
+$\log(1-y^2)=\log(y^2-1)+i\pi$；
+另一侧必须取相差 $-2\pi i$ 的分支值
+$\log(y^2-1)-i\pi$。相应地把 $\gamma_3$、$\gamma_5$ 合并，得到
+\begin{equation}
+\begin{split}
+ &\lim_{\varepsilon_R\to0^+}\lim_{\varepsilon_A\to0^+}
+  \lim_{R\to\infty}
+ \int_{\gamma_3+\gamma_5}
+ \frac{\log(1+z^2)}{(1-iz)^2}\,\dd z\\
+ &\qquad=2\pi\lim_{\varepsilon_R\to0^+}
+ \int_{1+\varepsilon_R}^{\infty}
+ \frac{\dd y}{(1+y)^2}
+ =\pi.
+\end{split}
+\tag{2.34}\label{eq:2.34}
+\end{equation}
+这里对固定的 $\varepsilon_R>0$，两条竖直段的贡献应先写成
+$2\pi/(2+\varepsilon_R)$，并不恰等于 $\pi$。
+因此只有在 $\varepsilon_R\downarrow0$ 后，
+该积分才等于 $\pi$；固定 $\varepsilon_R$ 时，
+应保留 $2\pi/(2+\varepsilon_R)$，不能提前替换积分下限。
+这里原本复杂的对数项被抵消，只剩下一个简单积分。因此，复围道积分的贡献来自\emph{通向支点的两条路径}，而不是支点周围的小圆。它恰好与极点所发生的情况互为补充；由于支点附近并没有普通洛朗级数，通常也就无法像极点那样套用留数定理。
+
+将这些结果合并：先固定 $\varepsilon_A,\varepsilon_R>0$ 令 $R\to\infty$，
+再固定 $\varepsilon_R$ 令 $\varepsilon_A\to0^+$，最后使 $\varepsilon_R\to0^+$。
+这里把图 2.2 及表 2.2 的六段围道明确记为 $C_{R,\varepsilon_A,\varepsilon_R}$。此时得到的是\emph{有限参数围道积分的极限}，并非每条有限围道都满足
+“原实积分加上 $\pi$”的精确分段等式：
+\begin{equation}
+\begin{aligned}
+ &\lim_{\varepsilon_R\to0^+}\lim_{\varepsilon_A\to0^+}
+  \lim_{R\to\infty}
+  \oint_{C_{R,\varepsilon_A,\varepsilon_R}}
+  \frac{\log(1+z^2)}{(1-iz)^2}\,\dd z\\
+ &\qquad=\int_{-\infty}^{\infty}
+  \frac{\log(1+x^2)}{(1-ix)^2}\,\dd x+\pi .
+\end{aligned}
+\tag{2.35}\label{eq:2.35}
+\end{equation}
+柯西定理使左侧为零，故
+\begin{equation}
+ \boxed{\displaystyle
+ \int_{-\infty}^{\infty}
+ \frac{\log(1+x^2)}{(1-ix)^2}\,\dd x=-\pi }.
+ \tag{2.36}\label{eq:2.36}
+\end{equation}
+
+这个结果当然也可以通过纯实变量方法得到。但此处的目的是学习有支点时如何设计、分割并利用围道，而不是追求最短的算式。下一节将给出更复杂的例子。以后不必每次都像这里这样逐段列出所有参数式，但应记住设计围道与被积函数时的完整逻辑。

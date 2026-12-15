@@ -1,0 +1,40 @@
+% Fig. 2.1. Exact six-segment pole-exclusion contour (not a scan).
+% The arc endpoints are calculated from epsA, epsR, and the pole center.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.03,>=Stealth,line cap=round,
+    contourline/.style={very thick,postaction={decorate},
+      decoration={markings,mark=at position 0.52 with {\arrow{Stealth}}}}]
+\pgfmathsetmacro{\epsA}{0.22}
+\pgfmathsetmacro{\epsR}{0.62}
+\pgfmathsetmacro{\outerR}{3.0}
+\pgfmathsetmacro{\poleY}{1.42}
+\pgfmathsetmacro{\legY}{\poleY-sqrt(\epsR*\epsR-\epsA*\epsA)}
+\pgfmathsetmacro{\deltaAngle}{asin(\epsA/\epsR)}
+\draw[gray!65,thin] (-3.22,0)--(3.22,0);
+\draw[gray!65,thin] (0,-0.13)--(0,3.22);
+\draw[contourline] (-\outerR,0)--(-\epsA,0);
+\draw[contourline] (-\epsA,0)--(-\epsA,\legY);
+\draw[contourline] (-\epsA,\legY) arc[start angle={270-\deltaAngle},
+  end angle={-90+\deltaAngle},radius=\epsR];
+\draw[contourline] (\epsA,\legY)--(\epsA,0);
+\draw[contourline] (\epsA,0)--(\outerR,0);
+\draw[contourline] (\outerR,0) arc[start angle=0,end angle=180,radius=\outerR];
+\fill (0,\poleY) circle (1.4pt);
+\node[anchor=east,inner sep=2pt] at (0,\poleY) {$i$};
+\draw[thin,-{Stealth}] (0,\poleY)--({\epsR*cos(37)},{\poleY+\epsR*sin(37)});
+\node[anchor=west,inner sep=2pt] at ({\epsR*cos(37)},{\poleY+\epsR*sin(37)}) {$\varepsilon_R$};
+\node[below left=6pt,inner sep=0pt] at (-\epsA,0) {$-\varepsilon_A$};
+\node[below right=6pt,inner sep=0pt] at (\epsA,0) {$\varepsilon_A$};
+\node[below=1pt] at (-1.65,0) {$\gamma_1$};
+\node[above left] at (-\epsA,{\legY/2}) {$\gamma_2$};
+\node[above] at (0,{\poleY+\epsR+0.11}) {$\gamma_3$};
+\node[above right] at (\epsA,{\legY/2}) {$\gamma_4$};
+\node[below=1pt] at (1.63,0) {$\gamma_5$};
+\node at (1.60,2.64) {$\gamma_6$};
+\node[below] at (-\outerR,0) {$-R$};
+\node[below] at (\outerR,0) {$R$};
+\end{tikzpicture}
+\caption{绕开极点 $z=i$ 的六段上半圆围道（各段端点精确相接，箭头表示积分方向）。}
+\label{fig:gordon-pole-contour}
+\end{figure}

@@ -1,0 +1,185 @@
+\section*{其他问题：习题 1.122—1.132 的解答}
+\Sol{1.122}
+（1）$T$ 是平移 $\pi/2$ 的酉算子，故 $T^4f(x)=f(x-2\pi)=f(x)$；若 $Tv=\lambda v$，则 $\lambda^4=1$。
+（2）在 $v_n=e^{inx}$（$n\in\mathbb Z$）上，
+$Tv_n=e^{-in\pi/2}v_n$。所以特征值为 $1,-1,i,-i$，每个均由无穷多个同余类指标产生，简并度无限。由于
+$|\sin 2(x-\pi/2)|=|\sin(2x-\pi)|=|\sin2x|$，
+$|\sin2x|$ 是特征值 $1$ 的特征函数。
+（3）$S=T+T^2$ 的四种特征值按 $T$ 的特征值 $\lambda\in\{1,-1,i,-i\}$ 分别为
+\[
+s(\lambda)=\lambda+\lambda^2
+=\begin{cases}2,&\lambda=1,\\0,&\lambda=-1,\\-1+i,&\lambda=i,\\-1-i,&\lambda=-i.\end{cases}
+\]
+故 $\ker S=\overline{\operatorname{span}}\{e^{inx}:n\equiv2\pmod4\}$，
+$\operatorname{Ran}S=(\ker S)^\perp$ 是闭的希尔伯特子空间，并且
+$\Hil=\operatorname{Ran}S\oplus\ker S$。
+\textbf{原印提示核对：}应有 $S=T(I+T)$，不能将其直接等同 $I+T^{-1}$；后者在 $\lambda=i$ 的模态上取值 $1-i$，而前者为 $i-1$，并不相等。
+
+\Sol{1.123}
+（1）记 $U_\pm f(x)=f(x\pm\pi/2)$，它们都是酉算子，
+$T=(U_+-U_-)/(2i)$。
+（2）由
+$Te^{inx}=\sin(n\pi/2)e^{inx}$，故特征值为
+$1$（$n\equiv1\pmod4$）、$-1$（$n\equiv3\pmod4$）、$0$（$n$ 偶数）；三者均无限简并，三个傅里叶子系的并集完备。
+（3）令 $P_+$、$P_-$ 分别是到 $n\equiv1$ 与 $n\equiv3\pmod4$ 的傅里叶子空间投影，则 $T=P_+-P_-$。
+（4）$T$ 自伴，$\norm T=1$。$T+(1+2i)I$ 的特征值为
+$2+2i$、$2i$、$1+2i$，所以范数为 $\sqrt8=2\sqrt2$，且有有界逆，其逆范数为
+$1/\min\{\sqrt8,2,\sqrt5\}=1/2$。
+（5）$T^m+T^{m+1}$ 在 $+1$ 子空间为 $2I$，在 $-1$ 子空间为 $0$，在零子空间也为零（$m\ge1$），故
+$T^m+T^{m+1}=2P_+$，特征值 $2,0$，范数为 $2$。
+
+\Sol{1.124}
+（1）定义 $u(x)=1$、$v(x)=x$，它们正交、范数平方分别为 $2,2/3$。于是
+$Tf=u\langle u,f\rangle+v\langle v,f\rangle$，值域为
+$\operatorname{span}\{1,x\}$（维数 $2$），标准正交完备系可取
+$\{1/\sqrt2,\sqrt{3/2}\,x\}$。
+（2）对 $K_{AB}=A+Bxy$，相应特征值在常数、一次函数上为 $2A,2B/3$，其他正交方向为 $0$。
+它是正交投影当且仅当 $2A,2B/3$ 均取 $0$ 或 $1$。
+$B=0$ 且非零投影时 $A=1/2$；$A=0$ 时 $B=3/2$；两者均非零时可取 $A=1/2,B=3/2$，投影到 $\operatorname{span}\{1,x\}$。
+（3）原核特征值为 $2$（一重，对应 $1$）、$2/3$（一重，对应 $x$）和 $0$（无限重，所有满足 $\int f=\int xf=0$ 的函数）。
+（4）$T$ 为正自伴有限秩算子，因此 $\norm T=2$。
+（5）对核 $1+x^2y^2$，值域为 $\operatorname{span}\{1,x^2\}$（维数 $2$），可用 Gram--Schmidt 取正交系
+\[
+\frac1{\sqrt2},\qquad
+\sqrt{\frac{45}{8}}\left(x^2-\frac13\right),
+\]
+其中 $\norm{x^2-1/3}^2=8/45$。核 $K_{AB}=A+Bx^2y^2$ 中，若 $B=0$，非零投影需要 $A=1/2$；若 $A=0$，需要 $B=5/2$，投影到 $\operatorname{span}\{x^2\}$。
+若 $A,B$ 同时非零且要成为投影，那么值域为 $\operatorname{span}\{1,x^2\}$，它应在该空间上恒等；然而
+$T_{AB}1=2A+(2B/3)x^2$ 不可能在 $B\ne0$ 时等于 $1$，故两者不可同时非零。本结论与上一段核 $A+Bxy$ 的情形不同，因为 $1$ 与 $x^2$ 不正交。
+
+\Sol{1.125}
+令 $P_0$ 为到常数函数的正交投影，即
+$P_0f=(2\pi)^{-1}\int_{-\pi}^\pi f$，则
+$T=\alpha I+2\pi\beta P_0$。
+（1）常数方向的特征值为 $\alpha+2\pi\beta$（一重），零平均方向的特征值为 $\alpha$（无限重）。二者（包括相等时）有标准正交特征完备系，
+\[
+\norm T=\max\{|\alpha|,|\alpha+2\pi\beta|\}.
+\]
+（2）$\alpha=1$ 时，$T$ 为投影要求 $1+2\pi\beta\in\{0,1\}$，即 $\beta=-1/(2\pi)$（投影到零平均空间），或 $\beta=0$（恒等投影）。
+（3）$T_n=\alpha I+N_n$，其中
+$N_nf=\beta e^{inx}\int f$。
+当 $n\ge1$，$N_n^2=0$，且
+$\norm{N_n}=2\pi|\beta|$ 不随 $n$ 变化；对固定 $f,g$，
+$\langle g,N_nf\rangle=\beta(\int f)(\int\overline g e^{inx})\to0$
+（黎曼—勒贝格引理），故 $T_n$ 弱算子收敛到 $\alpha I$。
+若 $\beta\ne0$，取常数 $f$，其像的范数不趋零，故不强也不范数收敛；若 $\beta=0$ 则恒等于 $\alpha I$。
+
+\Sol{1.126}
+（1）$De^{inx}=in e^{inx}$（$n\in\mathbb Z$），$D$ 的特征值为 $in$，各简单；对光滑周期函数求导与平移平均交换，因而 $TD=DT$。
+（2）对 $n\ne0$，
+\[
+Te^{inx}=\frac1{2a}\int_{-a}^{a}e^{in(x+y)}\,dy
+=\frac{\sin(na)}{na}e^{inx};
+\quad Te^0=e^0.
+\]
+所以 $\lambda_0=1$、$\lambda_n=\sin(na)/(na)$（$n\ne0$）。除自然的 $\lambda_n=\lambda_{-n}$ 之外，其他简并取决于参数 $a$ 是否导致不同指标的乘子相等；不能统一断言所有非零谱值恰为二重。
+（3）所有乘子为实数，$T$ 自伴；又 $|\lambda_n|\le1$ 且 $\lambda_0=1$，所以 $\norm T=1$。
+（4）$\lambda_n\to0$，故 $T$ 是有限秩傅里叶截断算子的范数极限，因此紧。
+
+\Sol{1.127}
+（1）如上，$\lambda_0=1$，
+$\lambda_n(a)=\sin(na)/(na)$（$n\ne0$），
+$T_af=\sum c_n\lambda_n(a)e^{inx}$。
+（2）$a=\pi$ 时所有非零整数频乘子均为零，因而
+$T_\pi=P_0$，值域为常数函数空间，
+$T_\pi f=(2\pi)^{-1}\int_{-\pi}^{\pi}f$。
+（3）$a=\pi/2$ 时偶数非零频乘子为零，奇数频非零，故
+$1+\sin mx$ 属于值域当且仅当 $m$ 为非零奇数（若把 $m=0$ 也列入，$\sin0x=0$，此时常数 $1$ 当然属于值域）。
+（4）$a=1$ 时，因整数 $n\ne0$ 不可能满足 $\sin n=0$，全部 $\lambda_n\ne0$，所以核为零、值域稠密；但 $\lambda_n\to0$，不存在有界逆且值域非全空间。形式上可对值域逐项除以 $\lambda_n$，这是无界逆。
+（5）对固定 $n$，$\lambda_n(a)\to1$ 当 $a\to0$；由系数平方可和及控制收敛定理得 $T_a\to I$ 强收敛。对每个固定 $a>0$，高频乘子趋零，故 $\norm{T_a-I}\ge1$；实际上可由 $|\sin(na)/(na)|\le1$ 得误差最多 $2$，足以排除范数收敛。
+
+\Sol{1.128}
+（1）周期导数算子有标准傅里叶基 $e^{inx}$、特征值 $in$（每个简单）。
+（2）在相同傅里叶模态上
+\[
+T_ae^{inx}=(e^{ina}-1)e^{inx}.
+\]
+如果 $a/(2\pi)=p/q$ 为最简有理数（$q\ge2$），特征值按 $n\bmod q$ 周期重复，各无限简并；如果 $a/(2\pi)$ 无理，则不同 $n$ 给出的特征值不同，各一重。因此 $a=\pi/2$ 时四个特征值各无限简并；$a=1$ 时每个特征值简单，但本性谱的闭包更大。
+（3）$T_a=U_a-I$，$U_af=f(\,\cdot+a)$ 酉，所以 $T_a$ 正规。
+若 $a/(2\pi)$ 无理，$\{e^{ina}:n\in\mathbb Z\}$ 在单位圆上稠密，故 $\norm{T_a}=2$。
+若 $a/(2\pi)=p/q$（最简），则
+\[
+\norm{T_a}=
+\max_{0\le k<q}|e^{2\pi ik/q}-1|
+=\begin{cases}2,&q\text{ 偶},\\
+2\cos(\pi/(2q)),&q\text{ 奇}.
+\end{cases}
+\]
+（4）由于 $|1+i|=\sqrt2>1$，每个傅里叶乘子
+$e^{ina}-(1+i)$ 的模有正下界 $\sqrt2-1$，所以对\emph{所有} $0<a<2\pi$，$T_a-iI$ 都有有界逆，且
+\[
+\norm{(T_a-iI)^{-1}}
+=\left(\inf_{n\in\mathbb Z}|e^{ina}-(1+i)|\right)^{-1}.
+\]
+$a=\pi/2$ 时最小距离为 $1$，逆范数为 $1$；$a=1$ 时频点稠密于单位圆，最小距离的下确界为 $\sqrt2-1$，逆范数为 $\sqrt2+1$。
+
+\Sol{1.129}
+（1）换元 $y=1/x$ 得
+\[
+\norm{Tf}_2^2=\int_0^\infty x^{-2}|f(1/x)|^2\,dx
+=\int_0^\infty|f(y)|^2\,dy=\norm f_2^2.
+\]
+故 $\norm T=1$；计算 $T^2=I$，所以 $T^{-1}=T$。
+（2）等距且满射，因此酉；并且 $T=T^*$，是自伴酉对合。
+（3）其特征值仅可能为 $\pm1$，且实际均出现：任取 $h\in L^2$，
+$f_\pm=h\pm Th$ 满足 $Tf_\pm=\pm f_\pm$（选取 $h$ 使向量非零）。两个特征子空间正交且和为全空间，投影为 $(I\pm T)/2$。
+
+\Sol{1.130}
+（1）其自然定义域为
+\[
+D(T)=\left\{f\in L^2(0,\infty):
+\int_0^\infty\frac{|f(y)|^2}{y^2}\,dy<\infty\right\},
+\]
+因为 $\norm{Tf}^2=\int_0^\infty|f(y)|^2y^{-2}dy$。权 $1/y$ 在零附近无界，故算子无界。
+（2）$f_1\notin D(T)$，因为 $\int_0^1y^{-2}dy=\infty$；
+$f_2\in D(T)$，因为 $\int_0^1 y^2/y^2\,dy=1$；
+$f_3\notin D(T)$，因为 $e^{-y}\to1$ 当 $y\to0$；
+$f_4\in D(T)$：零附近 $f_4(y)=y$，远处 $f_4(y)\sim1/y$，加权平方可积。
+（3）$T^2f=f$，但等式仅在 $f$ 与 $Tf$ 均属于相应定义域时可直接应用。取 $h=\mathbf1_{(1,2)}$，则
+$f_+(x)=\mathbf1_{(1/2,2)}(x)$ 是 $+1$ 特征向量，
+$f_-(x)=\mathbf1_{(1,2)}(x)-\mathbf1_{(1/2,1)}(x)$ 是 $-1$ 特征向量；两者都属于自然定义域。可推广为对任意支撑于有限远离零区间的 $h$ 取 $h\pm Th$。
+
+\Sol{1.131}
+（1a）设 $J(k)=\int_0^1e^{ikx}\,dx$，当 $k=0$ 时为 $1$，否则为 $(e^{ik}-1)/(ik)$。按照原印给出的 $e_n=e^{inx}/\sqrt{2\pi}$ 直接定义矩阵元：
+\[
+T_{nm}=\frac1{2\pi}\int_0^1e^{-inx}
+\int_0^xe^{imy}\,dy\,dx
+=\begin{cases}
+\frac{J(m-n)-J(-n)}{2\pi i m},&m\ne0,\\[1mm]
+\frac1{2\pi}\int_0^1xe^{-inx}\,dx,&m=0.
+\end{cases}
+\]
+\textbf{原书印式已核对（原印第54页／PDF第64页）：}
+原书确在 $L^2(0,1)$ 上称
+$\{e_n=e^{inx}/\sqrt{2\pi}:n\in\mathbb Z\}$ 为标准正交完备系。
+然而
+\[
+\|e_n\|_2^2=\frac1{2\pi},\qquad
+\langle e_0,e_1\rangle
+=\frac1{2\pi}\int_0^1 e^{ix}\,dx
+=\frac{e^i-1}{2\pi i}\ne0.
+\]
+因此该系\emph{既未归一也不正交}；上式 $T_{nm}$ 只是按
+原书指定向量计算的内积，不能作为正交基下的算子矩阵直接使用。
+但它仍是\emph{完备}的：若 $f\in L^2(0,1)$ 与所有 $e_n$
+正交，将 $f$ 零延拓到 $(0,2\pi)$，所得函数的全部整数频率
+傅里叶系数为零；由 $L^2(0,2\pi)$ 的三角函数系完备性，
+零延拓几乎处处为零，从而 $f=0$。原书这一误称属于
+原印数学问题，而非中文誊录疏漏。
+（1b）由柯西—施瓦茨
+$|Tf(x)|^2\le x\int_0^x|f(t)|^2dt$，积分 $x\in(0,1)$ 得
+$\norm{Tf}_2\le 1/\sqrt2\,\norm f_2$，所以有界（这是易得的上界，非断言最佳常数）。
+（1c）若 $\lambda\ne0$、$Tf=\lambda f$，则 $f'=\lambda^{-1}f$ 且 $f(0)=0$，只有零解；若 $\lambda=0$，由 $Tf=0$ 得 $f=0$。所以没有任何特征值。作为沃尔泰拉紧算子，谱为 $\{0\}$，但零不是点谱。
+（2）在 $L^2(-\infty,1)$ 上，积分算子不在整个空间有界：取 $f_N=N^{-1/2}\mathbf1_{(-N,0)}$，则 $\norm{f_N}=1$，但 $Tf_N(x)=\sqrt N$ 对 $x\in(0,1)$ 成立，像范数至少为 $\sqrt N$。在自然最大域内，若 $\operatorname{Re}(1/\lambda)>0$（等价于 $\operatorname{Re}\lambda>0$），
+$f(x)=e^{x/\lambda}$ 属于该空间、满足
+$\int_{-\infty}^xf(t)dt=\lambda f(x)$。若 $\operatorname{Re}\lambda\le0$，该指数不平方可积于 $-\infty$，故无非零特征向量。点谱是 $\{\lambda:\operatorname{Re}\lambda>0\}$。
+（3）在整个实线上，任意 $\lambda\ne0$ 的指数解 $e^{x/\lambda}$ 不可能在正负两端同时平方可积；零特征值亦只有零向量。因此自然最大域中的此算子没有点谱。它不处处定义、也不有界：例如紧支集而积分不为零的 $f$ 被映为在右端常数不衰减的函数，根本不属于 $L^2(\R)$。
+
+\Sol{1.132}
+（1）换元 $y=nx$ 得
+$\norm{T_nf}^2=n\int_0^\infty|f(nx)|^2dx=\norm f^2$，所以每个 $T_n$ 酉、$\norm{T_n}=1$；$T_1=I$。
+（2）若 $T_2f=\lambda f$ 且 $f\ne0$，等距性迫使 $|\lambda|=1$。定义酉变换
+$(Uf)(t)=e^{t/2}f(e^t)$ 从 $L^2(0,\infty)$ 到 $L^2(\R)$，则
+$(UT_2U^{-1}g)(t)=g(t+\log2)$。非零 $L^2(\R)$ 函数不可能是非零平移的模为一的特征函数：若 $g(t+\log2)=\lambda g(t)$，则 $|g|^2$ 周期为 $\log2$；其积分除非为零，否则遍及全实线必发散。因此 $T_2$ 没有非零特征向量，特别没有非零紧支集特征函数。
+（3）同一对数坐标变换使 $T_n$ 对应平移 $\log n\to\infty$。对两个紧支集的 $L^2(\R)$ 函数，大平移后的支集不再相交，内积最终为零；由稠密性与 $\norm{T_n}=1$ 推广得到
+$\langle g,T_nf\rangle\to0$ 对所有 $f,g\in L^2$ 成立。因此 $T_n$ 弱算子收敛到零；但每个 $n$ 均保持向量范数，非零 $f$ 的像范数不趋零，所以不强（也不按范数）收敛。

@@ -1,0 +1,234 @@
+% 原 PDF 第 57--61 页，原书第 41--45 页；公式 (2.51)--(2.70)。
+\subsection*{$a<b$：沿支割线从上向下先遇极点}
+
+现在假设 $0<a<b$。为了避免极点与支点的小圆相交、确保中间竖线段长度为正，
+必须在有限参数围道中选择
+\[
+ 0<\varepsilon_A<\varepsilon_R<\min\!\left\{a,\frac{b-a}{2}\right\},
+ \qquad R>b+\varepsilon_R.
+\]
+由此 $a+d<b-d$（$d=\sqrt{\varepsilon_R^2-\varepsilon_A^2}$），
+且十段围道均避开两处奇点；原文只在极限形式里使用了这些参数，
+没有明确给出上述必要的几何间隔。
+与上一种情况不同，从无穷远处沿支割线向下看，会先遇到极点 $ib$，然后才到达支点 $ia$。如果还照上一种情况那样只绕开支割线，路径会穿过极点，无法使用留数定理的那条捷径。
+
+有人也许会问：为什么不直接从实轴出发，像图 2.1 那样绕过极点？原因是复被积函数的支割线位于虚轴上 $|y|>a$ 的部分，而图 2.1 中的绕行会穿过支割线。因此我们必须采用图 2.3 那种同时避开极点和支点的围道。
+
+为简洁起见，仍记
+\[
+ F(z)=\frac{\log(a^2+z^2)}{b^2+z^2},\qquad
+ d=\sqrt{\varepsilon_R^2-\varepsilon_A^2},
+\]
+在图 2.3 对应的十段围道中，各段积分如下。原书 (2.53)、(2.59) 把两条竖直线与外圆的交点近似记作 $y=R$；为了使有限围道连续，以下统一改为准确的 $\sqrt{R^2-\varepsilon_A^2}$。上一轮已更正 (2.59) 左侧路径的横坐标符号：
+\begin{equation}
+ \int_{\gamma_1}F(z)\,\dd z
+ =\int_{-R}^{R}\frac{\log(a^2+x^2)}{b^2+x^2}\,\dd x.
+ \tag{2.51}\label{eq:2.51}
+\end{equation}
+\begin{equation}
+ \int_{\gamma_2}F(z)\,\dd z
+ =iR\int_0^{\pi/2-\arcsin(\varepsilon_A/R)}
+ \frac{\e^{i\theta}\log(a^2+R^2\e^{2i\theta})}
+ {b^2+R^2\e^{2i\theta}}\,\dd\theta.
+ \tag{2.52}\label{eq:2.52}
+\end{equation}
+\begin{equation}
+ \int_{\gamma_3}F(z)\,\dd z
+ =i\int_{\sqrt{R^2-\varepsilon_A^2}}^{b+d}
+ \frac{\log[a^2+(\varepsilon_A+iy)^2]}
+ {b^2+(\varepsilon_A+iy)^2}\,\dd y.
+ \tag{2.53}\label{eq:2.53}
+\end{equation}
+\begin{equation}
+ \int_{\gamma_4}F(z)\,\dd z
+ =i\varepsilon_R
+ \int_{\pi/2-\arcsin(\varepsilon_A/\varepsilon_R)}
+ ^{-\pi/2+\arcsin(\varepsilon_A/\varepsilon_R)}
+ \frac{\e^{i\phi}\log[a^2+(ib+\varepsilon_R\e^{i\phi})^2]}
+ {b^2+(ib+\varepsilon_R\e^{i\phi})^2}\,\dd\phi .
+ \tag{2.54}\label{eq:2.54}
+\end{equation}
+\begin{equation}
+ \int_{\gamma_5}F(z)\,\dd z
+ =i\int_{b-d}^{a+d}
+ \frac{\log[a^2+(\varepsilon_A+iy)^2]}
+ {b^2+(\varepsilon_A+iy)^2}\,\dd y.
+ \tag{2.55}\label{eq:2.55}
+\end{equation}
+\begin{equation}
+ \int_{\gamma_6}F(z)\,\dd z
+ =i\varepsilon_R
+ \int_{\pi/2-\arcsin(\varepsilon_A/\varepsilon_R)}
+ ^{-3\pi/2+\arcsin(\varepsilon_A/\varepsilon_R)}
+ \frac{\e^{i\phi}\log[a^2+(ia+\varepsilon_R\e^{i\phi})^2]}
+ {b^2+(ia+\varepsilon_R\e^{i\phi})^2}\,\dd\phi .
+ \tag{2.56}\label{eq:2.56}
+\end{equation}
+\begin{equation}
+ \int_{\gamma_7}F(z)\,\dd z
+ =i\int_{a+d}^{b-d}
+ \frac{\log[a^2+(-\varepsilon_A+iy)^2]}
+ {b^2+(-\varepsilon_A+iy)^2}\,\dd y.
+ \tag{2.57}\label{eq:2.57}
+\end{equation}
+\begin{equation}
+ \int_{\gamma_8}F(z)\,\dd z
+ =i\varepsilon_R
+ \int_{-\pi/2-\arcsin(\varepsilon_A/\varepsilon_R)}
+ ^{-3\pi/2+\arcsin(\varepsilon_A/\varepsilon_R)}
+ \frac{\e^{i\phi}\log[a^2+(ib+\varepsilon_R\e^{i\phi})^2]}
+ {b^2+(ib+\varepsilon_R\e^{i\phi})^2}\,\dd\phi .
+ \tag{2.58}\label{eq:2.58}
+\end{equation}
+\begin{equation}
+ \int_{\gamma_9}F(z)\,\dd z
+ =i\int_{b+d}^{\sqrt{R^2-\varepsilon_A^2}}
+ \frac{\log[a^2+(-\varepsilon_A+iy)^2]}
+ {b^2+(-\varepsilon_A+iy)^2}\,\dd y.
+ \tag{2.59}\label{eq:2.59}
+\end{equation}
+\begin{equation}
+ \int_{\gamma_{10}}F(z)\,\dd z
+ =iR\int_{\pi/2+\arcsin(\varepsilon_A/R)}^{\pi}
+ \frac{\e^{i\theta}\log(a^2+R^2\e^{2i\theta})}
+ {b^2+R^2\e^{2i\theta}}\,\dd\theta .
+ \tag{2.60}\label{eq:2.60}
+\end{equation}
+\noindent{\footnotesize\textbf{数学质检校勘：}
+原印式~\eqref{eq:2.59} 在左侧回程路径 $\gamma_9$ 上仍写
+$z=\varepsilon_A+iy$；按图 2.3、式~\eqref{eq:2.57} 和后续左侧
+$\log(y^2-a^2)-i\pi$ 的分支，必须是
+$z=-\varepsilon_A+iy$，故本译稿改正 (2.59) 的两处分子、分母。
+其余围道参数端点沿用原书极限记法，有限截断时需按实际圆弧交点校正。\par}
+表面上看，事情变得相当繁琐。然而，按照已经建立的思路，各段的贡献其实可以有条不紊地计算。
+
+像之前一样，先固定 $\varepsilon_A,\varepsilon_R$ 令 $R\to\infty$，
+再固定 $\varepsilon_R$ 令 $\varepsilon_A\to0^+$。
+大圆弧 $\gamma_2$、$\gamma_{10}$ 的积分趋于零；
+以下 (2.61)—(2.64) 的绕行线积分均指这两个极限后、
+但仍保留 $\varepsilon_R$ 的表达式；
+不能把它们当作固定 $R,\varepsilon_A$ 时的严格等式。
+右侧两段直线 $\gamma_3+\gamma_5$ 的和为
+\begin{equation}
+\begin{split}
+ \int_{\gamma_3+\gamma_5}F(z)\,\dd z
+ &=i\int_\infty^{b+\varepsilon_R}
+ \frac{\log(a^2-y^2)}{b^2-y^2}\,\dd y
+ +i\int_{b-\varepsilon_R}^{a+\varepsilon_R}
+ \frac{\log(a^2-y^2)}{b^2-y^2}\,\dd y\\
+ &=i\int_\infty^{b+\varepsilon_R}
+ \frac{\log(y^2-a^2)+i\pi}{b^2-y^2}\,\dd y
+ +i\int_{b-\varepsilon_R}^{a+\varepsilon_R}
+ \frac{\log(y^2-a^2)+i\pi}{b^2-y^2}\,\dd y .
+\end{split}
+\tag{2.61}\label{eq:2.61}
+\end{equation}
+同理，另一侧直线 $\gamma_7+\gamma_9$ 的积分为
+\begin{equation}
+\begin{split}
+ \int_{\gamma_7+\gamma_9}F(z)\,\dd z
+ &=i\int_{b+\varepsilon_R}^{\infty}
+ \frac{\log(y^2-a^2)-i\pi}{b^2-y^2}\,\dd y\\
+ &\quad+i\int_{a+\varepsilon_R}^{b-\varepsilon_R}
+ \frac{\log(y^2-a^2)-i\pi}{b^2-y^2}\,\dd y .
+\end{split}
+\tag{2.62}\label{eq:2.62}
+\end{equation}
+将 (2.61) 和 (2.62) 相加，所有对数项相互抵消，只剩下更容易求值的积分：
+\begin{equation}
+ \int_{\gamma_3+\gamma_5+\gamma_7+\gamma_9}
+ F(z)\,\dd z
+ =2\pi\int_{a+\varepsilon_R}^{b-\varepsilon_R}
+ \frac{\dd y}{b^2-y^2}
+ -2\pi\int_{b+\varepsilon_R}^{\infty}
+ \frac{\dd y}{y^2-b^2}.
+ \tag{2.63}\label{eq:2.63}
+\end{equation}
+注意这里的积分区间绕开了极点；因此暂时不能令 $\varepsilon_R\to0$，还必须单独计算极点附近的圆弧。把上式的两个积分直接求出，得到
+\begin{equation}
+\begin{split}
+ \int_{\gamma_3+\gamma_5+\gamma_7+\gamma_9}
+ F(z)\,\dd z
+ &=\frac{\pi}{b}\log\frac{2b-\varepsilon_R}{\varepsilon_R}
+   -\frac{\pi}{b}\log\frac{b+a+\varepsilon_R}{b-a-\varepsilon_R}
+   +\frac{\pi}{b}\log\frac{\varepsilon_R}{2b+\varepsilon_R}\\
+ &=\frac{\pi}{b}
+ \log\frac{(2b-\varepsilon_R)(b-a-\varepsilon_R)}
+ {(2b+\varepsilon_R)(b+a+\varepsilon_R)}.
+\end{split}
+\tag{2.64}\label{eq:2.64}
+\end{equation}
+虽然这里的最终表达式在 $\varepsilon_R\to0$ 时有有限极限，但计算中出现的 $\log\varepsilon_R$ 项经历了抵消。以后还会反复看到这种潜在发散项相消的现象。
+
+支点附近的 $\gamma_6$ 再次不贡献极限积分，因为
+\begin{equation}
+ \int_{\gamma_6}F(z)\,\dd z
+ \sim i\varepsilon_R
+ \int_{\pi/2}^{-3\pi/2}
+ \frac{\e^{i\phi}\log(2ia\varepsilon_R\e^{i\phi}
+ +\varepsilon_R^2\e^{2i\phi})}
+ {b^2-a^2+2ia\varepsilon_R\e^{i\phi}
+ +\varepsilon_R^2\e^{2i\phi}}\,\dd\phi
+ \longrightarrow0 .
+ \tag{2.65}\label{eq:2.65}
+\end{equation}
+它的衰减量级仍是 $\varepsilon_R\log\varepsilon_R$。
+
+最后计算围绕极点 $ib$ 的两段圆弧。此时必须注意：圆弧两侧的对数分支相差 $2\pi i$。从右侧绕行的 $\gamma_4$ 给出
+\begin{equation}
+\begin{split}
+ \int_{\gamma_4}F(z)\,\dd z
+ &=i\varepsilon_R\int_{\pi/2}^{-\pi/2}
+ \frac{\e^{i\phi}\log[a^2+(ib+\varepsilon_R\e^{i\phi})^2]}
+ {b^2+(ib+\varepsilon_R\e^{i\phi})^2}\,\dd\phi\\
+ &\longrightarrow-\frac{\pi}{2b}\log(b^2-a^2)-\frac{i\pi^2}{2b}.
+\end{split}
+\tag{2.66}\label{eq:2.66}
+\end{equation}
+左侧绕行的 $\gamma_8$ 则给出
+\begin{equation}
+\begin{split}
+ \int_{\gamma_8}F(z)\,\dd z
+ &=i\varepsilon_R\int_{-\pi/2}^{-3\pi/2}
+ \frac{\e^{i\phi}\log[a^2+(ib+\varepsilon_R\e^{i\phi})^2]}
+ {b^2+(ib+\varepsilon_R\e^{i\phi})^2}\,\dd\phi\\
+ &\longrightarrow-\frac{\pi}{2b}\log(b^2-a^2)+\frac{i\pi^2}{2b}.
+\end{split}
+\tag{2.67}\label{eq:2.67}
+\end{equation}
+把 (2.66) 和 (2.67) 相加，虚部中的 $\pm i\pi^2$ 在取极限后抵消。
+式~\eqref{eq:2.68} 只声称 $\varepsilon_R\to0^+$ 的极限，
+而非有限半径两弧积分恰为常数。因此
+\begin{equation}
+ \lim_{\varepsilon_R\to0^+}\lim_{\varepsilon_A\to0^+}
+ \int_{\gamma_4+\gamma_8}F(z)\,\dd z
+ =-\frac{\pi}{b}\log(b^2-a^2).
+ \tag{2.68}\label{eq:2.68}
+\end{equation}
+
+各段最终合起来。这里 $C_{R,\varepsilon_A,\varepsilon_R}$ 指图 2.3 的十段围道，
+下式左侧明确按前述次序取三重极限：
+\begin{equation}
+\begin{aligned}
+ &\lim_{\varepsilon_R\to0^+}\lim_{\varepsilon_A\to0^+}
+  \lim_{R\to\infty}\oint_{C_{R,\varepsilon_A,\varepsilon_R}}F(z)\,\dd z\\
+ &\qquad=I(a,b)-\frac{\pi}{b}\log\frac{b+a}{b-a}
+            -\frac{\pi}{b}\log(b^2-a^2)\\
+ &\qquad=I(a,b)-\frac{2\pi}{b}\log(a+b).
+\end{aligned}
+\tag{2.69}\label{eq:2.69}
+\end{equation}
+由于围道内部没有留下奇点，柯西定理使左侧为零，故对于 $0<a<b$，
+\begin{equation}
+ \boxed{\displaystyle
+ \int_{-\infty}^{\infty}
+ \frac{\log(a^2+x^2)}{b^2+x^2}\,\dd x
+ =\frac{2\pi}{|b|}\log(|a|+|b|)}.
+ \tag{2.70}\label{eq:2.70}
+\end{equation}
+这里已利用积分对 $a,b$ 变号的不变性，把结论写成含绝对值的形式。
+本段证明首先适用于 $0<|a|<|b|$；当 $a=0$ 时，
+可再用下文统一说明中的控制收敛论证延拓，
+不能直接把 $a=0$ 代入未经证明的支点围道。
+
+经历如此复杂的绕行后，我们竟得到了与 $a>b$ 时完全相同的公式；关键原因就在于支割线两侧的相位贡献抵消了。至于 $a=b$ 的情况，虽然结果已不难猜到，但极点与支点重合仍会产生值得单独研究的新现象。

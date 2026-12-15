@@ -1,0 +1,20 @@
+% QC round 6: original Fig. 5.4 (PDF p.165) shows four separate positions of the same pulse.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.08cm,y=1.0cm,>=Stealth]
+\draw[gray!65,->] (-4.15,0)--(4.2,0) node[right] {$t'$};
+\draw[gray!65,->] (0,-.12)--(0,2.32);
+\foreach \x in {-4,-3,-2,-1,1,2,3,4}{\draw[gray!50] (\x,-.04)--(\x,.04);}
+% Four locations of one pulse, not four pulses being added together.
+\foreach \left/\right in {-2/-1,-.5/.5,1/2,2.5/3.5}{
+  \draw[orange!85!black,very thick] (\left,0)--(\left,1)--(\right,1)--(\right,0);
+}
+\draw[blue!70!black,very thick] (0,0)--(2,2)--(2,0);
+\node[anchor=south,scale=.83] at (-1.5,1.06) {$t=-1.0$};
+\node[anchor=south,scale=.83] at (0,1.06) {$t=0.5$};
+\node[anchor=south,scale=.83] at (1.5,1.06) {$t=2.0$};
+\node[anchor=south,scale=.83] at (3,1.06) {$t=3.5$};
+\node[left,scale=.85] at (0,2) {$2$};
+\node[left,scale=.85] at (0,1) {$1$};
+\end{tikzpicture}
+\caption{$T=1$ 时，矩形脉冲 $f(t-t')$ 在四个不同 $t$ 值的位置，与斜坡脉冲 $g(t')$ 的重叠。四个橙色矩形表示分别考虑的情形，并非相加。}
+\label{fig:gordon-ch5-pulses}\end{figure}

@@ -1,0 +1,126 @@
+% 原 PDF 199--203 页：§9.1.5--9.1.10；接 ch09-laurent-part1.tex。
+\subsection{说明：重访前面的例题}
+用刚引入的术语重新描述 9.1.3：
+\begin{enumerate}
+\item $e^z$ 在零点没有奇点；
+\item $e^{1/z}$ 在零点有孤立本性奇点；
+\item $(z-\sin z)/z^3$ 在零点有可去奇点；
+\item $(z-\sin z)/z^4$ 在零点有单极点；
+\item $(z-\sin z)/z^5$ 在零点有二阶极点；
+\item $(z-\sin z)/z^6$ 在零点有三阶极点；
+\item $1/(z^2+1)$ 在 $i$ 处有单极点；
+\item $\csc^2 z$ 在零点有二阶极点。
+\end{enumerate}
+$\sin z/z$ 在零点只有可去奇点——其洛朗级数全是“泰勒部分”，仿佛它在零点本来也正则——与熟知的极限 $\lim_{z\to0}\sin z/z=1$ 并非偶然巧合。事实上，这两种性质普遍同时出现。下一个定理给出识别可去奇点的两种快捷方法。
+
+\subsection{可去奇点定理}
+设 $f$ 在穿孔圆盘
+\[
+D\setminus\{a\}=\{z\in\C:0<|z-a|<r\}
+\]
+上正则，但在 $a$ 未定义。以下三条件等价：
+\begin{enumerate}
+\item $f$ 在 $a$ 处有可去奇点；
+\item 极限 $\lim_{z\to a}f(z)$ 存在；
+\item $f$ 在某个以 $a$ 为圆心的穿孔圆盘上有界。
+\end{enumerate}
+\noindent\textbf{证明}\quad
+\begin{itemize}
+\item \textbf{(1)$\Rightarrow$(2)} 若奇点可去，就用洛朗展开的整个泰勒部分定义新函数 $F$，使它在整个圆盘上正则，并在穿孔圆盘上与 $f$ 一致。于是 $f(z)$ 在 $z\to a$ 时的极限就是 $F(a)$。
+\item \textbf{(2)$\Rightarrow$(3)} 若极限为 $L$，可选 $0<\delta<r$，使 $0<|z-a|<\delta$ 时 $|f(z)-L|<1$，于是 $|f(z)|<|L|+1$。
+\item \textbf{(3)$\Rightarrow$(1)} 设存在 $0<\delta<r$ 和常数 $M$，使穿孔圆盘 $D(a,\delta)\setminus\{a\}$ 上 $|f(z)|<M$。对任意正整数 $m$，洛朗主要部分的系数为
+\[
+a_{-m}=\frac1{2\pi i}\int_K f(w)(w-a)^{m-1}\,dw,
+\]
+其中 $K$ 可取半径任意小的逆时针圆周 $|w-a|=\varepsilon<\delta$。由 6.6.16 的积分估计，
+\[
+|a_{-m}|\le\frac1{2\pi}M\varepsilon^{m-1}(2\pi\varepsilon)
+=M\varepsilon^m.
+\]
+令 $\varepsilon\to0$，得 $a_{-m}=0$。每个负次幂系数都为零，故奇点可去。
+\end{itemize}
+\hfill$\square$
+
+怎样识别其他类型的奇点？一个重要工具是极点与零点之间对称的联系：$f$ 在 $a$ 有某阶零点，当且仅当 $1/f$ 在同一点有同阶极点。零点通常较易判断，因此这种联系十分有用。
+
+\subsection{引理：零点与极点}
+\begin{enumerate}
+\item 若 $f$ 在 $a$ 处有 $m$ 阶零点，则 $1/f$ 在 $a$ 处有 $m$ 阶极点。
+\item 若 $f$ 在 $a$ 处有 $m$ 阶极点，则 $1/f$ 在 $a$ 处有 $m$ 阶零点。\footnote{这里应先去掉 $1/f$ 的可去奇点。}
+\item 若 $f$ 在 $a$ 处有 $m$ 阶零点，而另一正则函数 $g$ 满足 $g(a)\ne0$，则 $g/f$ 在 $a$ 处有 $m$ 阶极点。
+\end{enumerate}
+\noindent\textbf{证明}\quad
+\begin{enumerate}
+\item 若 $f$ 在 $a$ 处有 $m$ 阶零点，由 8.4.2，在小圆盘内
+\[
+f(z)=(z-a)^m g(z),\qquad g(a)\ne0,
+\]
+其中 $g$ 正则。由连续性，可缩小圆盘使 $g$ 处处非零。在除圆心外的小圆盘上
+\[
+\frac1{f(z)}=(z-a)^{-m}\frac1{g(z)}.
+\]
+由于 $1/g$ 正则，其泰勒级数为
+\[
+\frac1{g(z)}=a_0+a_1(z-a)+a_2(z-a)^2+\cdots,\qquad a_0=\frac1{g(a)}\ne0.
+\]
+于是
+\[
+\frac1{f(z)}=\frac{a_0}{(z-a)^m}+\frac{a_1}{(z-a)^{m-1}}+\cdots,
+\]
+这正是 $m$ 阶极点的洛朗展开。
+\item 反过来，若 $f$ 在 $a$ 处有 $m$ 阶极点，则在穿孔圆盘上
+\[
+f(z)=\frac{c_0}{(z-a)^m}+\frac{c_1}{(z-a)^{m-1}}
++\frac{c_2}{(z-a)^{m-2}}+\cdots,\qquad c_0\ne0.
+\]
+乘以 $(z-a)^m$，得
+\[
+g(z)=(z-a)^m f(z)=c_0+c_1(z-a)+c_2(z-a)^2+\cdots.
+\]
+$g$ 在 $a$ 的极限为 $c_0$；由 9.1.6，$g$ 的奇点可去，令 $g(a)=c_0$，则 $g$ 在整个小圆盘正则。再缩小圆盘使 $g$ 无零点，写
+\[
+\frac1{g(z)}=d_0+d_1(z-a)+d_2(z-a)^2+\cdots,\qquad d_0\ne0.
+\]
+于是
+\[
+\frac1{f(z)}=(z-a)^m\frac1{g(z)}
+=d_0(z-a)^m+d_1(z-a)^{m+1}+\cdots,
+\]
+去掉可去奇点后，它确有 $m$ 阶零点。
+\item 由第 1 部分，
+\[
+\frac1{f(z)}=\frac{a_0}{(z-a)^m}+\frac{a_1}{(z-a)^{m-1}}+\cdots,\quad a_0\ne0.
+\]
+同时 $g$ 在 $a$ 附近有泰勒展开
+\[
+g(z)=b_0+b_1(z-a)+b_2(z-a)^2+\cdots,\quad b_0=g(a)\ne0.
+\]
+两式相乘得
+\[
+\frac{g(z)}{f(z)}
+=\frac{a_0b_0}{(z-a)^m}
++\frac{a_0b_1+a_1b_0}{(z-a)^{m-1}}+\cdots,
+\]
+首项系数非零，所以仍为 $m$ 阶极点。
+\end{enumerate}
+\hfill$\square$
+
+为进一步了解奇点附近的行为，先精确定义函数“趋于无穷大”。
+
+\subsection{定义与说明：趋于无穷大}
+\begin{enumerate}
+\item 对实函数 $f:A\to\R$，称 $x\to a$ 时 $f(x)\to\infty$，是指任意 $K>0$，存在 $\varepsilon_K>0$，使对 $x\in A\setminus\{a\}$，只要 $|x-a|<\varepsilon_K$，就有 $f(x)>K$。
+\item 对复函数 $f:A\to\C$，称 $z\to a$ 时 $f(z)\to\infty$（也写 $|f(z)|\to\infty$），是指任意 $K>0$，存在 $\varepsilon_K>0$，使对 $z\in A\setminus\{a\}$，只要 $|z-a|<\varepsilon_K$，就有 $|f(z)|>K$。
+\item 以上两种定义都默认定义域中存在任意接近 $a$ 的点。
+\item 在函数不取零值的前提下，这些条件与 $1/f\to0$ 等价；实函数情形还须假定 $f$ 取正值。
+\end{enumerate}
+
+\subsection{推论}
+若 $f$ 在 $a$ 处有极点，则当 $z\to a$ 时，$|f(z)|\to\infty$。
+
+\noindent\textbf{证明}\quad 若极点的阶数为 $m$，由 9.1.7，$1/f$ 去掉可去奇点后在 $a$ 有 $m$ 阶零点。连续性给出 $1/f(z)\to0$，所以 $|f(z)|\to\infty$。\hfill$\square$
+
+\subsection{说明}
+上一个推论的逆命题也成立。若 $|f(z)|\to\infty$，则 $1/|f(z)|\to0$，进而 $1/f(z)\to0$。由 9.1.6，$1/f$ 在 $a$ 的奇点可去，定义其在 $a$ 的值为零；而在足够接近 $a$ 的其他点上它非零。由 9.1.7，$f$ 在 $a$ 必有某阶极点。因此，趋近孤立奇点时 $|f(z)|\to\infty$，恰好是极点情形。
+
+9.1.6 和本条已清楚说明可去奇点及极点附近的行为。第三类——孤立本性奇点——则完全不同，邻近行为极其复杂。事实上，可以证明：若 $a$ 是 $f$ 的本性奇点，则任意小的穿孔圆盘 $D(a,r)\setminus\{a\}$ 上，$f$ 的值域是整个复平面，至多漏掉一个点！\footnote{此处为皮卡大定理所描述的更强结论；卡索拉蒂—魏尔斯特拉斯定理只保证值域稠密。}这种几乎难以想象的复杂性，对本书后面的积分问题影响不大。有兴趣的读者可查阅“卡索拉蒂—魏尔斯特拉斯定理”或“皮卡大定理”。

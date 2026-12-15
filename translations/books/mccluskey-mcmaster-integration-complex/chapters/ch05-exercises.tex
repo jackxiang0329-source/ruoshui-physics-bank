@@ -1,0 +1,50 @@
+% 原 PDF 118–120 页，第5章 §5.7 全部九道习题；中文初译。
+\section{习题}
+\begin{enumerate}
+\item 验证反常积分
+\[
+ \int_{-1}^{2}\frac{dx}{|x|^t}
+\]
+在 $0<t<1$ 时收敛（并求其值），在 $t\ge1$ 时发散。
+\item 以下积分收敛还是发散？
+\[
+ \int_0^\infty\frac{4(x^2-1)}{x^4+x^2+1}\,dx,\quad
+ \int_{-\infty}^0\frac{4(x^2-1)}{x^4+x^2+1}\,dx,\quad
+ \int_{-\infty}^\infty\frac{4(x^2-1)}{x^4+x^2+1}\,dx.
+\]
+对每个收敛者求其值。
+\item 证明
+\[
+ \int_{-\infty}^\infty\frac{x^2-x+2}{x^4+10x^2+9}\,dx
+\]
+收敛，并求其值。
+\item \begin{enumerate}
+\item 证明 $\displaystyle\int_0^\infty\frac{3(x-1)}{x^3+1}\,dx$ 收敛，并求其值。
+\item 证明 $\displaystyle\int_{-\infty}^\infty\frac{3(x-1)}{x^3+1}\,dx$ 发散，并求其柯西主值。\footnote{译者注：本题既在无穷远两端反常，又在 $x=-1$ 有实极点；原§5.6.3仅分别定义无穷双端和有限区间单极点的主值。本题须结合两种对称截断：先在 $-1$ 左右各挖去宽度 $\varepsilon$，再取 $[-R,R]$，令 $R\to\infty$、$\varepsilon\downarrow0$；应核实极限与两参数趋近方式无关。不能直接将普通积分记为该主值。}
+\end{enumerate}
+\item 证明下列积分均发散，并求其柯西主值：
+\begin{enumerate}
+\item $\displaystyle\int_{-\infty}^\infty\frac{4x^3}{x^4+1}\,dx$；
+\item $\displaystyle\int_0^2\frac{4x^3}{x^4-1}\,dx$；
+\item $\displaystyle\int_{-3}^2\frac{4x^3}{x^4-1}\,dx$。\footnote{译者注：该题含 $x=-1,1$ 两个内部实极点，超出§5.6.3的单奇点定义。按逐极点独立对称挖孔的推广定义，在 $-1$、$1$ 分别挖去半径 $\varepsilon_-,\varepsilon_+$，并验证两个参数独立趋零时极限存在；不能将不同奇点的发散部分任意配对抵消。}
+\end{enumerate}
+\item \begin{enumerate}
+\item 若实函数 $F:[a,\infty)\to\R$ 单调递增（即 $x\le y$ 蕴含 $F(x)\le F(y)$），证明 $F(x)$ 在 $x\to\infty$ 时有有限极限，当且仅当 $F$ 在 $[a,\infty)$ 上有上界。
+\item 证明5.5.6：若在 $[a,\infty)$ 上 $0\le f(x)\le g(x)$ 且 $\int_a^\infty g(x)\,dx$ 收敛，则 $\int_a^\infty f(x)\,dx$ 也收敛。
+\end{enumerate}
+\item 设 $a$ 为满足 $0<a<1$ 的实常数，证明
+\[
+ \int_0^\infty\frac{x^{a-1}}{x+1}\,dx
+\]
+收敛。
+\item 若 $f:[a,b)\cup(b,c]\to\R$ 且 $f(b)$ 无定义，同时 $\int_a^bf(x)\,dx$ 与 $\int_b^cf(x)\,dx$ 都收敛，证明 $\int_a^cf(x)\,dx$ 的柯西主值与其真正收敛值相同。
+\item 建议先学习柯西数列及“数列是柯西数列当且仅当它收敛”的事实，再尝试本题。
+\begin{enumerate}
+\item 证明：实函数 $F:[a,\infty)\to\R$ 在 $x\to\infty$ 时有极限，当且仅当
+\[
+ \forall\varepsilon>0\ \exists x_\varepsilon\in[a,\infty)\
+ \forall x,y\ge x_\varepsilon:\quad |F(x)-F(y)|<\varepsilon.
+\]
+\item 证明：若 $\int_a^\infty|f(x)|\,dx$ 收敛，则 $\int_a^\infty f(x)\,dx$ 也收敛。
+\end{enumerate}
+\end{enumerate}

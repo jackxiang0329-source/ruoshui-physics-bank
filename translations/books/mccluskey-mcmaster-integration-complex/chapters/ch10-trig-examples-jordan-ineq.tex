@@ -1,0 +1,213 @@
+% 原 PDF 第237页末--242页：§10.3.2--10.3.7，§10.4 引言、10.4.1。
+\subsection{例题}
+求
+\[
+\operatorname{CPV}\int_{-\infty}^{\infty}\frac{\cos(5x)}{x^2+4}\,dx.
+\]
+\noindent\textbf{解}\quad 复函数 $f(z)=e^{5iz}/(z^2+4)$ 在上半平面只有一个简单极点 $2i$。取 $K>2$，令 $\gamma_K$ 由实轴线段 $[-K,K]$ 与上半圆弧 $S_K$ 构成。留数定理给出
+\[
+\int_{[-K,K]}\frac{e^{5iz}}{z^2+4}\,dz+
+\int_{S_K}\frac{e^{5iz}}{z^2+4}\,dz
+=\int_{\gamma_K}\frac{e^{5iz}}{z^2+4}\,dz
+=2\pi i\operatorname{Res}(f,2i).
+\]
+令 $K\to\infty$，利用引理 10.3.1，
+\[
+\operatorname{CPV}\int_{-\infty}^{\infty}
+\frac{\cos(5x)+i\sin(5x)}{x^2+4}\,dx
+=2\pi i\operatorname{Res}(f,2i).
+\]
+所需留数由 $e^{5iz}/(2z)$ 在 $z=2i$ 处的值给出：
+\[
+\operatorname{Res}(f,2i)=\frac{e^{-10}}{4i}.
+\]
+所以
+\[
+\operatorname{CPV}\int_{-\infty}^{\infty}
+\frac{\cos(5x)+i\sin(5x)}{x^2+4}\,dx
+=\frac{\pi}{2e^{10}}.
+\]
+比较实部与虚部：
+\[
+\boxed{\operatorname{CPV}\int_{-\infty}^{\infty}
+\frac{\cos(5x)}{x^2+4}\,dx=\frac{\pi}{2e^{10}}},
+\qquad
+\operatorname{CPV}\int_{-\infty}^{\infty}
+\frac{\sin(5x)}{x^2+4}\,dx=0.
+\]
+虽然我们首先求出的是柯西主值，但两种被积函数的绝对值均不超过 $1/(x^2+4)$，可用与 $1/(1+x^2)$ 的比较判别法及 5.5.5、5.5.6 的绝对收敛知识证明两端的反常积分均收敛。因此所得结果也是通常积分的值。
+
+\subsection{例题}
+对固定 $\theta\in\R$，求
+\[
+\operatorname{CPV}\int_{-\infty}^{\infty}
+\frac{\sin(2x+\theta)}{x^4+81}\,dx.
+\]
+\noindent\textbf{解}\quad 先考虑 $\sin(2x)/(x^4+81)$ 与 $\cos(2x)/(x^4+81)$。复函数
+\[
+f(z)=\frac{e^{2iz}}{z^4+81}
+\]
+在上半平面有两个简单极点
+\[
+\alpha=3e^{\pi i/4},\qquad\beta=3e^{3\pi i/4}.
+\]
+取 $K>3$，由 $[-K,K]$ 与上半圆弧 $S_K$ 构成围道 $\gamma_K$，留数定理给出
+\[
+\int_{[-K,K]}\frac{e^{2iz}}{z^4+81}\,dz
++\int_{S_K}\frac{e^{2iz}}{z^4+81}\,dz
+=\int_{\gamma_K}\frac{e^{2iz}}{z^4+81}\,dz
+=2\pi i\bigl(\operatorname{Res}(f,\alpha)+\operatorname{Res}(f,\beta)\bigr).
+\]
+由引理 10.3.1 令 $K\to\infty$，
+\[
+\operatorname{CPV}\int_{-\infty}^{\infty}
+\frac{\cos(2x)+i\sin(2x)}{x^4+81}\,dx
+=2\pi i\bigl(\operatorname{Res}(f,\alpha)+\operatorname{Res}(f,\beta)\bigr).
+\]
+留数可通过 $e^{2iz}/(4z^3)$ 在两点的值求得，和为
+\[
+-\frac{i\bigl(\cos(3\sqrt2)+\sin(3\sqrt2)\bigr)}
+{54\sqrt2\,e^{3\sqrt2}}.
+\]
+（这一段繁琐的复数算术最好借助计算器核对。）故
+\[
+\operatorname{CPV}\int_{-\infty}^{\infty}
+\frac{\cos(2x)+i\sin(2x)}{x^4+81}\,dx
+=\frac{\pi\sqrt2}{54e^{3\sqrt2}}
+\bigl(\cos(3\sqrt2)+\sin(3\sqrt2)\bigr).
+\]
+比较实部和虚部，
+\[
+\operatorname{CPV}\int_{-\infty}^{\infty}
+\frac{\cos(2x)}{x^4+81}\,dx
+=\frac{\pi\sqrt2}{54e^{3\sqrt2}}
+\bigl(\cos(3\sqrt2)+\sin(3\sqrt2)\bigr),
+\]
+\[
+\operatorname{CPV}\int_{-\infty}^{\infty}
+\frac{\sin(2x)}{x^4+81}\,dx=0.
+\]
+第二式也可直接由被积函数为奇函数看出。最后利用
+\[
+\sin(2x+\theta)=\sin(2x)\cos\theta+\cos(2x)\sin\theta,
+\]
+得到所求主值
+\[
+\boxed{\frac{\pi\sqrt2\,\sin\theta}{54e^{3\sqrt2}}
+\bigl(\cos(3\sqrt2)+\sin(3\sqrt2)\bigr)}.
+\]
+
+\subsection{习题}
+修改上一例的论证，对任意正整数 $n$ 与任意正实数 $a$ 求
+\[
+\operatorname{CPV}\int_{-\infty}^{\infty}
+\frac{\cos(nx)}{x^2+a^2}\,dx.
+\]
+
+\subsection{例题}
+求
+\[
+\operatorname{CPV}\int_{-\infty}^{\infty}
+\frac{\cos x}{(x^2+1)(x^2+4)}\,dx.
+\]
+\noindent\textbf{解}\quad 复函数
+\[
+f(z)=\frac{e^{iz}}{(z^2+1)(z^2+4)}
+\]
+在上半平面有两个简单极点 $i$ 与 $2i$。取 $K>2$，以 $[-K,K]$ 和上半圆弧 $S_K$ 构成围道 $\gamma_K$。由留数定理，
+\[
+\int_{[-K,K]}f(z)\,dz+\int_{S_K}f(z)\,dz
+=\int_{\gamma_K}f(z)\,dz
+=2\pi i\sum\operatorname{Res}(f).
+\]
+应用引理 10.3.1，令 $K\to\infty$，得到
+\[
+\operatorname{CPV}\int_{-\infty}^{\infty}
+\frac{\cos x+i\sin x}{(x^2+1)(x^2+4)}\,dx
+=2\pi i\sum\operatorname{Res}(f).
+\]
+留数由 $e^{iz}/(4z^3+10z)$ 在 $i$ 与 $2i$ 处的值给出，其和为
+\[
+\frac{e^{-1}}{6i}-\frac{e^{-2}}{12i}.
+\]
+故
+\[
+\operatorname{CPV}\int_{-\infty}^{\infty}
+\frac{\cos x+i\sin x}{(x^2+1)(x^2+4)}\,dx
+=\frac{\pi(2e-1)}{6e^2}.
+\]
+比较实部，
+\[
+\boxed{\operatorname{CPV}\int_{-\infty}^{\infty}
+\frac{\cos x}{(x^2+1)(x^2+4)}\,dx
+=\frac{\pi(2e-1)}{6e^2}}.
+\]
+
+\subsection{习题}
+修改 10.3.5 的解法，求任意正整数 $n$ 以及互异正实数 $a,b$ 时的
+\[
+\operatorname{CPV}\int_{-\infty}^{\infty}
+\frac{\cos(nx)}{(x^2+a^2)(x^2+b^2)}\,dx.
+\]
+完成下一段及习题 10.3.7 后，还应研究 $a=b$ 的情形。
+
+注意：若极点不是简单极点，计算留数便须换用别的方法。我们一直依赖的 $f/g'$ 捷径（9.3.4）只适用于分母简单零点产生的简单极点。对于二阶极点，可以使用 9.3.2。
+
+\subsection{习题}
+计算下列函数从 $-\infty$ 到 $\infty$ 的积分（或其柯西主值）：
+\[
+f(x)=\frac1{(x^2+16)^2},\qquad
+g(x)=\frac{\cos x}{(x^2+16)^2}.
+\]
+\noindent\textbf{部分解答}\quad 相应的复函数 $f(z)$ 在上半平面有二阶极点 $4i$。用 9.3.2 求其留数，应得到 $1/(256i)$。其余步骤与此前相同，结果为
+\[
+\operatorname{CPV}\int_{-\infty}^{\infty}f(x)\,dx=\frac\pi{128}.
+\]
+也不难验证积分本身收敛。函数 $g$ 的处理类似，这时留数应为 $5e^{-4}/(256i)$，积分为
+\[
+\operatorname{CPV}\int_{-\infty}^{\infty}g(x)\,dx=\frac{5\pi}{128e^4}.
+\]
+
+\section{若干特殊情形的方法}
+单位圆和所谓“无穷大半圆”只是大量可用于复积分求实积分的简单闭围道中的两种。特殊情况多得难以穷举，本节只能介绍少数例子。共同原则是：确定一个在实轴上与目标实函数对应的复函数后，选择一条围道，使沿各段的积分要么很小，要么可以直接计算，要么与目标实积分密切相关；特别要注意围道避开函数的奇点。首先考虑 §10.2、§10.3 中“分母次数占优”情形的一种变体，原来的围道仍然足够有效。
+
+\subsection*{变体一：分母不那么占优，但乘上指数因子}
+对于 $x/(x^2+a^2)$ 这类分母只高一次的函数，§10.3 的方法不再适用；但令人意外的是，乘上 $e^{iax}$ 后的 $xe^{iax}/(x^2+a^2)$ 却可以处理。只需使用两个归功于 Jordan（若尔当）的基本结论。
+
+\subsection{若尔当不等式}
+对于每个 $0\leq\theta\leq\pi/2$，
+\[
+\boxed{\frac{2\theta}{\pi}\leq\sin\theta\leq\theta}.
+\]
+\noindent\textbf{注}\quad 从图形上看，锐角区间内的正弦曲线位于直线 $y=\theta$ 和连接原点与第一个最大值点的直线 $y=2\theta/\pi$ 之间：
+\begin{center}
+\begin{tikzpicture}[xscale=2.4,yscale=2.4]
+\draw[->](-.1,0)--(1.85,0)node[right]{$\theta$};
+\draw[->](0,-.08)--(0,1.85);
+\draw[gray,thick](0,0)--(1.57,1.57)node[above right]{$y=\theta$};
+\draw[red!70!black,thick](0,0)--(1.57,1)node[right]{$y=2\theta/\pi$};
+\draw[blue!70!black,thick,domain=0:1.57,samples=80]
+plot(\x,{sin(deg(\x))})node[above right]{$y=\sin\theta$};
+\node[below]at(0,0){$0$};\node[below]at(1.57,0){$\pi/2$};
+\end{tikzpicture}
+\end{center}
+图形使结论看起来可信，但并不构成严格证明。
+
+\noindent\textbf{证明}\quad $\theta=0$ 时显然成立。现固定 $0<\theta\leq\pi/2$，考虑 $t$ 从 $0$ 到 $1$ 时易于积分的函数 $\cos(\theta t)$：
+\[
+\int_0^1\cos(\theta t)\,dt
+=\left[\frac1\theta\sin(\theta t)\right]_0^1
+=\frac{\sin\theta}{\theta}.
+\]
+因为余弦函数在 $[0,\pi/2]$ 上递减，对 $0\leq t\leq1$，
+\[
+1\geq\cos(\theta t)\geq\cos\left(\frac\pi2t\right).
+\]
+积分得
+\[
+1=\int_0^1 1\,dt
+\geq\int_0^1\cos(\theta t)\,dt
+\geq\int_0^1\cos\left(\frac\pi2t\right)\,dt
+=\frac2\pi.
+\]
+即 $1\geq\sin\theta/\theta\geq2/\pi$。两边乘以正数 $\theta$，便得到所需不等式。证毕。

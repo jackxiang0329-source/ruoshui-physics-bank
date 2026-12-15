@@ -1,0 +1,141 @@
+\section*{第四章 4.27—4.31：旋转群与 SU(3) 张量表示}
+\Sol{4.27}
+（1）二次齐次多项式空间维数
+$\binom{3+2-1}{2}=6$。
+拉普拉斯迹把它分解为
+\[
+\boxed{\mathcal P_2(\R^3)
+=\operatorname{span}\{r^2\}
+\oplus\mathcal H_2},\qquad
+\dim\mathcal H_2=5.
+\]
+第一项为 $\ell=0$ 标量表示；$\mathcal H_2$ 是无迹二阶对称张量，
+例如
+$x^2-y^2,\ xy,\ xz,\ yz,\ 2z^2-x^2-y^2$
+张成 $\ell=2$ 表示。
+其限制到单位球后即五个二阶球谐函数的实组合。
+（2）三次齐次多项式空间维数
+$\binom{5}{2}=10$。
+利用调和多项式分解
+$\mathcal P_3=\mathcal H_3\oplus r^2\mathcal H_1$，
+故
+\[
+\boxed{10=7+3,\qquad \ell=3\oplus\ell=1}.
+\]
+分别与七个 $Y_{3m}$ 和三个 $Y_{1m}$ 的角向部分对应。
+
+\Sol{4.28}
+（1）若 $[A'_i,A'_j]=\lambda c_{ijk}A'_k$，
+令 $A''_i=A'_i/\lambda$，则
+$[A''_i,A''_j]=c_{ijk}A''_k$。
+（2）标准 $SO(3)$ 实反对称矩阵满足
+$[A_i,A_j]=\varepsilon_{ijk}A_k$。
+泡利 矩阵满足
+$[\sigma_i,\sigma_j]=2i\varepsilon_{ijk}\sigma_k$，
+故 $A'_i=-i\sigma_i$ 满足
+$\boxed{[A'_i,A'_j]=2\varepsilon_{ijk}A'_k}$，
+即 $\lambda=2$。其卡西米尔为
+\[
+\boxed{\sum_i A_i^2=-2I_3,\qquad
+\sum_i(A'_i)^2=-3I_2}.
+\]
+若换成 $A''_i=A'_i/2$，则
+$\sum_i(A''_i)^2=-\tfrac34I_2$，对应
+$j=1/2$ 的 $j(j+1)=3/4$。
+（3）对旋转轴 $3$，
+$e^{aA_3}=R_z(a)$，返回单位矩阵须
+$\boxed{a\in2\pi\mathbb Z}$；
+$A''_3=-i\sigma_3/2$，所以
+$e^{aA''_3}=\operatorname{diag}(e^{-ia/2},e^{ia/2})$，
+返回单位须
+$\boxed{a\in4\pi\mathbb Z}$。
+两者的无穷小结构相同但整体周期不同，
+表明 $SU(2)\to SO(3)$ 是二重覆盖，非群同构。
+
+\Sol{4.29}
+（1）对于 $n\ge2$，
+$Z(SU(n))=\{\zeta I_n:\zeta^n=1\}
+\simeq\mathbb Z_n$。
+证明：与所有矩阵交换的矩阵必为标量；
+行列式一要求 $\zeta^n=1$。
+中心含非单位元素且为真正规子群，
+所以 $\boxed{SU(n)\text{ 不是群论意义的单群}}$；
+其商 $PSU(n)$ 才与相应简单性结论有关。
+（2）$SU(2)$ 中心为 $\{I,-I\}$，
+伴随作用给出商映射
+$SU(2)/\{\pm I\}\simeq SO(3)$。
+标为自旋 $j\in\{0,\tfrac12,1,\ldots\}$ 的不可约表示维数
+$2j+1$，中心 $-I$ 的作用是标量
+$(-1)^{2j}$。
+若 $j\in\mathbb Z_{\ge0}$，中心在核中，表示不忠实；
+若 $j$ 为半整数而非整数，中心不在核中，
+由于 $SU(2)$ 的非平凡正规子群仅有中心可能性，
+该表示忠实。因此
+$\boxed{\text{不忠实的不可约表示恰是整数自旋表示}}$，
+其中 $j=0$ 为平凡表示。
+
+\Sol{4.30}
+（1）把 $M\in M_3(\R)$ 分成
+\[
+M=\underbrace{\tfrac13(\operatorname{tr}M)I}_{\dim1}
++\underbrace{\tfrac12(M-M^T)}_{\dim3}
++\underbrace{\left(\tfrac12(M+M^T)
+-\tfrac13(\operatorname{tr}M)I\right)}_{\dim5}.
+\]
+三部分均对 $M\mapsto RMR^T$ 不变，
+且分别是角动量
+$\ell=0,1,2$ 不可约表示。因此
+\[
+\boxed{3\otimes3=1\oplus3\oplus5},
+\quad 9=1+3+5.
+\]
+（2）用角动量加法：
+$(0\oplus1\oplus2)\otimes1$
+对应
+$1\oplus(0\oplus1\oplus2)\oplus(1\oplus2\oplus3)$，
+所以
+\[
+\boxed{3^{\otimes3}=1\oplus3^{\oplus3}
+\oplus5^{\oplus2}\oplus7},
+\quad
+27=1+9+10+7.
+\]
+每个数字均为对应的 $SO(3)$ 不可约表示维数。
+
+\Sol{4.31}
+（1）$SU(3)$ 保持 $\varepsilon_{ijk}$，
+故二阶张量可拆成
+对称 $T_{(ij)}$（六维）和反对称
+$T_{[ij]}$（三维）。
+后者通过
+$\overline z^k=\varepsilon^{kij}T_{[ij]}$
+与共轭基本表示等价，故
+\[
+\boxed{3\otimes3=6\oplus\overline3}.
+\]
+又 $3\otimes\overline3\simeq
+\operatorname{End}(\C^3)$，
+将矩阵按迹分成标量和无迹部分，
+\[
+\boxed{3\otimes\overline3=1\oplus8}.
+\]
+八维部分是伴随表示；两式维数均为 $9$。
+（2）取复共轭可得
+$\boxed{\overline3\otimes\overline3
+=\overline6\oplus3}$。
+三重积
+\[
+(3\otimes3)\otimes3
+=(6\oplus\overline3)\otimes3,
+\]
+其中完全对称三阶张量维数
+$\binom{5}{3}=10$，
+完全反对称三阶张量为一维，
+混合对称的两份不可约各八维，因此
+\[
+\boxed{3\otimes3\otimes3
+=10\oplus8\oplus8\oplus1},
+\quad27=10+8+8+1.
+\]
+注意 $SU(3)$ 的 $3$ 与 $\overline3$ 一般不等价，
+这与 $SU(2)$ 二维基本表示的自对偶性质不同。

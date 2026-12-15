@@ -1,0 +1,36 @@
+% 图 1.2：原 PDF 第 35 页。圆形草地与山羊绳索的几何示意（TikZ）。
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.15,>=Stealth]
+  \def\R{2.0}
+  \def\L{2.32}
+  \pgfmathsetmacro{\beta}{\L/\R}
+  \pgfmathsetmacro{\xx}{\R-\L*\L/(2*\R)}
+  \pgfmathsetmacro{\yy}{sqrt(\R*\R-\xx*\xx)}
+  \pgfmathsetmacro{\angA}{acos(\xx/\R)}
+  \pgfmathsetmacro{\angB}{acos(\L/(2*\R))}
+  \fill[blue!10] (\xx,\yy)
+    arc[start angle=\angA,end angle=-\angA,radius=\R]
+    arc[start angle={180+\angB},end angle={180-\angB},radius=\L] -- cycle;
+  \draw[gray!80] (0,0) circle (\R);
+  \draw[gray!80] (\R,0) circle (\L);
+  \draw[very thick,blue!65!black] (\R,0)+({180-\angB}:\L)
+    arc[start angle={180-\angB},end angle={180+\angB},radius=\L];
+  \draw[very thick,blue!65!black] (0,0)+(-\angA:\R)
+    arc[start angle=-\angA,end angle=\angA,radius=\R];
+  \draw[gray] (-2.2,0)--(4.6,0);
+  \draw[gray] (0,-2.45)--(0,2.45);
+  \draw[thick] (0,0)--(\xx,\yy) node[midway,left] {$R$};
+  \draw[thick] (\R,0)--(\xx,\yy) node[midway,right] {$L$};
+  \fill (0,0) circle (1.3pt);
+  \fill (\R,0) circle (1.5pt);
+  \fill (\xx,\yy) circle (1.5pt);
+  \fill (\xx,-\yy) circle (1.5pt);
+  \node[below left] at (0,0) {$O$};
+  \node[below right] at (\R,0) {$P$};
+  \node at (.58,.23) {$\theta_0$};
+  \node at (1.52,.23) {$\phi_0$};
+\end{tikzpicture}
+\caption{山羊拴在圆形草地边缘时能够吃到草的区域（两圆相交的透镜形区域）。}
+\label{fig:gordon-goat}
+\end{figure}

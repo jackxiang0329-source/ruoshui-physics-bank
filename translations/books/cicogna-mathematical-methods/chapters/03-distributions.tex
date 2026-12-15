@@ -1,0 +1,460 @@
+\section{缓增分布与傅里叶变换}
+本节几乎完全围绕“缓增”分布空间 $\mathcal S'(\R)$ 展开。可以把它看作这样一个“最大”的分布空间：在其中引入傅里叶变换是完全自然且定义良好的。
+
+正如第 1 章 §1.2 的引言在讨论线性算子序列时所指出的，本节中诸如“研究收敛性”或“求极限”的问题，都是需要分层处理的问题。首先，显然要猜测可能的极限；但还必须明确极限是以何种意义存在的。若 $T_n\in\mathcal S'$（或 $T_a\in\mathcal S'$），则称
+\[
+T_n\longrightarrow T\quad\text{于 }\mathcal S'
+\]
+是指：对每个测试函数 $\varphi(x)\in\mathcal S$，都有
+\[
+\langle T_n,\varphi\rangle\longrightarrow
+\langle T,\varphi\rangle.
+\]
+有些分布由普通函数 $u=u(x)$ 诱导。在这种情况下，可以把分布与函数“认作同一个对象”，例如写作 $\langle u,\varphi\rangle$（$\varphi\in\mathcal S$），而不写较为严格的记号 $\langle T_u,\varphi\rangle$。因此，函数序列 $u_n(x)$ 在 $\mathcal S'$ 中的收敛，是指相应诱导分布 $T_{u_n}$ 的收敛。这是函数序列（或函数族）的一种新收敛概念，应与“旧”的收敛概念加以比较，例如逐点收敛、一致收敛，以及当 $u_n(x)\in L^2(\R)$ 时的 $L^2$ 范数收敛或 $L^2$ 弱收敛。回忆：若对每个 $g\in L^2$ 都有
+\[
+(g,u_n)\longrightarrow(g,u),
+\]
+则称 $u_n(x)\to u(x)$ 在 $L^2$ 意义下弱收敛。
+
+顺便指出，本节中勒贝格定理也将是研究收敛性质的有用工具；参见第 1 章 §1.2 的引言。$\mathcal S'$ 中的极限概念尤其重要，因为它涉及例如用“正则”（可能为 $C^\infty$）函数逼近狄拉克 δ 分布 $\delta(x)$。对 delta 的导数等其他分布也有同样的情形。另一个重要例子是柯西“主部”
+$P(1/x)$，其定义为
+\[
+\left\langle P\frac1x,\varphi\right\rangle
+=\lim_{\varepsilon\to0^+}
+\left(
+\int_{-\infty}^{-\varepsilon}\frac{\varphi(x)}x\,dx
++\int_{\varepsilon}^{+\infty}\frac{\varphi(x)}x\,dx
+\right),\qquad \varepsilon>0.
+\]
+下文还将使用函数（或分布）$\operatorname{sgn}x$，即
+\[
+\operatorname{sgn}x=
+\begin{cases}
+-1,&x<0,\\
+1,&x>0,
+\end{cases}
+=\theta(x)-\theta(-x).
+\]
+例如，在本书的傅里叶变换约定下，
+\[
+\mathcal F(\operatorname{sgn}x)
+=2i\,P\frac1\omega,\qquad
+\mathcal F\!\left(P\frac1x\right)
+=\pi i\,\operatorname{sgn}\omega.
+\]
+以上等式均按缓增分布意义理解。
+
+\subsection{一般性质}
+\Pb{3.22}
+令
+\[
+f_n(x)=\begin{cases}
+n\sin(nx),&0\le x\le\pi/n,\\
+0,&\text{其他 }x,
+\end{cases}\qquad n=1,2,\dots.
+\]
+先求 $n\to\infty$ 的逐点极限，再将 $f_n$ 视为分布，求其在 $\mathcal S'(\R)$ 中的极限。提示对测试函数配对并令 $u=nx$。
+
+\Pb{3.23}
+求下列函数序列的 $\mathcal S'$ 极限，并可用傅里叶变换核对：
+（1）（a）原书第一式
+$f_n(x)=\theta(x)e^{-nx}$（$n=1,2,\ldots$）；原书随后称“相同”的表达式为
+$f_\varepsilon(x)=\varepsilon^{-1}\theta(x)e^{-x/\varepsilon}$（$\varepsilon>0$）。
+两式按照 $\varepsilon=1/n$ 相比差了因子 $n$，并不相同。必须分别确定极限，不擅自改动原印。
+（b）采用傅里叶变换复核所获极限。
+（2）$f_n(x)=n e^{-n|x|}$。
+（3）$f_n(x)=n e^{-n^2x^2}$。
+（4）$f_n(x)=n/(1+n^2x^2)$。
+（5）$g_n(x)=n^3x e^{-n^2x^2}$；结合（3）与分布导数求其极限，并用傅里叶变换核查。
+
+\Pb{3.24}
+求 $f_n(x)=\sin(nx)/x$（$x\in\R$）在 $\mathcal S'$ 中的极限。提示先计算傅里叶变换
+$\mathcal F[\sin(nx)/x]$，比较其逐点与分布极限，并另外讨论原函数序列的逐点收敛。
+
+\Pb{3.25}
+（1）当 $t_0\to\infty$ 时，求习题 3.1 的准单色波
+$f_{t_0}(t)=e^{-i\omega_0t}\mathbf1_{(-t_0,t_0)}(t)$
+及其傅里叶变换的极限；解释其频谱的物理含义。
+（2）当 $a\to\infty$ 时，对习题 3.2 中的
+$f_a(t)=e^{-i\omega_0t}a^2/(a^2+t^2)$
+及
+$h_a(t)=e^{-i\omega_0t}e^{-t^2/a^2}$
+重复，比较习题 3.23 中的近似恒等式。
+
+\Pb{3.26}
+（1）若 $u(t)=1$（$0<t<1$），其余为零，直接计算 $\widehat u$。再写
+$u=\theta(t)-\theta(t-1)$，验证利用 $\mathcal F[\theta]$ 所得结果一致。
+（2）对 $v(t)=1-u(t)$（即 $0<t<1$ 时为零，其余处为 $1$）求傅里叶变换，必要时按缓增分布处理。
+
+\Pb{3.27}
+从
+$\mathcal F[(1+x^2)^{-1}](\omega)=\pi e^{-|\omega|}$
+出发，用两种方法求
+$\mathcal F[x^2/(1+x^2)]$：
+（a）把被变换函数写为 $1-(1+x^2)^{-1}$；
+（b）应用 $\mathcal F[x^2f]=-\partial_\omega^2\widehat f$，注意绝对值函数在零点的\emph{分布二阶导数}。
+
+\Pb{3.28}
+在本书正变换 $\mathcal Ff(\omega)=\int_\R f(t)e^{i\omega t}dt$ 的约定下，
+求下列分布傅里叶正变换及逆变换；$P$ 表示柯西主值，$D$ 为分布导数：
+\[
+\begin{gathered}
+\mathcal F(|t|),\quad
+\mathcal F^{-1}(|\omega|),\quad
+\mathcal F(t\theta(t)),\quad
+\mathcal F(\theta(t)\cos t),\quad
+\mathcal F\!\left(P\frac1x\cdot\frac1{1+x^2}\right),\\
+\mathcal F^{-1}\!\left(DP\frac1\omega\right),\quad
+\mathcal F^{-1}\!\left(P\frac{\omega}{\omega-1}\right),\quad
+\mathcal F^{-1}\!\left(\frac{e^{-i\omega}}{\omega+i}P\frac1\omega\right),\\
+\mathcal F(e^{i|t|}),\quad
+\mathcal F^{-1}(\omega^2\sin|\omega|),\quad
+\mathcal F^{-1}\!\left(P\frac1\omega\cdot\frac1{\omega\pm i}\right),\\
+\mathcal F^{-1}\!\left(P\frac1{\omega(\omega-1)}\right),\quad
+\mathcal F^{-1}\!\left(P\frac{e^{i\omega}-1}{\omega^2}\right).
+\end{gathered}
+\]
+其中含二阶实轴极点的 $P$ 应理解为与分布导数相容的 Hadamard 有限部分；普通柯西主值并不自动适用于 $1/\omega^2$。
+
+\Pb{3.29}
+（1）求 $f(x)=(1-\cos x)/x$ 的傅里叶变换。原书建议两种方法：
+（a）利用 $x f=1-\cos x$，先变换右端，再对频率变量积分并用 $\widehat f\in L^2$ 固定积分常数；
+（b）分解成 $P(1/x)$ 及其乘以 $e^{\pm ix}$ 的组合。
+（2）对 $F(x)=(1-\cos x)/x^2$ 重复：可由
+$x^2F=1-\cos x$ 积分两次，或利用 $D P(1/x)$ 计算。
+（3）由于 $f(x)=xF(x)$，用傅里叶变换的微分法则核验两种结果的相容性。
+
+\Pb{3.30}
+求分布
+\[
+P\!\left(\frac{\sin x}{x-a}\right),\qquad a\in\R
+\]
+的傅里叶变换。对哪些参数 $a$ 可以去掉 $P$ 符号？在这些参数下，傅里叶变换的支集为何？
+
+\Pb{3.31}
+（1）在 $\mathcal S'(\R)$ 中用傅里叶变换求基本极限
+\[
+\lim_{\varepsilon\downarrow0}\frac1{x\pm i\varepsilon},
+\quad
+\lim_{\varepsilon\downarrow0}\frac{x}{x^2+\varepsilon^2},
+\quad
+\lim_{\varepsilon\downarrow0}\frac{\varepsilon}{x^2+\varepsilon^2}.
+\]
+（2）在同一极限与积分解释下求
+\[
+\lim_{\varepsilon\downarrow0}
+\int_{-\infty}^{\infty}\frac{e^{-x^4}}{x\pm i\varepsilon}\,dx.
+\]
+
+\Pb{3.32}
+令 $a>0$，定义
+$u_a(\omega)=(e^{ia\omega}-1)/(i\omega)$（在 $\omega=0$ 取连续值 $a$）。
+（1）求 $\mathcal F^{-1}u_a$ 以及 $a\to\infty$ 时 $u_a$ 的分布极限。
+（2）据此求
+$\lim_{a\to\infty}\int_\R u_a(\omega)\cos\omega\,e^{-\omega^2}\,d\omega$。
+（3）原书称 $\varphi(\omega)=\omega/(1+\omega^2)$ 为测试函数，用（1）讨论
+$\lim_{a\to\infty}\int_\R u_a(\omega)\omega/(1+\omega^2)\,d\omega$。
+注意该 $\varphi$ 并不属于施瓦茨空间，故不能仅凭 $\mathcal S'$ 收敛直接代入，须另外证明积分极限。
+（4）单独求
+$I_a=\int_\R(e^{ia\omega}-1)/(1+\omega^2)\,d\omega$，
+并与（3）比较。
+
+\Pb{3.33}
+设 $u_a(x)=-1$（$x<a$）、$u_a(x)=1$（$x>a$），$a\in\R$。
+（1）求 $a\to+\infty$ 时的极限。
+（2）求 $\widehat u_a(y)=\mathcal Fu_a(y)$，并讨论其分布极限。
+（3）求
+$\lim_{a\to\infty}\operatorname{PV}\int_\R
+e^{iay}e^{-y^2}/y\,dy$。
+（4）原书以 $\varphi(y)=1/(y-2i)$ 作为所谓测试函数，求
+$\lim_{a\to\infty}\operatorname{PV}
+\int_\R e^{iay}/[y(y-2i)]\,dy$。这里 $\varphi\notin\mathcal S$，应另行论证。
+（5）直接用复积分计算
+$I_a=\operatorname{PV}\int_\R e^{iay}/[y(y-2i)]\,dy$（$a>0$），并验证（4）。
+
+\Pb{3.34}
+（1）对 $\varepsilon>0$，
+$u_\varepsilon(x)=(x-i\varepsilon)^{-2}
+=-D_x(x-i\varepsilon)^{-1}$。
+求 $\widehat u_\varepsilon$ 及其 $\varepsilon\downarrow0$ 的分布极限。
+（2）由逆变换或习题 3.31(1) 得到 $u_\varepsilon$ 的分布极限。
+（3）计算
+\[
+\lim_{\varepsilon\downarrow0}\int_\R
+\frac{e^{-x^2}}{(x-i\varepsilon)^2}\,dx,\qquad
+\lim_{\varepsilon\downarrow0}\int_\R
+\frac{xe^{-x^2}}{(x-i\varepsilon)^2}\,dx.
+\]
+
+\Pb{3.35}
+定义
+\[
+T_a=\frac1a\left(\operatorname{PV}\frac1{x-a}
+-\operatorname{PV}\frac1x\right),\qquad a>0.
+\]
+（1）求 $\widehat T_a$。
+（2）求 $\widehat T=\lim_{a\downarrow0}\widehat T_a$，再由逆变换确定 $T$。
+（3）求
+$\langle T,e^{-x^2}\rangle$ 与
+$\langle T,\sin x\,e^{-x^4}\rangle$。
+
+\Pb{3.36}
+利用傅里叶变换：
+（1）计算 $\delta'(x)*(x\theta(x))$。
+（2）对所有正整数 $n$，证明
+$\delta^{(n)}*T=D^nT$（适当分布 $T$）；解释因 $\delta^{(n)}$ 具有紧支集，该卷积总可定义。
+
+\Pb{3.37}
+令 $C(f)(x)=\int_\R e^{-|x-y|}\operatorname{sgn}(x-y)f(y)\,dy$。利用傅里叶变换求最一般的解：
+（a）$C(f)=\delta$；
+（b）$C(f)=xe^{-x^2}$；
+（c）$C(f)=\frac i2f$；
+（d）$C(f)=2if$。注明函数空间。
+
+\Pb{3.38}
+令 $h_a(x)=\sin(ax)/(\pi x)$、$a>0$，$g_a=h_a*f$。
+（1）$f\in L^2$ 时证明 $g_a$ 无限次可微且属 $L^2$，求 $a\to\infty$ 的极限。
+（2）$f=\operatorname{PV}(1/x)$ 时求 $\widehat g_a$ 及极限。
+（3）$f=\delta'$ 时同样求解。
+
+\Pb{3.39}
+（1）在适当主值意义下求
+$I_a(x)=\operatorname{PV}\int_\R e^{iat}/[t(t-x)]dt$（$a>0$、$x\in\R$）。
+当 $x=0$ 时应另用有限部分处理二阶极点。
+（2）求 $F_a=\operatorname{PV}(1/x)*\sin(ax)/(\pi x)$ 的傅里叶变换、正则性及 $L^1,L^2$ 性质。
+（3）验证 $F_a=-(1/\pi)\operatorname{Im}I_a$，并由逆变换核对。
+（4）求 $a\to\infty$ 时 $F_a$ 的分布极限。
+
+\Pb{3.40}
+（1）对 $\varepsilon>0$ 求
+$\widehat f_\varepsilon(\omega)=1/[(\omega+i\varepsilon)(\omega-i)]$ 的逆傅里叶变换及 $\varepsilon\downarrow0$ 时的分布极限。
+（2）先取频域分布极限再逆变换，检验一致性。
+
+\Pb{3.41}
+分别对
+$g_\varepsilon^{(+)}=1/[1-(\omega+i\varepsilon)^2]$、
+$g_\varepsilon^{(-)}=1/[1-(\omega-i\varepsilon)^2]$：
+（1）先逆变换再取 $\varepsilon\downarrow0$ 的 $\mathcal S'$ 极限；
+（2）先应用 3.31 的边界值公式取频域极限再逆变换；
+（3）比较所得两极限。
+
+\Pb{3.42}
+把 3.41 的表达式改为
+$g_\varepsilon^{(\pm)}(\omega)=1/[(1\pm i\varepsilon)^2-\omega^2]$，重复两条求极限的路线，并比较与上一题的结果。
+
+\Pb{3.43}
+（1）设 $f_n(x)=n\theta(x)e^{-nx}$ 和 $F_n(x)=\theta(x)(1-e^{-nx})$（$n\ge1$），求它们的傅里叶变换 $\widehat f_n,\widehat F_n$。
+（2）证明分布意义下 $DF_n=f_n$，利用傅里叶微分公式再次求出 $\widehat f_n$。
+（3）求 $f_n,F_n$ 在 $n\to\infty$ 时的分布极限，并验证求导与极限可交换。
+
+\Pb{3.44}
+给定 $a>0$，频域函数
+\[
+\widehat f_a(\omega)
+=i\,\frac{e^{ia\omega}+e^{-ia\omega}-2}{a^2\omega}.
+\]
+（1）求 $a\downarrow0$ 的逐点极限、$L^2$ 极限及 $\mathcal S'$ 极限。
+（2）求逆变换 $f_a$ 并描绘；解释分子相消使 $\omega=0$ 处无需主值。
+（3）求 $f_a$ 的逐点和分布极限。
+（4）选 $\varphi(x)=xe^{-x^2}$，计算 $\langle f_a,\varphi\rangle$ 及其极限，并核对（3）。
+
+\Pb{3.45}
+给定 $L>0$，令
+\[
+F_L(x)=\begin{cases}-L,&x\le-L,\\ x,&|x|\le L,\\ L,&x\ge L.\end{cases}
+\]
+（1）求分布傅里叶变换 $\widehat F_L$。
+（2）求 $f_L=DF_L$ 及 $\widehat f_L$，用
+$\mathcal F[DF_L]=-i\omega\widehat F_L$ 验证。
+（3）求 $L\to\infty$ 时 $\widehat F_L$ 的分布极限。
+
+\Pb{3.46}
+（1）已知 $\widehat f=g$ 且 $DF=f$，说明 $\widehat F=G$ 由 $g$ 确定，但可能差一个集中于 $\omega=0$ 的项。
+（2）当 $F(x)=x$（$0<x<1$）、区间外为零时，求分布导数 $f=DF$、$g=\widehat f$，再求 $G=\widehat F$；利用 $G$ 光滑性固定积分常数。
+（3）改写 $F=x\mathbf1_{(0,1)}$，由乘法求导的傅里叶规则检验。
+（4）对于 $F_1(x)=0$（$x<0$）、$x$（$0<x<1$）、$1$（$x>1$），求 $\widehat F_1$，说明与 $F_1=F+\theta(x-1)$ 一致。
+
+\Pb{3.47}
+（1）由 $D(\arctan x)=1/(1+x^2)$ 和已知变换 $\pi e^{-|\omega|}$，求 $\mathcal F(\arctan x)$；借助奇偶性固定可能的 $\delta$ 项。
+（2）求 $\arctan(nx)$ 及其傅里叶变换在 $n\to\infty$ 的分布极限。
+
+\Pb{3.48}
+线性系统的输出为 $b(t)=\int_{-\infty}^t a(t')\,dt'$。
+（1）确定其格林函数。
+（2）取输入 $a(t)=e^{-t^2}$，计算原书记作
+$\operatorname{erf}(t)=\int_{-\infty}^t e^{-x^2}\,dx$
+（注意未采用常见归一化）的傅里叶变换。
+（3）取 $a(t)=1/(1+t^2)$，再次求 $\mathcal F(\arctan t)$。
+
+\Pb{3.49}
+令 $f_0(t)=1$（$0<t<1$）、其余为零，记其傅里叶变换为 $\widehat f_0$。对 $\varepsilon>0$ 定义
+\[
+\widehat F_\varepsilon(\omega)
+=\widehat f_0(\omega)\sum_{n=0}^\infty
+e^{-n\varepsilon}e^{in\omega}.
+\]
+（1）用时间平移定理求逆变换 $F_\varepsilon(t)$ 并描绘。
+（2）求级数和 $\widehat F_\varepsilon$。
+（3）判断 $F_\varepsilon\in L^2(\mathbb R)$ 是否成立。
+（4）求 $\varepsilon\downarrow0$ 的分布极限 $\widehat F_\varepsilon$。
+
+\Pb{3.50}
+（1）说明分布乘法通常不能定义，尤其不能由近似 $\delta$ 的普通函数列的平方来定义 $\delta^2$。对
+\[
+u_\varepsilon(x)=\begin{cases}
+(2\varepsilon)^{-1},&|x|<\varepsilon,\\
+0,&|x|>\varepsilon,
+\end{cases}\qquad\varepsilon>0,
+\]
+求 $u_\varepsilon^2$ 在 $\varepsilon\downarrow0$ 的分布极限是否存在；亦可讨论前面习题的其他 $\delta$ 近似核的平方。
+（2）讨论用 $u_\varepsilon\delta$ 定义 $\delta^2$ 为何也不能得到与近似列无关的结果。
+
+\Pb{3.51}
+对 $a>0$ 考虑形式卷积
+\[
+\left(\sin x *\frac{\sin(ax)}x\right)(x)
+=\int_{-\infty}^{\infty}\sin(x-y)\frac{\sin(ay)}y\,dy.
+\]
+利用傅里叶变换讨论其可定义性和对 $a$ 的依赖，特别注意 $a=1$ 的频谱跳跃边界。
+
+\Pb{3.52}
+（1）令 $u_\varepsilon(x)=e^{-\varepsilon|x|}$（$\varepsilon>0$），先傅里叶变换，再求卷积
+$v_\varepsilon=u_\varepsilon*\operatorname{sgn}x$。
+（2）求 $\varepsilon\downarrow0$ 时 $u_\varepsilon,v_\varepsilon$ 在 $\mathcal S'$ 的极限。
+（3）说明不能由此无条件定义 $1*\operatorname{sgn}x$ 或频域的 $\delta\operatorname{PV}(1/\omega)$。改用原书的不对称近似
+\[
+u_{\varepsilon_1,\varepsilon_2}(x)=
+\begin{cases}
+e^{\varepsilon_1x},&x<0,\\
+e^{-\varepsilon_2x},&x>0,
+\end{cases}\qquad \varepsilon_1,\varepsilon_2>0,\ 
+\varepsilon_1\ne\varepsilon_2,
+\]
+比较相应卷积及其极限。
+
+\Pb{3.53}
+（1）由 $x\delta'=-\delta$ 证明
+$x^2\delta=x^2\delta'=0$、$x^2\delta''=2\delta$，
+并用傅里叶变换验证。
+（2）推广求 $x^2\delta'''$ 及一般的 $x^m\delta^{(n)}$。
+（3）（a）当 $h$ 在 $x_0$ 邻域连续时，证明
+$h(x)\delta(x-x_0)=h(x_0)\delta(x-x_0)$。
+（b）当 $h$ 还可微时，求 $h(x)\delta'(x-x_0)$。
+（c）用两种方法变换 $x-1$：一为 $\mathcal F[x]-\mathcal F[1]$，另一为对 $x$ 的傅里叶变换使用平移因子 $e^{i\omega}$，核对相容性。
+
+\subsection{缓增分布的代数方程}
+以下 3.54—3.57 的自变量按原书统一记为 $y$，避免与其他题的空间变量混淆。默认 $T\in\mathcal S'(\mathbb R)$，必要时采用复值分布。
+
+\Pb{3.54}
+（1）不使用傅里叶变换，分别求下列方程的最一般缓增分布解：
+\[
+\begin{array}{llll}
+\mathrm{(a)}~yT=0;&\mathrm{(b)}~yT=1;&
+\mathrm{(c)}~y^2T=0;&\mathrm{(d)}~y^2T=1;\\
+\mathrm{(e)}~y^3T=0;&\mathrm{(f)}~y^3T=1;&
+\mathrm{(g)}~yT=\sin y;&\mathrm{(h)}~yT=\cos y.
+\end{array}
+\]
+（2）对每一类解判断是否存在由 $L^2(\mathbb R)$ 函数产生的正则分布解。
+
+\Pb{3.55}
+对下列方程重复 3.54 的两项要求：
+\[
+\begin{array}{ll}
+\mathrm{(a)}~(y-1)T=0;&\mathrm{(b)}~(y-1)T=1;\\
+\mathrm{(c)}~(y\pm i)T=0;&\mathrm{(d)}~(y\pm i)T=1;\\
+\mathrm{(e)}~(y-\alpha)T=0;&\mathrm{(f)}~(y-\alpha)T=1,
+\end{array}
+\]
+其中原书给 $\alpha=a+ib$，$a,b$ 为实数且按原印条件非零；另说明当 $b=0$ 时与实轴根的情形有什么不同。
+
+\Pb{3.56}
+对下列方程重复 3.54 的要求，分别求通解并判断 $L^2$ 解是否存在：
+\[
+\begin{array}{ll}
+\mathrm{(a)}~y(y-1)T=0;&\mathrm{(b)}~y(y-1)T=1;\\
+\mathrm{(c)}~(y^2-1)T=0;&\mathrm{(d)}~(y^2-1)T=1;\\
+\mathrm{(e)}~y(y\pm i)T=0;&\mathrm{(f)}~y(y\pm i)T=1;\\
+\mathrm{(g)}~(y^2+1)T=0;&\mathrm{(h)}~(y^2+1)T=1.
+\end{array}
+\]
+
+\Pb{3.57}
+对下列分布乘法方程重复 3.54 的要求：
+\[
+\begin{array}{ll}
+\mathrm{(a)}~(\sin y)T=0;&
+\mathrm{(b)}~(1+e^{iy})T=0;\\
+\mathrm{(c)}~(1-\cos y)T=0;&
+\mathrm{(d)}~(y-\sin y)T=0;\\
+\mathrm{(e)}~e^{-1/y^2}T=0.&
+\end{array}
+\]
+在（e）中，$e^{-1/y^2}$ 在 $y=0$ 的表达式未定义；按自然的光滑延拓取其在零点的值为 $0$，并讨论该函数在零点的无限阶消失性质。
+
+\section{傅里叶变换、分布与线性算子（续）}
+\noindent 本节继续沿用正变换核 $e^{i\omega x}$，逆变换核 $(2\pi)^{-1}e^{-i\omega x}$。涉及非 $L^2$ 的解时必须明确分布解与普通函数解的区别。
+
+\Pb{3.58}
+应用傅里叶变换求未知函数 $u(x)$ 的下列移位微分方程：
+\[
+\begin{aligned}
+\text{(a)}\quad & u'(x)+u(x-\pi/2)=0,\\
+\text{(b)}\quad & u''(x)+u(x)=u(x-\pi)+u(x+\pi),\\
+\text{(c)}\quad & u(x-a)+2u(x+2a)=3u(x),\quad a>0,\\
+\text{(d)}\quad &2u'(x)+u(x-1)-u(x+1)=0.
+\end{aligned}
+\]
+求解时注明采用的函数空间及允许的广义特征函数。
+
+\Pb{3.59}
+应用傅里叶变换，求以下方程的所有分布解：
+\[
+\text{(a)}\ xT=\delta(x),\qquad
+\text{(b)}\ (x-1)T=\delta(x),\qquad
+\text{(c)}\ x^2T=\delta(x).
+\]
+
+\Pb{3.60}
+应用傅里叶变换，求以下分布微分方程的全部解：
+\[
+x\,DT+T=0,
+\]
+其中 $DT$ 为分布导数。
+
+\Pb{3.61}
+在 $L^2(-\pi,\pi)$ 中设
+\[
+f_\varepsilon(x)=
+\begin{cases}
+(2\varepsilon)^{-1},&|x|<\varepsilon,\\
+0,&\varepsilon<|x|<\pi,
+\end{cases}\qquad 0<\varepsilon<\pi.
+\]
+（1）利用完整正交系 $\{e^{inx}:n\in\mathbb Z\}$ 求其傅里叶级数。
+（2）将 $f_\varepsilon$ 以周期 $2\pi$ 延拓为 $\widetilde f_\varepsilon$。求 $\varepsilon\downarrow0$ 时函数与其傅里叶级数的极限，并在周期分布意义下推出狄拉克梳状函数恒等式
+\[
+\sum_{m\in\mathbb Z}\delta(x-2m\pi)
+=\frac1{2\pi}\sum_{n\in\mathbb Z}e^{inx}.
+\]
+说明这里允许交换极限与级数所采用的拓扑及论证。
+
+\Pb{3.62}
+（1）考虑周期 $2\pi$ 的方波
+\[
+f(x)=\begin{cases}-1,&-\pi<x<0,\\1,&0<x<\pi,\end{cases}
+\]
+求其傅里叶正弦级数，再对周期延拓 $\widetilde f$ 求分布导数；由此分析原书所给恒等式
+\[
+\frac2\pi\sum_{n\in\mathbb Z}\cos((2n+1)x)
+\stackrel{\mathrm{原印}}{=}
+\sum_{m\in\mathbb Z}\delta(x-2m\pi)
+-\sum_{m\in\mathbb Z}\delta(x-(2m+1)\pi).
+\]
+应对其系数作严格核对，若不一致保留校勘说明。
+（2）对周期函数
+\[
+f(x)=\begin{cases}x+\pi,&-\pi<x<0,\\
+x-\pi,&0<x<\pi,\end{cases}
+\]
+求傅里叶展开并对周期延拓求分布导数，再次导出 3.61 的狄拉克梳状函数展开。

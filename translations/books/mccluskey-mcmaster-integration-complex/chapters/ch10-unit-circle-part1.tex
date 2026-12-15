@@ -1,0 +1,147 @@
+% 原 PDF 212--215 页：第10章开头、§10.1 引言与 10.1.1；§10.1.2起已由 ch10-unit-circle-part2.tex 接续。
+\chapter{从复数回到实数}
+\section{沿单位圆积分}
+从这一章开始，贯穿全书的线索是：许多困难或冗长的实积分问题，转化为复积分后，反而能够更容易、更简短地解决。这与日常语言中“复数”给人的复杂印象相反。为了清楚展示这种好处，我们有必要先费些力气，固守实分析的方法计算几个示例。
+
+考虑对不同的 $a,b,c,d$ 求积分
+\[
+\int_c^d\frac{1}{1+a\cos\theta+b\sin\theta}\,d\theta.
+\]
+这里有两类困难。首先也是最迫切的，是存在性问题：这个积分真的存在吗？为了仔细研究，先在较宽的 $\theta$ 区间上画出 $a\cos\theta+b\sin\theta$ 的图像。它是具有某一振幅的标准正弦波（稍后解释原因）：
+\begin{center}
+\begin{tikzpicture}[x=.78cm,y=.78cm,>=stealth]
+% 原PDF212页：第一幅典型正弦波须有独立灰框与框内说明，避免被误认作p213的两幅图之一。
+\draw[gray!55,thin](-4.53,-2.43)rectangle(4.58,2.10);
+\draw[->,gray!75](-4.15,0)--(4.23,0);
+\draw[->,gray!75](0,-1.79)--(0,1.89);
+\draw[black,thick,domain=-4:4,samples=135,smooth]
+ plot(\x,{1.25*sin(deg(\x+.5))});
+\node[font=\scriptsize]at(0,-2.08){$a\cos\theta+b\sin\theta$ 的典型图像};
+\end{tikzpicture}
+\end{center}
+将整条曲线向上平移一个单位，就得到 $1+a\cos\theta+b\sin\theta$。下面分别展示 $a$ 和（或）$b$ 相对于 $1$ 较大、以及二者都较小的情形：
+\begin{center}
+\begin{tikzpicture}[x=.86cm,y=.86cm,>=stealth]
+% 原版PDF213页第一幅：1+a cos theta+b sin theta，幅度超过1，图像穿过零。
+\draw[gray!55,thin](-3.92,-1.51)rectangle(3.92,2.90);
+\draw[->,gray!75](-3.72,0)--(3.73,0);
+\draw[->,gray!75](0,-1.23)--(0,2.72);
+\draw[thick,domain=-3.65:3.65,samples=150,smooth]
+ plot(\x,{1+1.43*cos(deg(2.05*\x))});
+\node[font=\scriptsize] at (0,-1.26) {$a$ 或 $b$ 较大：分母可能为零};
+\end{tikzpicture}\par\medskip
+\begin{tikzpicture}[x=.86cm,y=.86cm,>=stealth]
+% 原版PDF213页第二幅：振幅低于1，曲线全在实轴上方。
+\draw[gray!55,thin](-3.92,-.38)rectangle(3.92,2.18);
+\draw[->,gray!75](-3.72,0)--(3.73,0);
+\draw[->,gray!75](0,-.26)--(0,2.02);
+\draw[thick,domain=-3.65:3.65,samples=150,smooth]
+ plot(\x,{1+.69*cos(deg(2.05*\x))});
+\node[font=\scriptsize] at (0,-.24) {$a,b$ 较小：分母严格大于零};
+\end{tikzpicture}
+\end{center}
+上面三幅图中的第二幅（即本页上方振幅较大的图）表明，分母可能在积分区间内为零。若发生这种情况，被积函数在相应点无定义，积分成为反常积分，因而可能发散。下面的例子说明危险并非仅仅存在于想象之中：即使看起来简单的积分，也可能根本不存在。
+
+\subsection{例题}
+研究积分
+\[
+\int_0^\pi\frac1{1+\cos\theta}\,d\theta.
+\]
+
+\noindent\textbf{解}\quad 用倍角公式 $\cos2x=2\cos^2x-1$，得到不定积分
+\[
+\int\frac1{2\cos^2(\theta/2)}\,d\theta
+=\int\frac12\sec^2(\theta/2)\,d\theta
+=\tan(\theta/2)+C.
+\]
+微积分基本定理似乎要求我们在 $\theta=0$ 与 $\theta=\pi$ 之间取原函数的差；但 $\tan(\theta/2)$ 在 $\theta=\pi$ 无定义。这迫使我们注意原本就该发现的事实：$1/(1+\cos\theta)$ 在端点 $\pi$ 无定义，所以原积分是反常积分，必须考察
+\[
+\int_0^{\pi-\varepsilon}\frac1{1+\cos\theta}\,d\theta
+\]
+在 $\varepsilon\to0^+$ 时的极限。现在可以使用基本定理：
+\[
+\int_0^{\pi-\varepsilon}\frac1{1+\cos\theta}\,d\theta
+=\left[\tan\frac\theta2\right]_0^{\pi-\varepsilon}
+=\tan\left(\frac\pi2-\frac\varepsilon2\right).
+\]
+当 $\varepsilon\to0^+$，右端趋于 $+\infty$，不存在有限实数极限。因此所求积分不仅是反常积分，而且\emph{发散}，不能取有限实数值。
+
+为了确定何时会出现这类问题，回忆标准的三角恒等变形。若 $(a,b)\ne(0,0)$，取角 $\alpha$ 满足
+\[
+\sin\alpha=\frac a{\sqrt{a^2+b^2}},\qquad
+\cos\alpha=\frac b{\sqrt{a^2+b^2}},
+\]
+则
+\[
+\begin{aligned}
+a\cos\theta+b\sin\theta
+&=\sqrt{a^2+b^2}
+\left(\frac a{\sqrt{a^2+b^2}}\cos\theta+
+\frac b{\sqrt{a^2+b^2}}\sin\theta\right)\\
+&=\sqrt{a^2+b^2}(\sin\alpha\cos\theta+\cos\alpha\sin\theta)\\
+&=\sqrt{a^2+b^2}\sin(\theta+\alpha).
+\end{aligned}
+\]
+下图有助于理解 $\alpha$ 的选取：\footnote{译者注：图中的直角三角形只可按 $a\ge0$、$b\ge0$ 的情形直观理解；当 $a$ 或 $b$ 为负数时，边长不能带负号。一般情形应在单位圆上选择有向角 $\alpha$，使 $(\cos\alpha,\sin\alpha)=(b,a)/\sqrt{a^2+b^2}$，由此对任意实数 $a,b$（不同时为零）均成立。下文 $\beta$ 的配图同理。}
+\begin{center}
+\begin{tikzpicture}[scale=.9]
+\draw[thick](0,0)--(3,0)--(3,2)--cycle;
+\draw (2.7,0)--(2.7,.3)--(3,.3);
+\node[below] at (1.5,0) {$b$};
+\node[right] at (3,1) {$a$};
+\node[above left] at (1.5,1.25) {$\sqrt{a^2+b^2}$};
+\draw (.65,0) arc(0:33.7:.65);
+\node at (.85,.25) {$\alpha$};
+\end{tikzpicture}
+\end{center}
+因此原分母可写为
+\[
+1+\sqrt{a^2+b^2}\sin(\theta+\alpha).
+\]
+于是
+\begin{itemize}
+\item 该式取值的范围是 $[\,1-\sqrt{a^2+b^2},\,1+\sqrt{a^2+b^2}\,]$；
+\item 若 $\sqrt{a^2+b^2}<1$，则分母在任何 $\theta$ 处都不可能为零；
+\item 若 $\sqrt{a^2+b^2}\ge1$，则某些 $\theta$ 使分母为零（可以用初等三角法求出）。
+\end{itemize}
+换句话说，只要 $a^2+b^2<1$，积分
+\[
+\int_c^d\frac{d\theta}{1+a\cos\theta+b\sin\theta}
+\]
+就总是正常的（非反常）积分；若 $a^2+b^2\ge1$，对某些上下限 $c,d$ 则会成为反常积分。因此从现在起，我们只讨论
+\[
+\boxed{a^2+b^2<1}
+\]
+的情况。若 $a=b=0$，原分母恒为 $1$，自然也满足这一条件。
+
+顺便说，三角变形也可改写为余弦形式。取角 $\beta$ 满足
+\[
+\cos\beta=\frac a{\sqrt{a^2+b^2}},\qquad
+\sin\beta=\frac b{\sqrt{a^2+b^2}},
+\]
+便有
+\[
+\begin{aligned}
+a\cos\theta+b\sin\theta
+&=\sqrt{a^2+b^2}(\cos\beta\cos\theta+\sin\beta\sin\theta)\\
+&=\sqrt{a^2+b^2}\cos(\theta-\beta).
+\end{aligned}
+\]
+\begin{center}
+\begin{tikzpicture}[scale=.9]
+\draw[thick](0,0)--(3,0)--(3,2)--cycle;
+\draw (2.7,0)--(2.7,.3)--(3,.3);
+\node[below] at (1.5,0) {$a$};
+\node[right] at (3,1) {$b$};
+\node[above left] at (1.5,1.25) {$\sqrt{a^2+b^2}$};
+\draw (.65,0) arc(0:33.7:.65);
+\node at (.85,.25) {$\beta$};
+\end{tikzpicture}
+\end{center}
+因此，遇到这类积分时，往往可以不失一般性地把分母看成只含“$1+$一个余弦项”或“$1+$一个正弦项”：另一个三角项已被吸收到和角公式中。
+
+存在性危机解决后，还有第二类困难：技术或方法上的困难。怎样真正用实积分方法计算这种积分？主要工具仍是微积分基本定理，但如何找到导数恰好为
+\[
+\frac1{1+a\cos\theta+b\sin\theta}
+\]
+的原函数？（后续从原 PDF 第 216 页接续。）

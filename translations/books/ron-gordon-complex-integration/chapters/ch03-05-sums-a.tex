@@ -1,0 +1,150 @@
+% Original PDF pp.107–111 (printed pp.91–95), eq. (3.186)–(3.204).
+\section{求和}
+
+本书既然以积分\emph{与求和}为题，现在就该履行后半部分的承诺。复分析入门课程往往会介绍如何用留数定理求整个整数集上的无穷级数。本节首先回顾这一技巧，然后继续研究一些并不直接适合常规公式的级数。与本章其他例子一样，关键是重新考察围道及复被积函数的选择。
+
+\subsection*{整数点上的极点}
+
+一般任务是求
+\[
+\sum_{n=-\infty}^{\infty}f(n),
+\]
+其中 $f$ 是复平面上的亚纯函数，在整数点没有极点，并且具有适当的无穷远衰减性质。我们的目标是构造一个围住所有整数点、又能用留数定理计算的积分：
+\begin{equation}
+\oint_C H(z)f(z)\,\dd z .
+\tag{3.186}\label{eq:3.186}
+\end{equation}
+这里 $H$ 在所有整数点有简单极点，且每点的留数都等于 $1$。标准选择是 $H(z)=\pi\cot(\pi z)$，因为
+\begin{equation}
+\operatorname{Res}_{z=n}[\pi\cot(\pi z)]
+=\frac{\pi\cos(\pi n)}{\pi\cos(\pi n)}=1.
+\tag{3.187}\label{eq:3.187}
+\end{equation}
+还要使围道逐渐扩大时的积分趋于零。可取顶点为
+$\pm(N+\tfrac12)\pm i(N+\tfrac12)$ 的正方形 $C_N$。将四条边写为参数积分，便有
+\begin{equation}
+\begin{split}
+\pi\oint_{C_N}f(z)\cot(\pi z)\,\dd z
+={}&\pi\int_{-N-1/2}^{N+1/2}
+f(x-i(N+\tfrac12))\cot[\pi(x-i(N+\tfrac12))]\,\dd x\\
+&+i\pi\int_{-N-1/2}^{N+1/2}
+f(N+\tfrac12+iy)\cot[\pi(N+\tfrac12+iy)]\,\dd y\\
+&-\pi\int_{-N-1/2}^{N+1/2}
+f(x+i(N+\tfrac12))\cot[\pi(x+i(N+\tfrac12))]\,\dd x\\
+&-i\pi\int_{-N-1/2}^{N+1/2}
+f(-N-\tfrac12+iy)\cot[\pi(-N-\tfrac12+iy)]\,\dd y .
+\end{split}
+\tag{3.188}\label{eq:3.188}
+\end{equation}
+设 $M_N$ 是围道上 $|f(z)\cot(\pi z)|$ 的最大值，则用 $ML$ 不等式估计：
+\begin{equation}
+\left|\oint_{C_N}f(z)\cot(\pi z)\,\dd z\right|
+\le 8(N+\tfrac12)M_N .
+\tag{3.189}\label{eq:3.189}
+\end{equation}
+方形边界上的余切模有界；例如在对角方向
+\begin{equation}
+\left|\cot\left[\pi(N+\tfrac12)(1+i)\right]\right|
+\le 1+2e^{-\pi(N+1/2)}\longrightarrow1.
+\tag{3.190}\label{eq:3.190}
+\end{equation}
+因此，若对某个 $\alpha>0$，函数在整个方形围道上满足
+\begin{equation}
+\max_{z\in C_N}|f(z)|
+\le (N+\tfrac12)^{-1-\alpha},
+\tag{3.191}\label{eq:3.191}
+\end{equation}
+则
+\begin{equation}
+\left|\oint_{C_N}f(z)\cot(\pi z)\,\dd z\right|
+=O((N+\tfrac12)^{-\alpha})\longrightarrow0.
+\tag{3.192}\label{eq:3.192}
+\end{equation}
+\noindent{\footnotesize\textbf{校勘说明：}为使 $ML$ 估计严格，式~\eqref{eq:3.191} 这里表述为整个方形围道上的上确界条件；原印只写一个角点的函数值，通常不足以估计四边的最大模。\par}
+
+现在，围道内部既包含整数点上由余切产生的极点，也包含 $f$ 自己的极点 $z_1,\ldots,z_M$。留数定理于是给出
+\begin{equation}
+2\pi i\sum_{n=-\infty}^{\infty}f(n)
++2\pi i\sum_{j=1}^{M}
+\operatorname{Res}_{z=z_j}[\pi f(z)\cot(\pi z)]=0,
+\tag{3.193}\label{eq:3.193}
+\end{equation}
+亦即熟悉的求和公式
+\begin{equation}
+\boxed{\displaystyle
+\sum_{n=-\infty}^{\infty}f(n)
+=-\pi\sum_{j=1}^{M}
+\operatorname{Res}_{z=z_j}[f(z)\cot(\pi z)]}.
+\tag{3.194}\label{eq:3.194}
+\end{equation}
+对交错级数
+\begin{equation}
+\sum_{n=-\infty}^{\infty}(-1)^nf(n)
+\tag{3.195}\label{eq:3.195}
+\end{equation}
+则应把辅助函数换成 $H(z)=\pi\csc(\pi z)$，因为它在整数点的留数为 $(-1)^n$。相应衰减条件的核对留作练习。
+
+\subsection*{由双曲余切产生的例子}
+
+考虑
+\begin{equation}
+\sum_{n=1}^{\infty}\frac1{n^2+a^2}
+=\frac12\sum_{n=-\infty}^{\infty}\frac1{n^2+a^2}
+-\frac1{2a^2}.
+\tag{3.196}\label{eq:3.196}
+\end{equation}
+取 $f(z)=1/(z^2+a^2)$，它在 $z=\pm ia$ 有极点。利用 (3.194)，
+\begin{equation}
+\begin{split}
+\sum_{n=-\infty}^{\infty}\frac1{n^2+a^2}
+&=-\pi\sum_{z=\pm ia}\operatorname{Res}
+\frac{\cot(\pi z)}{z^2+a^2}\\
+&=-\pi\left[
+\frac{\cot(i\pi a)}{2ia}+
+\frac{\cot(-i\pi a)}{-2ia}\right]\\
+&=\frac{\pi}{a}\coth(\pi a).
+\end{split}
+\tag{3.197}\label{eq:3.197}
+\end{equation}
+所以
+\begin{equation}
+\boxed{\displaystyle
+\sum_{n=1}^{\infty}\frac1{n^2+a^2}
+=\frac{\pi}{2a}\coth(\pi a)-\frac1{2a^2}}.
+\tag{3.198}\label{eq:3.198}
+\end{equation}
+类似地，交错级数为
+\begin{equation}
+\boxed{\displaystyle
+\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n^2+a^2}
+=\frac1{2a^2}-\frac{\pi}{2a}\operatorname{csch}(\pi a)}.
+\tag{3.199}\label{eq:3.199}
+\end{equation}
+这些公式还能提供关于参数 $a$ 的渐近信息。例如
+\begin{equation}
+\coth z=\frac1z+\frac z3+O(z^3),
+\qquad
+\operatorname{csch}z=\frac1z-\frac z6+O(z^3).
+\tag{3.200}\label{eq:3.200}
+\end{equation}
+取 $a\to0$ 就得到
+\begin{equation}
+\sum_{n=1}^{\infty}\frac1{n^2}=\frac{\pi^2}{6},
+\tag{3.201}\label{eq:3.201}
+\end{equation}
+\begin{equation}
+\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n^2}=\frac{\pi^2}{12}.
+\tag{3.202}\label{eq:3.202}
+\end{equation}
+而 $a\to\infty$ 时，两级数分别具有
+\begin{equation}
+\sum_{n=1}^{\infty}\frac1{n^2+a^2}
+=\frac{\pi}{2a}-\frac1{2a^2}+\cdots,
+\tag{3.203}\label{eq:3.203}
+\end{equation}
+\begin{equation}
+\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n^2+a^2}
+=\frac1{2a^2}+\cdots .
+\tag{3.204}\label{eq:3.204}
+\end{equation}
+后续渐近分析章节还将重新讨论类似的展开。

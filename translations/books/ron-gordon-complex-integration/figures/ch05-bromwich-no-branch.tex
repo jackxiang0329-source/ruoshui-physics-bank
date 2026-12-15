@@ -1,0 +1,16 @@
+% Original Fig.5.7; inverse Laplace line closed to left.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=1.05,>=Stealth]
+\draw[gray!65,->](-2.9,0)--(2.1,0) node[right] {$\Re s$};
+\draw[gray!65,->](0,-2.55)--(0,2.55) node[above] {$\Im s$};
+\draw[thick] (.55,2.48) arc[start angle=77,end angle=283,radius=2.55];
+\draw[thick,->] (.55,-2.48)--(.55,2.48);
+\draw[->](-2.5,.25)--(-2.50,-.25);
+\fill (-1.3,.4) circle (1.6pt) node[above] {$z_-$};
+\fill (-.5,-.5) circle (1.6pt) node[below] {$z_+$};
+\node[right] at (.55,1.6) {$\gamma_1$};\node[left] at (-2.5,1.2) {$\gamma_2$};
+\node[below right] at (.55,0) {$\tau_0$};
+\end{tikzpicture}
+\caption{没有支点时向左闭合的布罗姆维奇围道，竖线位于所有极点右侧。}
+\label{fig:gordon-ch5-bromwich-no-branch}
+\end{figure}

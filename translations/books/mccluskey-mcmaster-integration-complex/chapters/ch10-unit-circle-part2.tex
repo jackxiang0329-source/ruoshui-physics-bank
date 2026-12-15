@@ -1,0 +1,280 @@
+% 原 PDF 216--224 页，第10章 §10.1.2--10.1.11；中文初译，尚未逐页终审。
+\subsection{方法}
+对于不定积分
+\[
+\int\frac{d\theta}{1+a\cos\theta+b\sin\theta},
+\]
+采用代换 $t=\tan(\theta/2)$。
+
+\subsection{说明}
+这种看起来并不自然的代换有两个优点。首先，$\theta$ 的三角函数可写成
+\[
+\sin\theta=\frac{2t}{1+t^2},\qquad
+\cos\theta=\frac{1-t^2}{1+t^2}.
+\]
+相应的直角三角形可用下图表示：\footnote{译者注：图中将 $1-t^2$ 与 $2t$ 当作正的直角边长，仅在 $0\le t\le1$ 时可直接作这种几何解释。对其他实数 $t$，它们可能为负，应使用带符号的三角恒等式，而不能把负数当作边长。代换 $t=\tan(\theta/2)$ 还需避开 $\theta=(2k+1)\pi$ 的无定义点；跨过这些点的定积分必须分段处理，正如下文所强调。}
+\begin{center}
+\begin{tikzpicture}[scale=.8]
+\draw[thick](0,0)--(4,0)--(4,2.4)--cycle;
+\draw (3.7,0)--(3.7,.3)--(4,.3);
+\draw (.7,0) arc(0:31:.7);
+\node at (.95,.24){$\theta$};
+\node[below] at (2,0){$1-t^2$};
+\node[right] at (4,1.2){$2t$};
+\node[above left] at (2,1.4){$1+t^2$};
+\end{tikzpicture}
+\end{center}
+第一个公式可按以下步骤验证：
+\[
+\begin{aligned}
+\frac{2t}{1+t^2}
+&=\frac{2\tan(\theta/2)}{1+\tan^2(\theta/2)}
+=\frac{2\sin(\theta/2)/\cos(\theta/2)}{\sec^2(\theta/2)}\\
+&=\frac{2\sin(\theta/2)\cos^2(\theta/2)}{\cos(\theta/2)}
+=2\sin(\theta/2)\cos(\theta/2)=\sin\theta.
+\end{aligned}
+\]
+余弦公式也同样容易验证。其次，换元时
+\[
+\frac{dt}{d\theta}=\frac12\sec^2(\theta/2)=\frac12(1+t^2),
+\qquad d\theta=\frac{2\,dt}{1+t^2}.
+\]
+因此
+\[
+\begin{aligned}
+\int\frac{d\theta}{1+a\cos\theta+b\sin\theta}
+&=\int\frac{1}{1+a\frac{1-t^2}{1+t^2}+b\frac{2t}{1+t^2}}\frac{2\,dt}{1+t^2}\\
+&=\int\frac{2\,dt}{1+t^2+a(1-t^2)+2bt}\\
+&=\int\frac{2\,dt}{(1-a)t^2+2bt+(1+a)}.
+\end{aligned}
+\]
+这未必是容易的积分，但在 $a,b$ 取合理数值时可以完成。
+
+\subsection{例题}
+求
+\[
+\int_{-\pi/2}^{\pi/2}\frac{d\theta}{5+2\cos\theta+3\sin\theta}.
+\]
+\noindent\textbf{解}\quad 先写成
+\[
+\frac15\int_{-\pi/2}^{\pi/2}\frac{d\theta}{1+0.4\cos\theta+0.6\sin\theta}.
+\]
+由上一段 $a=0.4,b=0.6$ 的结果，不定积分为
+\[
+\begin{aligned}
+\frac15\int\frac{2\,dt}{0.6t^2+1.2t+1.4}
+&=\frac15\int\frac{10\,dt}{3t^2+6t+7}\\
+&=\frac23\int\frac{dt}{(t+1)^2+\frac43}
+=\frac{\sqrt3}{3}\arctan\frac{\sqrt3(t+1)}2.
+\end{aligned}
+\]
+积分端点对应 $t=-1$ 和 $t=1$，所以答案为
+\[
+\frac{\sqrt3}{3}(\arctan\sqrt3-\arctan0)
+=\boxed{\frac{\pi\sqrt3}{9}}.
+\]
+
+接下来还须考虑两个方法上的困难。若把问题改成
+\[
+\int_0^\pi\frac{d\theta}{5+2\cos\theta+3\sin\theta},
+\]
+直接代入
+\[
+\left[\frac{\sqrt3}{3}\arctan
+\frac{\sqrt3(\tan(\theta/2)+1)}2\right]_0^\pi
+\]
+便遇到未定义的 $\tan(\pi/2)$。若将它随意当成无穷大，得到
+\[
+\frac{\sqrt3}{3}\left(\frac\pi2-\arctan\frac{\sqrt3}{2}\right),
+\]
+数值虽正确，推理却不合法。正确做法是取
+\[
+\lim_{\varepsilon\to0^+}
+\left[\frac{\sqrt3}{3}\arctan
+\frac{\sqrt3(\tan(\theta/2)+1)}2\right]_0^{\pi-\varepsilon}.
+\]
+原来的被积函数在 $\pi$ 处有定义，换元后却出现了新的无定义点，这正是需要小心的地方。
+
+第二个困难来自
+\[
+\int_0^{2\pi}\frac{d\theta}{5+2\cos\theta+3\sin\theta}.
+\]
+不加思考地将同一原函数在 $0$ 和 $2\pi$ 处相减，会因三角函数周期性而得到错误的零值；然而原被积函数在整个区间上严格为正：
+\begin{center}
+\begin{tikzpicture}[xscale=1,yscale=2]
+\draw[->](-.2,0)--(6.8,0) node[right]{$\theta$};
+\draw[->](0,-.05)--(0,.75);
+\draw[blue!70!black,thick,domain=0:6.283,samples=110]
+plot(\x,{1/(5+2*cos(deg(\x))+3*sin(deg(\x)))});
+\node[below]at(0,0){$0$};\node[below]at(6.283,0){$2\pi$};
+\end{tikzpicture}
+\end{center}
+根本原因在于 $\theta=\pi$ 是区间内部的换元奇点。必须把积分分为 $[0,\pi]$ 与 $[\pi,2\pi]$ 两部分分别处理。忽视换元定理的适用条件，容易得到貌似合理却完全错误的答案。
+
+一般地，当 $a^2+b^2<1$ 时，配方给出
+\[
+\begin{aligned}
+\int\frac{2\,dt}{(1-a)t^2+2bt+(1+a)}
+&=\frac2{1-a}\int
+\frac{dt}{\frac{1-a^2-b^2}{(1-a)^2}
++\left(t+\frac b{1-a}\right)^2}\\
+&=\frac2{\sqrt{1-a^2-b^2}}
+\arctan\frac{(1-a)t+b}{\sqrt{1-a^2-b^2}}+C.
+\end{aligned}
+\]
+
+\subsection{小结}
+当 $a^2+b^2<1$ 时，代换 $t=\tan(\theta/2)$ 可把本节的不定积分化为初等的有理函数积分；若先将正弦、余弦合并为一个和角函数，运算往往更短。但仍应注意：
+\begin{itemize}
+\item 代数、三角及微积分运算虽然初等，步骤仍多，容易疏忽；
+\item 若 $\pi$ 的奇数倍是积分端点，必须使用极限求值；
+\item 若 $\pi$ 的奇数倍在积分区间内部，必须在每个这样的点分段求值（除非可用对称性简化）。这点尤其容易被忽略。
+\end{itemize}
+
+\subsection{转向复数方法}
+逆时针单位圆 $C$ 可参数化为
+\[
+z=e^{i\theta},\qquad0\leq\theta\leq2\pi.
+\]
+欧拉公式、棣莫弗定理和正弦、余弦的奇偶性给出
+\[
+z+z^{-1}=2\cos\theta,\qquad z-z^{-1}=2i\sin\theta,
+\]
+即
+\[
+\cos\theta=\frac12(z+z^{-1}),\qquad
+\sin\theta=\frac1{2i}(z-z^{-1}).
+\]
+又有 $dz/d\theta=iz$，故
+\[
+\begin{aligned}
+\int_0^{2\pi}\frac{d\theta}{1+a\cos\theta+b\sin\theta}
+&=\int_C\frac{1}{1+\frac a2(z+z^{-1})+\frac b{2i}(z-z^{-1})}\frac{dz}{iz}\\
+&=\frac1i\int_C\frac{2\,dz}{2z+a(z^2+1)-bi(z^2-1)}\\
+&=\frac2i\int_C\frac{dz}{(a-bi)z^2+2z+(a+bi)}.
+\end{aligned}
+\]
+按柯西留数定理 9.2.5，最后的围道积分是 $2\pi i$ 乘以圆内留数之和。给定 $a,b$ 时通常很容易计算。
+
+\subsection{例题}
+求
+\[
+\int_0^{2\pi}\frac{d\theta}{5+2\cos\theta+3\sin\theta}.
+\]
+\noindent\textbf{解}\quad 这相当于一般公式中取 $a=0.4,b=0.6$ 后再乘 $1/5$，于是
+\[
+\frac2i\int_C\frac{dz}{(2-3i)z^2+10z+(2+3i)}.
+\]
+分母的两个简单零点为
+\[
+\frac{-10\pm\sqrt{100-4(13)}}{2(2-3i)}
+=\frac{-5\pm2\sqrt3}{2-3i}.
+\]
+负号对应的根在圆外，圆内唯一根为
+\[
+\alpha=\frac{-5+2\sqrt3}{2-3i}.
+\]
+若记被积有理函数为 $F$，则利用 $f/g'$ 法，
+\[
+\operatorname{Res}(F,\alpha)
+=\left.\frac1{2(2-3i)z+10}\right|_{z=\alpha}
+=\frac1{4\sqrt3}.
+\]
+因此
+\[
+\frac2i(2\pi i)\frac1{4\sqrt3}
+=\boxed{\frac{\pi\sqrt3}{3}}.
+\]
+
+\subsection{说明}
+\begin{enumerate}
+\item 熟悉复分析的步骤后，大多数人会认为 10.1.7 的工作量远小于 10.1.4。
+\item 更重要的是，单位圆换元不会像 $t=\tan(\theta/2)$ 那样引入新的无定义点、潜在的反常求值或区间拆分。条件 $a^2+b^2<1$ 既保证原积分不是反常积分，也保证复积分在圆周上无奇点。
+\item 另一方面，此方法通常只适用于 $\theta$ 的积分区间长度恰为 $2\pi$ 的情况（除非可利用对称性）；不能用它只绕圆周的一部分。
+\item 经过仔细的代数整理，也可以处理一般的 $a,b$，见下一例。
+\end{enumerate}
+
+\subsection{例题}
+在 $a^2+b^2<1$ 时求
+\[
+\int_0^{2\pi}\frac{d\theta}{1+a\cos\theta+b\sin\theta}.
+\]
+\noindent\textbf{解}\quad 由前面的变换，此积分为
+\[
+\frac2i\int_C\frac{dz}{(a-bi)z^2+2z+(a+bi)}.
+\]
+暂记 $w=a+bi$。当 $w\neq0$ 时，分母的两个简单零点是
+\[
+\frac{-2\pm\sqrt{4-4w\overline w}}{2\overline w}
+=\frac{-1\pm\sqrt{1-|w|^2}}{\overline w}.
+\]
+因为 $|w|=\sqrt{a^2+b^2}<1$，负号对应的根的模大于 $1$。又因两根之积为 $w/\overline w$，其模为 $1$，另一根
+\[
+\alpha=\frac{-1+\sqrt{1-|w|^2}}{\overline w}
+\]
+必在圆内。圆内唯一留数为
+\[
+\left.\frac1{2(a-bi)z+2}\right|_{z=\alpha}
+=\frac1{2\sqrt{1-|w|^2}}.
+\]
+故答案是
+\[
+(2\pi i)\frac2i\frac1{2\sqrt{1-|w|^2}}
+=\boxed{\frac{2\pi}{\sqrt{1-a^2-b^2}}}.
+\]
+若 $w=0$（即 $a=b=0$），分母退化为 $2z$，圆内 $z=0$ 的留数为 $1/2$，也得到 $2\pi$。原书在二次公式推导中未单独说明这一退化情形，已记入校勘记录。事先合并三角项虽可稍微简化计算，但不是必需的。
+
+最后给出两个细节适中的例题，以帮助读者掌握方法。
+
+\subsection{例题}
+用围道积分计算
+\[
+I=\int_0^{2\pi}\frac{d\theta}{13+5\cos\theta}.
+\]
+\noindent\textbf{解}\quad 由 $z=e^{i\theta}$、$z+z^{-1}=2\cos\theta$、$d\theta=dz/(iz)$，
+\[
+\begin{aligned}
+I&=\int_C\frac1{13+\frac52(z+z^{-1})}\frac{dz}{iz}\\
+&=\frac2i\int_C\frac{dz}{5z^2+26z+5}
+=\frac2i\int_C\frac{dz}{(5z+1)(z+5)}.
+\end{aligned}
+\]
+记被积有理函数为 $F(z)$，它在 $-5$ 与 $-1/5$ 有简单极点，仅 $-1/5$ 在圆内，且
+\[
+\operatorname{Res}(F,-1/5)
+=\left.\frac1{10z+26}\right|_{z=-1/5}=\frac1{24}.
+\]
+于是
+\[
+I=2\pi i\cdot\frac2i\cdot\frac1{24}=\boxed{\frac\pi6}.
+\]
+
+\subsection{例题}
+用围道积分计算
+\[
+I=\int_0^{2\pi}\frac{d\theta}{17+8\cos\theta+9\sin\theta}.
+\]
+\noindent\textbf{解}\quad 同样在 $C:z=e^{i\theta}$ 上，
+\[
+I=\int_C
+\frac1{17+4(z+z^{-1})+\frac9{2i}(z-z^{-1})}
+\frac{dz}{iz}.
+\]
+整理后被积有理函数为
+\[
+\frac{2}{(9+8i)z^2+34iz+(-9+8i)}.
+\]
+分母两个简单零点为
+\[
+\alpha=\frac{-29i}{9+8i},\qquad
+\beta=\frac{-5i}{9+8i}.
+\]
+其中 $|\alpha|>1$ 而 $|\beta|<1$，故圆内只有 $\beta$。其留数为
+\[
+\left.\frac2{2(9+8i)z+34i}\right|_{z=\beta}
+=\frac1{12i}.
+\]
+因此
+\[
+I=2\pi i\cdot\frac1{12i}=\boxed{\frac\pi6}.
+\]

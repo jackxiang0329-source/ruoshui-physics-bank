@@ -1,0 +1,165 @@
+% 译者独立编写的补充题解；并非原著作者提供的答案。
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,geometry,hyperref}
+\geometry{margin=23mm}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\PV}{\operatorname{CPV}}
+\title{第10章章末习题10--18：独立补充题解}
+\author{若水数学资料整理·译者补充（非原著答案）}
+\date{2026年11月1日}
+\begin{document}
+\maketitle
+\noindent\textbf{说明：}题号、分母、积分界和参数均据英文原著PDF第263--264页核对。这里把普通反常积分与有限实极点处的柯西主值明确分开。答案属于译者原创补充，不作为原书原始解答的一部分。
+
+\section*{第10题：六次分母与正弦}
+考虑上半平面围道上的
+\[
+ F(z)=\frac{z^5e^{\ii z}}{z^6+64}.
+\]
+它的三个上半平面极点分别是$\sqrt3+\ii$、$2\ii$、$-\sqrt3+\ii$，因为所有根都是模为2的六次方根。每个极点$\zeta$处的留数为$e^{\ii\zeta}/6$。上半圆弧上的积分因$e^{\ii z}$的衰减及分母的次数而趋零，于是
+\[
+ \int_{-\infty}^{\infty}\frac{x^5e^{\ii x}}{x^6+64}\,dx
+ =\frac{\pi\ii}3\left(2e^{-1}\cos\sqrt3+e^{-2}\right).
+\]
+实部被积函数为奇函数，虚部为偶函数。故题求的柯西主值事实上可按两个半轴分别收敛的反常积分计算，且
+\[\boxed{\int_{-\infty}^{\infty}\frac{x^5\sin x}{x^6+64}\,dx
+ =\frac\pi3\left(2e^{-1}\cos\sqrt3+e^{-2}\right).}\]
+
+\section*{第11题：两个同分母的振荡积分}
+将两个积分合并成
+\[
+ J=\int_{-\infty}^{\infty}\frac{xe^{3\ii x}}{x^2+4x+5}\,dx.
+\]
+沿上半平面闭合，仅有$z=-2+\ii$一个单极点。其留数为
+\[
+ \operatorname{Res}(F,-2+\ii)
+ =\frac{(-2+\ii)e^{-3}e^{-6\ii}}{2\ii}.
+\]
+因此$J=\pi e^{-3}(-2+\ii)e^{-6\ii}$。分别取实部与虚部，
+\[
+ \boxed{\int_{-\infty}^{\infty}
+ \frac{x\cos(3x)}{x^2+4x+5}\,dx
+ =\pi e^{-3}(\sin6-2\cos6),}
+\]
+\[
+ \boxed{\int_{-\infty}^{\infty}
+ \frac{x\sin(3x)}{x^2+4x+5}\,dx
+ =\pi e^{-3}(\cos6+2\sin6).}
+\]
+它们在无穷远处按振荡的$1/x$项条件收敛，不能声称绝对收敛。
+
+\section*{第12题：实轴极点处的主值}
+设$F(z)=ze^{\ii z}/(1-z^4)$。在上半平面只有一个极点$z=\ii$，留数为$e^{-1}/4$；实轴$z=\pm1$还有两个单极点，其留数分别为$-e^{\pm\ii}/4$。沿实轴从左向右积分时，对$\pm1$各用\emph{上半圆小凹口}绕开，因此两小弧的极限之和为$-\pi\ii$乘以实轴留数之和。留数定理给出
+\[
+ \PV\int_{-\infty}^{\infty}F(x)\,dx
+ =2\pi\ii\frac{e^{-1}}4
+ +\pi\ii\left(-\frac{e^{\ii}+e^{-\ii}}4\right)
+ =\frac{\pi\ii}{2}(e^{-1}-\cos1).
+\]
+所需的$x\sin x/(1-x^4)$为偶函数，故
+\[\boxed{\PV\int_0^\infty\frac{x\sin x}{1-x^4}\,dx
+ =\frac\pi4(e^{-1}-\cos1).}\]
+这里必须明确在$x=1$处取对称的主值；两个普通单侧反常积分各自发散。
+
+\section*{第13题：结果为零的条件收敛积分}
+因为$x^4+8x^2+16=(x^2+4)^2$，可分解
+\[
+ \frac{x^3}{(x^2+4)^2}
+ =\frac{x}{x^2+4}-4\frac{x}{(x^2+4)^2}.
+\]
+对任意$a,k>0$，由上半平面留数定理或Fourier余弦变换，
+\[
+ \int_0^\infty\frac{x\sin(kx)}{x^2+a^2}\,dx
+ =\frac\pi2e^{-ak},\qquad
+ \int_0^\infty\frac{x\sin(kx)}{(x^2+a^2)^2}\,dx
+ =\frac{\pi k}{4a}e^{-ak}.
+\]
+第二式可对参数$a$求导，因其导函数在固定$a>0$邻域被可积函数控制。取$a=2,k=1$，得到
+\[\boxed{\int_0^\infty\frac{x^3\sin x}{x^4+8x^2+16}\,dx
+ =\frac\pi2e^{-2}-4\cdot\frac\pi8e^{-2}=0.}\]
+这里积分条件收敛；不可仅因被积函数近似$\sin x/x$就断言发散。
+
+\section*{第14题：对称实轴双极点的主值}
+注意$2401=7^4$，并有
+\[
+ \frac{x^2}{7^4-x^4}
+ =\frac12\left(\frac1{49-x^2}-\frac1{49+x^2}\right).
+\]
+第一项在$x=\pm7$两处取对称柯西主值；其原函数为$\frac1{14}\log\left|\frac{7+x}{7-x}\right|$，经左右对称截断，整个实轴上的主值为0。第二项通常意义绝对可积，积分为$\pi/7$。故
+\[\boxed{\PV\int_{-\infty}^{\infty}\frac{x^2}{2401-x^4}\,dx
+ =-\frac\pi{14}.}\]
+
+\section*{第15题：一个实极点与两个上半平面极点}
+令
+\[
+ F(z)=\frac{z}{(z^3-8)(z^2+9)}.
+\]
+实轴单极点为$z=2$，其留数$1/78$；上半平面两个极点为$\zeta=-1+\sqrt3\ii$及$3\ii$。直接用$N(a)/D'(a)$得
+\[
+ \operatorname{Res}(F,\zeta)=-\frac1{732}-\frac{3\sqrt3}{244}\ii,
+ \qquad\operatorname{Res}(F,3\ii)=-\frac4{793}+\frac{27}{1586}\ii.
+\]
+从实轴上方绕开$z=2$，小弧贡献为$-\pi\ii\operatorname{Res}(F,2)$，而无穷大半圆上的积分消失。于是
+\[
+ \PV\int_{-\infty}^{\infty}F(x)\,dx
+ =2\pi\ii\sum_{\Im\zeta>0}\operatorname{Res}(F,\zeta)
+ +\pi\ii\operatorname{Res}(F,2).
+\]
+虚部恰好抵消，故
+\[\boxed{\PV\int_{-\infty}^{\infty}
+ \frac{x\,dx}{(x^3-8)(x^2+9)}
+ =\frac{3\pi(13\sqrt3-18)}{1586}.}\]
+
+\section*{第16题：高度为$\pi$的矩形围道}
+取$F(z)=e^{\ii z}/\cosh z$，矩形顶点按题意逆时针连接。唯一内部极点为$z=\pi\ii/2$，其留数为$-\ii e^{-\pi/2}$。由于
+\[
+ F(z+\pi\ii)=-e^{-\pi}F(z),
+\]
+顶部从右向左的积分趋于$e^{-\pi}$乘以底边积分；两竖边因$|\cosh(\pm R+\ii y)|\to\infty$而消失。因此
+\[
+ (1+e^{-\pi})\int_{-\infty}^{\infty}
+ \frac{e^{\ii x}}{\cosh x}\,dx=2\pi e^{-\pi/2}.
+\]
+虚部因奇性为零，实部为偶函数，得到
+\[\boxed{\int_0^\infty\frac{\cos x}{\cosh x}\,dx
+ =\frac\pi{2\cosh(\pi/2)}.}\]
+分母在实轴非零且指数衰减，所以不必取主值。
+
+\section*{第17题：上边缘凹口与$\pi^2/4$}
+设$F(z)=ze^z/(e^{2z}-1)=z/(2\sinh z)$，原点为可去奇点，$F(0)=1/2$。沿第16题矩形闭合，并在顶边的$z=\pi\ii$处向内作顺时针小半圆凹口。该点留数为
+\[
+ \operatorname{Res}(F,\pi\ii)
+ =\frac{\pi\ii}{2\cosh(\pi\ii)}=-\frac{\pi\ii}2.
+\]
+竖边积分消失，上边逆向积分的实部与底边相同；因为$1/\sinh x$为奇函数，其附加虚部主值为0。内部没有极点，所以两条水平边与小凹口积分之和为0：
+\[
+ 2I-\pi\ii\operatorname{Res}(F,\pi\ii)=0.
+\]
+因而
+\[\boxed{I=\PV\int_{-\infty}^\infty\frac{xe^x}{e^{2x}-1}\,dx
+ =\frac{\pi^2}{4}.}\]
+其实此处原点奇点可去、两端指数衰减，故积分通常意义也绝对收敛。独立校验：
+\[
+ I=2\int_0^\infty\frac{xe^{-x}}{1-e^{-2x}}\,dx
+ =2\sum_{m=0}^\infty\frac1{(2m+1)^2}=\frac{\pi^2}{4}.
+\]
+
+\section*{第18题：$30^\circ$扇形上的高斯积分}
+令$\phi=\pi/6$，考虑整个函数$e^{-z^2}$在$0, R,Re^{\ii\phi}$组成的逆时针扇形围道上的积分。对圆弧$z=Re^{\ii\theta}$，$0\le\theta\le\phi$，有
+\[
+ |e^{-z^2}|=e^{-R^2\cos2\theta}\le e^{-R^2/2},
+\]
+故圆弧积分模不超过$R\phi e^{-R^2/2}\to0$。令$R\to\infty$并反向参数化斜边，
+\[
+ \int_0^\infty e^{-x^2}\,dx
+ =e^{\ii\phi}\int_0^\infty
+ e^{-e^{2\ii\phi}t^2}\,dt.
+\]
+乘以$e^{-\ii\phi}$取实部，得原题等式。由高斯积分$\int_0^\infty e^{-x^2}dx=\sqrt\pi/2$，
+\[\boxed{\int_0^\infty e^{-t^2/2}
+ \cos\left(\frac{\sqrt3\,t^2}{2}\right)\,dt
+ =\frac{\sqrt{3\pi}}4.}\]
+此被积函数以$e^{-t^2/2}$控制，绝对收敛，因此此处的柯西主值与通常积分相同。
+
+\par\bigskip\noindent\textbf{审校范围：}本文件只承载第10章第10--18题的独立补充解析。它与第1--9题补充文件合起来覆盖全章18题，但仍须与原书正文、译文和最终PDF进行独立出版级复核，不视为原书附带答案。
+\end{document}
