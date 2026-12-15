@@ -1,6 +1,12 @@
 # 三千弱水 · 大学物理题库
 
+[统一目录与命名规范](docs/library-layout-standard.md)
+
 高难综合题、教材习题研究性详解与 LaTeX 排版。正式题库、教材研究稿、未审核候选分别管理。
+
+## 资源导航
+
+[物理图书翻译](translations/) · [双语书目](translations/CATALOG.md) · [翻译维护规范](translations/docs/translation-workflow.md)
 
 ## 题库与教材
 
