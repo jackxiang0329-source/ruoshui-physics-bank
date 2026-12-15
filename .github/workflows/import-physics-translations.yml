@@ -1,0 +1,42 @@
+name: Import physics translations
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-physics-translations.yml']
+permissions:
+  contents: write
+concurrency:
+  group: physics-translation-import
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          lfs: false
+      - name: Merge and verify source history
+        shell: bash
+        run: |
+          set -euo pipefail
+          export GIT_LFS_SKIP_SMUDGE=1
+          source_commit=ab4720f24e32c069b27c60fe39e363c6161955ec
+          git fetch --no-tags https://github.com/jackxiang0329-source/ruoshui-physics-trans.git main
+          test "$(git rev-parse FETCH_HEAD)" = "$source_commit"
+          test ! -e translations
+          original=$(git rev-parse HEAD)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git merge -s ours --allow-unrelated-histories --no-commit "$source_commit"
+          git read-tree --prefix=translations/ -u "$source_commit"
+          git write-tree > "$RUNNER_TEMP/merged-tree"
+          merged=$(cat "$RUNNER_TEMP/merged-tree")
+          test "$(git rev-parse "$merged:translations")" = "$(git rev-parse "$source_commit^{tree}")"
+          git diff --cached --name-only -z "$original" | python3 -c 'import sys; p=sys.stdin.buffer.read().split(bytes([0])); assert all(x.startswith(b"translations/") for x in p if x)'
+          git commit -m "Merge physics translation library with full source history"
+          test "$(git rev-parse HEAD^1)" = "$original"
+          test "$(git rev-parse HEAD^2)" = "$source_commit"
+          git push origin HEAD:main
