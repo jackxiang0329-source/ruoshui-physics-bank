@@ -44,3 +44,5 @@ python3 scripts/build.py --check
 ## 公共排版依赖
 
 [根 vendor/](vendor/) 是固定版本 ElegantBook 与弱水排版模板的唯一维护源。旧 `translations/vendor` 为指向 `../vendor` 的 Git 相对符号链接，不再保存副本；原文件均可由整理前提交 `fa84cefdc1bfacea38b45ffe1cb74a782753b7ee` 恢复。Linux/macOS 正常检出；Windows 需启用支持符号链接的 Git 检出（例如开发者模式及 `core.symlinks=true`），否则请直接使用根 `vendor/`。下载单独子目录时也需同时获取根依赖。未完成全书复编前不视为排版验收。
+
+Irodov 教材的 `textbooks/irodov/elegantbook.cls` 与根 `vendor/elegantbook/4.7/elegantbook.cls` 原内容完全一致，现保留相对 Git 符号链接兼容原构建路径。单独分发教材时须解引用并包含模板实体；Windows 检出要求同上。尚待整书复编。
